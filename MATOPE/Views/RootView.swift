@@ -1,13 +1,37 @@
+import StoreKit
 import SwiftUI
 
 struct RootView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.requestReview) private var requestReview
+    /// Shown once per launch, over the viewer (can be turned off in Settings).
+    @State private var showsStart = UserLibraryStore.storedShowsStartScreen()
 
     var body: some View {
+        ZStack {
+            mainContent
+            if showsStart {
+                StartView {
+                    withAnimation(.easeInOut(duration: 0.55)) { showsStart = false }
+                    model.didEnterViewer()
+                }
+                .transition(.opacity)
+                .zIndex(1)
+            }
+        }
+        .onAppear {
+            if !showsStart { model.didEnterViewer() }
+        }
+        .onChange(of: model.reviewRequest) { _, _ in
+            requestReview()
+        }
+    }
+
+    private var mainContent: some View {
         @Bindable var model = model
         let item = model.currentItem
 
-        ZStack {
+        return ZStack {
             (item?.background ?? .black).ignoresSafeArea()
             if model.orderedItems.isEmpty {
                 EmptyLibraryView(message: model.loadError)
@@ -15,15 +39,15 @@ struct RootView: View {
                 ViewerView()
             }
         }
-        .overlay(alignment: .top) { TopChrome() }
-        .overlay(alignment: .bottom) { BottomChrome() }
+        .overlay(alignment: .top) { TopChrome().opacity(showsStart ? 0 : 1) }
+        .overlay(alignment: .bottom) { BottomChrome().opacity(showsStart ? 0 : 1) }
         .overlay(alignment: .top) {
             if let message = model.toast {
                 ToastView(message: message).padding(.top, 52)
             }
         }
         .animation(.spring(duration: 0.35), value: model.toast)
-        .sensoryFeedback(.impact(weight: .light), trigger: model.store.favoriteIDs.count)
+        .matopeHaptic(.impact(weight: .light), trigger: model.store.favoriteIDs.count)
         .preferredColorScheme((item?.isDarkBackground ?? true) ? .dark : .light)
         .sheet(item: $model.detailItem) { detail in
             DetailView(item: detail).environment(model)

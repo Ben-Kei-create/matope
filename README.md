@@ -4,7 +4,7 @@
 
 日本語のオノマトペを、一語一デザインのアートとして眺める英語圏向け iOS アプリ（SwiftUI）。
 
-> データは **初回リリース分の100語** です（最初の60語は無料、残り40語は課金パック Vol.1 で解放）。イラストは未制作のため、ファイルがない語は仮アートをコードで描画しています（20種類の描き分けを語に割り当て、割り当てのない語はIDから構図を自動で変え、色はどの語も別）。イラストの指示文は `ArtworkPrompts/prompts.md` にあります。
+> データは **初回リリース分の100語** です（最初の60語は無料、残り40語は課金パック Vol.1 で解放）。イラストは未制作のため、ファイルがない語は全語共通の仮の絵を出しています（背景色・文字色・書体・構図は語ごとに別）。イラストの指示文は `ArtworkPrompts/prompts.md` にあります。
 
 ---
 
@@ -20,6 +20,8 @@
 **Product → Scheme → Edit Scheme → Run → Options → StoreKit Configuration** で `MATOPE.storekit` を選んでください。
 
 ## 操作
+
+起動すると短いアニメーション（いくつかの語の色が切り替わり、MATOPE の文字が1文字ずつ落ちてくる）のあとスタート画面になり、タップかスワイプで最後に見ていた語から鑑賞が始まります。
 
 | 操作 | 動き |
 |---|---|
@@ -59,7 +61,7 @@ Xcode 16 の「同期フォルダ」方式なので、`MATOPE/` 以下にファ�
 ## 語・イラスト・音声の追加（Swift の変更は不要）
 
 - **語**：`Resources/Data/onomatopoeia.json` の `items` に追加。配列の順番＝鑑賞順で、ID（`00001`〜）とは独立
-- **イラスト**：`Resources/Artwork/` に `artwork` の値と同じ名前で置く（例 `00021_01.webp`。webp/png/jpg/heic）。ファイルがあればそれを表示し、なければ仮アート
+- **イラスト**：`Resources/Artwork/` に `artwork` の値と同じ名前で置く（例 `00021_01.webp`。背景透過の webp/png 推奨）。ファイルがあればそれを表示し、なければ共通の仮の絵
 - **音声**：`Resources/Audio/` に `audio` の値と同じ名前で置く（例 `00021.m4a`）。なければ日本語の合成音声（ja-JP）で読み上げ
 - **意味が複数**：`meanings` に複数書く（例：ゴロゴロ＝雷・転がる・のんびり）。意味ごとの絵は `meanings[].artwork`、追加の絵は `artworks`
 
@@ -71,7 +73,6 @@ Xcode 16 の「同期フォルダ」方式なので、`MATOPE/` 以下にファ�
 
 ```json
 "style": {
-  "motif": "sparkle",        // 仮アートの描き分け（イラストが入れば不要）
   "typeface": "gothic",      // gothic / mincho / rounded
   "layout": "center",        // center / left / overlap / low
   "accentColor": "#FFD86B",
@@ -79,7 +80,7 @@ Xcode 16 の「同期フォルダ」方式なので、`MATOPE/` 以下にファ�
 }
 ```
 
-背景色・文字色（`backgroundColor` / `primaryTextColor` / `secondaryTextColor`）と合わせて、語ごとに色・書体・構図・印象を変えられます。サンプル20語はすべて別の絵柄・配色にしてあります。
+背景色・文字色（`backgroundColor` / `primaryTextColor` / `secondaryTextColor`）と合わせて、語ごとに色・書体・構図・印象を変えられます。
 
 ## フォント（Google Fonts / SIL Open Font License 1.1）
 
@@ -110,12 +111,20 @@ Xcode 16 の「同期フォルダ」方式なので、`MATOPE/` 以下にファ�
   1. Swift Package Manager で SDK を追加
   2. `AdBannerProvider` に準拠した型を作り、SDK のバナーを `AnyView` で返す
   3. 起動時に `AdService.provider = それ` を設定し、`bannerUnitID` を実際の広告ユニットIDに
-  4. SDK が求める Info.plist の項目（AdMob なら `GADApplicationIdentifier`、`SKAdNetworkItems` など）と、App Tracking Transparency の許可文言を追加
+  4. SDK が求める Info.plist の項目（AdMob なら `GADApplicationIdentifier`、`SKAdNetworkItems` など）を追加。ATT の許可文言は追加済みで、`AdService.provider` を設定すると、スタート画面のあとに一度だけ許可を尋ねます
   5. App Store Connect のプライバシー情報（App Privacy）を広告に合わせて更新
+
+## 設定画面とアプリ情報（`app.json`）
+
+ギャラリーとコレクションの右上の歯車から開きます。表示順、スタート画面、発音（タップで発音・マナーモード・速さ）、触覚、動きを減らす、外観（システム／ライト／ダーク）、購入の復元、お問い合わせ、評価、共有、プライバシーポリシー、利用規約、謝辞、データのリセット、バージョン。
+
+お問い合わせ先や各種URLは `Resources/Data/app.json` に書きます（Swift の変更は不要）。空欄の項目は設定画面に出ません。審査前に `privacyPolicyURL` と `supportEmail` は必ず埋めてください。
+
+売れているアプリの品質項目と、入れたもの・入れなかったもの・オーナーの作業は [`docs/QUALITY_CHECKLIST.md`](docs/QUALITY_CHECKLIST.md) にまとめています。
 
 ## 端末に保存するもの
 
-お気に入り、最後に見た語、見た語、表示順（Curated / Catalogue No. / Shuffle）、音声設定。再起動しても前回の語から再開します。アカウント・サーバーは不要。
+お気に入り、最後に見た語、見た語、表示順（Curated / Catalogue No. / Shuffle）、音声・触覚・外観などの設定、評価ダイアログを出したバージョン。再起動しても前回の語から再開します。アカウント・サーバーは不要。プライバシーマニフェスト（`PrivacyInfo.xcprivacy`）は「トラッキングなし・収集データなし」で同梱。
 
 ## まだ残っていること
 
@@ -125,4 +134,5 @@ Xcode 16 の「同期フォルダ」方式なので、`MATOPE/` 以下にファ�
 - [ ] 合成音声のイントネーションを実機で確認（必要なら録音した音声に差し替え）
 - [ ] App Store Connect で課金商品を作成し、IDを `monetization.json` に反映
 - [ ] 広告SDKの導入と広告アカウントの設定
+- [ ] `app.json` にお問い合わせメール・プライバシーポリシーURL・App Store ID を記入
 - [ ] アプリアイコンの本番デザイン（今は仮）

@@ -6,10 +6,12 @@ import AVFoundation
 final class PronunciationService {
     private let synthesizer = AVSpeechSynthesizer()
     private var player: AVAudioPlayer?
-    private var sessionConfigured = false
+    private var configuredForSilentMode: Bool?
 
     var speed: SpeechSpeed = .natural
     var preferRecordedAudio = true
+    /// Play even with the silent switch on (the person tapped to hear it).
+    var playsInSilentMode = true
 
     func play(_ item: Onomatopoeia) {
         configureSessionIfNeeded()
@@ -50,10 +52,16 @@ final class PronunciationService {
     }()
 
     private func configureSessionIfNeeded() {
-        guard !sessionConfigured else { return }
-        sessionConfigured = true
-        // Plays even with the silent switch on, because the person tapped to hear it.
-        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
-        try? AVAudioSession.sharedInstance().setActive(true)
+        guard configuredForSilentMode != playsInSilentMode else { return }
+        configuredForSilentMode = playsInSilentMode
+        let session = AVAudioSession.sharedInstance()
+        if playsInSilentMode {
+            // Plays even with the silent switch on, because the person tapped to hear it.
+            try? session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+        } else {
+            // Follows the silent switch.
+            try? session.setCategory(.ambient, mode: .spokenAudio, options: [.duckOthers])
+        }
+        try? session.setActive(true)
     }
 }

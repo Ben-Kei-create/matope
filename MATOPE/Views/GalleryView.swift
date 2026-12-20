@@ -18,11 +18,22 @@ struct GalleryView: View {
                     header(count: results.count)
                     categoryBar
                     if results.isEmpty {
-                        Text("Nothing matches “\(gallery.query)”.")
-                            .font(MatopeFont.serif(20, italic: true))
-                            .foregroundStyle(Paper.muted)
-                            .frame(maxWidth: .infinity)
-                            .padding(.top, 60)
+                        VStack(spacing: 14) {
+                            Text(gallery.query.isEmpty
+                                 ? "No words in this category yet."
+                                 : "Nothing matches “\(gallery.query)”.")
+                                .font(MatopeFont.serif(20, italic: true))
+                                .foregroundStyle(Paper.muted)
+                                .multilineTextAlignment(.center)
+                            Button("Show All Words") {
+                                gallery.query = ""
+                                gallery.selectedCategoryID = nil
+                            }
+                            .font(MatopeFont.mono(12, bold: true))
+                            .foregroundStyle(Paper.ink)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 60)
                     } else {
                         LazyVGrid(columns: columns, spacing: 22) {
                             ForEach(results) { item in
@@ -51,8 +62,7 @@ struct GalleryView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Paper.background, for: .navigationBar)
         }
-        .tint(Paper.ink)
-        .preferredColorScheme(.light)
+        .paperScreen()
         .sheet(isPresented: $showPaywall) { PaywallView().environment(model) }
         .sheet(isPresented: $showSettings) { SettingsView().environment(model) }
     }
@@ -61,6 +71,7 @@ struct GalleryView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text("The Gallery")
                 .font(MatopeFont.serif(40, relativeTo: .largeTitle))
+                .accessibilityAddTraits(.isHeader)
                 .foregroundStyle(Paper.ink)
             Text("\(count) WORKS" + (model.library.isSample ? "  ·  SAMPLE SET" : ""))
                 .font(MatopeFont.mono(10, bold: true))
@@ -140,14 +151,16 @@ struct GalleryView: View {
                 } label: {
                     Label("More Words", systemImage: "plus.square.on.square")
                 }
-                Button {
-                    showSettings = true
-                } label: {
-                    Label("Settings", systemImage: "slider.horizontal.3")
-                }
             } label: {
                 Image(systemName: "ellipsis")
             }
+            .accessibilityLabel("More")
+            Button {
+                showSettings = true
+            } label: {
+                Image(systemName: "gearshape")
+            }
+            .accessibilityLabel("Settings")
         }
     }
 

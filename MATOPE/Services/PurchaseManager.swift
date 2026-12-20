@@ -61,8 +61,23 @@ final class PurchaseManager {
         }
     }
 
-    func purchase(_ product: Product) async {
+    enum PurchaseOutcome {
+        case purchased
+        case pending
+        case cancelled
+        case failed
+    }
+
+    enum RestoreOutcome {
+        case restored
+        case nothingToRestore
+        case failed
+    }
+
+    @discardableResult
+    func purchase(_ product: Product) async -> PurchaseOutcome {
         purchasingProductID = product.id
+        errorMessage = nil
         defer { purchasingProductID = nil }
         do {
             let result = try await product.purchase()
@@ -71,26 +86,37 @@ final class PurchaseManager {
                 if case .verified(let transaction) = verification {
                     await transaction.finish()
                     await refreshEntitlements()
-                } else {
-                    errorMessage = "The purchase couldn't be verified."
+                    return .purchased
                 }
-            case .userCancelled, .pending:
-                break
+                errorMessage = "The purchase couldn't be verified."
+                return .failed
+            case .pending:
+                // Ask to Buy or a payment check: it unlocks by itself once approved.
+                errorMessage = "Waiting for approval. The words unlock as soon as it goes through."
+                return .pending
+            case .userCancelled:
+                return .cancelled
             @unknown default:
-                break
+                return .cancelled
             }
         } catch {
             errorMessage = "The purchase didn't go through."
+            return .failed
         }
     }
 
-    func restore() async {
+    @discardableResult
+    func restore() async -> RestoreOutcome {
+        errorMessage = nil
         do {
             try await AppStore.sync()
         } catch {
             errorMessage = "Purchases couldn't be restored right now."
+            await refreshEntitlements()
+            return .failed
         }
         await refreshEntitlements()
+        return purchasedProductIDs.isEmpty ? .nothingToRestore : .restored
     }
 
     func refreshEntitlements() async {

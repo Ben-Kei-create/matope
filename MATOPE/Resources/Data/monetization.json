@@ -15,7 +15,8 @@
         "*"
       ],
       "headline": "Complete Edition",
-      "detail": "Unlocks every word in the app, including future volumes in this edition."
+      "detail": "Unlocks every word in the app, including future volumes in this edition.",
+      "badge": "Best value"
     }
   ],
   "packs": [
@@ -28,6 +29,7 @@
     "enabled": true,
     "showPlaceholder": true,
     "hideForPurchasers": false,
-    "bannerUnitID": "REPLACE_WITH_BANNER_AD_UNIT_ID"
+    "bannerUnitID": "REPLACE_WITH_BANNER_AD_UNIT_ID",
+    "requestTrackingAuthorization": true
   }
 }

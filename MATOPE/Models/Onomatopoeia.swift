@@ -42,22 +42,19 @@ enum PageLayout: String, Hashable {
 /// Per-word art direction. Every field is optional, so new words work
 /// without it and a word's look can be tuned from JSON alone.
 struct ArtDirection: Decodable, Hashable {
-    /// Placeholder motif key used until the real illustration exists.
-    var motif: String?
     var typeface: JapaneseTypeface?
     var layout: PageLayout?
-    /// Accent colour used by placeholder art, "#RRGGBB".
+    /// Accent colour for the word (used by artwork prompts), "#RRGGBB".
     var accentColor: String?
     /// Extra letter spacing for the Japanese word, in points.
     var tracking: Double?
 
     private enum CodingKeys: String, CodingKey {
-        case motif, typeface, layout, accentColor, tracking
+        case typeface, layout, accentColor, tracking
     }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        motif = try c.decodeIfPresent(String.self, forKey: .motif)
         typeface = (try c.decodeIfPresent(String.self, forKey: .typeface)).flatMap(JapaneseTypeface.init(rawValue:))
         layout = (try c.decodeIfPresent(String.self, forKey: .layout)).flatMap(PageLayout.init(rawValue:))
         accentColor = try c.decodeIfPresent(String.self, forKey: .accentColor)
