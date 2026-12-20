@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Moves a word bank volume into the app (for a release).
+
+- Appends the volume's words to MATOPE/Resources/Data/onomatopoeia.json
+- Adds the pack and a placeholder product (com.benkeicreate.matope.volN)
+  to monetization.json
+- Marks the volume file as released
+
+Usage: python3 WordBank/tools/merge_volume.py 2
+Then create the product in App Store Connect (and MATOPE.storekit for local tests).
+"""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+APP_WORDS = ROOT / "MATOPE/Resources/Data/onomatopoeia.json"
+MONEY = ROOT / "MATOPE/Resources/Data/monetization.json"
+
+
+def main():
+    vol = int(sys.argv[1])
+    path = ROOT / "WordBank" / f"vol{vol:03d}.json"
+    bank = json.load(open(path, encoding="utf-8"))
+    app = json.load(open(APP_WORDS, encoding="utf-8"))
+    have = {w["id"] for w in app["items"]}
+    added = [w for w in bank["items"] if w["id"] not in have]
+    app["items"] += added
+    json.dump(app, open(APP_WORDS, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+    money = json.load(open(MONEY, encoding="utf-8"))
+    pack = f"vol{vol}"
+    if not any(p["id"] == pack for p in money["packs"]):
+        money["packs"].append({"id": pack, "name": f"Vol. {vol}"})
+    pid = f"com.benkeicreate.matope.vol{vol}"
+    if not any(p["id"] == pid for p in money["products"]):
+        money["products"].insert(len(money["products"]) - 1, {
+            "id": pid, "packIds": [pack], "headline": f"Volume {vol}",
+            "detail": f"Unlocks the Vol. {vol} words and artworks."})
+    json.dump(money, open(MONEY, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+    bank["status"] = "released"
+    json.dump(bank, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    print(f"merged {len(added)} words from vol{vol:03d}; product {pid} added (placeholder)")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,6 +1,6 @@
-# MATOPE artwork prompts
+# MATOPE artwork prompts (words in the app)
 
-> このファイルは `build_prompts.py` が生成します。直接編集せず、`briefs.json`（語ごとの画風）か `base.json`（共通ルール）を直して再生成してください。
+> このファイルは `build_prompts.py` が生成します。直接編集せず、briefs（語ごとの画風）か `base.json`（共通ルール）を直して再生成してください。
 
 102 prompts. Paste **Prompt** into the image generator; use **Negative** where the tool supports it.
 
