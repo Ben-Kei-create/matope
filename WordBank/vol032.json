@@ -163,7 +163,7 @@
     {
       "id": "03106",
       "japanese": "うろっうろ",
-      "romaji": "UROUROTTO",
+      "romaji": "UROURRO",
       "categoryIds": [
         "movement"
       ],
@@ -981,7 +981,7 @@
     {
       "id": "03132",
       "japanese": "ぜえっぜえ",
-      "romaji": "ZEEZEETTO",
+      "romaji": "ZEEZZEE",
       "categoryIds": [
         "sounds",
         "body"
@@ -1827,7 +1827,7 @@
     {
       "id": "03159",
       "japanese": "わいっわい",
-      "romaji": "WAIWAITTO",
+      "romaji": "WAIWWAI",
       "categoryIds": [
         "sounds",
         "emotions"
@@ -2099,7 +2099,7 @@
       "secondaryTextColor": "#C9B0A6",
       "relatedIds": [
         "03186",
-        "03126"
+        "03200"
       ],
       "packId": "vol32",
       "style": {
@@ -2561,7 +2561,7 @@
       "secondaryTextColor": "#7E6544",
       "relatedIds": [
         "03192",
-        "03162"
+        "03199"
       ],
       "packId": "vol32",
       "style": {
@@ -2682,8 +2682,8 @@
       "primaryTextColor": "#371011",
       "secondaryTextColor": "#7E4446",
       "relatedIds": [
-        "03167",
-        "03126"
+        "03200",
+        "03167"
       ],
       "packId": "vol32",
       "style": {
@@ -2838,8 +2838,8 @@
       "primaryTextColor": "#F0E5F5",
       "secondaryTextColor": "#BEA6C9",
       "relatedIds": [
-        "03179",
-        "03177"
+        "03198",
+        "03179"
       ],
       "packId": "vol32",
       "style": {
@@ -2870,8 +2870,8 @@
       "primaryTextColor": "#372310",
       "secondaryTextColor": "#7E6044",
       "relatedIds": [
-        "03182",
-        "03162"
+        "03199",
+        "03182"
       ],
       "packId": "vol32",
       "style": {
@@ -3033,6 +3033,101 @@
         "typeface": "mincho",
         "layout": "center",
         "accentColor": "#EB5C8E"
+      }
+    },
+    {
+      "id": "03198",
+      "japanese": "みしりん",
+      "romaji": "MISHIRIN",
+      "categoryIds": [
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "A faint creak",
+          "description": "A small creak of wood.",
+          "exampleJapanese": "床がみしりんと鳴った。",
+          "exampleEnglish": "The floor creaked faintly."
+        }
+      ],
+      "artwork": "03198_01",
+      "audio": "03198",
+      "backgroundColor": "#D0D7F6",
+      "primaryTextColor": "#101737",
+      "secondaryTextColor": "#444E7E",
+      "relatedIds": [
+        "03191",
+        "03179"
+      ],
+      "packId": "vol32",
+      "style": {
+        "typeface": "rounded",
+        "layout": "left",
+        "accentColor": "#DB5E24"
+      }
+    },
+    {
+      "id": "03199",
+      "japanese": "ぞくりん",
+      "romaji": "ZOKURIN",
+      "categoryIds": [
+        "body",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "A little shiver",
+          "description": "A brief thrill or chill.",
+          "exampleJapanese": "怖い話にぞくりんとした。",
+          "exampleEnglish": "I got a little shiver at the scary story."
+        }
+      ],
+      "artwork": "03199_01",
+      "audio": "03199",
+      "backgroundColor": "#F6D5E0",
+      "primaryTextColor": "#37101D",
+      "secondaryTextColor": "#7E4457",
+      "relatedIds": [
+        "03192",
+        "03182"
+      ],
+      "packId": "vol32",
+      "style": {
+        "typeface": "mincho",
+        "layout": "overlap",
+        "accentColor": "#24DB42"
+      }
+    },
+    {
+      "id": "03200",
+      "japanese": "ぴとりん",
+      "romaji": "PITORIN",
+      "categoryIds": [
+        "texture",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Snuggling close",
+          "description": "Leaning in cutely.",
+          "exampleJapanese": "子猫が足にぴとりんとくっついた。",
+          "exampleEnglish": "The kitten snuggled against my leg."
+        }
+      ],
+      "artwork": "03200_01",
+      "audio": "03200",
+      "backgroundColor": "#492F18",
+      "primaryTextColor": "#F5EDE5",
+      "secondaryTextColor": "#C9B6A6",
+      "relatedIds": [
+        "03186",
+        "03167"
+      ],
+      "packId": "vol32",
+      "style": {
+        "typeface": "rounded",
+        "layout": "low",
+        "accentColor": "#5CEBE6"
       }
     }
   ]
