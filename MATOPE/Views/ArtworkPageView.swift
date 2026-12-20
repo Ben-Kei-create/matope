@@ -26,6 +26,11 @@ struct ArtworkPageView: View {
                 .padding(.bottom, bottomInset)
                 .frame(width: width, height: geo.size.height)
         }
+        .overlay(alignment: .bottom) {
+            SwipeUpHint(color: item.hintColor)
+                // Sits in the gap just above the ad bar.
+                .padding(.bottom, max(bottomInset - 22, 8))
+        }
         .background(item.background)
         .sensoryFeedback(.impact(flexibility: .soft, intensity: 0.6), trigger: playCount)
     }
@@ -94,7 +99,9 @@ struct ArtworkPageView: View {
     // MARK: Pieces
 
     private func artwork(side: CGFloat, locked: Bool) -> some View {
-        ArtworkView(item: item)
+        // Captured as a value so the Sendable scrollTransition closure doesn't touch main-actor state.
+        let reduceMotion = reduceMotion
+        return ArtworkView(item: item)
             .frame(width: side, height: side)
             .blur(radius: locked ? 22 : 0)
             .overlay {
@@ -129,7 +136,8 @@ struct ArtworkPageView: View {
     }
 
     private func word(size: CGFloat, locked: Bool) -> some View {
-        Text(item.japanese)
+        let reduceMotion = reduceMotion
+        return Text(item.japanese)
             .font(MatopeFont.display(item.typeface, size: size))
             .tracking(CGFloat(item.style?.tracking ?? 2))
             .foregroundStyle(item.primaryText)
@@ -165,6 +173,7 @@ struct ArtworkPageView: View {
     /// The meaning fades in for a moment and leaves again, so the screen stays art.
     private func caption(locked: Bool) -> some View {
         let leading = item.layout == .left
+        let reduceMotion = reduceMotion
         return VStack(alignment: leading ? .leading : .center, spacing: 14) {
             romaji
             ZStack(alignment: leading ? .leading : .center) {
@@ -277,5 +286,32 @@ private struct LockBadge: View {
         .foregroundStyle(item.primaryText)
         .padding(16)
         .background(item.background.opacity(0.55), in: Circle())
+    }
+}
+
+// MARK: - Swipe-up hint
+
+/// A small upward triangle that quietly says "the meaning is above".
+private struct SwipeUpHint: View {
+    let color: Color
+
+    var body: some View {
+        UpTriangle()
+            .fill(color)
+            .frame(width: 10, height: 7)
+            .opacity(0.75)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+    }
+}
+
+private struct UpTriangle: Shape {
+    func path(in rect: CGRect) -> Path {
+        Path { p in
+            p.move(to: CGPoint(x: rect.midX, y: rect.minY))
+            p.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
+            p.addLine(to: CGPoint(x: rect.minX, y: rect.maxY))
+            p.closeSubpath()
+        }
     }
 }

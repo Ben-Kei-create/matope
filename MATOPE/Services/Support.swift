@@ -45,6 +45,9 @@ extension Onomatopoeia {
     var secondaryText: Color { Color(hex: secondaryTextColor) }
     var accent: Color { Color(hex: style?.accentColor ?? primaryTextColor) }
     var isDarkBackground: Bool { UIColor(hex: backgroundColor).luminance < 0.5 }
+    /// Swipe-up hint colour: white by default, black only on white / near-white backgrounds
+    /// (where white would disappear).
+    var hintColor: Color { UIColor(hex: backgroundColor).luminance > 0.75 ? .black : .white }
 }
 
 // MARK: - Deterministic randomness (stable across launches)
