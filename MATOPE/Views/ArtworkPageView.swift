@@ -29,9 +29,14 @@ struct ArtworkPageView: View {
                 .frame(width: width, height: geo.size.height)
         }
         .overlay(alignment: .bottom) {
-            SwipeUpHint(color: item.hintColor)
-                // Sits in the gap just above the ad bar.
-                .padding(.bottom, max(bottomInset - 22, 8))
+            // Hidden while the first-run hint (chevron + text in RootView) is showing,
+            // so the two never overlap.
+            if model.store.hasLearnedGestures {
+                SwipeUpHint(color: item.hintColor)
+                    // Sits in the gap just above the ad bar.
+                    .padding(.bottom, max(bottomInset - 22, 8))
+                    .transition(.opacity)
+            }
         }
         .background(item.background)
         .matopeHaptic(.impact(flexibility: .soft, intensity: 0.6), trigger: playCount)
