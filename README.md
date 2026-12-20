@@ -104,7 +104,7 @@ Xcode 16 の「同期フォルダ」方式なので、`MATOPE/` 以下にファ�
 - 広告は Google AdMob のリワード動画だけ。ユーザーがボタンを押したときだけ再生（鑑賞中の広告・画面下の広告バーはなし）
 - 課金は StoreKit 2。100語パック、500語パック、永久全解放（買い切り）と、MATOPE Plus（月額・年額、今はオフ）
 - 数や商品は `Resources/Data/monetization.json` で変更（Swift の変更は不要）
-- AdMob のアプリIDはビルド設定 `ADMOB_APP_ID`（`Config/MATOPE-Info.plist` に入る）。今は Google のテストIDです
+- AdMob のアプリIDはビルド設定 `ADMOB_APP_ID`（`Config/MATOPE-Info.plist` に入る）、リワード広告ユニットIDは `monetization.json`。どちらも本番IDを設定済みで、Debug ビルドは常にテスト広告
 
 ## 設定画面とアプリ情報（`app.json`）
 
@@ -125,6 +125,6 @@ Xcode 16 の「同期フォルダ」方式なので、`MATOPE/` 以下にファ�
 - [ ] 200語の内容確認と本番イラストの残り（00099、00161〜00200。指示文は `ArtworkPrompts/prompts.md` と `ArtworkPrompts/volumes/vol002.md`）
 - [ ] 合成音声のイントネーションを実機で確認（必要なら録音した音声に差し替え）
 - [ ] App Store Connect で課金商品を作成し、IDを `monetization.json` に反映（`docs/MONETIZATION.md`）
-- [ ] AdMob のアプリIDとリワード広告ユニットIDの設定、同意メッセージの公開
+- [ ] AdMob の同意メッセージ（GDPR）の公開と支払い情報の登録
 - [ ] `app.json` にお問い合わせメール・プライバシーポリシーURL・App Store ID を記入
 - [ ] アプリアイコンの本番デザイン（今は仮）
