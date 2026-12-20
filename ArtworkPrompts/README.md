@@ -23,7 +23,7 @@
    - 1600×1600、透過を保ったまま webp に変換（例：`cwebp -q 85 -alpha_q 100 in.png -o 00001_01.webp`）
 4. アプリを再ビルドすると、その語だけ本番イラストに替わります（コード変更なし）
 
-## 語を増やすとき（100語 → 4,500語）
+## 語を増やすとき（100語 → 2,500語）
 
 1. `MATOPE/Resources/Data/onomatopoeia.json` に語を追加（配色もここで決める）
 2. `brief_writer_prompt.md` の指示文で、新しい語の brief をAIに書かせて `briefs.json` に追加

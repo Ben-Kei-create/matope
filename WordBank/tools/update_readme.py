@@ -14,6 +14,6 @@ for f in sorted(glob.glob(str(ROOT / "WordBank" / "vol*.json"))):
     rows.append(f"| {Path(f).stem} | {len(v['items'])} | {'アプリに収録済み' if v.get('status') == 'released' else 'ストック'} |")
 p = ROOT / "WordBank" / "README.md"
 s = p.read_text(encoding="utf-8").split("## 進み具合")[0]
-s += "## 進み具合\n\n| 巻 | 語数 | 状態 |\n|---|---|---|\n" + "\n".join(rows) + f"\n\n合計 {total} 語 / 目標 4,500 語\n"
+s += "## 進み具合\n\n| 巻 | 語数 | 状態 |\n|---|---|---|\n" + "\n".join(rows) + f"\n\n合計 {total} 語（2,500語で追加は終了）\n"
 p.write_text(s, encoding="utf-8")
 print("total", total)
