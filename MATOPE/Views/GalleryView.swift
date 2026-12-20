@@ -26,14 +26,20 @@ struct GalleryView: View {
                     } else {
                         LazyVGrid(columns: columns, spacing: 22) {
                             ForEach(results) { item in
-                                GalleryTile(item: item,
-                                            compact: gallery.columns == 3,
-                                            locked: !model.purchases.isUnlocked(item),
-                                            favorite: model.store.isFavorite(item.id))
-                                    .onTapGesture { select(item) }
+                                Button {
+                                    select(item)
+                                } label: {
+                                    GalleryTile(item: item,
+                                                compact: gallery.columns == 3,
+                                                locked: !model.purchases.isUnlocked(item),
+                                                favorite: model.store.isFavorite(item.id),
+                                                seen: model.store.viewedIDs.contains(item.id))
+                                }
+                                .buttonStyle(PressableTileStyle())
                             }
                         }
                         .padding(.horizontal, 20)
+                        .animation(.easeInOut(duration: 0.3), value: results.map(\.id))
                     }
                 }
                 .padding(.bottom, 40)
@@ -159,6 +165,7 @@ struct GalleryTile: View {
     var compact = false
     var locked = false
     var favorite = false
+    var seen = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -183,10 +190,20 @@ struct GalleryTile: View {
             .clipShape(RoundedRectangle(cornerRadius: 3))
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(item.japanese)
-                    .font(MatopeFont.display(item.typeface, size: compact ? 14 : 18))
-                    .foregroundStyle(Paper.ink)
-                    .lineLimit(1)
+                HStack(spacing: 6) {
+                    Text(item.japanese)
+                        .font(MatopeFont.display(item.typeface, size: compact ? 14 : 18))
+                        .foregroundStyle(Paper.ink)
+                        .lineLimit(1)
+                    if !seen && !locked {
+                        // Not yet viewed: a small dot in the word's own colour.
+                        Circle()
+                            .fill(item.background)
+                            .overlay(Circle().stroke(Paper.ink.opacity(0.25), lineWidth: 0.5))
+                            .frame(width: 6, height: 6)
+                            .accessibilityLabel("New")
+                    }
+                }
                 Text(item.romaji)
                     .font(MatopeFont.monoFixed(compact ? 8 : 9))
                     .tracking(2)
@@ -196,7 +213,17 @@ struct GalleryTile: View {
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(item.japanese), \(item.romaji)\(locked ? ", locked" : "")")
+        .accessibilityLabel("\(item.japanese), \(item.romaji)\(locked ? ", locked" : "")\(!seen && !locked ? ", new" : "")")
         .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// Tiles sink slightly under the finger, like pressing a print on a table.
+struct PressableTileStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.965 : 1)
+            .opacity(configuration.isPressed ? 0.85 : 1)
+            .animation(.spring(duration: 0.25, bounce: 0.35), value: configuration.isPressed)
     }
 }

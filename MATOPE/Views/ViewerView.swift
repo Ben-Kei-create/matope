@@ -4,6 +4,10 @@ import SwiftUI
 /// scales to thousands of words.
 struct ViewerView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// How far the page lifts while the person drags upward (a hint that the meaning is below).
+    @GestureState(resetTransaction: Transaction(animation: .spring(duration: 0.35, bounce: 0.3)))
+    private var lift: CGFloat = 0
 
     var body: some View {
         @Bindable var model = model
@@ -26,8 +30,10 @@ struct ViewerView: View {
                 .scrollTargetBehavior(.paging)
                 .scrollIndicators(.hidden)
                 .scrollPosition(id: $model.currentID)
+                .offset(y: lift)
                 .ignoresSafeArea()
                 .simultaneousGesture(swipeUp)
+                .sensoryFeedback(.selection, trigger: model.currentID)
                 .onAppear {
                     if let id = model.currentID { proxy.scrollTo(id) }
                 }
@@ -45,6 +51,13 @@ struct ViewerView: View {
     /// Upward swipe opens the meaning. Horizontal paging is left to the scroll view.
     private var swipeUp: some Gesture {
         DragGesture(minimumDistance: 24)
+            .updating($lift) { value, state, _ in
+                let dy = value.translation.height
+                let dx = value.translation.width
+                guard !reduceMotion, dy < 0, abs(dy) > abs(dx) * 1.4 else { return }
+                // Follows the finger with resistance, up to 56 pt.
+                state = -min(56, abs(dy) * 0.35)
+            }
             .onEnded { value in
                 let dy = value.translation.height
                 let dx = value.translation.width

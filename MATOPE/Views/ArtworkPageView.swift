@@ -7,7 +7,10 @@ struct ArtworkPageView: View {
     let topInset: CGFloat
     let bottomInset: CGFloat
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var playCount = 0
+    @State private var glimpseToken = 0
+    @State private var showGlimpse = false
 
     var body: some View {
         let locked = !model.purchases.isUnlocked(item)
@@ -24,6 +27,7 @@ struct ArtworkPageView: View {
                 .frame(width: width, height: geo.size.height)
         }
         .background(item.background)
+        .sensoryFeedback(.impact(flexibility: .soft, intensity: 0.6), trigger: playCount)
     }
 
     // MARK: Layouts — chosen per word in JSON (style.layout)
@@ -38,7 +42,7 @@ struct ArtworkPageView: View {
                 Spacer().frame(height: 34)
                 word(size: wordSize, locked: locked)
                 Spacer().frame(height: 12)
-                romaji
+                caption(locked: locked)
                 Spacer(minLength: 0)
                 Spacer(minLength: 0)
             }
@@ -52,7 +56,7 @@ struct ArtworkPageView: View {
                 Spacer().frame(height: 40)
                 word(size: wordSize * 0.95, locked: locked)
                 Spacer().frame(height: 10)
-                romaji
+                caption(locked: locked)
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 30)
@@ -67,7 +71,7 @@ struct ArtworkPageView: View {
                         .offset(y: wordSize * 0.5)
                 }
                 Spacer().frame(height: wordSize * 0.5 + 16)
-                romaji
+                caption(locked: locked)
                 Spacer(minLength: 0)
                 Spacer(minLength: 0)
             }
@@ -80,7 +84,7 @@ struct ArtworkPageView: View {
                 Spacer(minLength: 24)
                 word(size: wordSize, locked: locked)
                 Spacer().frame(height: 12)
-                romaji
+                caption(locked: locked)
                 Spacer().frame(height: 20)
             }
             .frame(maxWidth: .infinity)
@@ -111,6 +115,12 @@ struct ArtworkPageView: View {
                     CubicKeyframe(0, duration: 0.25)
                 }
             }
+            .scrollTransition(.interactive, axis: .horizontal) { content, phase in
+                content
+                    .offset(x: reduceMotion ? 0 : phase.value * -70)
+                    .scaleEffect(reduceMotion ? 1 : 1 - abs(phase.value) * 0.08)
+                    .opacity(1 - abs(phase.value) * 0.35)
+            }
             .contentShape(Rectangle())
             .onTapGesture { tapped(locked: locked) }
             .contextMenu { menu(locked: locked) }
@@ -133,6 +143,9 @@ struct ArtworkPageView: View {
                     SpringKeyframe(1.0, duration: 0.45, spring: Spring(duration: 0.45, bounce: 0.55))
                 }
             }
+            .scrollTransition(.interactive, axis: .horizontal) { content, phase in
+                content.offset(x: reduceMotion ? 0 : phase.value * 40)
+            }
             .contentShape(Rectangle())
             .onTapGesture { tapped(locked: locked) }
             .contextMenu { menu(locked: locked) }
@@ -146,6 +159,49 @@ struct ArtworkPageView: View {
             .tracking(5)
             .foregroundStyle(item.secondaryText)
             .accessibilityHidden(true)
+    }
+
+    /// Romaji, plus a brief glimpse of the meaning after listening.
+    /// The meaning fades in for a moment and leaves again, so the screen stays art.
+    private func caption(locked: Bool) -> some View {
+        let leading = item.layout == .left
+        return VStack(alignment: leading ? .leading : .center, spacing: 14) {
+            romaji
+            ZStack(alignment: leading ? .leading : .center) {
+                if locked {
+                    Button {
+                        model.isPaywallPresented = true
+                    } label: {
+                        Text(unlockLabel)
+                            .font(MatopeFont.monoFixed(10, bold: true))
+                            .tracking(2)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 7)
+                            .overlay(Capsule().stroke(item.primaryText.opacity(0.6), lineWidth: 1))
+                            .foregroundStyle(item.primaryText)
+                    }
+                    .buttonStyle(.plain)
+                } else {
+                    Text(item.primaryTranslation)
+                        .font(MatopeFont.serif(19, italic: true))
+                        .foregroundStyle(item.secondaryText)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .opacity(showGlimpse ? 1 : 0)
+                        .offset(y: showGlimpse || reduceMotion ? 0 : 6)
+                        .accessibilityHidden(!showGlimpse)
+                }
+            }
+            .frame(height: 26)
+        }
+        .scrollTransition(.interactive, axis: .horizontal) { content, phase in
+            content.offset(x: reduceMotion ? 0 : phase.value * 90)
+        }
+    }
+
+    private var unlockLabel: String {
+        let pack = item.packId.flatMap { model.monetization.pack(id: $0) }?.name ?? "More Words"
+        return "UNLOCK \(pack.uppercased())"
     }
 
     @ViewBuilder
@@ -187,6 +243,14 @@ struct ArtworkPageView: View {
         } else {
             playCount += 1
             model.speak(item)
+            glimpseToken += 1
+            let token = glimpseToken
+            withAnimation(.easeOut(duration: 0.35)) { showGlimpse = true }
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 2_600_000_000)
+                guard token == glimpseToken else { return }
+                withAnimation(.easeInOut(duration: 0.6)) { showGlimpse = false }
+            }
         }
     }
 }

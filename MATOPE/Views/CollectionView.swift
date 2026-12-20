@@ -34,15 +34,19 @@ struct CollectionView: View {
                     } else {
                         LazyVGrid(columns: [GridItem(.flexible(), spacing: 18), GridItem(.flexible(), spacing: 18)], spacing: 30) {
                             ForEach(works) { work in
-                                FramedWork(number: work.number, item: work.item, addedAt: work.addedAt)
-                                    .onTapGesture { model.open(work.item) }
-                                    .contextMenu {
-                                        Button(role: .destructive) {
-                                            model.toggleFavorite(work.item)
-                                        } label: {
-                                            Label("Remove from Favorites", systemImage: "heart.slash")
-                                        }
+                                Button {
+                                    model.open(work.item)
+                                } label: {
+                                    FramedWork(number: work.number, item: work.item, addedAt: work.addedAt)
+                                }
+                                .buttonStyle(PressableTileStyle())
+                                .contextMenu {
+                                    Button(role: .destructive) {
+                                        model.toggleFavorite(work.item)
+                                    } label: {
+                                        Label("Remove from Favorites", systemImage: "heart.slash")
                                     }
+                                }
                             }
                         }
                     }

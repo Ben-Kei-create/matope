@@ -23,6 +23,7 @@ struct RootView: View {
             }
         }
         .animation(.spring(duration: 0.35), value: model.toast)
+        .sensoryFeedback(.impact(weight: .light), trigger: model.store.favoriteIDs.count)
         .preferredColorScheme((item?.isDarkBackground ?? true) ? .dark : .light)
         .sheet(item: $model.detailItem) { detail in
             DetailView(item: detail).environment(model)
@@ -51,9 +52,18 @@ private struct TopChrome: View {
     var body: some View {
         let tint = model.currentItem?.secondaryText ?? .white
         HStack(spacing: 22) {
-            Text("MATOPE")
-                .font(MatopeFont.monoFixed(12, bold: true))
-                .tracking(4)
+            VStack(alignment: .leading, spacing: 3) {
+                Text("MATOPE")
+                    .font(MatopeFont.monoFixed(12, bold: true))
+                    .tracking(4)
+                if let number = catalogueNumber {
+                    Text(number)
+                        .font(MatopeFont.monoFixed(9))
+                        .tracking(2)
+                        .opacity(0.7)
+                        .contentTransition(.numericText())
+                }
+            }
             Spacer()
             Button {
                 model.isCollectionPresented = true
@@ -74,6 +84,13 @@ private struct TopChrome: View {
         .padding(.top, 8)
         .animation(.easeInOut(duration: 0.35), value: model.currentID)
     }
+
+    /// "No. 012 / 100", like a catalogue entry.
+    private var catalogueNumber: String? {
+        guard let id = model.currentID,
+              let index = model.orderedItems.firstIndex(where: { $0.id == id }) else { return nil }
+        return String(format: "No. %03d / %03d", index + 1, model.orderedItems.count)
+    }
 }
 
 /// First-run hint (fades once the person has opened a meaning) and the ad bar.
@@ -83,15 +100,23 @@ private struct BottomChrome: View {
     var body: some View {
         VStack(spacing: 10) {
             if !model.store.hasLearnedGestures {
-                Text("tap to hear  ·  swipe ↑ for meaning  ·  ← →")
-                    .font(MatopeFont.monoFixed(10))
-                    .tracking(1)
-                    .foregroundStyle((model.currentItem?.secondaryText ?? .white).opacity(0.8))
-                    .transition(.opacity)
+                VStack(spacing: 6) {
+                    Image(systemName: "chevron.up")
+                        .font(.system(size: 13, weight: .light))
+                        .phaseAnimator([0.0, -6.0]) { content, y in
+                            content.offset(y: y)
+                        } animation: { _ in .easeInOut(duration: 0.9) }
+                    Text("tap to hear  ·  swipe up for meaning")
+                        .font(MatopeFont.monoFixed(10))
+                        .tracking(1)
+                }
+                .foregroundStyle((model.currentItem?.secondaryText ?? .white).opacity(0.8))
+                .transition(.opacity)
+                .accessibilityHidden(true)
             }
             if model.showsAdBar {
                 AdBannerSlot()
-                    .background(Color.black.opacity(0.92).ignoresSafeArea(edges: .bottom))
+                    .background(AdBarBackground(item: model.currentItem).ignoresSafeArea(edges: .bottom))
             }
         }
         .animation(.easeOut(duration: 0.4), value: model.store.hasLearnedGestures)
