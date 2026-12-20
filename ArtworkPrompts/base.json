@@ -1,0 +1,15 @@
+{
+  "note": "Constants shared by every artwork prompt. {background}, {primary}, {secondary}, {accent} come from each word in MATOPE/Resources/Data/onomatopoeia.json.",
+  "version": "1.0",
+  "rules": [
+    "Square 1:1 illustration, 1600 x 1600 px.",
+    "One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size.",
+    "Background: one flat, seamless field of exactly {background}, edge to edge. No vignette, no border, no frame, no floor line unless the brief asks. Texture belongs to the subject only.",
+    "Palette: {primary} and {accent} for the subject, {secondary} as a supporting tone, set against {background}. Keep the whole image in this palette.",
+    "No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures.",
+    "Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style.",
+    "Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it.",
+    "Art-book quality: considered composition, intentional negative space, one strong idea."
+  ],
+  "negative": "text, letters, typography, kana, kanji, numbers, watermark, signature, logo, frame, border, multiple panels, grid, collage of several images, busy background, gradient background, vignette, cropped subject, blurry, low resolution, extra limbs, distorted face"
+}

@@ -1,0 +1,428 @@
+{
+  "generatedFrom": [
+    "base.json",
+    "briefs.json",
+    "onomatopoeia.json"
+  ],
+  "baseVersion": "1.0",
+  "prompts": [
+    {
+      "artwork": "00001_01",
+      "file": "MATOPE/Resources/Artwork/00001_01.webp",
+      "wordId": "00001",
+      "japanese": "キラキラ",
+      "romaji": "KIRA KIRA",
+      "meaning": "Sparkling",
+      "style": "faceted-glass-3d",
+      "styleJa": "ガラスとプリズムの3DCG",
+      "summaryJa": "夜空のような濃紺に浮かぶ宝石とガラス片。光の粒がきらめく",
+      "colors": {
+        "background": "#0B1026",
+        "primary": "#FFF3C4",
+        "secondary": "#8C94C9",
+        "accent": "#FFD86B"
+      },
+      "prompt": "Photoreal 3D render of cut crystal and faceted glass, caustic light, crisp refractions, tiny starburst highlights. Subject: A cluster of small floating crystal shards around one larger cut gem, each catching light and throwing pin-point sparkles and thin rainbow glints. Composition: Gem slightly above center, shards drifting outward in a loose spiral, lots of dark empty space. Mood: quiet wonder, a clear night full of tiny lights. It expresses the Japanese onomatopoeia \"kira kira\" (Sparkling). Square 1:1 illustration, 1600 x 1600 px. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size. Background: one flat, seamless field of exactly #0B1026, edge to edge. No vignette, no border, no frame, no floor line unless the brief asks. Texture belongs to the subject only. Palette: #FFF3C4 and #FFD86B for the subject, #8C94C9 as a supporting tone, set against #0B1026. Keep the whole image in this palette. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "negativePrompt": "text, letters, typography, kana, kanji, numbers, watermark, signature, logo, frame, border, multiple panels, grid, collage of several images, busy background, gradient background, vignette, cropped subject, blurry, low resolution, extra limbs, distorted face"
+    },
+    {
+      "artwork": "00004_01",
+      "file": "MATOPE/Resources/Artwork/00004_01.webp",
+      "wordId": "00004",
+      "japanese": "ワクワク",
+      "romaji": "WAKU WAKU",
+      "meaning": "Excited",
+      "style": "layered-paper-cut",
+      "styleJa": "重ねた切り紙のコラージュ",
+      "summaryJa": "開いた扉から紙吹雪と光線が飛び出す、重ねた切り紙の立体コラージュ",
+      "colors": {
+        "background": "#FF5A1F",
+        "primary": "#FFF6E8",
+        "secondary": "#FFD2B8",
+        "accent": "#FFE14D"
+      },
+      "prompt": "Layered paper-cut collage, real colored card stock, soft drop shadows between layers, slightly uneven hand-cut edges. Subject: A small ticket-shaped door bursting open with rays, streamers and confetti spiraling out of it. Composition: Door at center, burst radiating to the edges but stopping before the margin. Mood: can't-wait excitement, the moment before something fun. It expresses the Japanese onomatopoeia \"waku waku\" (Excited). Square 1:1 illustration, 1600 x 1600 px. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size. Background: one flat, seamless field of exactly #FF5A1F, edge to edge. No vignette, no border, no frame, no floor line unless the brief asks. Texture belongs to the subject only. Palette: #FFF6E8 and #FFE14D for the subject, #FFD2B8 as a supporting tone, set against #FF5A1F. Keep the whole image in this palette. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "negativePrompt": "text, letters, typography, kana, kanji, numbers, watermark, signature, logo, frame, border, multiple panels, grid, collage of several images, busy background, gradient background, vignette, cropped subject, blurry, low resolution, extra limbs, distorted face"
+    },
+    {
+      "artwork": "00002_01",
+      "file": "MATOPE/Resources/Artwork/00002_01.webp",
+      "wordId": "00002",
+      "japanese": "ツルツル",
+      "romaji": "TSURU TSURU",
+      "meaning": "Smooth / Slippery",
+      "style": "glossy-ceramic-minimal-3d",
+      "styleJa": "つややかな陶器のミニマル3D",
+      "summaryJa": "鏡面に置かれた、つるりとした陶器の小石。長いハイライトと映り込み",
+      "colors": {
+        "background": "#CFE8E6",
+        "primary": "#0F3D44",
+        "secondary": "#4E8088",
+        "accent": "#7FC8D0"
+      },
+      "prompt": "Minimal soft 3D render, high-gloss glazed ceramic, studio softbox reflections, perfectly smooth surfaces. Subject: A single smooth, rounded pebble-like ceramic form resting on a mirror-still surface, with one long clean highlight and a sharp reflection beneath it. Composition: Object centered low, reflection below, wide calm space above. Mood: cool, calm, frictionless. It expresses the Japanese onomatopoeia \"tsuru tsuru\" (Smooth / Slippery). Square 1:1 illustration, 1600 x 1600 px. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size. Background: one flat, seamless field of exactly #CFE8E6, edge to edge. No vignette, no border, no frame, no floor line unless the brief asks. Texture belongs to the subject only. Palette: #0F3D44 and #7FC8D0 for the subject, #4E8088 as a supporting tone, set against #CFE8E6. Keep the whole image in this palette. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "negativePrompt": "text, letters, typography, kana, kanji, numbers, watermark, signature, logo, frame, border, multiple panels, grid, collage of several images, busy background, gradient background, vignette, cropped subject, blurry, low resolution, extra limbs, distorted face"
+    },
+    {
+      "artwork": "00006_01",
+      "file": "MATOPE/Resources/Artwork/00006_01.webp",
+      "wordId": "00006",
+      "japanese": "ニコニコ",
+      "romaji": "NIKO NIKO",
+      "meaning": "Beaming",
+      "style": "mid-century-flat-vector",
+      "styleJa": "ミッドセンチュリーのフラットベクター",
+      "summaryJa": "目を細めてにっこり笑う、太陽のような丸い顔。ミッドセンチュリーのベクター画",
+      "colors": {
+        "background": "#FFD43B",
+        "primary": "#2B2100",
+        "secondary": "#7A5F00",
+        "accent": "#FFF4C2"
+      },
+      "prompt": "Mid-century modern flat vector illustration, simple geometric shapes, soft rounded corners, no outlines. Subject: A round, sun-like face with closed crescent eyes and a wide gentle smile, rosy cheeks, a few short rays like a halo. Composition: Face centered, large, rays evenly spaced. Mood: warm, open, beaming happiness. It expresses the Japanese onomatopoeia \"niko niko\" (Beaming). Square 1:1 illustration, 1600 x 1600 px. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size. Background: one flat, seamless field of exactly #FFD43B, edge to edge. No vignette, no border, no frame, no floor line unless the brief asks. Texture belongs to the subject only. Palette: #2B2100 and #FFF4C2 for the subject, #7A5F00 as a supporting tone, set against #FFD43B. Keep the whole image in this palette. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "negativePrompt": "text, letters, typography, kana, kanji, numbers, watermark, signature, logo, frame, border, multiple panels, grid, collage of several images, busy background, gradient background, vignette, cropped subject, blurry, low resolution, extra limbs, distorted face"
+    },
+    {
+      "artwork": "00003_01",
+      "file": "MATOPE/Resources/Artwork/00003_01.webp",
+      "wordId": "00003",
+      "japanese": "ゴロゴロ",
+      "romaji": "GORO GORO",
+      "meaning": "Rumbling",
+      "style": "two-color-risograph",
+      "styleJa": "2色刷りのリソグラフ",
+      "summaryJa": "【雷の意味】うなる雷雲と稲妻。2色刷りの粗い印刷風",
+      "colors": {
+        "background": "#3B3F4A",
+        "primary": "#F2F2F2",
+        "secondary": "#A3A9B6",
+        "accent": "#F5D547"
+      },
+      "prompt": "Risograph print look, two inks overprinted with slight misregistration, visible grain and halftone dots. Subject: A heavy, swollen storm cloud with a jagged lightning bolt, the cloud's underside drawn with rumbling, vibrating outlines. Composition: Cloud fills the upper two thirds, bolt dropping toward the lower center. Mood: low rumble, tension before the storm. It expresses the Japanese onomatopoeia \"goro goro\" (Rumbling). Square 1:1 illustration, 1600 x 1600 px. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size. Background: one flat, seamless field of exactly #3B3F4A, edge to edge. No vignette, no border, no frame, no floor line unless the brief asks. Texture belongs to the subject only. Palette: #F2F2F2 and #F5D547 for the subject, #A3A9B6 as a supporting tone, set against #3B3F4A. Keep the whole image in this palette. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "negativePrompt": "text, letters, typography, kana, kanji, numbers, watermark, signature, logo, frame, border, multiple panels, grid, collage of several images, busy background, gradient background, vignette, cropped subject, blurry, low resolution, extra limbs, distorted face"
+    },
+    {
+      "artwork": "00003_02",
+      "file": "MATOPE/Resources/Artwork/00003_02.webp",
+      "wordId": "00003",
+      "japanese": "ゴロゴロ",
+      "romaji": "GORO GORO",
+      "meaning": "Rolling",
+      "style": "two-color-risograph",
+      "styleJa": "2色刷りのリソグラフ",
+      "summaryJa": "【転がる意味】坂を転がる大きな岩。同じ印刷風で続きもの感",
+      "colors": {
+        "background": "#3B3F4A",
+        "primary": "#F2F2F2",
+        "secondary": "#A3A9B6",
+        "accent": "#F5D547"
+      },
+      "prompt": "Risograph print look, two inks overprinted with slight misregistration, visible grain and halftone dots. Subject: A big round boulder tumbling down a gentle slope, with short motion arcs and a few pebbles bouncing behind it. Composition: Diagonal movement from upper left to lower right, boulder just past center. Mood: heavy, unstoppable, a little comic. It expresses the Japanese onomatopoeia \"goro goro\" (Rolling). Square 1:1 illustration, 1600 x 1600 px. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size. Background: one flat, seamless field of exactly #3B3F4A, edge to edge. No vignette, no border, no frame, no floor line unless the brief asks. Texture belongs to the subject only. Palette: #F2F2F2 and #F5D547 for the subject, #A3A9B6 as a supporting tone, set against #3B3F4A. Keep the whole image in this palette. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "negativePrompt": "text, letters, typography, kana, kanji, numbers, watermark, signature, logo, frame, border, multiple panels, grid, collage of several images, busy background, gradient background, vignette, cropped subject, blurry, low resolution, extra limbs, distorted face"
+    },
+    {
+      "artwork": "00003_03",
+      "file": "MATOPE/Resources/Artwork/00003_03.webp",
+      "wordId": "00003",
+      "japanese": "ゴロゴロ",
+      "romaji": "GORO GORO",
+      "meaning": "Lazing around",
+      "style": "two-color-risograph",
+      "styleJa": "2色刷りのリソグラフ",
+      "summaryJa": "【のんびり意味】座布団で腹を出して寝ころぶ猫。同じ印刷風",
+      "colors": {
+        "background": "#3B3F4A",
+        "primary": "#F2F2F2",
+        "secondary": "#A3A9B6",
+        "accent": "#F5D547"
+      },
+      "prompt": "Risograph print look, two inks overprinted with slight misregistration, visible grain and halftone dots. Subject: A round, sleepy cat sprawled belly-up on a floor cushion, one paw in the air, completely relaxed. Composition: Cushion centered, cat stretched across it horizontally. Mood: lazy afternoon, nothing to do. It expresses the Japanese onomatopoeia \"goro goro\" (Lazing around). Square 1:1 illustration, 1600 x 1600 px. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size. Background: one flat, seamless field of exactly #3B3F4A, edge to edge. No vignette, no border, no frame, no floor line unless the brief asks. Texture belongs to the subject only. Palette: #F2F2F2 and #F5D547 for the subject, #A3A9B6 as a supporting tone, set against #3B3F4A. Keep the whole image in this palette. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "negativePrompt": "text, letters, typography, kana, kanji, numbers, watermark, signature, logo, frame, border, multiple panels, grid, collage of several images, busy background, gradient background, vignette, cropped subject, blurry, low resolution, extra limbs, distorted face"
+    },
+    {
+      "artwork": "00007_01",
+      "file": "MATOPE/Resources/Artwork/00007_01.webp",
+      "wordId": "00007",
+      "japanese": "ふわふわ",
+      "romaji": "FUWA FUWA",
+      "meaning": "Fluffy / Airy",
+      "style": "pastel-airbrush",
+      "styleJa": "パステルのエアブラシ",
+      "summaryJa": "上の方が雲になって浮かぶ、ふわふわのパンケーキ。パステルのエアブラシ",
+      "colors": {
+        "background": "#F6EEF4",
+        "primary": "#6B4E71",
+        "secondary": "#B69CBF",
+        "accent": "#E9C6E6"
+      },
+      "prompt": "Soft airbrush illustration, pastel gradients on the subject, dreamy soft focus, powdery light. Subject: A stack of impossibly fluffy pancakes that turns into a cloud at the top, floating slightly in the air with soft wisps. Composition: Stack centered, cloud top drifting into empty space above. Mood: airy, soft, weightless. It expresses the Japanese onomatopoeia \"fuwa fuwa\" (Fluffy / Airy). Square 1:1 illustration, 1600 x 1600 px. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size. Background: one flat, seamless field of exactly #F6EEF4, edge to edge. No vignette, no border, no frame, no floor line unless the brief asks. Texture belongs to the subject only. Palette: #6B4E71 and #E9C6E6 for the subject, #B69CBF as a supporting tone, set against #F6EEF4. Keep the whole image in this palette. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "negativePrompt": "text, letters, typography, kana, kanji, numbers, watermark, signature, logo, frame, border, multiple panels, grid, collage of several images, busy background, gradient background, vignette, cropped subject, blurry, low resolution, extra limbs, distorted face"
+    },
+    {
+      "artwork": "00005_01",
+      "file": "MATOPE/Resources/Artwork/00005_01.webp",
+      "wordId": "00005",
+      "japanese": "ドキドキ",
+      "romaji": "DOKI DOKI",
+      "meaning": "Heart pounding",
+      "style": "linocut-print",
+      "styleJa": "リノカット版画",
+      "summaryJa": "鼓動する心臓と、波紋のように広がる彫り跡。リノカット版画",
+      "colors": {
+        "background": "#FBE3E8",
+        "primary": "#C8102E",
+        "secondary": "#E07A8B",
+        "accent": "#E8253F"
+      },
+      "prompt": "Linocut relief print, bold carved lines, chunky ink edges, visible carving marks. Subject: A single heart shape mid-beat, surrounded by carved concentric rings that ripple outward like shockwaves. Composition: Heart centered, rings expanding to fill the square. Mood: nervous, pounding, almost audible. It expresses the Japanese onomatopoeia \"doki doki\" (Heart pounding). Square 1:1 illustration, 1600 x 1600 px. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size. Background: one flat, seamless field of exactly #FBE3E8, edge to edge. No vignette, no border, no frame, no floor line unless the brief asks. Texture belongs to the subject only. Palette: #C8102E and #E8253F for the subject, #E07A8B as a supporting tone, set against #FBE3E8. Keep the whole image in this palette. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "negativePrompt": "text, letters, typography, kana, kanji, numbers, watermark, signature, logo, frame, border, multiple panels, grid, collage of several images, busy background, gradient background, vignette, cropped subject, blurry, low resolution, extra limbs, distorted face"
+    },
+    {
+      "artwork": "00010_01",
+      "file": "MATOPE/Resources/Artwork/00010_01.webp",
+      "wordId": "00010",
+      "japanese": "モチモチ",
+      "romaji": "MOCHI MOCHI",
+      "meaning": "Chewy / Springy",
+      "style": "macro-food-photo",
+      "styleJa": "マクロの料理写真",
+      "summaryJa": "箸で長く伸びるつきたてのお餅。浅い被写界深度のマクロ写真",
+      "colors": {
+        "background": "#EFE9DD",
+        "primary": "#2E2A24",
+        "secondary": "#8A8273",
+        "accent": "#FFFFFF"
+      },
+      "prompt": "Macro food photography, shallow depth of field, soft window light, realistic texture. Subject: A piece of fresh mochi pulled into a long stretchy strand between two chopsticks, the surface soft and slightly dusted. Composition: Strand stretching horizontally across the center, chopsticks entering from both sides. Mood: soft, springy, satisfying. It expresses the Japanese onomatopoeia \"mochi mochi\" (Chewy / Springy). Square 1:1 illustration, 1600 x 1600 px. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size. Background: one flat, seamless field of exactly #EFE9DD, edge to edge. No vignette, no border, no frame, no floor line unless the brief asks. Texture belongs to the subject only. Palette: #2E2A24 and #FFFFFF for the subject, #8A8273 as a supporting tone, set against #EFE9DD. Keep the whole image in this palette. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "negativePrompt": "text, letters, typography, kana, kanji, numbers, watermark, signature, logo, frame, border, multiple panels, grid, collage of several images, busy background, gradient background, vignette, cropped subject, blurry, low resolution, extra limbs, distorted face"
+    },
+    {
+      "artwork": "00008_01",
+      "file": "MATOPE/Resources/Artwork/00008_01.webp",
+      "wordId": "00008",
+      "japanese": "ザーザー",
+      "romaji": "ZAA ZAA",
+      "meaning": "Pouring",
+      "style": "wet-on-wet-watercolor",
+      "styleJa": "にじむ水彩（ウェット・オン・ウェット）",
+      "summaryJa": "真上から見た傘に叩きつける土砂降り。激しくにじむ水彩",
+      "colors": {
+        "background": "#17323F",
+        "primary": "#E3F1F6",
+        "secondary": "#7FA3B3",
+        "accent": "#4FC3F7"
+      },
+      "prompt": "Monochrome-leaning watercolor, wet-on-wet bleeding, heavy diagonal streaks, splashes and drips. Subject: Rain seen from above pouring onto a single open umbrella, dense slanted streaks of water everywhere and splashes bouncing off the canopy. Composition: Umbrella centered from a top-down view, rain crossing the whole frame diagonally. Mood: loud, heavy, drenched. It expresses the Japanese onomatopoeia \"zaa zaa\" (Pouring). Square 1:1 illustration, 1600 x 1600 px. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size. Background: one flat, seamless field of exactly #17323F, edge to edge. No vignette, no border, no frame, no floor line unless the brief asks. Texture belongs to the subject only. Palette: #E3F1F6 and #4FC3F7 for the subject, #7FA3B3 as a supporting tone, set against #17323F. Keep the whole image in this palette. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "negativePrompt": "text, letters, typography, kana, kanji, numbers, watermark, signature, logo, frame, border, multiple panels, grid, collage of several images, busy background, gradient background, vignette, cropped subject, blurry, low resolution, extra limbs, distorted face"
+    },
+    {
+      "artwork": "00011_01",
+      "file": "MATOPE/Resources/Artwork/00011_01.webp",
+      "wordId": "00011",
+      "japanese": "ピカピカ",
+      "romaji": "PIKA PIKA",
+      "meaning": "Shiny / Spotless",
+      "style": "chrome-3d",
+      "styleJa": "クロームの金属3DCG",
+      "summaryJa": "ピカピカに磨かれて輝くスプーン。クロームの金属表現",
+      "colors": {
+        "background": "#0D5C63",
+        "primary": "#F4FFFD",
+        "secondary": "#9ED9D3",
+        "accent": "#CFEFEA"
+      },
+      "prompt": "Hyperreal chrome and polished metal 3D render, mirror reflections, sharp specular star glints. Subject: A spotless polished spoon standing upright, gleaming, with a few sharp four-point star glints on its surface. Composition: Spoon centered vertically, glints near the top edge. Mood: clean, brand-new, satisfying shine. It expresses the Japanese onomatopoeia \"pika pika\" (Shiny / Spotless). Square 1:1 illustration, 1600 x 1600 px. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size. Background: one flat, seamless field of exactly #0D5C63, edge to edge. No vignette, no border, no frame, no floor line unless the brief asks. Texture belongs to the subject only. Palette: #F4FFFD and #CFEFEA for the subject, #9ED9D3 as a supporting tone, set against #0D5C63. Keep the whole image in this palette. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "negativePrompt": "text, letters, typography, kana, kanji, numbers, watermark, signature, logo, frame, border, multiple panels, grid, collage of several images, busy background, gradient background, vignette, cropped subject, blurry, low resolution, extra limbs, distorted face"
+    },
+    {
+      "artwork": "00009_01",
+      "file": "MATOPE/Resources/Artwork/00009_01.webp",
+      "wordId": "00009",
+      "japanese": "ペコペコ",
+      "romaji": "PEKO PEKO",
+      "meaning": "Starving",
+      "style": "claymation",
+      "styleJa": "粘土のストップモーション風",
+      "summaryJa": "空っぽのお茶碗と、お腹がへこんだ粘土の生き物。クレイアニメ風",
+      "colors": {
+        "background": "#F2B33D",
+        "primary": "#3A2107",
+        "secondary": "#7D4E16",
+        "accent": "#FFF0D1"
+      },
+      "prompt": "Plasticine clay stop-motion look, fingerprints in the clay, soft studio lighting, chunky handmade shapes. Subject: An empty rice bowl with a pair of chopsticks, and next to it a small round clay creature whose tummy is visibly caved in, looking at the bowl hopefully. Composition: Bowl and creature side by side at center, eye contact toward the bowl. Mood: hungry, a bit pitiful, funny. It expresses the Japanese onomatopoeia \"peko peko\" (Starving). Square 1:1 illustration, 1600 x 1600 px. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size. Background: one flat, seamless field of exactly #F2B33D, edge to edge. No vignette, no border, no frame, no floor line unless the brief asks. Texture belongs to the subject only. Palette: #3A2107 and #FFF0D1 for the subject, #7D4E16 as a supporting tone, set against #F2B33D. Keep the whole image in this palette. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "negativePrompt": "text, letters, typography, kana, kanji, numbers, watermark, signature, logo, frame, border, multiple panels, grid, collage of several images, busy background, gradient background, vignette, cropped subject, blurry, low resolution, extra limbs, distorted face"
+    },
+    {
+      "artwork": "00012_01",
+      "file": "MATOPE/Resources/Artwork/00012_01.webp",
+      "wordId": "00012",
+      "japanese": "ニヤニヤ",
+      "romaji": "NIYA NIYA",
+      "meaning": "Smirking / Grinning",
+      "style": "crosshatch-ink",
+      "styleJa": "クロスハッチングのペン画",
+      "summaryJa": "塀からのぞく、目を細めてニヤつく猫。クロスハッチングのペン画",
+      "colors": {
+        "background": "#5B3E96",
+        "primary": "#FCEBFF",
+        "secondary": "#C4A7E7",
+        "accent": "#8E6CD1"
+      },
+      "prompt": "Editorial pen-and-ink drawing, dense crosshatching, loose confident linework, a single accent color. Subject: A cat peeking over the edge of a wall with half-closed sly eyes and a lopsided grin, clearly thinking something it won't say. Composition: Wall edge across the lower third, cat's face rising above it at center. Mood: sly, knowing, mischievous. It expresses the Japanese onomatopoeia \"niya niya\" (Smirking / Grinning). Square 1:1 illustration, 1600 x 1600 px. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size. Background: one flat, seamless field of exactly #5B3E96, edge to edge. No vignette, no border, no frame, no floor line unless the brief asks. Texture belongs to the subject only. Palette: #FCEBFF and #8E6CD1 for the subject, #C4A7E7 as a supporting tone, set against #5B3E96. Keep the whole image in this palette. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "negativePrompt": "text, letters, typography, kana, kanji, numbers, watermark, signature, logo, frame, border, multiple panels, grid, collage of several images, busy background, gradient background, vignette, cropped subject, blurry, low resolution, extra limbs, distorted face"
+    },
+    {
+      "artwork": "00013_01",
+      "file": "MATOPE/Resources/Artwork/00013_01.webp",
+      "wordId": "00013",
+      "japanese": "ソワソワ",
+      "romaji": "SOWA SOWA",
+      "meaning": "Restless / Fidgety",
+      "style": "jittery-boiling-line",
+      "styleJa": "震えるアニメ線（ボイリングライン）",
+      "summaryJa": "椅子の端で落ち着かない人物。線がぶれて重なる手描きアニメ風",
+      "colors": {
+        "background": "#B5D99C",
+        "primary": "#1E3A14",
+        "secondary": "#4E7A3C",
+        "accent": "#E2475B"
+      },
+      "prompt": "Hand-drawn animation frame with 'boiling' lines: several slightly offset, overlapping wobbly outlines of the same drawing. Subject: A small figure perched on the edge of a chair, knees bouncing, glancing at a clock, drawn with jittery doubled outlines. Composition: Figure and chair centered, small clock floating to one side. Mood: restless, fidgety, can't sit still. It expresses the Japanese onomatopoeia \"sowa sowa\" (Restless / Fidgety). Square 1:1 illustration, 1600 x 1600 px. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size. Background: one flat, seamless field of exactly #B5D99C, edge to edge. No vignette, no border, no frame, no floor line unless the brief asks. Texture belongs to the subject only. Palette: #1E3A14 and #E2475B for the subject, #4E7A3C as a supporting tone, set against #B5D99C. Keep the whole image in this palette. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "negativePrompt": "text, letters, typography, kana, kanji, numbers, watermark, signature, logo, frame, border, multiple panels, grid, collage of several images, busy background, gradient background, vignette, cropped subject, blurry, low resolution, extra limbs, distorted face"
+    },
+    {
+      "artwork": "00014_01",
+      "file": "MATOPE/Resources/Artwork/00014_01.webp",
+      "wordId": "00014",
+      "japanese": "サクサク",
+      "romaji": "SAKU SAKU",
+      "meaning": "Crispy / Crunchy",
+      "style": "isometric-low-poly",
+      "styleJa": "アイソメトリックのローポリ3D",
+      "summaryJa": "空中でパキッと割れるビスケットと飛び散るかけら。ローポリの立体",
+      "colors": {
+        "background": "#F3D9A4",
+        "primary": "#5A3410",
+        "secondary": "#9B6A35",
+        "accent": "#D9822B"
+      },
+      "prompt": "Isometric low-poly 3D, flat-shaded facets, clean edges, toy-like lighting. Subject: A crisp biscuit snapping in two in mid-air, sharp shards and crumbs scattering outward. Composition: Biscuit centered at an isometric angle, crumbs flying out evenly. Mood: crunchy, light, satisfying snap. It expresses the Japanese onomatopoeia \"saku saku\" (Crispy / Crunchy). Square 1:1 illustration, 1600 x 1600 px. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size. Background: one flat, seamless field of exactly #F3D9A4, edge to edge. No vignette, no border, no frame, no floor line unless the brief asks. Texture belongs to the subject only. Palette: #5A3410 and #D9822B for the subject, #9B6A35 as a supporting tone, set against #F3D9A4. Keep the whole image in this palette. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "negativePrompt": "text, letters, typography, kana, kanji, numbers, watermark, signature, logo, frame, border, multiple panels, grid, collage of several images, busy background, gradient background, vignette, cropped subject, blurry, low resolution, extra limbs, distorted face"
+    },
+    {
+      "artwork": "00015_01",
+      "file": "MATOPE/Resources/Artwork/00015_01.webp",
+      "wordId": "00015",
+      "japanese": "ヒラヒラ",
+      "romaji": "HIRA HIRA",
+      "meaning": "Fluttering",
+      "style": "pressed-botanical-collage",
+      "styleJa": "押し花のボタニカルコラージュ",
+      "summaryJa": "ゆるやかな軌跡でひらひら舞う花びらとリボン。押し花のコラージュ",
+      "colors": {
+        "background": "#FFF1F3",
+        "primary": "#B23A5B",
+        "secondary": "#E48FA6",
+        "accent": "#F7A8BA"
+      },
+      "prompt": "Pressed-flower botanical collage, delicate translucent petals and thin silk ribbon, natural paper-like softness on the subject. Subject: A few thin petals and one silk ribbon drifting down through the air on a gentle curving path. Composition: Path curving from upper left to lower right, generous space around each petal. Mood: light, delicate, swaying. It expresses the Japanese onomatopoeia \"hira hira\" (Fluttering). Square 1:1 illustration, 1600 x 1600 px. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size. Background: one flat, seamless field of exactly #FFF1F3, edge to edge. No vignette, no border, no frame, no floor line unless the brief asks. Texture belongs to the subject only. Palette: #B23A5B and #F7A8BA for the subject, #E48FA6 as a supporting tone, set against #FFF1F3. Keep the whole image in this palette. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "negativePrompt": "text, letters, typography, kana, kanji, numbers, watermark, signature, logo, frame, border, multiple panels, grid, collage of several images, busy background, gradient background, vignette, cropped subject, blurry, low resolution, extra limbs, distorted face"
+    },
+    {
+      "artwork": "00016_01",
+      "file": "MATOPE/Resources/Artwork/00016_01.webp",
+      "wordId": "00016",
+      "japanese": "ゴクゴク",
+      "romaji": "GOKU GOKU",
+      "meaning": "Gulping",
+      "style": "pop-art-halftone",
+      "styleJa": "ポップアートのハーフトーン",
+      "summaryJa": "勢いよく飲まれて減っていくオレンジジュース。ポップアートの網点",
+      "colors": {
+        "background": "#10294D",
+        "primary": "#EAF6FF",
+        "secondary": "#7FA7D6",
+        "accent": "#FF9F1C"
+      },
+      "prompt": "Pop-art comic style, bold black outlines, Ben-Day halftone dots, punchy flat color. Subject: A tall glass of orange juice tilted as if being gulped, the liquid level dropping fast, bubbles rushing upward. Composition: Glass large and centered, tilted about 20 degrees. Mood: thirsty, energetic, refreshing. It expresses the Japanese onomatopoeia \"goku goku\" (Gulping). Square 1:1 illustration, 1600 x 1600 px. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size. Background: one flat, seamless field of exactly #10294D, edge to edge. No vignette, no border, no frame, no floor line unless the brief asks. Texture belongs to the subject only. Palette: #EAF6FF and #FF9F1C for the subject, #7FA7D6 as a supporting tone, set against #10294D. Keep the whole image in this palette. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "negativePrompt": "text, letters, typography, kana, kanji, numbers, watermark, signature, logo, frame, border, multiple panels, grid, collage of several images, busy background, gradient background, vignette, cropped subject, blurry, low resolution, extra limbs, distorted face"
+    },
+    {
+      "artwork": "00017_01",
+      "file": "MATOPE/Resources/Artwork/00017_01.webp",
+      "wordId": "00017",
+      "japanese": "しとしと",
+      "romaji": "SHITO SHITO",
+      "meaning": "Drizzling softly",
+      "style": "soft-graphite",
+      "styleJa": "やわらかな鉛筆画",
+      "summaryJa": "窓ガラスを伝う細い雨と、水たまりのゆっくりした波紋。やわらかい鉛筆画",
+      "colors": {
+        "background": "#9AA6B2",
+        "primary": "#1F2A36",
+        "secondary": "#46525F",
+        "accent": "#E8EEF2"
+      },
+      "prompt": "Soft graphite pencil drawing, gentle shading, fine paper tooth on the subject, very muted. Subject: Fine drizzle on a windowpane, a few thin streaks of water, and slow concentric ripples in a small puddle on the sill. Composition: Window glass filling the center, puddle in the lower third. Mood: quiet, steady, a little melancholy. It expresses the Japanese onomatopoeia \"shito shito\" (Drizzling softly). Square 1:1 illustration, 1600 x 1600 px. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size. Background: one flat, seamless field of exactly #9AA6B2, edge to edge. No vignette, no border, no frame, no floor line unless the brief asks. Texture belongs to the subject only. Palette: #1F2A36 and #E8EEF2 for the subject, #46525F as a supporting tone, set against #9AA6B2. Keep the whole image in this palette. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "negativePrompt": "text, letters, typography, kana, kanji, numbers, watermark, signature, logo, frame, border, multiple panels, grid, collage of several images, busy background, gradient background, vignette, cropped subject, blurry, low resolution, extra limbs, distorted face"
+    },
+    {
+      "artwork": "00018_01",
+      "file": "MATOPE/Resources/Artwork/00018_01.webp",
+      "wordId": "00018",
+      "japanese": "ウトウト",
+      "romaji": "UTO UTO",
+      "meaning": "Dozing off",
+      "style": "dreamy-gouache-night",
+      "styleJa": "夢見るガウッシュの夜景",
+      "summaryJa": "ナイトキャップをかぶって、こっくりこっくり舟をこぐ三日月。ガウッシュ画",
+      "colors": {
+        "background": "#1B1B3A",
+        "primary": "#D9D7F1",
+        "secondary": "#7C7AA8",
+        "accent": "#F2E3A0"
+      },
+      "prompt": "Gouache night illustration, matte opaque paint, soft brush texture, gentle glow. Subject: A crescent moon wearing a long nightcap, eyes half closed, nodding off and slowly tipping sideways, a few tiny stars around. Composition: Moon slightly right of center, tilting, stars sparse. Mood: drowsy, peaceful, warm. It expresses the Japanese onomatopoeia \"uto uto\" (Dozing off). Square 1:1 illustration, 1600 x 1600 px. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size. Background: one flat, seamless field of exactly #1B1B3A, edge to edge. No vignette, no border, no frame, no floor line unless the brief asks. Texture belongs to the subject only. Palette: #D9D7F1 and #F2E3A0 for the subject, #7C7AA8 as a supporting tone, set against #1B1B3A. Keep the whole image in this palette. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "negativePrompt": "text, letters, typography, kana, kanji, numbers, watermark, signature, logo, frame, border, multiple panels, grid, collage of several images, busy background, gradient background, vignette, cropped subject, blurry, low resolution, extra limbs, distorted face"
+    },
+    {
+      "artwork": "00019_01",
+      "file": "MATOPE/Resources/Artwork/00019_01.webp",
+      "wordId": "00019",
+      "japanese": "イライラ",
+      "romaji": "IRA IRA",
+      "meaning": "Irritated",
+      "style": "expressionist-crayon",
+      "styleJa": "表現主義のクレヨン殴り描き",
+      "summaryJa": "トゲが飛び出す、からまった赤黒の線のかたまり。クレヨンの殴り描き",
+      "colors": {
+        "background": "#E63946",
+        "primary": "#1D0B0C",
+        "secondary": "#5E1A1F",
+        "accent": "#FFE8E0"
+      },
+      "prompt": "Aggressive crayon and oil-pastel scribbles on the subject, expressionist, hard pressure marks, jagged strokes. Subject: A tangled ball of frayed red and black lines with sharp spikes sticking out, like a nerve about to snap. Composition: Tangle centered, spikes reaching toward the margins. Mood: irritated, tense, on edge. It expresses the Japanese onomatopoeia \"ira ira\" (Irritated). Square 1:1 illustration, 1600 x 1600 px. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size. Background: one flat, seamless field of exactly #E63946, edge to edge. No vignette, no border, no frame, no floor line unless the brief asks. Texture belongs to the subject only. Palette: #1D0B0C and #FFE8E0 for the subject, #5E1A1F as a supporting tone, set against #E63946. Keep the whole image in this palette. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "negativePrompt": "text, letters, typography, kana, kanji, numbers, watermark, signature, logo, frame, border, multiple panels, grid, collage of several images, busy background, gradient background, vignette, cropped subject, blurry, low resolution, extra limbs, distorted face"
+    },
+    {
+      "artwork": "00020_01",
+      "file": "MATOPE/Resources/Artwork/00020_01.webp",
+      "wordId": "00020",
+      "japanese": "ポカポカ",
+      "romaji": "POKA POKA",
+      "meaning": "Pleasantly warm",
+      "style": "wool-felt-embroidery",
+      "styleJa": "羊毛フェルトと刺しゅう",
+      "summaryJa": "毛布の上で温もりを放つ、羊毛フェルトの小さな太陽",
+      "colors": {
+        "background": "#F7C59F",
+        "primary": "#6B2D0F",
+        "secondary": "#A65C32",
+        "accent": "#FF7B39"
+      },
+      "prompt": "Needle-felted wool and embroidery thread texture, soft fuzzy edges, handmade craft lighting. Subject: A small felt sun resting on a folded knitted blanket, with soft wavy embroidered lines of warmth rising from it. Composition: Blanket in the lower half, sun sitting on it at center. Mood: cozy, gently warm, safe. It expresses the Japanese onomatopoeia \"poka poka\" (Pleasantly warm). Square 1:1 illustration, 1600 x 1600 px. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size. Background: one flat, seamless field of exactly #F7C59F, edge to edge. No vignette, no border, no frame, no floor line unless the brief asks. Texture belongs to the subject only. Palette: #6B2D0F and #FF7B39 for the subject, #A65C32 as a supporting tone, set against #F7C59F. Keep the whole image in this palette. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "negativePrompt": "text, letters, typography, kana, kanji, numbers, watermark, signature, logo, frame, border, multiple panels, grid, collage of several images, busy background, gradient background, vignette, cropped subject, blurry, low resolution, extra limbs, distorted face"
+    }
+  ]
+}

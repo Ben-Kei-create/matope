@@ -1,0 +1,247 @@
+{
+  "note": "Variables: one art brief per artwork file. Each word gets its own style. Add a brief here for every new artwork, then run build_prompts.py.",
+  "briefs": [
+    {
+      "artwork": "00001_01",
+      "wordId": "00001",
+      "style": "faceted-glass-3d",
+      "styleJa": "ガラスとプリズムの3DCG",
+      "medium": "Photoreal 3D render of cut crystal and faceted glass, caustic light, crisp refractions, tiny starburst highlights",
+      "subject": "A cluster of small floating crystal shards around one larger cut gem, each catching light and throwing pin-point sparkles and thin rainbow glints",
+      "composition": "Gem slightly above center, shards drifting outward in a loose spiral, lots of dark empty space",
+      "mood": "quiet wonder, a clear night full of tiny lights",
+      "summaryJa": "夜空のような濃紺に浮かぶ宝石とガラス片。光の粒がきらめく"
+    },
+    {
+      "artwork": "00002_01",
+      "wordId": "00002",
+      "style": "glossy-ceramic-minimal-3d",
+      "styleJa": "つややかな陶器のミニマル3D",
+      "medium": "Minimal soft 3D render, high-gloss glazed ceramic, studio softbox reflections, perfectly smooth surfaces",
+      "subject": "A single smooth, rounded pebble-like ceramic form resting on a mirror-still surface, with one long clean highlight and a sharp reflection beneath it",
+      "composition": "Object centered low, reflection below, wide calm space above",
+      "mood": "cool, calm, frictionless",
+      "summaryJa": "鏡面に置かれた、つるりとした陶器の小石。長いハイライトと映り込み"
+    },
+    {
+      "artwork": "00003_01",
+      "wordId": "00003",
+      "style": "two-color-risograph",
+      "styleJa": "2色刷りのリソグラフ",
+      "medium": "Risograph print look, two inks overprinted with slight misregistration, visible grain and halftone dots",
+      "subject": "A heavy, swollen storm cloud with a jagged lightning bolt, the cloud's underside drawn with rumbling, vibrating outlines",
+      "composition": "Cloud fills the upper two thirds, bolt dropping toward the lower center",
+      "mood": "low rumble, tension before the storm",
+      "summaryJa": "【雷の意味】うなる雷雲と稲妻。2色刷りの粗い印刷風"
+    },
+    {
+      "artwork": "00003_02",
+      "wordId": "00003",
+      "style": "two-color-risograph",
+      "styleJa": "2色刷りのリソグラフ",
+      "medium": "Risograph print look, two inks overprinted with slight misregistration, visible grain and halftone dots",
+      "subject": "A big round boulder tumbling down a gentle slope, with short motion arcs and a few pebbles bouncing behind it",
+      "composition": "Diagonal movement from upper left to lower right, boulder just past center",
+      "mood": "heavy, unstoppable, a little comic",
+      "summaryJa": "【転がる意味】坂を転がる大きな岩。同じ印刷風で続きもの感"
+    },
+    {
+      "artwork": "00003_03",
+      "wordId": "00003",
+      "style": "two-color-risograph",
+      "styleJa": "2色刷りのリソグラフ",
+      "medium": "Risograph print look, two inks overprinted with slight misregistration, visible grain and halftone dots",
+      "subject": "A round, sleepy cat sprawled belly-up on a floor cushion, one paw in the air, completely relaxed",
+      "composition": "Cushion centered, cat stretched across it horizontally",
+      "mood": "lazy afternoon, nothing to do",
+      "summaryJa": "【のんびり意味】座布団で腹を出して寝ころぶ猫。同じ印刷風"
+    },
+    {
+      "artwork": "00004_01",
+      "wordId": "00004",
+      "style": "layered-paper-cut",
+      "styleJa": "重ねた切り紙のコラージュ",
+      "medium": "Layered paper-cut collage, real colored card stock, soft drop shadows between layers, slightly uneven hand-cut edges",
+      "subject": "A small ticket-shaped door bursting open with rays, streamers and confetti spiraling out of it",
+      "composition": "Door at center, burst radiating to the edges but stopping before the margin",
+      "mood": "can't-wait excitement, the moment before something fun",
+      "summaryJa": "開いた扉から紙吹雪と光線が飛び出す、重ねた切り紙の立体コラージュ"
+    },
+    {
+      "artwork": "00005_01",
+      "wordId": "00005",
+      "style": "linocut-print",
+      "styleJa": "リノカット版画",
+      "medium": "Linocut relief print, bold carved lines, chunky ink edges, visible carving marks",
+      "subject": "A single heart shape mid-beat, surrounded by carved concentric rings that ripple outward like shockwaves",
+      "composition": "Heart centered, rings expanding to fill the square",
+      "mood": "nervous, pounding, almost audible",
+      "summaryJa": "鼓動する心臓と、波紋のように広がる彫り跡。リノカット版画"
+    },
+    {
+      "artwork": "00006_01",
+      "wordId": "00006",
+      "style": "mid-century-flat-vector",
+      "styleJa": "ミッドセンチュリーのフラットベクター",
+      "medium": "Mid-century modern flat vector illustration, simple geometric shapes, soft rounded corners, no outlines",
+      "subject": "A round, sun-like face with closed crescent eyes and a wide gentle smile, rosy cheeks, a few short rays like a halo",
+      "composition": "Face centered, large, rays evenly spaced",
+      "mood": "warm, open, beaming happiness",
+      "summaryJa": "目を細めてにっこり笑う、太陽のような丸い顔。ミッドセンチュリーのベクター画"
+    },
+    {
+      "artwork": "00007_01",
+      "wordId": "00007",
+      "style": "pastel-airbrush",
+      "styleJa": "パステルのエアブラシ",
+      "medium": "Soft airbrush illustration, pastel gradients on the subject, dreamy soft focus, powdery light",
+      "subject": "A stack of impossibly fluffy pancakes that turns into a cloud at the top, floating slightly in the air with soft wisps",
+      "composition": "Stack centered, cloud top drifting into empty space above",
+      "mood": "airy, soft, weightless",
+      "summaryJa": "上の方が雲になって浮かぶ、ふわふわのパンケーキ。パステルのエアブラシ"
+    },
+    {
+      "artwork": "00008_01",
+      "wordId": "00008",
+      "style": "wet-on-wet-watercolor",
+      "styleJa": "にじむ水彩（ウェット・オン・ウェット）",
+      "medium": "Monochrome-leaning watercolor, wet-on-wet bleeding, heavy diagonal streaks, splashes and drips",
+      "subject": "Rain seen from above pouring onto a single open umbrella, dense slanted streaks of water everywhere and splashes bouncing off the canopy",
+      "composition": "Umbrella centered from a top-down view, rain crossing the whole frame diagonally",
+      "mood": "loud, heavy, drenched",
+      "summaryJa": "真上から見た傘に叩きつける土砂降り。激しくにじむ水彩"
+    },
+    {
+      "artwork": "00009_01",
+      "wordId": "00009",
+      "style": "claymation",
+      "styleJa": "粘土のストップモーション風",
+      "medium": "Plasticine clay stop-motion look, fingerprints in the clay, soft studio lighting, chunky handmade shapes",
+      "subject": "An empty rice bowl with a pair of chopsticks, and next to it a small round clay creature whose tummy is visibly caved in, looking at the bowl hopefully",
+      "composition": "Bowl and creature side by side at center, eye contact toward the bowl",
+      "mood": "hungry, a bit pitiful, funny",
+      "summaryJa": "空っぽのお茶碗と、お腹がへこんだ粘土の生き物。クレイアニメ風"
+    },
+    {
+      "artwork": "00010_01",
+      "wordId": "00010",
+      "style": "macro-food-photo",
+      "styleJa": "マクロの料理写真",
+      "medium": "Macro food photography, shallow depth of field, soft window light, realistic texture",
+      "subject": "A piece of fresh mochi pulled into a long stretchy strand between two chopsticks, the surface soft and slightly dusted",
+      "composition": "Strand stretching horizontally across the center, chopsticks entering from both sides",
+      "mood": "soft, springy, satisfying",
+      "summaryJa": "箸で長く伸びるつきたてのお餅。浅い被写界深度のマクロ写真"
+    },
+    {
+      "artwork": "00011_01",
+      "wordId": "00011",
+      "style": "chrome-3d",
+      "styleJa": "クロームの金属3DCG",
+      "medium": "Hyperreal chrome and polished metal 3D render, mirror reflections, sharp specular star glints",
+      "subject": "A spotless polished spoon standing upright, gleaming, with a few sharp four-point star glints on its surface",
+      "composition": "Spoon centered vertically, glints near the top edge",
+      "mood": "clean, brand-new, satisfying shine",
+      "summaryJa": "ピカピカに磨かれて輝くスプーン。クロームの金属表現"
+    },
+    {
+      "artwork": "00012_01",
+      "wordId": "00012",
+      "style": "crosshatch-ink",
+      "styleJa": "クロスハッチングのペン画",
+      "medium": "Editorial pen-and-ink drawing, dense crosshatching, loose confident linework, a single accent color",
+      "subject": "A cat peeking over the edge of a wall with half-closed sly eyes and a lopsided grin, clearly thinking something it won't say",
+      "composition": "Wall edge across the lower third, cat's face rising above it at center",
+      "mood": "sly, knowing, mischievous",
+      "summaryJa": "塀からのぞく、目を細めてニヤつく猫。クロスハッチングのペン画"
+    },
+    {
+      "artwork": "00013_01",
+      "wordId": "00013",
+      "style": "jittery-boiling-line",
+      "styleJa": "震えるアニメ線（ボイリングライン）",
+      "medium": "Hand-drawn animation frame with 'boiling' lines: several slightly offset, overlapping wobbly outlines of the same drawing",
+      "subject": "A small figure perched on the edge of a chair, knees bouncing, glancing at a clock, drawn with jittery doubled outlines",
+      "composition": "Figure and chair centered, small clock floating to one side",
+      "mood": "restless, fidgety, can't sit still",
+      "summaryJa": "椅子の端で落ち着かない人物。線がぶれて重なる手描きアニメ風"
+    },
+    {
+      "artwork": "00014_01",
+      "wordId": "00014",
+      "style": "isometric-low-poly",
+      "styleJa": "アイソメトリックのローポリ3D",
+      "medium": "Isometric low-poly 3D, flat-shaded facets, clean edges, toy-like lighting",
+      "subject": "A crisp biscuit snapping in two in mid-air, sharp shards and crumbs scattering outward",
+      "composition": "Biscuit centered at an isometric angle, crumbs flying out evenly",
+      "mood": "crunchy, light, satisfying snap",
+      "summaryJa": "空中でパキッと割れるビスケットと飛び散るかけら。ローポリの立体"
+    },
+    {
+      "artwork": "00015_01",
+      "wordId": "00015",
+      "style": "pressed-botanical-collage",
+      "styleJa": "押し花のボタニカルコラージュ",
+      "medium": "Pressed-flower botanical collage, delicate translucent petals and thin silk ribbon, natural paper-like softness on the subject",
+      "subject": "A few thin petals and one silk ribbon drifting down through the air on a gentle curving path",
+      "composition": "Path curving from upper left to lower right, generous space around each petal",
+      "mood": "light, delicate, swaying",
+      "summaryJa": "ゆるやかな軌跡でひらひら舞う花びらとリボン。押し花のコラージュ"
+    },
+    {
+      "artwork": "00016_01",
+      "wordId": "00016",
+      "style": "pop-art-halftone",
+      "styleJa": "ポップアートのハーフトーン",
+      "medium": "Pop-art comic style, bold black outlines, Ben-Day halftone dots, punchy flat color",
+      "subject": "A tall glass of orange juice tilted as if being gulped, the liquid level dropping fast, bubbles rushing upward",
+      "composition": "Glass large and centered, tilted about 20 degrees",
+      "mood": "thirsty, energetic, refreshing",
+      "summaryJa": "勢いよく飲まれて減っていくオレンジジュース。ポップアートの網点"
+    },
+    {
+      "artwork": "00017_01",
+      "wordId": "00017",
+      "style": "soft-graphite",
+      "styleJa": "やわらかな鉛筆画",
+      "medium": "Soft graphite pencil drawing, gentle shading, fine paper tooth on the subject, very muted",
+      "subject": "Fine drizzle on a windowpane, a few thin streaks of water, and slow concentric ripples in a small puddle on the sill",
+      "composition": "Window glass filling the center, puddle in the lower third",
+      "mood": "quiet, steady, a little melancholy",
+      "summaryJa": "窓ガラスを伝う細い雨と、水たまりのゆっくりした波紋。やわらかい鉛筆画"
+    },
+    {
+      "artwork": "00018_01",
+      "wordId": "00018",
+      "style": "dreamy-gouache-night",
+      "styleJa": "夢見るガウッシュの夜景",
+      "medium": "Gouache night illustration, matte opaque paint, soft brush texture, gentle glow",
+      "subject": "A crescent moon wearing a long nightcap, eyes half closed, nodding off and slowly tipping sideways, a few tiny stars around",
+      "composition": "Moon slightly right of center, tilting, stars sparse",
+      "mood": "drowsy, peaceful, warm",
+      "summaryJa": "ナイトキャップをかぶって、こっくりこっくり舟をこぐ三日月。ガウッシュ画"
+    },
+    {
+      "artwork": "00019_01",
+      "wordId": "00019",
+      "style": "expressionist-crayon",
+      "styleJa": "表現主義のクレヨン殴り描き",
+      "medium": "Aggressive crayon and oil-pastel scribbles on the subject, expressionist, hard pressure marks, jagged strokes",
+      "subject": "A tangled ball of frayed red and black lines with sharp spikes sticking out, like a nerve about to snap",
+      "composition": "Tangle centered, spikes reaching toward the margins",
+      "mood": "irritated, tense, on edge",
+      "summaryJa": "トゲが飛び出す、からまった赤黒の線のかたまり。クレヨンの殴り描き"
+    },
+    {
+      "artwork": "00020_01",
+      "wordId": "00020",
+      "style": "wool-felt-embroidery",
+      "styleJa": "羊毛フェルトと刺しゅう",
+      "medium": "Needle-felted wool and embroidery thread texture, soft fuzzy edges, handmade craft lighting",
+      "subject": "A small felt sun resting on a folded knitted blanket, with soft wavy embroidered lines of warmth rising from it",
+      "composition": "Blanket in the lower half, sun sitting on it at center",
+      "mood": "cozy, gently warm, safe",
+      "summaryJa": "毛布の上で温もりを放つ、羊毛フェルトの小さな太陽"
+    }
+  ]
+}
