@@ -4,7 +4,9 @@ import SwiftUI
 /// scales to thousands of words.
 struct ViewerView: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    /// iOS Reduce Motion, or the app's own Reduce Motion setting.
+    private var reduceMotion: Bool { systemReduceMotion || model.store.reduceMotion }
     /// How far the page lifts while the person drags upward (a hint that the meaning is below).
     @GestureState(resetTransaction: Transaction(animation: .spring(duration: 0.35, bounce: 0.3)))
     private var lift: CGFloat = 0
@@ -33,7 +35,7 @@ struct ViewerView: View {
                 .offset(y: lift)
                 .ignoresSafeArea()
                 .simultaneousGesture(swipeUp)
-                .sensoryFeedback(.selection, trigger: model.currentID)
+                .matopeHaptic(.selection, trigger: model.currentID)
                 .onAppear {
                     if let id = model.currentID { proxy.scrollTo(id) }
                 }

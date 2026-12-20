@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import SwiftUI
 
 /// Everything kept on the device: favourites, last viewed word, viewed words,
 /// order and voice settings. No account and no cloud sync.
@@ -20,6 +21,15 @@ final class UserLibraryStore {
     private(set) var speechSpeed: SpeechSpeed = .natural
     private(set) var preferRecordedAudio = true
     private(set) var hasLearnedGestures = false
+    private(set) var pronounceOnTap = true
+    private(set) var playsInSilentMode = true
+    private(set) var hapticsEnabled = true
+    private(set) var reduceMotion = false
+    private(set) var showsStartScreen = true
+    private(set) var appearance: AppAppearance = .system
+    private(set) var launchCount = 0
+    private(set) var firstLaunchDate = Date()
+    private(set) var lastReviewPromptVersion: String?
 
     private let defaults: UserDefaults
 
@@ -32,6 +42,20 @@ final class UserLibraryStore {
         static let speed = "matope.speechSpeed.v1"
         static let recorded = "matope.preferRecordedAudio.v1"
         static let learned = "matope.hasLearnedGestures.v1"
+        static let pronounceOnTap = "matope.pronounceOnTap.v1"
+        static let silentMode = "matope.playsInSilentMode.v1"
+        static let haptics = "matope.haptics.v1"
+        static let reduceMotion = "matope.reduceMotion.v1"
+        static let startScreen = "matope.showsStartScreen.v1"
+        static let appearance = "matope.appearance.v1"
+        static let launchCount = "matope.launchCount.v1"
+        static let firstLaunch = "matope.firstLaunch.v1"
+        static let reviewVersion = "matope.lastReviewPromptVersion.v1"
+    }
+
+    /// Read before the model exists, so the start screen can be skipped without a flash.
+    nonisolated static func storedShowsStartScreen(_ defaults: UserDefaults = .standard) -> Bool {
+        defaults.object(forKey: Key.startScreen) as? Bool ?? true
     }
 
     init(defaults: UserDefaults = .standard) {
@@ -49,6 +73,19 @@ final class UserLibraryStore {
         speechSpeed = defaults.string(forKey: Key.speed).flatMap(SpeechSpeed.init(rawValue:)) ?? .natural
         preferRecordedAudio = defaults.object(forKey: Key.recorded) as? Bool ?? true
         hasLearnedGestures = defaults.bool(forKey: Key.learned)
+        pronounceOnTap = defaults.object(forKey: Key.pronounceOnTap) as? Bool ?? true
+        playsInSilentMode = defaults.object(forKey: Key.silentMode) as? Bool ?? true
+        hapticsEnabled = defaults.object(forKey: Key.haptics) as? Bool ?? true
+        reduceMotion = defaults.bool(forKey: Key.reduceMotion)
+        showsStartScreen = defaults.object(forKey: Key.startScreen) as? Bool ?? true
+        appearance = defaults.string(forKey: Key.appearance).flatMap(AppAppearance.init(rawValue:)) ?? .system
+        launchCount = defaults.integer(forKey: Key.launchCount)
+        if let first = defaults.object(forKey: Key.firstLaunch) as? Date {
+            firstLaunchDate = first
+        } else {
+            defaults.set(firstLaunchDate, forKey: Key.firstLaunch)
+        }
+        lastReviewPromptVersion = defaults.string(forKey: Key.reviewVersion)
     }
 
     // MARK: Favourites
@@ -110,5 +147,79 @@ final class UserLibraryStore {
     func setPreferRecordedAudio(_ value: Bool) {
         preferRecordedAudio = value
         defaults.set(value, forKey: Key.recorded)
+    }
+
+    func setPronounceOnTap(_ value: Bool) {
+        pronounceOnTap = value
+        defaults.set(value, forKey: Key.pronounceOnTap)
+    }
+
+    func setPlaysInSilentMode(_ value: Bool) {
+        playsInSilentMode = value
+        defaults.set(value, forKey: Key.silentMode)
+    }
+
+    func setHapticsEnabled(_ value: Bool) {
+        hapticsEnabled = value
+        defaults.set(value, forKey: Key.haptics)
+    }
+
+    func setReduceMotion(_ value: Bool) {
+        reduceMotion = value
+        defaults.set(value, forKey: Key.reduceMotion)
+    }
+
+    func setShowsStartScreen(_ value: Bool) {
+        showsStartScreen = value
+        defaults.set(value, forKey: Key.startScreen)
+    }
+
+    func setAppearance(_ value: AppAppearance) {
+        appearance = value
+        defaults.set(value.rawValue, forKey: Key.appearance)
+    }
+
+    func clearFavorites() {
+        favorites.removeAll()
+        favoriteIDs.removeAll()
+        defaults.removeObject(forKey: Key.favorites)
+    }
+
+    // MARK: Launches and review prompt
+
+    func recordLaunch() {
+        launchCount += 1
+        defaults.set(launchCount, forKey: Key.launchCount)
+    }
+
+    func markReviewPrompted(version: String) {
+        lastReviewPromptVersion = version
+        defaults.set(version, forKey: Key.reviewVersion)
+    }
+}
+
+/// Light or dark for the paper screens (gallery, collection, store, settings).
+/// The viewer always follows each word's own colours.
+enum AppAppearance: String, CaseIterable, Identifiable {
+    case system
+    case light
+    case dark
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .system: return "System"
+        case .light: return "Light"
+        case .dark: return "Dark"
+        }
+    }
+
+    var colorScheme: ColorScheme? {
+        switch self {
+        case .system: return nil
+        case .light: return .light
+        case .dark: return .dark
+        }
     }
 }

@@ -1,9 +1,11 @@
+import StoreKit
 import SwiftUI
 
 struct RootView: View {
     @Environment(AppModel.self) private var model
-    /// Shown once per launch, over the viewer.
-    @State private var showsStart = true
+    @Environment(\.requestReview) private var requestReview
+    /// Shown once per launch, over the viewer (can be turned off in Settings).
+    @State private var showsStart = UserLibraryStore.storedShowsStartScreen()
 
     var body: some View {
         ZStack {
@@ -11,10 +13,17 @@ struct RootView: View {
             if showsStart {
                 StartView {
                     withAnimation(.easeInOut(duration: 0.55)) { showsStart = false }
+                    model.didEnterViewer()
                 }
                 .transition(.opacity)
                 .zIndex(1)
             }
+        }
+        .onAppear {
+            if !showsStart { model.didEnterViewer() }
+        }
+        .onChange(of: model.reviewRequest) { _, _ in
+            requestReview()
         }
     }
 
@@ -38,7 +47,7 @@ struct RootView: View {
             }
         }
         .animation(.spring(duration: 0.35), value: model.toast)
-        .sensoryFeedback(.impact(weight: .light), trigger: model.store.favoriteIDs.count)
+        .matopeHaptic(.impact(weight: .light), trigger: model.store.favoriteIDs.count)
         .preferredColorScheme((item?.isDarkBackground ?? true) ? .dark : .light)
         .sheet(item: $model.detailItem) { detail in
             DetailView(item: detail).environment(model)

@@ -111,12 +111,20 @@ Xcode 16 の「同期フォルダ」方式なので、`MATOPE/` 以下にファ�
   1. Swift Package Manager で SDK を追加
   2. `AdBannerProvider` に準拠した型を作り、SDK のバナーを `AnyView` で返す
   3. 起動時に `AdService.provider = それ` を設定し、`bannerUnitID` を実際の広告ユニットIDに
-  4. SDK が求める Info.plist の項目（AdMob なら `GADApplicationIdentifier`、`SKAdNetworkItems` など）と、App Tracking Transparency の許可文言を追加
+  4. SDK が求める Info.plist の項目（AdMob なら `GADApplicationIdentifier`、`SKAdNetworkItems` など）を追加。ATT の許可文言は追加済みで、`AdService.provider` を設定すると、スタート画面のあとに一度だけ許可を尋ねます
   5. App Store Connect のプライバシー情報（App Privacy）を広告に合わせて更新
+
+## 設定画面とアプリ情報（`app.json`）
+
+ギャラリーとコレクションの右上の歯車から開きます。表示順、スタート画面、発音（タップで発音・マナーモード・速さ）、触覚、動きを減らす、外観（システム／ライト／ダーク）、購入の復元、お問い合わせ、評価、共有、プライバシーポリシー、利用規約、謝辞、データのリセット、バージョン。
+
+お問い合わせ先や各種URLは `Resources/Data/app.json` に書きます（Swift の変更は不要）。空欄の項目は設定画面に出ません。審査前に `privacyPolicyURL` と `supportEmail` は必ず埋めてください。
+
+売れているアプリの品質項目と、入れたもの・入れなかったもの・オーナーの作業は [`docs/QUALITY_CHECKLIST.md`](docs/QUALITY_CHECKLIST.md) にまとめています。
 
 ## 端末に保存するもの
 
-お気に入り、最後に見た語、見た語、表示順（Curated / Catalogue No. / Shuffle）、音声設定。再起動しても前回の語から再開します。アカウント・サーバーは不要。
+お気に入り、最後に見た語、見た語、表示順（Curated / Catalogue No. / Shuffle）、音声・触覚・外観などの設定、評価ダイアログを出したバージョン。再起動しても前回の語から再開します。アカウント・サーバーは不要。プライバシーマニフェスト（`PrivacyInfo.xcprivacy`）は「トラッキングなし・収集データなし」で同梱。
 
 ## まだ残っていること
 
@@ -125,4 +133,5 @@ Xcode 16 の「同期フォルダ」方式なので、`MATOPE/` 以下にファ�
 - [ ] 合成音声のイントネーションを実機で確認（必要なら録音した音声に差し替え）
 - [ ] App Store Connect で課金商品を作成し、IDを `monetization.json` に反映
 - [ ] 広告SDKの導入と広告アカウントの設定
+- [ ] `app.json` にお問い合わせメール・プライバシーポリシーURL・App Store ID を記入
 - [ ] アプリアイコンの本番デザイン（今は仮）

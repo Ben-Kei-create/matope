@@ -10,6 +10,8 @@ struct MonetizationConfig: Decodable {
         let packIds: [String]
         let headline: String?
         let detail: String?
+        /// Small label on the store card, e.g. "Best value".
+        let badge: String?
     }
 
     struct Pack: Decodable, Hashable, Identifiable {
@@ -26,6 +28,8 @@ struct MonetizationConfig: Decodable {
         let hideForPurchasers: Bool
         /// Ad unit ID for the banner, set when an ad SDK is added.
         let bannerUnitID: String
+        /// Ask App Tracking Transparency before ads load (only once an ad SDK is connected).
+        let requestTrackingAuthorization: Bool?
     }
 
     let products: [ProductEntry]
@@ -35,7 +39,8 @@ struct MonetizationConfig: Decodable {
     static let fallback = MonetizationConfig(
         products: [],
         packs: [],
-        ads: Ads(enabled: true, showPlaceholder: true, hideForPurchasers: false, bannerUnitID: "")
+        ads: Ads(enabled: true, showPlaceholder: true, hideForPurchasers: false, bannerUnitID: "",
+                 requestTrackingAuthorization: true)
     )
 
     var productIDs: [String] { products.map(\.id) }

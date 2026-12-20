@@ -7,7 +7,9 @@ struct ArtworkPageView: View {
     let topInset: CGFloat
     let bottomInset: CGFloat
 
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    /// iOS Reduce Motion, or the app's own Reduce Motion setting.
+    private var reduceMotion: Bool { systemReduceMotion || model.store.reduceMotion }
     @State private var playCount = 0
     @State private var glimpseToken = 0
     @State private var showGlimpse = false
@@ -27,7 +29,7 @@ struct ArtworkPageView: View {
                 .frame(width: width, height: geo.size.height)
         }
         .background(item.background)
-        .sensoryFeedback(.impact(flexibility: .soft, intensity: 0.6), trigger: playCount)
+        .matopeHaptic(.impact(flexibility: .soft, intensity: 0.6), trigger: playCount)
     }
 
     // MARK: Layouts — chosen per word in JSON (style.layout)
@@ -124,8 +126,10 @@ struct ArtworkPageView: View {
             .contentShape(Rectangle())
             .onTapGesture { tapped(locked: locked) }
             .contextMenu { menu(locked: locked) }
-            .accessibilityLabel(locked ? "Locked artwork" : "Artwork for \(item.romaji)")
+            .accessibilityLabel(locked ? "Locked artwork, \(item.romaji)" : "Artwork for \(item.romaji)")
+            .accessibilityHint(locked ? "Opens the store" : "Plays the pronunciation")
             .accessibilityAddTraits(.isButton)
+            .accessibilityActions { voiceOverActions(locked: locked) }
     }
 
     private func word(size: CGFloat, locked: Bool) -> some View {
@@ -149,8 +153,11 @@ struct ArtworkPageView: View {
             .contentShape(Rectangle())
             .onTapGesture { tapped(locked: locked) }
             .contextMenu { menu(locked: locked) }
-            .accessibilityLabel(item.japanese)
-            .accessibilityHint("Plays the pronunciation")
+            .accessibilityLabel("\(item.japanese), \(item.romaji)")
+            .accessibilityValue(locked ? "Locked" : item.primaryTranslation)
+            .accessibilityHint(locked ? "Opens the store" : "Plays the pronunciation")
+            .accessibilityAddTraits(.isButton)
+            .accessibilityActions { voiceOverActions(locked: locked) }
     }
 
     private var romaji: some View {
@@ -237,12 +244,27 @@ struct ArtworkPageView: View {
         }
     }
 
+    /// The same things the gestures do, for VoiceOver's actions rotor.
+    @ViewBuilder
+    private func voiceOverActions(locked: Bool) -> some View {
+        if locked {
+            Button("Unlock More Words") { model.isPaywallPresented = true }
+        } else {
+            Button("Hear pronunciation") { model.speak(item) }
+            Button("Show meaning") { model.showDetail() }
+            Button(model.store.isFavorite(item.id) ? "Remove from Favorites" : "Add to Favorites") {
+                model.toggleFavorite(item)
+            }
+            Button("Share Artwork") { model.share(item, format: .square) }
+        }
+    }
+
     private func tapped(locked: Bool) {
         if locked {
             model.isPaywallPresented = true
         } else {
             playCount += 1
-            model.speak(item)
+            if model.store.pronounceOnTap { model.speak(item) }
             glimpseToken += 1
             let token = glimpseToken
             withAnimation(.easeOut(duration: 0.35)) { showGlimpse = true }

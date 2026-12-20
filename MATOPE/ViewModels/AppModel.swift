@@ -1,4 +1,5 @@
 import Observation
+import StoreKit
 import SwiftUI
 
 /// App-wide state: content, order, current word and what is presented.
@@ -12,6 +13,7 @@ final class AppModel {
 
     let library: ContentLibrary
     let monetization: MonetizationConfig
+    let appInfo: AppInfo
     let store: UserLibraryStore
     let purchases: PurchaseManager
     let pronunciation = PronunciationService()
@@ -30,6 +32,9 @@ final class AppModel {
     var isPaywallPresented = false
     var shareImage: ShareImage?
     var toast: String?
+    /// Changes when it's a good moment to ask for a rating (RootView shows the system prompt).
+    private(set) var reviewRequest = 0
+    @ObservationIgnored private var viewsThisSession = 0
 
     init(source: ContentSource = BundleContentSource()) {
         var error: String?
@@ -44,6 +49,7 @@ final class AppModel {
         self.library = library
         self.loadError = error
         self.monetization = monetization
+        self.appInfo = AppInfo.load()
         self.store = UserLibraryStore()
         self.purchases = PurchaseManager(config: monetization)
 
@@ -56,7 +62,13 @@ final class AppModel {
     }
 
     func start() async {
+        store.recordLaunch()
         await purchases.start()
+    }
+
+    /// Called once the start screen has gone.
+    func didEnterViewer() {
+        Task { await TrackingConsent.requestIfNeeded(config: monetization) }
     }
 
     var currentItem: Onomatopoeia? {
@@ -107,6 +119,46 @@ final class AppModel {
         guard let id else { return }
         store.markViewed(id)
         prefetchNeighbours(of: id)
+        viewsThisSession += 1
+        considerReviewPrompt()
+    }
+
+    // MARK: Rating prompt
+
+    /// Asks for a rating at most once per version, and only for someone who
+    /// clearly enjoys the app: a few launches over two days, 20+ words seen,
+    /// browsing right now, nothing else on screen. iOS also limits how often
+    /// the prompt can appear.
+    private func considerReviewPrompt() {
+        let version = AppInfo.shortVersion
+        guard store.lastReviewPromptVersion != version,
+              store.launchCount >= 3,
+              Date().timeIntervalSince(store.firstLaunchDate) > 2 * 24 * 60 * 60,
+              store.viewedIDs.count >= 20,
+              viewsThisSession >= 8,
+              detailItem == nil, shareImage == nil,
+              !isPaywallPresented, !isGalleryPresented, !isCollectionPresented else { return }
+        store.markReviewPrompted(version: version)
+        reviewRequest += 1
+    }
+
+    // MARK: Purchases
+
+    func buy(_ product: Product) async -> Bool {
+        let outcome = await purchases.purchase(product)
+        if outcome == .purchased {
+            showToast("Unlocked. Thank you.")
+            return true
+        }
+        return false
+    }
+
+    func restorePurchases() async {
+        switch await purchases.restore() {
+        case .restored: showToast("Purchases restored")
+        case .nothingToRestore: showToast("No purchases to restore")
+        case .failed: showToast("Purchases couldn't be restored right now")
+        }
     }
 
     func showDetail() {
@@ -135,6 +187,7 @@ final class AppModel {
     func speak(_ item: Onomatopoeia) {
         pronunciation.speed = store.speechSpeed
         pronunciation.preferRecordedAudio = store.preferRecordedAudio
+        pronunciation.playsInSilentMode = store.playsInSilentMode
         pronunciation.play(item)
     }
 

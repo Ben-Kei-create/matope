@@ -1,73 +1,267 @@
+import StoreKit
 import SwiftUI
 
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
+    @Environment(\.requestReview) private var requestReview
+
+    @State private var showPaywall = false
+    @State private var restoring = false
+    @State private var restoreNotice: String?
+    @State private var confirmResetSeen = false
+    @State private var confirmClearCollection = false
 
     var body: some View {
         let store = model.store
+        let info = model.appInfo
 
         NavigationStack {
             Form {
-                Section("Viewing order") {
-                    Picker("Order", selection: Binding(get: { store.displayOrder },
-                                                       set: { model.setDisplayOrder($0) })) {
-                        ForEach(DisplayOrder.allCases) { Text($0.title).tag($0) }
-                    }
-                    .pickerStyle(.segmented)
-                    if store.displayOrder == .shuffled {
-                        Button("Shuffle Again") { model.reshuffle() }
-                    }
-                }
+                viewingSection(store)
+                soundSection(store)
+                feelSection(store)
 
                 Section {
-                    Picker("Speed", selection: Binding(get: { store.speechSpeed },
-                                                       set: { store.setSpeechSpeed($0) })) {
-                        ForEach(SpeechSpeed.allCases) { Text($0.title).tag($0) }
+                    Picker("Appearance", selection: Binding(get: { store.appearance },
+                                                            set: { store.setAppearance($0) })) {
+                        ForEach(AppAppearance.allCases) { Text($0.title).tag($0) }
                     }
                     .pickerStyle(.segmented)
-                    Toggle("Use recorded voice when available",
-                           isOn: Binding(get: { store.preferRecordedAudio },
-                                         set: { store.setPreferRecordedAudio($0) }))
                 } header: {
-                    Text("Voice")
+                    Text("Appearance")
                 } footer: {
-                    Text("Words are read by the Japanese system voice until recorded audio is added.")
+                    Text("For the gallery, collection and settings. Each artwork always keeps its own colours.")
                 }
 
-                Section("Progress") {
-                    LabeledContent("Seen", value: "\(store.viewedIDs.count) of \(model.library.items.count)")
-                    Button("Reset Seen Words", role: .destructive) { store.resetViewed() }
-                }
+                purchasesSection
 
-                Section("Purchases") {
-                    Button("Restore Purchases") {
-                        Task { await model.purchases.restore() }
+                if AdService.provider != nil {
+                    Section {
+                        LabeledContent("Ad tracking", value: TrackingConsent.statusTitle)
+                        Button("Change in iOS Settings") {
+                            if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                        }
+                    } header: {
+                        Text("Privacy")
+                    } footer: {
+                        Text("Decides whether ads can be personalised. MATOPE works the same either way.")
                     }
                 }
+
+                supportSection(info)
+                legalSection(info)
+                dataSection(store)
 
                 Section {
-                    Text("Feel Japanese beyond words.")
-                        .font(MatopeFont.serif(20, italic: true))
-                    Text("Typefaces: Zen Kaku Gothic New, Zen Old Mincho, Zen Maru Gothic, Instrument Serif, Space Mono — SIL Open Font License 1.1.")
-                        .font(MatopeFont.mono(10))
-                        .foregroundStyle(.secondary)
-                    if model.library.isSample {
-                        Text("This build contains a sample word set.")
-                            .font(MatopeFont.mono(10))
-                            .foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Feel Japanese beyond words.")
+                            .font(MatopeFont.serif(20, italic: true))
+                        if model.library.isSample {
+                            Text("This build contains a sample word set.")
+                                .font(MatopeFont.mono(10))
+                                .foregroundStyle(.secondary)
+                        }
                     }
+                    .padding(.vertical, 4)
+                    LabeledContent("Version", value: AppInfo.versionString)
                 } header: {
                     Text("About MATOPE")
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Paper.background)
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { dismiss() }
+                        .font(MatopeFont.mono(13, bold: true))
                 }
             }
+            .toolbarBackground(Paper.background, for: .navigationBar)
+            .sheet(isPresented: $showPaywall) { PaywallView().environment(model) }
+            .confirmationDialog("Mark every word as unseen?", isPresented: $confirmResetSeen, titleVisibility: .visible) {
+                Button("Reset Seen Words", role: .destructive) { store.resetViewed() }
+            } message: {
+                Text("The small “new” dots come back in the gallery. Your collection stays.")
+            }
+            .confirmationDialog("Empty your collection?", isPresented: $confirmClearCollection, titleVisibility: .visible) {
+                Button("Remove All Favorites", role: .destructive) { store.clearFavorites() }
+            } message: {
+                Text("This removes all \(store.favorites.count) favorites. It can't be undone.")
+            }
         }
+        .paperScreen()
+    }
+
+    // MARK: Sections
+
+    private func viewingSection(_ store: UserLibraryStore) -> some View {
+        Section {
+            Picker("Order", selection: Binding(get: { store.displayOrder },
+                                               set: { model.setDisplayOrder($0) })) {
+                ForEach(DisplayOrder.allCases) { Text($0.title).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            if store.displayOrder == .shuffled {
+                Button("Shuffle Again") { model.reshuffle() }
+            }
+            Toggle("Start screen at launch", isOn: Binding(get: { store.showsStartScreen },
+                                                           set: { store.setShowsStartScreen($0) }))
+        } header: {
+            Text("Viewing")
+        } footer: {
+            Text("Turn off the start screen to go straight to the word you saw last.")
+        }
+    }
+
+    private func soundSection(_ store: UserLibraryStore) -> some View {
+        Section {
+            Toggle("Pronounce on tap", isOn: Binding(get: { store.pronounceOnTap },
+                                                     set: { store.setPronounceOnTap($0) }))
+            Toggle("Play in silent mode", isOn: Binding(get: { store.playsInSilentMode },
+                                                        set: { store.setPlaysInSilentMode($0) }))
+            Picker("Speed", selection: Binding(get: { store.speechSpeed },
+                                               set: { store.setSpeechSpeed($0) })) {
+                ForEach(SpeechSpeed.allCases) { Text($0.title).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            Toggle("Use recorded voice when available",
+                   isOn: Binding(get: { store.preferRecordedAudio },
+                                 set: { store.setPreferRecordedAudio($0) }))
+        } header: {
+            Text("Sound")
+        } footer: {
+            Text("Words are read by the Japanese system voice until recorded audio is added. For a better voice, download a Japanese voice in iOS Settings › Accessibility › Spoken Content.")
+        }
+    }
+
+    private func feelSection(_ store: UserLibraryStore) -> some View {
+        Section {
+            Toggle("Haptics", isOn: Binding(get: { store.hapticsEnabled },
+                                            set: { store.setHapticsEnabled($0) }))
+            Toggle("Reduce motion", isOn: Binding(get: { store.reduceMotion },
+                                                  set: { store.setReduceMotion($0) }))
+        } header: {
+            Text("Feel")
+        } footer: {
+            Text("Reduce motion also turns on by itself when it's on in iOS Settings.")
+        }
+    }
+
+    private var purchasesSection: some View {
+        Section {
+            Button("More Words") { showPaywall = true }
+            Button {
+                restoring = true
+                restoreNotice = nil
+                Task {
+                    switch await model.purchases.restore() {
+                    case .restored: restoreNotice = "Purchases restored."
+                    case .nothingToRestore: restoreNotice = "No earlier purchases were found for this Apple ID."
+                    case .failed: restoreNotice = model.purchases.errorMessage
+                    }
+                    restoring = false
+                }
+            } label: {
+                HStack {
+                    Text("Restore Purchases")
+                    Spacer()
+                    if restoring { ProgressView() }
+                }
+            }
+            .disabled(restoring)
+        } header: {
+            Text("Purchases")
+        } footer: {
+            if let restoreNotice { Text(restoreNotice) }
+        }
+    }
+
+    private func supportSection(_ info: AppInfo) -> some View {
+        Section("Support") {
+            if let mail = info.contactMail() {
+                Button {
+                    openURL(mail)
+                } label: {
+                    Label("Contact & Feedback", systemImage: "envelope")
+                }
+            }
+            Button {
+                if let url = info.writeReview { openURL(url) } else { requestReview() }
+            } label: {
+                Label("Rate MATOPE", systemImage: "star")
+            }
+            if let page = info.appStorePage {
+                ShareLink(item: page, subject: Text("MATOPE"),
+                          message: Text("Japanese onomatopoeia as art.")) {
+                    Label("Share MATOPE", systemImage: "square.and.arrow.up")
+                }
+            }
+            if let site = info.website {
+                Link(destination: site) { Label("Website", systemImage: "globe") }
+            }
+        }
+    }
+
+    private func legalSection(_ info: AppInfo) -> some View {
+        Section("Legal") {
+            if let privacy = info.privacyPolicy {
+                Link("Privacy Policy", destination: privacy)
+            }
+            if let terms = info.terms {
+                Link("Terms of Use", destination: terms)
+            }
+            NavigationLink("Acknowledgements") { AcknowledgementsView() }
+        }
+    }
+
+    private func dataSection(_ store: UserLibraryStore) -> some View {
+        Section {
+            LabeledContent("Seen", value: "\(store.viewedIDs.count) of \(model.library.items.count)")
+            LabeledContent("In your collection", value: "\(store.favorites.count)")
+            Button("Reset Seen Words", role: .destructive) { confirmResetSeen = true }
+                .disabled(store.viewedIDs.isEmpty)
+            Button("Empty Collection", role: .destructive) { confirmClearCollection = true }
+                .disabled(store.favorites.isEmpty)
+        } header: {
+            Text("Your Data")
+        } footer: {
+            Text("Everything stays on this iPhone. There's no account and nothing is uploaded.")
+        }
+    }
+}
+
+/// Font licences and credits.
+struct AcknowledgementsView: View {
+    private let fonts = [
+        ("Zen Kaku Gothic New", "© 2022 The Zen Kaku Gothic Project Authors"),
+        ("Zen Old Mincho", "© 2021 The Zen Old Mincho Project Authors"),
+        ("Zen Maru Gothic", "© 2021 The Zen Maru Gothic Project Authors"),
+        ("Instrument Serif", "© 2022 The Instrument Serif Project Authors"),
+        ("Space Mono", "© 2016 The Space Mono Project Authors")
+    ]
+
+    var body: some View {
+        List {
+            Section {
+                ForEach(fonts, id: \.0) { font in
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(font.0).font(MatopeFont.serif(18))
+                        Text(font.1).font(MatopeFont.mono(10)).foregroundStyle(.secondary)
+                    }
+                }
+            } header: {
+                Text("Typefaces")
+            } footer: {
+                Text("All typefaces are from Google Fonts and used under the SIL Open Font License 1.1. The licence texts are included in the app.")
+            }
+        }
+        .scrollContentBackground(.hidden)
+        .background(Paper.background)
+        .navigationTitle("Acknowledgements")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }

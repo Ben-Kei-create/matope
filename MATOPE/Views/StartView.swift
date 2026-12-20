@@ -8,7 +8,9 @@ import SwiftUI
 /// Tap anywhere (or swipe) to begin.
 struct StartView: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    /// iOS Reduce Motion, or the app's own Reduce Motion setting.
+    private var reduceMotion: Bool { systemReduceMotion || model.store.reduceMotion }
     let onEnter: () -> Void
 
     @State private var palette: Onomatopoeia?
@@ -83,7 +85,7 @@ struct StartView: View {
         .contentShape(Rectangle())
         .onTapGesture { enter() }
         .gesture(DragGesture(minimumDistance: 30).onEnded { _ in enter() })
-        .sensoryFeedback(.impact(weight: .light, intensity: 0.5), trigger: revealed)
+        .matopeHaptic(.impact(weight: .light, intensity: 0.5), trigger: revealed)
         .task { await runIntro() }
     }
 

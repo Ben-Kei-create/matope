@@ -4,6 +4,7 @@ import SwiftUI
 struct CollectionView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @State private var showSettings = false
 
     var body: some View {
         let found = model.store.favorites.compactMap { fav in
@@ -19,6 +20,7 @@ struct CollectionView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Your Collection")
                             .font(MatopeFont.serif(40, relativeTo: .largeTitle))
+                            .accessibilityAddTraits(.isHeader)
                         Text(works.isEmpty ? "AN EMPTY ROOM, FOR NOW" : "\(works.count) WORKS ON THE WALL")
                             .font(MatopeFont.mono(10, bold: true))
                             .tracking(3)
@@ -63,12 +65,16 @@ struct CollectionView: View {
                 ToolbarItem(placement: .principal) {
                     Text("MATOPE").font(MatopeFont.monoFixed(12, bold: true)).tracking(4)
                 }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { showSettings = true } label: { Image(systemName: "gearshape") }
+                        .accessibilityLabel("Settings")
+                }
             }
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Paper.background, for: .navigationBar)
         }
-        .tint(Paper.ink)
-        .preferredColorScheme(.light)
+        .paperScreen()
+        .sheet(isPresented: $showSettings) { SettingsView().environment(model) }
     }
 }
 
