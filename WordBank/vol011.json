@@ -282,7 +282,7 @@
       "secondaryTextColor": "#AFA6C9",
       "relatedIds": [
         "01008",
-        "01007"
+        "01010"
       ],
       "packId": "vol11",
       "style": {
@@ -293,34 +293,34 @@
     },
     {
       "id": "01010",
-      "japanese": "らんらん",
-      "romaji": "RANRAN",
+      "japanese": "ぽとんぽとん",
+      "romaji": "POTON POTON",
       "categoryIds": [
-        "light",
-        "facial-expressions"
+        "sounds",
+        "nature"
       ],
       "meanings": [
         {
-          "translation": "Eyes blazing",
-          "description": "Eyes shining keenly or eagerly.",
-          "exampleJapanese": "猫の目がらんらんと光る。",
-          "exampleEnglish": "The cat's eyes blaze."
+          "translation": "Dropping one by one",
+          "description": "Small things falling softly one after another.",
+          "exampleJapanese": "柿の実がぽとんぽとん落ちる。",
+          "exampleEnglish": "Persimmons drop one by one."
         }
       ],
       "artwork": "01010_01",
       "audio": "01010",
-      "backgroundColor": "#F5D9C7",
-      "primaryTextColor": "#371F10",
-      "secondaryTextColor": "#7E5A44",
+      "backgroundColor": "#191A52",
+      "primaryTextColor": "#E5E5F5",
+      "secondaryTextColor": "#A6A6C9",
       "relatedIds": [
-        "01011",
-        "01025"
+        "01009",
+        "01008"
       ],
       "packId": "vol11",
       "style": {
-        "typeface": "mincho",
-        "layout": "low",
-        "accentColor": "#24DBC6"
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#EBA15C"
       }
     },
     {
@@ -345,13 +345,13 @@
       "primaryTextColor": "#372A10",
       "secondaryTextColor": "#7E6B44",
       "relatedIds": [
-        "01010",
-        "01025"
+        "01025",
+        "01026"
       ],
       "packId": "vol11",
       "style": {
         "typeface": "mincho",
-        "layout": "center",
+        "layout": "low",
         "accentColor": "#24BDDB"
       }
     },
@@ -383,7 +383,7 @@
       "packId": "vol11",
       "style": {
         "typeface": "mincho",
-        "layout": "low",
+        "layout": "center",
         "accentColor": "#24C3DB"
       }
     },
@@ -414,7 +414,7 @@
       "packId": "vol11",
       "style": {
         "typeface": "mincho",
-        "layout": "center",
+        "layout": "low",
         "accentColor": "#5CEB9A"
       }
     },

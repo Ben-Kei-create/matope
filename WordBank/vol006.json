@@ -6,63 +6,64 @@
   "items": [
     {
       "id": "00501",
-      "japanese": "さんさん",
-      "romaji": "SAN SAN",
+      "japanese": "ぴょこんぴょこん",
+      "romaji": "PYOKON PYOKON",
       "categoryIds": [
-        "light",
-        "nature"
+        "movement"
       ],
       "meanings": [
         {
-          "translation": "Shining brightly",
-          "description": "Sunlight pouring down brilliantly.",
-          "exampleJapanese": "太陽がさんさんと降り注ぐ。",
-          "exampleEnglish": "The sun pours down brightly."
+          "translation": "Hopping cutely",
+          "description": "Springing up and down lightly again and again.",
+          "exampleJapanese": "うさぎがぴょこんぴょこん跳ねる。",
+          "exampleEnglish": "The rabbit hops cutely."
         }
       ],
       "artwork": "00501_01",
       "audio": "00501",
-      "backgroundColor": "#F6E7CB",
-      "primaryTextColor": "#372A10",
-      "secondaryTextColor": "#7E6A44",
-      "relatedIds": [],
+      "backgroundColor": "#C9DFED",
+      "primaryTextColor": "#102837",
+      "secondaryTextColor": "#44677E",
+      "relatedIds": [
+        "00506",
+        "00515"
+      ],
       "packId": "vol6",
       "style": {
-        "typeface": "gothic",
+        "typeface": "mincho",
         "layout": "low",
-        "accentColor": "#24C0DB"
+        "accentColor": "#DB2436"
       }
     },
     {
       "id": "00502",
-      "japanese": "うらうら",
-      "romaji": "URA URA",
+      "japanese": "ぽちゃんぽちゃん",
+      "romaji": "POCHAN POCHAN",
       "categoryIds": [
-        "nature",
-        "emotions"
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Balmy and calm",
-          "description": "Mild, sunny spring weather.",
-          "exampleJapanese": "うらうらとした春の日。",
-          "exampleEnglish": "A balmy spring day."
+          "translation": "Plop after plop",
+          "description": "Small things dropping into water again and again.",
+          "exampleJapanese": "小石が池にぽちゃんぽちゃん落ちる。",
+          "exampleEnglish": "Pebbles plop into the pond."
         }
       ],
       "artwork": "00502_01",
       "audio": "00502",
-      "backgroundColor": "#CFF7D8",
-      "primaryTextColor": "#103719",
-      "secondaryTextColor": "#447E51",
+      "backgroundColor": "#E4D7F9",
+      "primaryTextColor": "#1F1037",
+      "secondaryTextColor": "#5A447E",
       "relatedIds": [
-        "00503",
-        "00504"
+        "00512",
+        "00513"
       ],
       "packId": "vol6",
       "style": {
-        "typeface": "gothic",
+        "typeface": "mincho",
         "layout": "center",
-        "accentColor": "#AA24DB"
+        "accentColor": "#DBC624"
       }
     },
     {
@@ -87,8 +88,8 @@
       "primaryTextColor": "#E5F5ED",
       "secondaryTextColor": "#A6C9B8",
       "relatedIds": [
-        "00502",
-        "00504"
+        "00504",
+        "00507"
       ],
       "packId": "vol6",
       "style": {
@@ -120,7 +121,7 @@
       "secondaryTextColor": "#A6C9C3",
       "relatedIds": [
         "00503",
-        "00502"
+        "00507"
       ],
       "packId": "vol6",
       "style": {
@@ -183,8 +184,8 @@
       "primaryTextColor": "#E5EBF5",
       "secondaryTextColor": "#A6B3C9",
       "relatedIds": [
-        "00515",
-        "00516"
+        "00501",
+        "00515"
       ],
       "packId": "vol6",
       "style": {

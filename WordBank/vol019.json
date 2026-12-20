@@ -596,9 +596,7 @@
       "backgroundColor": "#2E471F",
       "primaryTextColor": "#EBF5E5",
       "secondaryTextColor": "#B3C9A6",
-      "relatedIds": [
-        "01847"
-      ],
+      "relatedIds": [],
       "packId": "vol19",
       "style": {
         "typeface": "gothic",
@@ -784,8 +782,7 @@
       "primaryTextColor": "#F5E5E7",
       "secondaryTextColor": "#C9A6AA",
       "relatedIds": [
-        "01826",
-        "01846"
+        "01826"
       ],
       "packId": "vol19",
       "style": {
@@ -815,8 +812,7 @@
       "primaryTextColor": "#371031",
       "secondaryTextColor": "#7E4475",
       "relatedIds": [
-        "01825",
-        "01846"
+        "01825"
       ],
       "packId": "vol19",
       "style": {
@@ -1290,7 +1286,7 @@
       "secondaryTextColor": "#7E6E44",
       "relatedIds": [
         "01848",
-        "01849"
+        "01830"
       ],
       "packId": "vol19",
       "style": {
@@ -1416,7 +1412,7 @@
       "secondaryTextColor": "#44717E",
       "relatedIds": [
         "01844",
-        "01843"
+        "01846"
       ],
       "packId": "vol19",
       "style": {
@@ -1427,64 +1423,64 @@
     },
     {
       "id": "01846",
-      "japanese": "よよ",
-      "romaji": "YOYO",
+      "japanese": "ころーん",
+      "romaji": "KOROON",
       "categoryIds": [
-        "emotions"
+        "movement"
       ],
       "meanings": [
         {
-          "translation": "Weeping softly",
-          "description": "Crying in a refined, sorrowful way (literary).",
-          "exampleJapanese": "姫はよよと泣き崩れた。",
-          "exampleEnglish": "The princess collapsed in tears."
+          "translation": "Rolling over softly",
+          "description": "Rolling over gently once.",
+          "exampleJapanese": "子猫がころーんと寝転がった。",
+          "exampleEnglish": "The kitten rolled over."
         }
       ],
       "artwork": "01846_01",
       "audio": "01846",
-      "backgroundColor": "#EEC8E5",
-      "primaryTextColor": "#37102E",
-      "secondaryTextColor": "#7E4470",
+      "backgroundColor": "#1A3D3A",
+      "primaryTextColor": "#E5F5F4",
+      "secondaryTextColor": "#A6C9C7",
       "relatedIds": [
-        "01851",
-        "01826"
+        "01845",
+        "01847"
       ],
       "packId": "vol19",
       "style": {
-        "typeface": "mincho",
+        "typeface": "rounded",
         "layout": "left",
-        "accentColor": "#55DB24"
+        "accentColor": "#EB5CAD"
       }
     },
     {
       "id": "01847",
-      "japanese": "もうもう",
-      "romaji": "MOU MOU",
+      "japanese": "ごろーん",
+      "romaji": "GOROON",
       "categoryIds": [
-        "nature",
-        "light"
+        "movement"
       ],
       "meanings": [
         {
-          "translation": "Billowing",
-          "description": "Smoke, dust, or steam rising thickly.",
-          "exampleJapanese": "煙がもうもうと上がる。",
-          "exampleEnglish": "Smoke billows up."
+          "translation": "Rolling over heavily",
+          "description": "Lying down heavily and lazily.",
+          "exampleJapanese": "芝生にごろーんと寝転んだ。",
+          "exampleEnglish": "I rolled over on the lawn."
         }
       ],
       "artwork": "01847_01",
       "audio": "01847",
-      "backgroundColor": "#1E482A",
-      "primaryTextColor": "#E5F5EA",
-      "secondaryTextColor": "#A6C9B0",
+      "backgroundColor": "#C6ECE6",
+      "primaryTextColor": "#103731",
+      "secondaryTextColor": "#447E74",
       "relatedIds": [
-        "01819"
+        "01846",
+        "01845"
       ],
       "packId": "vol19",
       "style": {
-        "typeface": "gothic",
+        "typeface": "mincho",
         "layout": "low",
-        "accentColor": "#CC5CEB"
+        "accentColor": "#DB249E"
       }
     },
     {
@@ -1509,8 +1505,8 @@
       "primaryTextColor": "#371017",
       "secondaryTextColor": "#7E444E",
       "relatedIds": [
-        "01849",
-        "01841"
+        "01841",
+        "01830"
       ],
       "packId": "vol19",
       "style": {
@@ -1521,97 +1517,96 @@
     },
     {
       "id": "01849",
-      "japanese": "たらふく",
-      "romaji": "TARAFUKU",
+      "japanese": "すとーん",
+      "romaji": "SUTOON",
       "categoryIds": [
-        "food",
-        "body"
+        "movement"
       ],
       "meanings": [
         {
-          "translation": "Eating one's fill",
-          "description": "Eating as much as you want.",
-          "exampleJapanese": "ごちそうをたらふく食べた。",
-          "exampleEnglish": "I ate my fill of the feast."
+          "translation": "Dropping straight",
+          "description": "Falling straight down neatly.",
+          "exampleJapanese": "幕がすとーんと下りた。",
+          "exampleEnglish": "The curtain dropped straight down."
         }
       ],
       "artwork": "01849_01",
       "audio": "01849",
-      "backgroundColor": "#F3DED8",
-      "primaryTextColor": "#371910",
-      "secondaryTextColor": "#7E5044",
+      "backgroundColor": "#162D50",
+      "primaryTextColor": "#E5ECF5",
+      "secondaryTextColor": "#A6B4C9",
       "relatedIds": [
-        "01848",
-        "01841"
+        "01847",
+        "01846"
+      ],
+      "packId": "vol19",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#EB6A5C"
+      }
+    },
+    {
+      "id": "01850",
+      "japanese": "どすーん",
+      "romaji": "DOSUUN",
+      "categoryIds": [
+        "sounds",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "A massive thud",
+          "description": "A huge, heavy landing.",
+          "exampleJapanese": "大きな荷物がどすーんと落ちた。",
+          "exampleEnglish": "The big load landed with a massive thud."
+        }
+      ],
+      "artwork": "01850_01",
+      "audio": "01850",
+      "backgroundColor": "#D1D5F5",
+      "primaryTextColor": "#101437",
+      "secondaryTextColor": "#444A7E",
+      "relatedIds": [
+        "01851",
+        "01852"
       ],
       "packId": "vol19",
       "style": {
         "typeface": "gothic",
         "layout": "left",
-        "accentColor": "#24DBA7"
-      }
-    },
-    {
-      "id": "01850",
-      "japanese": "ふかぶか",
-      "romaji": "FUKA BUKA",
-      "categoryIds": [
-        "movement",
-        "emotions"
-      ],
-      "meanings": [
-        {
-          "translation": "Deeply",
-          "description": "Bowing or sinking in deeply.",
-          "exampleJapanese": "ふかぶかと頭を下げた。",
-          "exampleEnglish": "I bowed deeply."
-        }
-      ],
-      "artwork": "01850_01",
-      "audio": "01850",
-      "backgroundColor": "#1C434F",
-      "primaryTextColor": "#E5F1F5",
-      "secondaryTextColor": "#A6C1C9",
-      "relatedIds": [
-        "01854",
-        "01845"
-      ],
-      "packId": "vol19",
-      "style": {
-        "typeface": "rounded",
-        "layout": "center",
-        "accentColor": "#EB5C82"
+        "accentColor": "#DB6D24"
       }
     },
     {
       "id": "01851",
-      "japanese": "いきいき",
-      "romaji": "IKI IKI",
+      "japanese": "ぼちゃーん",
+      "romaji": "BOCHAAN",
       "categoryIds": [
-        "emotions"
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Lively and vibrant",
-          "description": "Full of life and energy.",
-          "exampleJapanese": "彼女はいきいきと働いている。",
-          "exampleEnglish": "She works with vibrant energy."
+          "translation": "A big plunk",
+          "description": "Something heavy falling into water.",
+          "exampleJapanese": "ボールが池にぼちゃーんと落ちた。",
+          "exampleEnglish": "The ball plunked into the pond."
         }
       ],
       "artwork": "01851_01",
       "audio": "01851",
-      "backgroundColor": "#F8D3E5",
-      "primaryTextColor": "#371023",
-      "secondaryTextColor": "#7E4460",
+      "backgroundColor": "#EEBDEF",
+      "primaryTextColor": "#361037",
+      "secondaryTextColor": "#7C447E",
       "relatedIds": [
-        "01846",
-        "01826"
+        "01850",
+        "01852"
       ],
       "packId": "vol19",
       "style": {
         "typeface": "gothic",
-        "layout": "low",
-        "accentColor": "#24DB27"
+        "layout": "overlap",
+        "accentColor": "#86DB24"
       }
     },
     {
@@ -1636,13 +1631,13 @@
       "primaryTextColor": "#101437",
       "secondaryTextColor": "#444A7E",
       "relatedIds": [
-        "01853",
-        "01859"
+        "01851",
+        "01853"
       ],
       "packId": "vol19",
       "style": {
         "typeface": "mincho",
-        "layout": "center",
+        "layout": "low",
         "accentColor": "#DB6D24"
       }
     },
@@ -1669,12 +1664,12 @@
       "secondaryTextColor": "#74447E",
       "relatedIds": [
         "01852",
-        "01859"
+        "01851"
       ],
       "packId": "vol19",
       "style": {
         "typeface": "rounded",
-        "layout": "left",
+        "layout": "center",
         "accentColor": "#9EDB24"
       }
     },
@@ -2393,7 +2388,7 @@
       "secondaryTextColor": "#C9B2A6",
       "relatedIds": [
         "01877",
-        "01849"
+        "01848"
       ],
       "packId": "vol19",
       "style": {
@@ -2425,7 +2420,7 @@
       "secondaryTextColor": "#C9A6AF",
       "relatedIds": [
         "01876",
-        "01849"
+        "01848"
       ],
       "packId": "vol19",
       "style": {

@@ -57,7 +57,9 @@
       "backgroundColor": "#E9C9C4",
       "primaryTextColor": "#371610",
       "secondaryTextColor": "#7E4D44",
-      "relatedIds": [],
+      "relatedIds": [
+        "01315"
+      ],
       "packId": "vol14",
       "style": {
         "typeface": "rounded",
@@ -88,7 +90,7 @@
       "secondaryTextColor": "#A6B5C9",
       "relatedIds": [
         "01316",
-        "01323"
+        "01370"
       ],
       "packId": "vol14",
       "style": {
@@ -311,7 +313,7 @@
       "secondaryTextColor": "#C9B6A6",
       "relatedIds": [
         "01312",
-        "01315"
+        "01323"
       ],
       "packId": "vol14",
       "style": {
@@ -375,7 +377,7 @@
       "secondaryTextColor": "#7E5D44",
       "relatedIds": [
         "01310",
-        "01315"
+        "01323"
       ],
       "packId": "vol14",
       "style": {
@@ -450,34 +452,33 @@
     },
     {
       "id": "01315",
-      "japanese": "まんまる",
-      "romaji": "MANMARU",
+      "japanese": "ぐっつぐつ",
+      "romaji": "GUTTSUGUTSU",
       "categoryIds": [
-        "texture",
-        "nature"
+        "food",
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Perfectly round",
-          "description": "Completely and beautifully round.",
-          "exampleJapanese": "まんまるの月。",
-          "exampleEnglish": "A perfectly round moon."
+          "translation": "Bubbling hard",
+          "description": "Boiling vigorously.",
+          "exampleJapanese": "鍋がぐっつぐつ煮えている。",
+          "exampleEnglish": "The pot is boiling hard."
         }
       ],
       "artwork": "01315_01",
       "audio": "01315",
-      "backgroundColor": "#5B1A21",
-      "primaryTextColor": "#F5E5E7",
-      "secondaryTextColor": "#C9A6AA",
+      "backgroundColor": "#F4F5D1",
+      "primaryTextColor": "#363710",
+      "secondaryTextColor": "#7C7E44",
       "relatedIds": [
-        "01312",
-        "01310"
+        "01302"
       ],
       "packId": "vol14",
       "style": {
-        "typeface": "gothic",
-        "layout": "center",
-        "accentColor": "#5CEB92"
+        "typeface": "rounded",
+        "layout": "overlap",
+        "accentColor": "#2479DB"
       }
     },
     {
@@ -502,8 +503,8 @@
       "primaryTextColor": "#102737",
       "secondaryTextColor": "#44667E",
       "relatedIds": [
-        "01323",
-        "01326"
+        "01303",
+        "01370"
       ],
       "packId": "vol14",
       "style": {
@@ -704,34 +705,34 @@
     },
     {
       "id": "01323",
-      "japanese": "うんと",
-      "romaji": "UNTO",
+      "japanese": "ぺったぺた",
+      "romaji": "PETTAPETA",
       "categoryIds": [
-        "daily-life",
-        "emotions"
+        "texture",
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "A whole lot",
-          "description": "Very much, a great amount.",
-          "exampleJapanese": "今日はうんと遊ぼう。",
-          "exampleEnglish": "Let's play loads today."
+          "translation": "Sticky all over / Patting",
+          "description": "Covered in stickers, or flat steps slapping.",
+          "exampleJapanese": "冷蔵庫にシールがぺったぺた貼ってある。",
+          "exampleEnglish": "The fridge is covered in stickers."
         }
       ],
       "artwork": "01323_01",
       "audio": "01323",
-      "backgroundColor": "#DDF4F0",
-      "primaryTextColor": "#103732",
-      "secondaryTextColor": "#447E76",
+      "backgroundColor": "#4F1411",
+      "primaryTextColor": "#F5E6E5",
+      "secondaryTextColor": "#C9A7A6",
       "relatedIds": [
         "01326",
         "01327"
       ],
       "packId": "vol14",
       "style": {
-        "typeface": "mincho",
-        "layout": "left",
-        "accentColor": "#DB2498"
+        "typeface": "rounded",
+        "layout": "overlap",
+        "accentColor": "#5CEBA8"
       }
     },
     {
@@ -798,66 +799,64 @@
     },
     {
       "id": "01326",
-      "japanese": "めちゃくちゃ",
-      "romaji": "MECHAKUCHA",
+      "japanese": "べっちょべちょ",
+      "romaji": "BECCHOBECHO",
       "categoryIds": [
-        "daily-life",
-        "emotions"
+        "texture"
       ],
       "meanings": [
         {
-          "translation": "A total mess / Extremely",
-          "description": "Completely messed up, or incredibly.",
-          "exampleJapanese": "部屋がめちゃくちゃだ。",
-          "exampleEnglish": "The room is a total mess."
+          "translation": "Sopping and mushy",
+          "description": "Very wet and soggy.",
+          "exampleJapanese": "雨で靴がべっちょべちょだ。",
+          "exampleEnglish": "My shoes are sopping wet."
         }
       ],
       "artwork": "01326_01",
       "audio": "01326",
-      "backgroundColor": "#1E174A",
-      "primaryTextColor": "#E7E5F5",
-      "secondaryTextColor": "#ABA6C9",
+      "backgroundColor": "#56311F",
+      "primaryTextColor": "#F5EAE5",
+      "secondaryTextColor": "#C9B1A6",
       "relatedIds": [
         "01327",
         "01323"
       ],
       "packId": "vol14",
       "style": {
-        "typeface": "rounded",
+        "typeface": "gothic",
         "layout": "left",
-        "accentColor": "#EBB65C"
+        "accentColor": "#5CEBD1"
       }
     },
     {
       "id": "01327",
-      "japanese": "しっちゃかめっちゃか",
-      "romaji": "SHICCHAKA MECCHAKA",
+      "japanese": "ぐっちょぐちょ",
+      "romaji": "GUCCHOGUCHO",
       "categoryIds": [
-        "daily-life",
-        "emotions"
+        "texture"
       ],
       "meanings": [
         {
-          "translation": "Utter shambles",
-          "description": "Completely chaotic and disorganized.",
-          "exampleJapanese": "引っ越しで家がしっちゃかめっちゃかだ。",
-          "exampleEnglish": "The house is in shambles from moving."
+          "translation": "Squelchy mess",
+          "description": "Wet, squashed, and messy.",
+          "exampleJapanese": "田んぼで足がぐっちょぐちょだ。",
+          "exampleEnglish": "My feet are squelchy in the paddy."
         }
       ],
       "artwork": "01327_01",
       "audio": "01327",
-      "backgroundColor": "#D7EAF4",
-      "primaryTextColor": "#102A37",
-      "secondaryTextColor": "#446B7E",
+      "backgroundColor": "#F7ECCF",
+      "primaryTextColor": "#372C10",
+      "secondaryTextColor": "#7E6D44",
       "relatedIds": [
         "01326",
         "01323"
       ],
       "packId": "vol14",
       "style": {
-        "typeface": "mincho",
-        "layout": "overlap",
-        "accentColor": "#DB2442"
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#24B4DB"
       }
     },
     {
@@ -888,7 +887,7 @@
       "packId": "vol14",
       "style": {
         "typeface": "gothic",
-        "layout": "low",
+        "layout": "overlap",
         "accentColor": "#CFDB24"
       }
     },
@@ -1133,7 +1132,9 @@
       "backgroundColor": "#EDCBC4",
       "primaryTextColor": "#371710",
       "secondaryTextColor": "#7E4E44",
-      "relatedIds": [],
+      "relatedIds": [
+        "01369"
+      ],
       "packId": "vol14",
       "style": {
         "typeface": "gothic",
@@ -1957,8 +1958,8 @@
       "primaryTextColor": "#372210",
       "secondaryTextColor": "#7E5E44",
       "relatedIds": [
-        "01367",
-        "01368"
+        "01365",
+        "01367"
       ],
       "packId": "vol14",
       "style": {
@@ -2032,34 +2033,33 @@
     },
     {
       "id": "01365",
-      "japanese": "あくせく",
-      "romaji": "AKUSEKU",
+      "japanese": "びっちゃびちゃ",
+      "romaji": "BICCHABICHA",
       "categoryIds": [
-        "daily-life",
-        "emotions"
+        "texture"
       ],
       "meanings": [
         {
-          "translation": "Toiling restlessly",
-          "description": "Working busily without rest or ease.",
-          "exampleJapanese": "毎日あくせく働く。",
-          "exampleEnglish": "I toil away every day."
+          "translation": "Splashed all over",
+          "description": "Wet with water everywhere.",
+          "exampleJapanese": "洗面所がびっちゃびちゃだ。",
+          "exampleEnglish": "The washroom is splashed all over."
         }
       ],
       "artwork": "01365_01",
       "audio": "01365",
-      "backgroundColor": "#0F3C3E",
-      "primaryTextColor": "#E5F5F5",
-      "secondaryTextColor": "#A6C8C9",
+      "backgroundColor": "#52242B",
+      "primaryTextColor": "#F5E5E8",
+      "secondaryTextColor": "#C9A6AB",
       "relatedIds": [
-        "01369",
-        "01370"
+        "01367",
+        "01362"
       ],
       "packId": "vol14",
       "style": {
-        "typeface": "mincho",
-        "layout": "overlap",
-        "accentColor": "#EB5C9E"
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#5CEB8E"
       }
     },
     {
@@ -2117,7 +2117,7 @@
       "secondaryTextColor": "#7E7C44",
       "relatedIds": [
         "01368",
-        "01362"
+        "01365"
       ],
       "packId": "vol14",
       "style": {
@@ -2149,7 +2149,7 @@
       "secondaryTextColor": "#C9ADA6",
       "relatedIds": [
         "01367",
-        "01362"
+        "01365"
       ],
       "packId": "vol14",
       "style": {
@@ -2160,34 +2160,32 @@
     },
     {
       "id": "01369",
-      "japanese": "けちけち",
-      "romaji": "KECHI KECHI",
+      "japanese": "ぴかりん",
+      "romaji": "PIKARIN",
       "categoryIds": [
-        "daily-life",
-        "emotions"
+        "light"
       ],
       "meanings": [
         {
-          "translation": "Stingy",
-          "description": "Being tight with money or things.",
-          "exampleJapanese": "けちけちしないで分けて。",
-          "exampleEnglish": "Don't be stingy, share it."
+          "translation": "A cute twinkle",
+          "description": "A bright, cheerful flash of light.",
+          "exampleJapanese": "星がぴかりんと光った。",
+          "exampleEnglish": "A star twinkled."
         }
       ],
       "artwork": "01369_01",
       "audio": "01369",
-      "backgroundColor": "#CDEDEE",
-      "primaryTextColor": "#103637",
-      "secondaryTextColor": "#447C7E",
+      "backgroundColor": "#E1F2CA",
+      "primaryTextColor": "#273710",
+      "secondaryTextColor": "#667E44",
       "relatedIds": [
-        "01370",
-        "01371"
+        "01336"
       ],
       "packId": "vol14",
       "style": {
-        "typeface": "gothic",
+        "typeface": "mincho",
         "layout": "low",
-        "accentColor": "#DB2479"
+        "accentColor": "#2433DB"
       }
     },
     {
@@ -2212,8 +2210,8 @@
       "primaryTextColor": "#102937",
       "secondaryTextColor": "#44697E",
       "relatedIds": [
-        "01369",
-        "01371"
+        "01316",
+        "01303"
       ],
       "packId": "vol14",
       "style": {
@@ -2224,33 +2222,33 @@
     },
     {
       "id": "01371",
-      "japanese": "そこそこ",
-      "romaji": "SOKO SOKO",
+      "japanese": "ぷるりん",
+      "romaji": "PURURIN",
       "categoryIds": [
-        "daily-life"
+        "texture"
       ],
       "meanings": [
         {
-          "translation": "So-so / In a hurry",
-          "description": "Fairly, reasonably; or hastily.",
-          "exampleJapanese": "成績はそこそこだ。",
-          "exampleEnglish": "My grades are so-so."
+          "translation": "A soft wobble",
+          "description": "Something jelly-like wobbling cutely.",
+          "exampleJapanese": "ゼリーがぷるりんと揺れた。",
+          "exampleEnglish": "The jelly wobbled cutely."
         }
       ],
       "artwork": "01371_01",
       "audio": "01371",
-      "backgroundColor": "#BCF5ED",
-      "primaryTextColor": "#103731",
-      "secondaryTextColor": "#447E75",
+      "backgroundColor": "#572C1E",
+      "primaryTextColor": "#F5E9E5",
+      "secondaryTextColor": "#C9AFA6",
       "relatedIds": [
-        "01370",
-        "01369"
+        "01368",
+        "01367"
       ],
       "packId": "vol14",
       "style": {
         "typeface": "mincho",
         "layout": "low",
-        "accentColor": "#DB249B"
+        "accentColor": "#5CEBC7"
       }
     },
     {
@@ -2530,8 +2528,8 @@
       "primaryTextColor": "#F5ECE5",
       "secondaryTextColor": "#C9B4A6",
       "relatedIds": [
-        "01390",
-        "01391"
+        "01371",
+        "01390"
       ],
       "packId": "vol14",
       "style": {

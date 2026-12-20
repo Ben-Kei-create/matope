@@ -2980,8 +2980,8 @@
       "primaryTextColor": "#F4E5F5",
       "secondaryTextColor": "#C6A6C9",
       "relatedIds": [
-        "00776",
-        "00775"
+        "00795",
+        "00798"
       ],
       "packId": "vol8",
       "style": {
@@ -2992,34 +2992,33 @@
     },
     {
       "id": "00795",
-      "japanese": "てんやわんや",
-      "romaji": "TENYAWANYA",
+      "japanese": "ちゃぽんちゃぽん",
+      "romaji": "CHAPON CHAPON",
       "categoryIds": [
-        "daily-life",
-        "emotions"
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Utter chaos",
-          "description": "Everyone in a busy, confused uproar.",
-          "exampleJapanese": "店は朝からてんやわんやだ。",
-          "exampleEnglish": "The shop has been in chaos since morning."
+          "translation": "Soft dipping splashes",
+          "description": "Something dipping into water again and again.",
+          "exampleJapanese": "子どもがお風呂でちゃぽんちゃぽん遊ぶ。",
+          "exampleEnglish": "The child splashes in the bath."
         }
       ],
       "artwork": "00795_01",
       "audio": "00795",
-      "backgroundColor": "#171136",
-      "primaryTextColor": "#E8E5F5",
-      "secondaryTextColor": "#ABA6C9",
+      "backgroundColor": "#D9CAF7",
+      "primaryTextColor": "#1D1037",
+      "secondaryTextColor": "#57447E",
       "relatedIds": [
-        "00793",
-        "00792"
+        "00794",
+        "00798"
       ],
       "packId": "vol8",
       "style": {
         "typeface": "mincho",
-        "layout": "overlap",
-        "accentColor": "#EBB95C"
+        "layout": "low",
+        "accentColor": "#DBBD24"
       }
     },
     {
@@ -3050,7 +3049,7 @@
       "packId": "vol8",
       "style": {
         "typeface": "gothic",
-        "layout": "low",
+        "layout": "center",
         "accentColor": "#DB249E"
       }
     },
@@ -3082,40 +3081,39 @@
       "packId": "vol8",
       "style": {
         "typeface": "mincho",
-        "layout": "center",
+        "layout": "low",
         "accentColor": "#EB8B5C"
       }
     },
     {
       "id": "00798",
-      "japanese": "ぐうたら",
-      "romaji": "GUUTARA",
+      "japanese": "ぴちょんぴちょん",
+      "romaji": "PICHON PICHON",
       "categoryIds": [
-        "daily-life",
-        "emotions"
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Lazy bum",
-          "description": "Lazing around and doing nothing.",
-          "exampleJapanese": "休日はぐうたらしていた。",
-          "exampleEnglish": "I lazed around all holiday."
+          "translation": "Steady drips",
+          "description": "Drops falling one by one.",
+          "exampleJapanese": "雨漏りがぴちょんぴちょん落ちる。",
+          "exampleEnglish": "The leak drips steadily."
         }
       ],
       "artwork": "00798_01",
       "audio": "00798",
-      "backgroundColor": "#C6D6EB",
-      "primaryTextColor": "#102137",
-      "secondaryTextColor": "#445D7E",
+      "backgroundColor": "#E7DCF4",
+      "primaryTextColor": "#221037",
+      "secondaryTextColor": "#5F447E",
       "relatedIds": [
         "00795",
-        "00793"
+        "00794"
       ],
       "packId": "vol8",
       "style": {
         "typeface": "mincho",
-        "layout": "overlap",
-        "accentColor": "#DB3024"
+        "layout": "center",
+        "accentColor": "#DBD524"
       }
     },
     {

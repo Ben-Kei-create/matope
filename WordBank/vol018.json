@@ -6,33 +6,33 @@
   "items": [
     {
       "id": "01701",
-      "japanese": "うつうつ",
-      "romaji": "UTSU UTSU",
+      "japanese": "しゅぽん",
+      "romaji": "SHUPON",
       "categoryIds": [
-        "emotions"
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Gloomy and low",
-          "description": "Feeling heavy-hearted for a long time.",
-          "exampleJapanese": "うつうつとした日が続く。",
-          "exampleEnglish": "Gloomy days keep coming."
+          "translation": "A suction pop",
+          "description": "Something popping out with suction.",
+          "exampleJapanese": "吸盤がしゅぽんと外れた。",
+          "exampleEnglish": "The suction cup popped off."
         }
       ],
       "artwork": "01701_01",
       "audio": "01701",
-      "backgroundColor": "#3E191D",
-      "primaryTextColor": "#F5E5E7",
-      "secondaryTextColor": "#C9A6A9",
+      "backgroundColor": "#F1D0EF",
+      "primaryTextColor": "#371035",
+      "secondaryTextColor": "#7E447A",
       "relatedIds": [
-        "01702",
-        "01719"
+        "01703",
+        "01704"
       ],
       "packId": "vol18",
       "style": {
-        "typeface": "gothic",
+        "typeface": "mincho",
         "layout": "low",
-        "accentColor": "#5CEB95"
+        "accentColor": "#73DB24"
       }
     },
     {
@@ -57,8 +57,8 @@
       "primaryTextColor": "#F4E5F5",
       "secondaryTextColor": "#C6A6C9",
       "relatedIds": [
-        "01701",
-        "01719"
+        "01719",
+        "01720"
       ],
       "packId": "vol18",
       "style": {
@@ -69,34 +69,34 @@
     },
     {
       "id": "01703",
-      "japanese": "うんともすんとも",
-      "romaji": "UNTOMOSUNTOMO",
+      "japanese": "すぽん",
+      "romaji": "SUPON",
       "categoryIds": [
         "sounds",
-        "emotions"
+        "movement"
       ],
       "meanings": [
         {
-          "translation": "Not a peep",
-          "description": "No response at all.",
-          "exampleJapanese": "電話してもうんともすんとも言わない。",
-          "exampleEnglish": "I call but there's not a peep."
+          "translation": "A clean pop",
+          "description": "Something coming out neatly in one go.",
+          "exampleJapanese": "コルクがすぽんと抜けた。",
+          "exampleEnglish": "The cork popped out."
         }
       ],
       "artwork": "01703_01",
       "audio": "01703",
-      "backgroundColor": "#23173B",
-      "primaryTextColor": "#EBE5F5",
-      "secondaryTextColor": "#B2A6C9",
+      "backgroundColor": "#BDC8EF",
+      "primaryTextColor": "#101937",
+      "secondaryTextColor": "#44507E",
       "relatedIds": [
         "01704",
-        "01707"
+        "01701"
       ],
       "packId": "vol18",
       "style": {
-        "typeface": "rounded",
+        "typeface": "gothic",
         "layout": "left",
-        "accentColor": "#EBD55C"
+        "accentColor": "#DB5824"
       }
     },
     {
@@ -122,7 +122,7 @@
       "secondaryTextColor": "#74447E",
       "relatedIds": [
         "01703",
-        "01707"
+        "01701"
       ],
       "packId": "vol18",
       "style": {
@@ -153,8 +153,7 @@
       "primaryTextColor": "#101237",
       "secondaryTextColor": "#44477E",
       "relatedIds": [
-        "01750",
-        "01788"
+        "01750"
       ],
       "packId": "vol18",
       "style": {
@@ -1354,8 +1353,8 @@
       "primaryTextColor": "#E5F5E5",
       "secondaryTextColor": "#A6C9A6",
       "relatedIds": [
-        "01754",
-        "01783"
+        "01783",
+        "01786"
       ],
       "packId": "vol18",
       "style": {
@@ -1575,7 +1574,6 @@
       "primaryTextColor": "#103437",
       "secondaryTextColor": "#44797E",
       "relatedIds": [
-        "01788",
         "01705"
       ],
       "packId": "vol18",
@@ -1683,66 +1681,65 @@
     },
     {
       "id": "01754",
-      "japanese": "にゃんこ",
-      "romaji": "NYANKO",
+      "japanese": "ぺたーん",
+      "romaji": "PETAAN",
       "categoryIds": [
-        "nature",
-        "daily-life"
+        "movement"
       ],
       "meanings": [
         {
-          "translation": "Kitty",
-          "description": "A cute word for a cat.",
-          "exampleJapanese": "にゃんこが日向ぼっこしている。",
-          "exampleEnglish": "The kitty is sunbathing."
+          "translation": "Flopping flat",
+          "description": "Lying or sitting completely flat.",
+          "exampleJapanese": "床にぺたーんと寝そべった。",
+          "exampleEnglish": "I flopped flat on the floor."
         }
       ],
       "artwork": "01754_01",
       "audio": "01754",
-      "backgroundColor": "#CBF6D7",
-      "primaryTextColor": "#10371B",
-      "secondaryTextColor": "#447E54",
+      "backgroundColor": "#154736",
+      "primaryTextColor": "#E5F5F0",
+      "secondaryTextColor": "#A6C9BE",
       "relatedIds": [
-        "01743",
-        "01783"
+        "01755",
+        "01766"
       ],
       "packId": "vol18",
       "style": {
-        "typeface": "mincho",
-        "layout": "left",
-        "accentColor": "#B424DB"
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#EB5CD3"
       }
     },
     {
       "id": "01755",
-      "japanese": "てへぺろ",
-      "romaji": "TEHEPERO",
+      "japanese": "ぱたーん",
+      "romaji": "PATAAN",
       "categoryIds": [
-        "emotions",
-        "facial-expressions"
+        "movement",
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Oopsie (tongue out)",
-          "description": "A cute way to shrug off a mistake.",
-          "exampleJapanese": "寝坊しちゃった、てへぺろ。",
-          "exampleEnglish": "I overslept, oopsie!"
+          "translation": "Falling flat",
+          "description": "Something flat falling over fully.",
+          "exampleJapanese": "看板がぱたーんと倒れた。",
+          "exampleEnglish": "The sign fell flat."
         }
       ],
       "artwork": "01755_01",
       "audio": "01755",
-      "backgroundColor": "#EEBFEC",
-      "primaryTextColor": "#371036",
-      "secondaryTextColor": "#7E447C",
+      "backgroundColor": "#103C2D",
+      "primaryTextColor": "#E5F5F0",
+      "secondaryTextColor": "#A6C9BD",
       "relatedIds": [
-        "01756",
-        "01765"
+        "01754",
+        "01766"
       ],
       "packId": "vol18",
       "style": {
-        "typeface": "gothic",
+        "typeface": "mincho",
         "layout": "low",
-        "accentColor": "#79DB24"
+        "accentColor": "#EB5CD5"
       }
     },
     {
@@ -1767,8 +1764,8 @@
       "primaryTextColor": "#371024",
       "secondaryTextColor": "#7E4461",
       "relatedIds": [
-        "01755",
-        "01765"
+        "01765",
+        "01721"
       ],
       "packId": "vol18",
       "style": {
@@ -2054,7 +2051,7 @@
       "secondaryTextColor": "#7E4744",
       "relatedIds": [
         "01756",
-        "01755"
+        "01799"
       ],
       "packId": "vol18",
       "style": {
@@ -2084,8 +2081,8 @@
       "primaryTextColor": "#102C37",
       "secondaryTextColor": "#446D7E",
       "relatedIds": [
-        "01800",
-        "01729"
+        "01755",
+        "01754"
       ],
       "packId": "vol18",
       "style": {
@@ -2626,7 +2623,7 @@
       "secondaryTextColor": "#457E44",
       "relatedIds": [
         "01786",
-        "01754"
+        "01743"
       ],
       "packId": "vol18",
       "style": {
@@ -2722,7 +2719,7 @@
       "secondaryTextColor": "#ADC9A6",
       "relatedIds": [
         "01783",
-        "01754"
+        "01743"
       ],
       "packId": "vol18",
       "style": {
@@ -2765,34 +2762,34 @@
     },
     {
       "id": "01788",
-      "japanese": "すかんぴん",
-      "romaji": "SUKANPIN",
+      "japanese": "ばたーん",
+      "romaji": "BATAAN",
       "categoryIds": [
-        "daily-life",
-        "emotions"
+        "movement",
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Penniless",
-          "description": "Having no money at all.",
-          "exampleJapanese": "月末はいつもすかんぴんだ。",
-          "exampleEnglish": "I'm always broke at month's end."
+          "translation": "A big slam / Collapse",
+          "description": "Falling or slamming heavily.",
+          "exampleJapanese": "疲れてベッドにばたーんと倒れた。",
+          "exampleEnglish": "I collapsed onto the bed."
         }
       ],
       "artwork": "01788_01",
       "audio": "01788",
-      "backgroundColor": "#15254C",
-      "primaryTextColor": "#E5EAF5",
-      "secondaryTextColor": "#A6B0C9",
+      "backgroundColor": "#D7EAF4",
+      "primaryTextColor": "#102A37",
+      "secondaryTextColor": "#446B7E",
       "relatedIds": [
-        "01750",
-        "01705"
+        "01800",
+        "01766"
       ],
       "packId": "vol18",
       "style": {
-        "typeface": "mincho",
+        "typeface": "gothic",
         "layout": "overlap",
-        "accentColor": "#EB785C"
+        "accentColor": "#DB2442"
       }
     },
     {
@@ -3168,8 +3165,8 @@
       "primaryTextColor": "#102E37",
       "secondaryTextColor": "#44707E",
       "relatedIds": [
-        "01766",
-        "01729"
+        "01788",
+        "01766"
       ],
       "packId": "vol18",
       "style": {

@@ -1468,96 +1468,95 @@
     },
     {
       "id": "01147",
-      "japanese": "しらじら",
-      "romaji": "SHIRA JIRA",
+      "japanese": "がちゃんがちゃん",
+      "romaji": "GACHAN GACHAN",
       "categoryIds": [
-        "light",
-        "nature"
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Paling dawn",
-          "description": "The sky slowly turning white at dawn.",
-          "exampleJapanese": "夜がしらじらと明ける。",
-          "exampleEnglish": "Dawn breaks palely."
+          "translation": "Clanging",
+          "description": "Metal banging loudly again and again.",
+          "exampleJapanese": "鎧ががちゃんがちゃん鳴る。",
+          "exampleEnglish": "The armor clanks loudly."
         }
       ],
       "artwork": "01147_01",
       "audio": "01147",
-      "backgroundColor": "#342218",
-      "primaryTextColor": "#F5EBE5",
-      "secondaryTextColor": "#C9B2A6",
+      "backgroundColor": "#231B55",
+      "primaryTextColor": "#E7E5F5",
+      "secondaryTextColor": "#ABA6C9",
       "relatedIds": [
         "01148",
-        "01149"
-      ],
-      "packId": "vol12",
-      "style": {
-        "typeface": "rounded",
-        "layout": "left",
-        "accentColor": "#5CEBD5"
-      }
-    },
-    {
-      "id": "01148",
-      "japanese": "あかあか",
-      "romaji": "AKA AKA",
-      "categoryIds": [
-        "light"
-      ],
-      "meanings": [
-        {
-          "translation": "Glowing red",
-          "description": "Burning or shining bright red.",
-          "exampleJapanese": "夕日があかあかと沈む。",
-          "exampleEnglish": "The sun sets glowing red."
-        }
-      ],
-      "artwork": "01148_01",
-      "audio": "01148",
-      "backgroundColor": "#F3C1BA",
-      "primaryTextColor": "#371510",
-      "secondaryTextColor": "#7E4C44",
-      "relatedIds": [
-        "01147",
-        "01149"
+        "01145"
       ],
       "packId": "vol12",
       "style": {
         "typeface": "mincho",
         "layout": "low",
-        "accentColor": "#24DB98"
+        "accentColor": "#EBB65C"
       }
     },
     {
-      "id": "01149",
-      "japanese": "こうこう",
-      "romaji": "KOU KOU",
+      "id": "01148",
+      "japanese": "ばしゃんばしゃん",
+      "romaji": "BASHAN BASHAN",
       "categoryIds": [
-        "light"
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Brightly lit",
-          "description": "Shining brightly and clearly, often at night.",
-          "exampleJapanese": "月がこうこうと照らす。",
-          "exampleEnglish": "The moon shines brightly."
+          "translation": "Big splashes",
+          "description": "Water splashing hard again and again.",
+          "exampleJapanese": "犬が川でばしゃんばしゃん遊ぶ。",
+          "exampleEnglish": "The dog splashes in the river."
         }
       ],
-      "artwork": "01149_01",
-      "audio": "01149",
-      "backgroundColor": "#563E15",
-      "primaryTextColor": "#F5EFE5",
-      "secondaryTextColor": "#C9BCA6",
+      "artwork": "01148_01",
+      "audio": "01148",
+      "backgroundColor": "#E7D0F1",
+      "primaryTextColor": "#2C1037",
+      "secondaryTextColor": "#6D447E",
       "relatedIds": [
-        "01148",
-        "01147"
+        "01147",
+        "01145"
       ],
       "packId": "vol12",
       "style": {
         "typeface": "mincho",
         "layout": "center",
-        "accentColor": "#5CD8EB"
+        "accentColor": "#B7DB24"
+      }
+    },
+    {
+      "id": "01149",
+      "japanese": "ふにっふに",
+      "romaji": "FUNIFFUNI",
+      "categoryIds": [
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "Super soft",
+          "description": "Very soft and squishy.",
+          "exampleJapanese": "子猫の肉球がふにっふにだ。",
+          "exampleEnglish": "The kitten's paw pads are super soft."
+        }
+      ],
+      "artwork": "01149_01",
+      "audio": "01149",
+      "backgroundColor": "#EBECCA",
+      "primaryTextColor": "#363710",
+      "secondaryTextColor": "#7C7E44",
+      "relatedIds": [
+        "01151",
+        "01152"
+      ],
+      "packId": "vol12",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#2479DB"
       }
     },
     {
@@ -1585,7 +1584,7 @@
       "packId": "vol12",
       "style": {
         "typeface": "rounded",
-        "layout": "left",
+        "layout": "overlap",
         "accentColor": "#24DB48"
       }
     },
@@ -1611,7 +1610,7 @@
       "secondaryTextColor": "#7E5D44",
       "relatedIds": [
         "01152",
-        "01153"
+        "01149"
       ],
       "packId": "vol12",
       "style": {
@@ -1770,8 +1769,7 @@
       "primaryTextColor": "#F0F5E5",
       "secondaryTextColor": "#BFC9A6",
       "relatedIds": [
-        "01149",
-        "01148"
+        "01195"
       ],
       "packId": "vol12",
       "style": {
@@ -2244,7 +2242,7 @@
       "secondaryTextColor": "#7A447E",
       "relatedIds": [
         "01170",
-        "01172"
+        "01169"
       ],
       "packId": "vol12",
       "style": {
@@ -2255,33 +2253,33 @@
     },
     {
       "id": "01172",
-      "japanese": "もんもん",
-      "romaji": "MON MON",
+      "japanese": "くにっくに",
+      "romaji": "KUNIKKUNI",
       "categoryIds": [
-        "emotions"
+        "texture"
       ],
       "meanings": [
         {
-          "translation": "Agonizing",
-          "description": "Worrying in silence, unable to sleep or decide.",
-          "exampleJapanese": "一晩中もんもんと悩んだ。",
-          "exampleEnglish": "I agonized all night."
+          "translation": "Bendy and chewy",
+          "description": "Soft but springy, bending easily.",
+          "exampleJapanese": "くにっくにのグミ。",
+          "exampleEnglish": "Bendy, chewy gummies."
         }
       ],
       "artwork": "01172_01",
       "audio": "01172",
-      "backgroundColor": "#F4C8EF",
-      "primaryTextColor": "#371033",
-      "secondaryTextColor": "#7E4477",
+      "backgroundColor": "#4A4D23",
+      "primaryTextColor": "#F4F5E5",
+      "secondaryTextColor": "#C6C9A6",
       "relatedIds": [
-        "01171",
-        "01173"
+        "01178",
+        "01179"
       ],
       "packId": "vol12",
       "style": {
         "typeface": "gothic",
-        "layout": "low",
-        "accentColor": "#6ADB24"
+        "layout": "center",
+        "accentColor": "#5C97EB"
       }
     },
     {
@@ -2305,13 +2303,13 @@
       "primaryTextColor": "#371035",
       "secondaryTextColor": "#7E447B",
       "relatedIds": [
-        "01172",
-        "01174"
+        "01174",
+        "01171"
       ],
       "packId": "vol12",
       "style": {
         "typeface": "gothic",
-        "layout": "center",
+        "layout": "low",
         "accentColor": "#76DB24"
       }
     },
@@ -2338,12 +2336,12 @@
       "secondaryTextColor": "#C9A6AB",
       "relatedIds": [
         "01173",
-        "01172"
+        "01171"
       ],
       "packId": "vol12",
       "style": {
         "typeface": "gothic",
-        "layout": "low",
+        "layout": "center",
         "accentColor": "#5CEB8E"
       }
     },
@@ -2375,7 +2373,7 @@
       "packId": "vol12",
       "style": {
         "typeface": "gothic",
-        "layout": "center",
+        "layout": "low",
         "accentColor": "#DB5E24"
       }
     },
@@ -2407,7 +2405,7 @@
       "packId": "vol12",
       "style": {
         "typeface": "gothic",
-        "layout": "low",
+        "layout": "center",
         "accentColor": "#DB6A24"
       }
     },
@@ -2432,67 +2430,67 @@
       "primaryTextColor": "#37101F",
       "secondaryTextColor": "#7E445A",
       "relatedIds": [
-        "01178",
-        "01179"
+        "01174",
+        "01173"
       ],
       "packId": "vol12",
       "style": {
         "typeface": "gothic",
-        "layout": "center",
+        "layout": "low",
         "accentColor": "#24DB39"
       }
     },
     {
       "id": "01178",
-      "japanese": "つくづく",
-      "romaji": "TSUKU ZUKU",
+      "japanese": "ねとっねと",
+      "romaji": "NETONNETO",
       "categoryIds": [
-        "emotions"
+        "texture"
       ],
       "meanings": [
         {
-          "translation": "Deeply, keenly",
-          "description": "Feeling something strongly after thinking it over.",
-          "exampleJapanese": "家族のありがたさをつくづく感じた。",
-          "exampleEnglish": "I keenly felt how precious my family is."
+          "translation": "Super gooey",
+          "description": "Very sticky and clinging.",
+          "exampleJapanese": "手がのりでねとっねとだ。",
+          "exampleEnglish": "My hands are gooey with glue."
         }
       ],
       "artwork": "01178_01",
       "audio": "01178",
-      "backgroundColor": "#F5D1DE",
-      "primaryTextColor": "#37101E",
-      "secondaryTextColor": "#7E4459",
+      "backgroundColor": "#521B19",
+      "primaryTextColor": "#F5E6E5",
+      "secondaryTextColor": "#C9A7A6",
       "relatedIds": [
-        "01177",
-        "01179"
+        "01179",
+        "01180"
       ],
       "packId": "vol12",
       "style": {
-        "typeface": "mincho",
+        "typeface": "rounded",
         "layout": "overlap",
-        "accentColor": "#24DB3C"
+        "accentColor": "#5CEBA8"
       }
     },
     {
       "id": "01179",
-      "japanese": "まざまざ",
-      "romaji": "MAZA MAZA",
+      "japanese": "びっしょびしょ",
+      "romaji": "BISSHOBISHO",
       "categoryIds": [
-        "emotions"
+        "texture"
       ],
       "meanings": [
         {
-          "translation": "Vividly",
-          "description": "So clearly it seems real again.",
-          "exampleJapanese": "あの日の光景がまざまざとよみがえる。",
-          "exampleEnglish": "That day comes back vividly."
+          "translation": "Drenched through",
+          "description": "Soaked to the skin.",
+          "exampleJapanese": "夕立でびっしょびしょになった。",
+          "exampleEnglish": "I got drenched in the shower."
         }
       ],
       "artwork": "01179_01",
       "audio": "01179",
-      "backgroundColor": "#F4C9C8",
-      "primaryTextColor": "#371110",
-      "secondaryTextColor": "#7E4644",
+      "backgroundColor": "#3B1C21",
+      "primaryTextColor": "#F5E5E8",
+      "secondaryTextColor": "#C9A6AC",
       "relatedIds": [
         "01178",
         "01180"
@@ -2500,31 +2498,30 @@
       "packId": "vol12",
       "style": {
         "typeface": "gothic",
-        "layout": "low",
-        "accentColor": "#24DB86"
+        "layout": "center",
+        "accentColor": "#5CEB8B"
       }
     },
     {
       "id": "01180",
-      "japanese": "ありあり",
-      "romaji": "ARI ARI",
+      "japanese": "ぐっしょぐしょ",
+      "romaji": "GUSSHOGUSHO",
       "categoryIds": [
-        "emotions",
-        "facial-expressions"
+        "texture"
       ],
       "meanings": [
         {
-          "translation": "Plainly visible",
-          "description": "Clearly showing, so anyone can tell.",
-          "exampleJapanese": "顔に不満がありありと出ている。",
-          "exampleEnglish": "Displeasure is written all over his face."
+          "translation": "Soaked heavy",
+          "description": "Completely saturated with water.",
+          "exampleJapanese": "タオルがぐっしょぐしょだ。",
+          "exampleEnglish": "The towel is soaked heavy."
         }
       ],
       "artwork": "01180_01",
       "audio": "01180",
-      "backgroundColor": "#F2B8F4",
-      "primaryTextColor": "#361037",
-      "secondaryTextColor": "#7C447E",
+      "backgroundColor": "#F9F2D7",
+      "primaryTextColor": "#372F10",
+      "secondaryTextColor": "#7E7244",
       "relatedIds": [
         "01179",
         "01178"
@@ -2532,8 +2529,8 @@
       "packId": "vol12",
       "style": {
         "typeface": "gothic",
-        "layout": "center",
-        "accentColor": "#86DB24"
+        "layout": "left",
+        "accentColor": "#24A4DB"
       }
     },
     {
@@ -2619,8 +2616,8 @@
       "primaryTextColor": "#37101B",
       "secondaryTextColor": "#7E4454",
       "relatedIds": [
-        "01180",
-        "01179"
+        "01177",
+        "01174"
       ],
       "packId": "vol12",
       "style": {
@@ -2967,8 +2964,8 @@
       "primaryTextColor": "#353710",
       "secondaryTextColor": "#7A7E44",
       "relatedIds": [
-        "01188",
-        "01187"
+        "01197",
+        "01188"
       ],
       "packId": "vol12",
       "style": {
@@ -2999,8 +2996,7 @@
       "primaryTextColor": "#372510",
       "secondaryTextColor": "#7E6344",
       "relatedIds": [
-        "01156",
-        "01149"
+        "01156"
       ],
       "packId": "vol12",
       "style": {
@@ -3031,8 +3027,8 @@
       "primaryTextColor": "#37101E",
       "secondaryTextColor": "#7E4459",
       "relatedIds": [
-        "01197",
-        "01198"
+        "01198",
+        "01183"
       ],
       "packId": "vol12",
       "style": {
@@ -3043,34 +3039,34 @@
     },
     {
       "id": "01197",
-      "japanese": "ひょうひょう",
-      "romaji": "HYOU HYOU",
+      "japanese": "ぶっくぶく",
+      "romaji": "BUKKUBUKU",
       "categoryIds": [
-        "emotions",
-        "nature"
+        "texture",
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Breezy and unflappable",
-          "description": "Carefree and hard to pin down, like the wind.",
-          "exampleJapanese": "彼はいつもひょうひょうとしている。",
-          "exampleEnglish": "He's always breezy and unflappable."
+          "translation": "Bubbling up / Puffy",
+          "description": "Lots of bubbles, or swollen round.",
+          "exampleJapanese": "泡がぶっくぶく出てきた。",
+          "exampleEnglish": "Bubbles came frothing up."
         }
       ],
       "artwork": "01197_01",
       "audio": "01197",
-      "backgroundColor": "#F6DAE2",
-      "primaryTextColor": "#37101B",
-      "secondaryTextColor": "#7E4453",
+      "backgroundColor": "#4F2222",
+      "primaryTextColor": "#F5E5E5",
+      "secondaryTextColor": "#C9A6A6",
       "relatedIds": [
-        "01196",
-        "01198"
+        "01194",
+        "01188"
       ],
       "packId": "vol12",
       "style": {
-        "typeface": "gothic",
-        "layout": "center",
-        "accentColor": "#24DB4F"
+        "typeface": "rounded",
+        "layout": "overlap",
+        "accentColor": "#5CEBA6"
       }
     },
     {
@@ -3095,8 +3091,8 @@
       "primaryTextColor": "#F5E5EC",
       "secondaryTextColor": "#C9A6B5",
       "relatedIds": [
-        "01197",
-        "01196"
+        "01196",
+        "01183"
       ],
       "packId": "vol12",
       "style": {
