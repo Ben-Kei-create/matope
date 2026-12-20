@@ -236,7 +236,7 @@ struct SettingsView: View {
         } header: {
             Text("Your Data")
         } footer: {
-            Text("Everything stays on this iPhone. There's no account and nothing is uploaded.")
+            Text("Your favorites and history stay on this iPhone, and there's no account. Ads are provided by Google; see the Privacy Policy.")
         }
     }
 }

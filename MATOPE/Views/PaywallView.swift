@@ -162,7 +162,7 @@ struct PaywallView: View {
     /// What a purchase gives, in three short lines.
     private var benefits: some View {
         VStack(alignment: .leading, spacing: 12) {
-            BenefitRow(symbol: "square.stack.3d.up", text: "Every locked word, with its own artwork, meaning and examples")
+            BenefitRow(symbol: "square.stack.3d.up", text: "Every locked word, with its own design, meaning and examples")
             BenefitRow(symbol: "speaker.wave.2", text: "Pronunciation for each word")
             BenefitRow(symbol: "infinity", text: "Yours to keep: pay once, no account")
         }

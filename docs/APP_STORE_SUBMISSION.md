@@ -26,10 +26,10 @@
 | この版で表示される課金商品 | **100語パックだけ**。500語パックは201語目以降が入るまで自動で非表示、永久全解放は `enabled: false`、Plus は `subscriptionsEnabled: false` | `monetization.json`、`AppModel.offersSomething` |
 | プライバシーマニフェスト | アプリ本体は「トラッキングなし・収集なし・UserDefaults（CA92.1）」。広告の分は Google SDK 側のマニフェストが受け持つ | `MATOPE/PrivacyInfo.xcprivacy` |
 
-### 申請前に直したほうがよい点（未修正）
+### 申請前に直したほうがよい点（2026-12-20 修正済み）
 
-1. **設定画面の文言**：「Your Data」の下に「Everything stays on this iPhone. There's no account and nothing is uploaded.」とあります（`Views/SettingsView.swift`）。広告で Google に情報が送られるので「nothing is uploaded」は事実と違い、プライバシーの回答とも食い違います。案：「Your favorites and history stay on this iPhone. There's no account. Ads are provided by Google; see the Privacy Policy.」
-2. **課金商品の説明「each with its own artwork」**：101〜200語目のうち 00161〜00200 のイラストはまだなく、共通の仮の絵が出ます。イラストがそろうまでは「design」と書くほうが安全です（下の4章の案はそうしています）。
+1. **設定画面の文言**：「Your Data」の下に「Everything stays on this iPhone. There's no account and nothing is uploaded.」とあります（`Views/SettingsView.swift`）。広告で Google に情報が送られるので「nothing is uploaded」は事実と違い、プライバシーの回答とも食い違います。→「Your favorites and history stay on this iPhone, and there's no account. Ads are provided by Google; see the Privacy Policy.」に変更。
+2. **課金商品の説明「each with its own artwork」**：101〜200語目のうち 00161〜00200 のイラストはまだなく、共通の仮の絵が出ます。→ `monetization.json`・`MATOPE.storekit`・課金画面の特典行（`PaywallView.swift`）を「design」に変更。
 3. **`docs/MONETIZATION.md` の審査メモの案**が「広告はリワード動画のみ」のままでした。バナーが入ったので、この文書の5章の文面に差し替えました（このコミットで直しています）。
 
 ---
@@ -122,7 +122,7 @@ ASC の文字数の上限：表示名 30文字、説明 45文字（どちらも�
 
 ### 4-4. アプリ内の文言との関係
 
-課金画面は `monetization.json` の `headline` / `detail` を優先して表示し、なければ ASC の表示名・説明を使います。今の `detail` は「Words 101 to 200, each with its own artwork.」なので、1章の2に合わせて「design」にそろえるなら `monetization.json` と `MATOPE.storekit` も同じ文に直します（未修正）。
+課金画面は `monetization.json` の `headline` / `detail` を優先して表示し、なければ ASC の表示名・説明を使います。`detail` は「Words 101 to 200, each with its own design.」に直してあり、ASC の説明と同じ意味です。
 
 ---
 
