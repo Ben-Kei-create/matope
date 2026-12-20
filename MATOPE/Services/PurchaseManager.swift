@@ -1,0 +1,107 @@
+import Foundation
+import Observation
+import StoreKit
+
+/// StoreKit 2 purchases that unlock more words.
+///
+/// Products are non-consumables listed in monetization.json; each one unlocks
+/// one or more packs (`packId` on a word). Product IDs there are placeholders
+/// until the products exist in App Store Connect.
+@MainActor
+@Observable
+final class PurchaseManager {
+    private(set) var products: [Product] = []
+    private(set) var unlockedPackIDs: Set<String> = []
+    private(set) var purchasedProductIDs: Set<String> = []
+    private(set) var isLoadingProducts = false
+    private(set) var purchasingProductID: String?
+    var errorMessage: String?
+
+    let config: MonetizationConfig
+    @ObservationIgnored private var updatesTask: Task<Void, Never>?
+    @ObservationIgnored private var started = false
+
+    init(config: MonetizationConfig) {
+        self.config = config
+    }
+
+    var hasPurchasedAnything: Bool { !purchasedProductIDs.isEmpty }
+
+    func isUnlocked(_ item: Onomatopoeia) -> Bool {
+        guard let pack = item.packId, !pack.isEmpty else { return true }
+        return unlockedPackIDs.contains("*") || unlockedPackIDs.contains(pack)
+    }
+
+    func start() async {
+        guard !started else { return }
+        started = true
+        updatesTask = Task { [weak self] in
+            for await update in Transaction.updates {
+                guard case .verified(let transaction) = update else { continue }
+                await transaction.finish()
+                await self?.refreshEntitlements()
+            }
+        }
+        await refreshEntitlements()
+        await loadProducts()
+    }
+
+    func loadProducts() async {
+        guard !config.productIDs.isEmpty else { return }
+        isLoadingProducts = true
+        defer { isLoadingProducts = false }
+        do {
+            let fetched = try await Product.products(for: config.productIDs)
+            let order = config.productIDs
+            products = fetched.sorted {
+                (order.firstIndex(of: $0.id) ?? .max) < (order.firstIndex(of: $1.id) ?? .max)
+            }
+        } catch {
+            errorMessage = "The store isn't available right now."
+        }
+    }
+
+    func purchase(_ product: Product) async {
+        purchasingProductID = product.id
+        defer { purchasingProductID = nil }
+        do {
+            let result = try await product.purchase()
+            switch result {
+            case .success(let verification):
+                if case .verified(let transaction) = verification {
+                    await transaction.finish()
+                    await refreshEntitlements()
+                } else {
+                    errorMessage = "The purchase couldn't be verified."
+                }
+            case .userCancelled, .pending:
+                break
+            @unknown default:
+                break
+            }
+        } catch {
+            errorMessage = "The purchase didn't go through."
+        }
+    }
+
+    func restore() async {
+        do {
+            try await AppStore.sync()
+        } catch {
+            errorMessage = "Purchases couldn't be restored right now."
+        }
+        await refreshEntitlements()
+    }
+
+    func refreshEntitlements() async {
+        var packs = Set<String>()
+        var purchased = Set<String>()
+        for await result in Transaction.currentEntitlements {
+            guard case .verified(let transaction) = result, transaction.revocationDate == nil else { continue }
+            purchased.insert(transaction.productID)
+            packs.formUnion(config.packIDs(forProduct: transaction.productID))
+        }
+        unlockedPackIDs = packs
+        purchasedProductIDs = purchased
+    }
+}

@@ -1,0 +1,33 @@
+{
+  "note": "Product IDs are placeholders. Create matching non-consumable products in App Store Connect, then replace these IDs.",
+  "products": [
+    {
+      "id": "com.benkeicreate.matope.vol1",
+      "packIds": [
+        "vol1"
+      ],
+      "headline": "Volume 1",
+      "detail": "Unlocks the Vol. 1 words and artworks."
+    },
+    {
+      "id": "com.benkeicreate.matope.complete",
+      "packIds": [
+        "*"
+      ],
+      "headline": "Complete Edition",
+      "detail": "Unlocks every word in the app, including future volumes in this edition."
+    }
+  ],
+  "packs": [
+    {
+      "id": "vol1",
+      "name": "Vol. 1"
+    }
+  ],
+  "ads": {
+    "enabled": true,
+    "showPlaceholder": true,
+    "hideForPurchasers": false,
+    "bannerUnitID": "REPLACE_WITH_BANNER_AD_UNIT_ID"
+  }
+}

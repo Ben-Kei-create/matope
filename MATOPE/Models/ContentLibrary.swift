@@ -1,0 +1,59 @@
+import Foundation
+
+/// Everything the app shows, in data (curated) order.
+struct ContentLibrary {
+    let items: [Onomatopoeia]
+    let categories: [WordCategory]
+    /// Free-form label from the data file, e.g. "sample".
+    let datasetLabel: String?
+    private let indexByID: [String: Int]
+    private let categoryByID: [String: WordCategory]
+
+    init(items: [Onomatopoeia], categories: [WordCategory], datasetLabel: String?) {
+        // Drop duplicate IDs defensively; the first one wins.
+        var seen = Set<String>()
+        let unique = items.filter { seen.insert($0.id).inserted }
+        self.items = unique
+        self.categories = categories.sorted { $0.order < $1.order }
+        self.datasetLabel = datasetLabel
+        var index: [String: Int] = [:]
+        for (i, item) in unique.enumerated() { index[item.id] = i }
+        self.indexByID = index
+        self.categoryByID = Dictionary(categories.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+    }
+
+    static let empty = ContentLibrary(items: [], categories: [], datasetLabel: nil)
+
+    func item(id: String) -> Onomatopoeia? {
+        indexByID[id].map { items[$0] }
+    }
+
+    func category(id: String) -> WordCategory? { categoryByID[id] }
+
+    var isSample: Bool { datasetLabel?.lowercased() == "sample" }
+}
+
+/// How the viewer orders the words.
+enum DisplayOrder: String, CaseIterable, Identifiable {
+    case curated
+    case byID
+    case shuffled
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .curated: return "Curated"
+        case .byID: return "Catalogue No."
+        case .shuffled: return "Shuffle"
+        }
+    }
+}
+
+enum SpeechSpeed: String, CaseIterable, Identifiable {
+    case slow
+    case natural
+
+    var id: String { rawValue }
+    var title: String { self == .slow ? "Slow" : "Natural" }
+}

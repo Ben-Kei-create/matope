@@ -1,0 +1,114 @@
+import Foundation
+import Observation
+
+/// Everything kept on the device: favourites, last viewed word, viewed words,
+/// order and voice settings. No account and no cloud sync.
+@MainActor
+@Observable
+final class UserLibraryStore {
+    struct Favorite: Codable, Hashable {
+        let id: String
+        let addedAt: Date
+    }
+
+    private(set) var favorites: [Favorite] = []
+    private(set) var favoriteIDs: Set<String> = []
+    private(set) var viewedIDs: Set<String> = []
+    private(set) var lastViewedID: String?
+    private(set) var displayOrder: DisplayOrder = .curated
+    private(set) var shuffleSeed: UInt64 = 1
+    private(set) var speechSpeed: SpeechSpeed = .natural
+    private(set) var preferRecordedAudio = true
+    private(set) var hasLearnedGestures = false
+
+    private let defaults: UserDefaults
+
+    private enum Key {
+        static let favorites = "matope.favorites.v1"
+        static let viewed = "matope.viewed.v1"
+        static let lastViewed = "matope.lastViewed.v1"
+        static let order = "matope.displayOrder.v1"
+        static let seed = "matope.shuffleSeed.v1"
+        static let speed = "matope.speechSpeed.v1"
+        static let recorded = "matope.preferRecordedAudio.v1"
+        static let learned = "matope.hasLearnedGestures.v1"
+    }
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        if let data = defaults.data(forKey: Key.favorites),
+           let decoded = try? JSONDecoder().decode([Favorite].self, from: data) {
+            favorites = decoded
+            favoriteIDs = Set(decoded.map(\.id))
+        }
+        viewedIDs = Set(defaults.stringArray(forKey: Key.viewed) ?? [])
+        lastViewedID = defaults.string(forKey: Key.lastViewed)
+        displayOrder = defaults.string(forKey: Key.order).flatMap(DisplayOrder.init(rawValue:)) ?? .curated
+        let storedSeed = defaults.object(forKey: Key.seed) as? NSNumber
+        shuffleSeed = storedSeed?.uint64Value ?? UInt64.random(in: 1...UInt64.max)
+        speechSpeed = defaults.string(forKey: Key.speed).flatMap(SpeechSpeed.init(rawValue:)) ?? .natural
+        preferRecordedAudio = defaults.object(forKey: Key.recorded) as? Bool ?? true
+        hasLearnedGestures = defaults.bool(forKey: Key.learned)
+    }
+
+    // MARK: Favourites
+
+    func isFavorite(_ id: String) -> Bool { favoriteIDs.contains(id) }
+
+    func toggleFavorite(_ id: String) {
+        if favoriteIDs.contains(id) {
+            favorites.removeAll { $0.id == id }
+            favoriteIDs.remove(id)
+        } else {
+            favorites.insert(Favorite(id: id, addedAt: Date()), at: 0)
+            favoriteIDs.insert(id)
+        }
+        if let data = try? JSONEncoder().encode(favorites) {
+            defaults.set(data, forKey: Key.favorites)
+        }
+    }
+
+    // MARK: Viewing state
+
+    func markViewed(_ id: String) {
+        lastViewedID = id
+        defaults.set(id, forKey: Key.lastViewed)
+        if viewedIDs.insert(id).inserted {
+            defaults.set(Array(viewedIDs), forKey: Key.viewed)
+        }
+    }
+
+    func resetViewed() {
+        viewedIDs.removeAll()
+        defaults.removeObject(forKey: Key.viewed)
+    }
+
+    func markGesturesLearned() {
+        guard !hasLearnedGestures else { return }
+        hasLearnedGestures = true
+        defaults.set(true, forKey: Key.learned)
+    }
+
+    // MARK: Settings
+
+    func setDisplayOrder(_ order: DisplayOrder) {
+        displayOrder = order
+        defaults.set(order.rawValue, forKey: Key.order)
+        if order == .shuffled { reshuffle() }
+    }
+
+    func reshuffle() {
+        shuffleSeed = UInt64.random(in: 1...UInt64.max)
+        defaults.set(NSNumber(value: shuffleSeed), forKey: Key.seed)
+    }
+
+    func setSpeechSpeed(_ speed: SpeechSpeed) {
+        speechSpeed = speed
+        defaults.set(speed.rawValue, forKey: Key.speed)
+    }
+
+    func setPreferRecordedAudio(_ value: Bool) {
+        preferRecordedAudio = value
+        defaults.set(value, forKey: Key.recorded)
+    }
+}

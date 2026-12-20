@@ -1,0 +1,53 @@
+{
+  "identifier" : "4D41544F",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "2.99",
+      "familyShareable" : false,
+      "internalID" : "6740000001",
+      "localizations" : [
+        {
+          "description" : "Unlocks the Vol. 1 words and artworks.",
+          "displayName" : "Volume 1",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.benkeicreate.matope.vol1",
+      "referenceName" : "Volume 1",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "9.99",
+      "familyShareable" : false,
+      "internalID" : "6740000002",
+      "localizations" : [
+        {
+          "description" : "Unlocks every word in the app.",
+          "displayName" : "Complete Edition",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.benkeicreate.matope.complete",
+      "referenceName" : "Complete Edition",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

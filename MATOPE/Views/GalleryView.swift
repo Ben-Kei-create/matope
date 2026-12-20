@@ -1,0 +1,202 @@
+import SwiftUI
+
+/// Museum-catalogue grid of every word, with category filter, search and shuffle.
+struct GalleryView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @State private var gallery = GalleryViewModel()
+    @State private var showPaywall = false
+    @State private var showSettings = false
+
+    var body: some View {
+        let results = gallery.results(from: model.library)
+        let columns = Array(repeating: GridItem(.flexible(), spacing: 14), count: gallery.columns)
+
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    header(count: results.count)
+                    categoryBar
+                    if results.isEmpty {
+                        Text("Nothing matches “\(gallery.query)”.")
+                            .font(MatopeFont.serif(20, italic: true))
+                            .foregroundStyle(Paper.muted)
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, 60)
+                    } else {
+                        LazyVGrid(columns: columns, spacing: 22) {
+                            ForEach(results) { item in
+                                GalleryTile(item: item,
+                                            compact: gallery.columns == 3,
+                                            locked: !model.purchases.isUnlocked(item),
+                                            favorite: model.store.isFavorite(item.id))
+                                    .onTapGesture { select(item) }
+                            }
+                        }
+                        .padding(.horizontal, 20)
+                    }
+                }
+                .padding(.bottom, 40)
+            }
+            .background(Paper.background)
+            .searchable(text: $gallery.query, placement: .navigationBarDrawer(displayMode: .always),
+                        prompt: "キラキラ, kira kira, sparkling")
+            .toolbar { toolbar }
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(Paper.background, for: .navigationBar)
+        }
+        .tint(Paper.ink)
+        .preferredColorScheme(.light)
+        .sheet(isPresented: $showPaywall) { PaywallView().environment(model) }
+        .sheet(isPresented: $showSettings) { SettingsView().environment(model) }
+    }
+
+    private func header(count: Int) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("The Gallery")
+                .font(MatopeFont.serif(40, relativeTo: .largeTitle))
+                .foregroundStyle(Paper.ink)
+            Text("\(count) WORKS" + (model.library.isSample ? "  ·  SAMPLE SET" : ""))
+                .font(MatopeFont.mono(10, bold: true))
+                .tracking(3)
+                .foregroundStyle(Paper.muted)
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 8)
+    }
+
+    private var categoryBar: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: 8) {
+                chip(title: "All", selected: gallery.selectedCategoryID == nil) {
+                    gallery.selectedCategoryID = nil
+                }
+                ForEach(model.library.categories) { category in
+                    chip(title: category.name, selected: gallery.selectedCategoryID == category.id) {
+                        gallery.selectedCategoryID = gallery.selectedCategoryID == category.id ? nil : category.id
+                    }
+                }
+            }
+            .padding(.horizontal, 20)
+        }
+        .scrollIndicators(.hidden)
+    }
+
+    private func chip(title: String, selected: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(MatopeFont.mono(11, bold: selected))
+                .padding(.horizontal, 13)
+                .padding(.vertical, 7)
+                .foregroundStyle(selected ? Paper.background : Paper.ink)
+                .background(selected ? Paper.ink : Color.clear, in: Capsule())
+                .overlay(Capsule().stroke(Paper.ink.opacity(selected ? 0 : 0.25), lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+    }
+
+    @ToolbarContentBuilder
+    private var toolbar: some ToolbarContent {
+        ToolbarItem(placement: .topBarLeading) {
+            Button {
+                dismiss()
+            } label: {
+                Image(systemName: "xmark")
+            }
+            .accessibilityLabel("Close")
+        }
+        ToolbarItem(placement: .principal) {
+            Text("MATOPE").font(MatopeFont.monoFixed(12, bold: true)).tracking(4)
+        }
+        ToolbarItemGroup(placement: .topBarTrailing) {
+            Button {
+                gallery.reshuffle()
+            } label: {
+                Image(systemName: "shuffle")
+            }
+            .accessibilityLabel("Shuffle")
+            Menu {
+                Picker("Arrange", selection: $gallery.arrangement) {
+                    ForEach(GalleryViewModel.Arrangement.allCases) { Text($0.title).tag($0) }
+                }
+                Picker("Columns", selection: $gallery.columns) {
+                    Text("2 columns").tag(2)
+                    Text("3 columns").tag(3)
+                }
+                Divider()
+                Button {
+                    if let item = model.randomItem() { model.open(item) }
+                } label: {
+                    Label("Surprise Me", systemImage: "dice")
+                }
+                Button {
+                    showPaywall = true
+                } label: {
+                    Label("More Words", systemImage: "plus.square.on.square")
+                }
+                Button {
+                    showSettings = true
+                } label: {
+                    Label("Settings", systemImage: "slider.horizontal.3")
+                }
+            } label: {
+                Image(systemName: "ellipsis")
+            }
+        }
+    }
+
+    private func select(_ item: Onomatopoeia) {
+        if model.purchases.isUnlocked(item) {
+            model.open(item)
+        } else {
+            showPaywall = true
+        }
+    }
+}
+
+struct GalleryTile: View {
+    let item: Onomatopoeia
+    var compact = false
+    var locked = false
+    var favorite = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            ZStack(alignment: .topTrailing) {
+                item.background
+                ArtworkView(item: item, maxPixel: ArtworkProvider.Size.thumbnail)
+                    .padding(compact ? 12 : 18)
+                    .blur(radius: locked ? 10 : 0)
+                if locked {
+                    Image(systemName: "lock")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(item.primaryText)
+                        .padding(8)
+                } else if favorite {
+                    Image(systemName: "heart.fill")
+                        .font(.system(size: 11))
+                        .foregroundStyle(item.primaryText.opacity(0.8))
+                        .padding(8)
+                }
+            }
+            .aspectRatio(1, contentMode: .fit)
+            .clipShape(RoundedRectangle(cornerRadius: 3))
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(item.japanese)
+                    .font(MatopeFont.display(item.typeface, size: compact ? 14 : 18))
+                    .foregroundStyle(Paper.ink)
+                    .lineLimit(1)
+                Text(item.romaji)
+                    .font(MatopeFont.monoFixed(compact ? 8 : 9))
+                    .tracking(2)
+                    .foregroundStyle(Paper.muted)
+                    .lineLimit(1)
+            }
+        }
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(item.japanese), \(item.romaji)\(locked ? ", locked" : "")")
+        .accessibilityAddTraits(.isButton)
+    }
+}
