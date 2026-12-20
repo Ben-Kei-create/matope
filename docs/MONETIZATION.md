@@ -8,7 +8,7 @@
 | 毎日の無料解放 | 初回起動日から1日3語ずつ。アプリを開かなかった日の分も数える（ログインボーナスにしない） | `monetization.json` の `freeWords.dailyUnlocks` |
 | リワード動画 | 自分でボタンを押したときだけ再生。最後まで見ると10語を永久解放 | `rewarded.wordsPerVideo` |
 | 無料で開く順番 | まだ鍵のかかっている語を、鑑賞順の前から | — |
-| 鑑賞中の広告 | なし（画面下の広告バーは削除） | — |
+| 画面下の広告バー | AdMob のアダプティブバナー。語ごとの背景色になじむ帯の中に表示。**何か1つでも購入した人には出さない** | `monetization.json` の `banner`（`enabled` を `false` にすると消える。`hideForPurchasers` で購入者の扱い） |
 | 100語パック | $0.99 予定。`vol2`＝101〜200語目 | `products` |
 | 500語パック | $3.99 予定。201〜700語目。**その語がアプリに入るまで自動で非表示** | `products` |
 | 永久全解放 | $29.99 予定。**今は `enabled: false`**（下の注意を参照） | `products` |
@@ -16,9 +16,9 @@
 
 起動時の順番：スタート画面 → Google の同意メッセージ（EU・英国など法律で必要な地域だけ）→ iOS のトラッキング許可（1回だけ）→ 広告SDKの開始と動画の読み込み。
 
-広告ID：アプリID `ca-app-pub-4859622277330192~4416226764`（ビルド設定 `ADMOB_APP_ID`）、リワード広告ユニット `ca-app-pub-4859622277330192/4310762473`（`monetization.json`）を設定済み。
+広告ID：アプリID `ca-app-pub-4859622277330192~4416226764`（ビルド設定 `ADMOB_APP_ID`）、リワード広告ユニット `ca-app-pub-4859622277330192/4310762473`、バナー広告ユニット `ca-app-pub-4859622277330192/3161332338`（どちらも `monetization.json`）を設定済み。
 
-テスト広告：Debug ビルド（Xcode から実機に入れたもの）は常に Google のテスト広告。本番の広告が出るのは Release ビルド（TestFlight・App Store）だけです。Release でもテスト広告にしたいときは `rewarded.useTestAds` を `true` に。
+テスト広告：Debug ビルド（Xcode から実機に入れたもの）は常に Google のテスト広告。本番の広告が出るのは Release ビルド（TestFlight・App Store）だけです。Release でもテスト広告にしたいときは `rewarded.useTestAds` と `banner.useTestAds` を `true` に。
 
 ### 注意
 - **永久全解放を今オフにしている理由：** 収録が200語の今は、$29.99 の永久全解放と $0.99 の100語パックで開く語が同じ100語になります。語が増えたら `"enabled": true` に変えるだけで出ます。

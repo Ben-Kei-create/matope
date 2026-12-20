@@ -101,10 +101,10 @@ Xcode 16 の「同期フォルダ」方式なので、`MATOPE/` 以下にファ�
 しくみとオーナーの作業（AdMob、App Store Connect）は [`docs/MONETIZATION.md`](docs/MONETIZATION.md) にまとめています。
 
 - 最初の100語は無料。毎日3語が無料で開き、リワード動画を1回見ると10語が永久に開く
-- 広告は Google AdMob のリワード動画だけ。ユーザーがボタンを押したときだけ再生（鑑賞中の広告・画面下の広告バーはなし）
+- 広告は Google AdMob。ユーザーがボタンを押したときだけ再生するリワード動画と、画面下の広告バー（何か購入した人には出さない。`monetization.json` の `banner` で切り替え）
 - 課金は StoreKit 2。100語パック、500語パック、永久全解放（買い切り）と、MATOPE Plus（月額・年額、今はオフ）
 - 数や商品は `Resources/Data/monetization.json` で変更（Swift の変更は不要）
-- AdMob のアプリIDはビルド設定 `ADMOB_APP_ID`（`Config/MATOPE-Info.plist` に入る）、リワード広告ユニットIDは `monetization.json`。どちらも本番IDを設定済みで、Debug ビルドは常にテスト広告
+- AdMob のアプリIDはビルド設定 `ADMOB_APP_ID`（`Config/MATOPE-Info.plist` に入る）、リワード・バナーの広告ユニットIDは `monetization.json`。どちらも本番IDを設定済みで、Debug ビルドは常にテスト広告
 
 ## 設定画面とアプリ情報（`app.json`）
 
