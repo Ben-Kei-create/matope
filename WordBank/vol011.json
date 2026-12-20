@@ -6,262 +6,6 @@
   "items": [
     {
       "id": "01001",
-      "japanese": "ふぉっふぉっ",
-      "romaji": "FOFFO",
-      "categoryIds": [
-        "sounds",
-        "facial-expressions"
-      ],
-      "meanings": [
-        {
-          "translation": "Ho ho (old sage's laugh)",
-          "description": "The calm, knowing laugh of an old man.",
-          "exampleJapanese": "長老がふぉっふぉっと笑った。",
-          "exampleEnglish": "The old elder chuckled, ho ho."
-        }
-      ],
-      "artwork": "01001_01",
-      "audio": "01001",
-      "backgroundColor": "#2E1C3B",
-      "primaryTextColor": "#EEE5F5",
-      "secondaryTextColor": "#BBA6C9",
-      "relatedIds": [
-        "01002",
-        "01003"
-      ],
-      "packId": "vol11",
-      "style": {
-        "typeface": "rounded",
-        "layout": "left",
-        "accentColor": "#DFEB5C"
-      }
-    },
-    {
-      "id": "01002",
-      "japanese": "げへへ",
-      "romaji": "GEHEHE",
-      "categoryIds": [
-        "sounds",
-        "facial-expressions"
-      ],
-      "meanings": [
-        {
-          "translation": "Heh heh (crude)",
-          "description": "A coarse, greedy little laugh.",
-          "exampleJapanese": "悪役がげへへと笑った。",
-          "exampleEnglish": "The villain gave a greedy laugh."
-        }
-      ],
-      "artwork": "01002_01",
-      "audio": "01002",
-      "backgroundColor": "#1C234A",
-      "primaryTextColor": "#E5E8F5",
-      "secondaryTextColor": "#A6ABC9",
-      "relatedIds": [
-        "01001",
-        "01003"
-      ],
-      "packId": "vol11",
-      "style": {
-        "typeface": "mincho",
-        "layout": "low",
-        "accentColor": "#EB8E5C"
-      }
-    },
-    {
-      "id": "01003",
-      "japanese": "むふふ",
-      "romaji": "MUFUFU",
-      "categoryIds": [
-        "sounds",
-        "emotions"
-      ],
-      "meanings": [
-        {
-          "translation": "Hee hee (secretly pleased)",
-          "description": "A muffled laugh of private delight.",
-          "exampleJapanese": "好きなおやつを見てむふふと笑う。",
-          "exampleEnglish": "I giggle to myself at my favorite snack."
-        }
-      ],
-      "artwork": "01003_01",
-      "audio": "01003",
-      "backgroundColor": "#EECFF7",
-      "primaryTextColor": "#2F1037",
-      "secondaryTextColor": "#71447E",
-      "relatedIds": [
-        "01002",
-        "01004"
-      ],
-      "packId": "vol11",
-      "style": {
-        "typeface": "rounded",
-        "layout": "center",
-        "accentColor": "#A7DB24"
-      }
-    },
-    {
-      "id": "01004",
-      "japanese": "くっくっ",
-      "romaji": "KUKKU",
-      "categoryIds": [
-        "sounds",
-        "facial-expressions"
-      ],
-      "meanings": [
-        {
-          "translation": "Suppressed chuckle",
-          "description": "A laugh held in the throat.",
-          "exampleJapanese": "彼はくっくっと笑いをこらえた。",
-          "exampleEnglish": "He chuckled under his breath."
-        }
-      ],
-      "artwork": "01004_01",
-      "audio": "01004",
-      "backgroundColor": "#DFBEEF",
-      "primaryTextColor": "#2B1037",
-      "secondaryTextColor": "#6C447E",
-      "relatedIds": [
-        "01003",
-        "01005"
-      ],
-      "packId": "vol11",
-      "style": {
-        "typeface": "mincho",
-        "layout": "low",
-        "accentColor": "#BADB24"
-      }
-    },
-    {
-      "id": "01005",
-      "japanese": "ぷくく",
-      "romaji": "PUKUKU",
-      "categoryIds": [
-        "sounds",
-        "facial-expressions"
-      ],
-      "meanings": [
-        {
-          "translation": "Snickering",
-          "description": "Laughter leaking out through puffed cheeks.",
-          "exampleJapanese": "友だちの寝顔を見てぷくくと笑った。",
-          "exampleEnglish": "I snickered at my friend's sleeping face."
-        }
-      ],
-      "artwork": "01005_01",
-      "audio": "01005",
-      "backgroundColor": "#D5DAF6",
-      "primaryTextColor": "#101637",
-      "secondaryTextColor": "#444D7E",
-      "relatedIds": [
-        "01004",
-        "01006"
-      ],
-      "packId": "vol11",
-      "style": {
-        "typeface": "rounded",
-        "layout": "overlap",
-        "accentColor": "#DB6424"
-      }
-    },
-    {
-      "id": "01006",
-      "japanese": "にしし",
-      "romaji": "NISHISHI",
-      "categoryIds": [
-        "sounds",
-        "facial-expressions"
-      ],
-      "meanings": [
-        {
-          "translation": "Sneaky grin laugh",
-          "description": "A cheeky laugh through the teeth.",
-          "exampleJapanese": "いたずらが成功してにしし。",
-          "exampleEnglish": "The prank worked, heh heh."
-        }
-      ],
-      "artwork": "01006_01",
-      "audio": "01006",
-      "backgroundColor": "#CBC3E9",
-      "primaryTextColor": "#181037",
-      "secondaryTextColor": "#4F447E",
-      "relatedIds": [
-        "01005",
-        "01007"
-      ],
-      "packId": "vol11",
-      "style": {
-        "typeface": "rounded",
-        "layout": "low",
-        "accentColor": "#DBA424"
-      }
-    },
-    {
-      "id": "01007",
-      "japanese": "きゃっ",
-      "romaji": "KYATTO",
-      "categoryIds": [
-        "sounds",
-        "emotions"
-      ],
-      "meanings": [
-        {
-          "translation": "Eek!",
-          "description": "A short, high squeal of surprise or delight.",
-          "exampleJapanese": "冷たい水にきゃっと声をあげた。",
-          "exampleEnglish": "I squealed at the cold water."
-        }
-      ],
-      "artwork": "01007_01",
-      "audio": "01007",
-      "backgroundColor": "#E5DCF4",
-      "primaryTextColor": "#1E1037",
-      "secondaryTextColor": "#58447E",
-      "relatedIds": [
-        "01006",
-        "01008"
-      ],
-      "packId": "vol11",
-      "style": {
-        "typeface": "gothic",
-        "layout": "left",
-        "accentColor": "#DBC024"
-      }
-    },
-    {
-      "id": "01008",
-      "japanese": "うおーっ",
-      "romaji": "UOOTTO",
-      "categoryIds": [
-        "sounds",
-        "emotions"
-      ],
-      "meanings": [
-        {
-          "translation": "Whoa! / Roar",
-          "description": "A big shout of excitement or effort.",
-          "exampleJapanese": "ゴールが決まってうおーっと叫んだ。",
-          "exampleEnglish": "We roared when the goal went in."
-        }
-      ],
-      "artwork": "01008_01",
-      "audio": "01008",
-      "backgroundColor": "#171A3B",
-      "primaryTextColor": "#E5E6F5",
-      "secondaryTextColor": "#A6A9C9",
-      "relatedIds": [
-        "01007",
-        "01009"
-      ],
-      "packId": "vol11",
-      "style": {
-        "typeface": "rounded",
-        "layout": "center",
-        "accentColor": "#EB975C"
-      }
-    },
-    {
-      "id": "01009",
       "japanese": "じゃぶっ",
       "romaji": "JABUTTO",
       "categoryIds": [
@@ -275,13 +19,13 @@
           "exampleEnglish": "I dunked the laundry in the tub."
         }
       ],
-      "artwork": "01009_01",
-      "audio": "01009",
+      "artwork": "01001_01",
+      "audio": "01001",
       "backgroundColor": "#2D2056",
       "primaryTextColor": "#E9E5F5",
       "secondaryTextColor": "#AFA6C9",
       "relatedIds": [
-        "01008",
+        "01002",
         "01010"
       ],
       "packId": "vol11",
@@ -292,7 +36,7 @@
       }
     },
     {
-      "id": "01010",
+      "id": "01002",
       "japanese": "ぽとんぽとん",
       "romaji": "POTON POTON",
       "categoryIds": [
@@ -307,14 +51,14 @@
           "exampleEnglish": "Persimmons drop one by one."
         }
       ],
-      "artwork": "01010_01",
-      "audio": "01010",
+      "artwork": "01002_01",
+      "audio": "01002",
       "backgroundColor": "#191A52",
       "primaryTextColor": "#E5E5F5",
       "secondaryTextColor": "#A6A6C9",
       "relatedIds": [
-        "01009",
-        "01008"
+        "01001",
+        "01010"
       ],
       "packId": "vol11",
       "style": {
@@ -324,7 +68,7 @@
       }
     },
     {
-      "id": "01011",
+      "id": "01003",
       "japanese": "てらてら",
       "romaji": "TERA TERA",
       "categoryIds": [
@@ -339,14 +83,14 @@
           "exampleEnglish": "The yakitori glaze glistens."
         }
       ],
-      "artwork": "01011_01",
-      "audio": "01011",
+      "artwork": "01003_01",
+      "audio": "01003",
       "backgroundColor": "#EDE3CF",
       "primaryTextColor": "#372A10",
       "secondaryTextColor": "#7E6B44",
       "relatedIds": [
-        "01025",
-        "01026"
+        "01017",
+        "01018"
       ],
       "packId": "vol11",
       "style": {
@@ -356,7 +100,7 @@
       }
     },
     {
-      "id": "01012",
+      "id": "01004",
       "japanese": "ぬらぬら",
       "romaji": "NURA NURA",
       "categoryIds": [
@@ -371,14 +115,14 @@
           "exampleEnglish": "The rock is slimy with moss."
         }
       ],
-      "artwork": "01012_01",
-      "audio": "01012",
+      "artwork": "01004_01",
+      "audio": "01004",
       "backgroundColor": "#F8EAD3",
       "primaryTextColor": "#372910",
       "secondaryTextColor": "#7E6944",
       "relatedIds": [
-        "01013",
-        "01014"
+        "01005",
+        "01006"
       ],
       "packId": "vol11",
       "style": {
@@ -388,7 +132,7 @@
       }
     },
     {
-      "id": "01013",
+      "id": "01005",
       "japanese": "むにむに",
       "romaji": "MUNI MUNI",
       "categoryIds": [
@@ -402,14 +146,14 @@
           "exampleEnglish": "I squish the soft cheeks."
         }
       ],
-      "artwork": "01013_01",
-      "audio": "01013",
+      "artwork": "01005_01",
+      "audio": "01005",
       "backgroundColor": "#5E171C",
       "primaryTextColor": "#F5E5E6",
       "secondaryTextColor": "#C9A6A8",
       "relatedIds": [
-        "01012",
-        "01014"
+        "01004",
+        "01006"
       ],
       "packId": "vol11",
       "style": {
@@ -419,7 +163,7 @@
       }
     },
     {
-      "id": "01014",
+      "id": "01006",
       "japanese": "ぐしょぐしょ",
       "romaji": "GUSHO GUSHO",
       "categoryIds": [
@@ -434,14 +178,14 @@
           "exampleEnglish": "My shoes are soaking wet from the rain."
         }
       ],
-      "artwork": "01014_01",
-      "audio": "01014",
+      "artwork": "01006_01",
+      "audio": "01006",
       "backgroundColor": "#4D4D23",
       "primaryTextColor": "#F5F5E5",
       "secondaryTextColor": "#C9C9A6",
       "relatedIds": [
-        "01013",
-        "01015"
+        "01005",
+        "01007"
       ],
       "packId": "vol11",
       "style": {
@@ -451,7 +195,7 @@
       }
     },
     {
-      "id": "01015",
+      "id": "01007",
       "japanese": "じゅくじゅく",
       "romaji": "JUKU JUKU",
       "categoryIds": [
@@ -466,14 +210,14 @@
           "exampleEnglish": "The persimmon is soft and overripe."
         }
       ],
-      "artwork": "01015_01",
-      "audio": "01015",
+      "artwork": "01007_01",
+      "audio": "01007",
       "backgroundColor": "#4D1922",
       "primaryTextColor": "#F5E5E8",
       "secondaryTextColor": "#C9A6AC",
       "relatedIds": [
-        "01014",
-        "01013"
+        "01006",
+        "01005"
       ],
       "packId": "vol11",
       "style": {
@@ -483,7 +227,7 @@
       }
     },
     {
-      "id": "01016",
+      "id": "01008",
       "japanese": "ほっくり",
       "romaji": "HOKKURI",
       "categoryIds": [
@@ -498,14 +242,14 @@
           "exampleEnglish": "The chestnut rice is soft and tasty."
         }
       ],
-      "artwork": "01016_01",
-      "audio": "01016",
+      "artwork": "01008_01",
+      "audio": "01008",
       "backgroundColor": "#F3C4C6",
       "primaryTextColor": "#371011",
       "secondaryTextColor": "#7E4446",
       "relatedIds": [
-        "01022",
-        "01049"
+        "01014",
+        "01040"
       ],
       "packId": "vol11",
       "style": {
@@ -515,7 +259,7 @@
       }
     },
     {
-      "id": "01017",
+      "id": "01009",
       "japanese": "もっさり",
       "romaji": "MOSSARI",
       "categoryIds": [
@@ -530,14 +274,14 @@
           "exampleEnglish": "A heavy, frumpy hairstyle."
         }
       ],
-      "artwork": "01017_01",
-      "audio": "01017",
+      "artwork": "01009_01",
+      "audio": "01009",
       "backgroundColor": "#F1E3CB",
       "primaryTextColor": "#372910",
       "secondaryTextColor": "#7E6944",
       "relatedIds": [
-        "01015",
-        "01014"
+        "01007",
+        "01006"
       ],
       "packId": "vol11",
       "style": {
@@ -547,7 +291,7 @@
       }
     },
     {
-      "id": "01018",
+      "id": "01010",
       "japanese": "ぱりん",
       "romaji": "PARIN",
       "categoryIds": [
@@ -561,14 +305,14 @@
           "exampleEnglish": "The glass shattered."
         }
       ],
-      "artwork": "01018_01",
-      "audio": "01018",
+      "artwork": "01010_01",
+      "audio": "01010",
       "backgroundColor": "#C4CDED",
       "primaryTextColor": "#101937",
       "secondaryTextColor": "#44507E",
       "relatedIds": [
-        "01019",
-        "01020"
+        "01011",
+        "01012"
       ],
       "packId": "vol11",
       "style": {
@@ -578,7 +322,7 @@
       }
     },
     {
-      "id": "01019",
+      "id": "01011",
       "japanese": "かちり",
       "romaji": "KACHIRI",
       "categoryIds": [
@@ -593,14 +337,14 @@
           "exampleEnglish": "I flicked the switch with a click."
         }
       ],
-      "artwork": "01019_01",
-      "audio": "01019",
+      "artwork": "01011_01",
+      "audio": "01011",
       "backgroundColor": "#C4BFEE",
       "primaryTextColor": "#151037",
       "secondaryTextColor": "#4B447E",
       "relatedIds": [
-        "01018",
-        "01020"
+        "01010",
+        "01012"
       ],
       "packId": "vol11",
       "style": {
@@ -610,7 +354,7 @@
       }
     },
     {
-      "id": "01020",
+      "id": "01012",
       "japanese": "こんっ",
       "romaji": "KONTTO",
       "categoryIds": [
@@ -625,14 +369,14 @@
           "exampleEnglish": "I gave the door a light knock."
         }
       ],
-      "artwork": "01020_01",
-      "audio": "01020",
+      "artwork": "01012_01",
+      "audio": "01012",
       "backgroundColor": "#2D1A37",
       "primaryTextColor": "#F0E5F5",
       "secondaryTextColor": "#BDA6C9",
       "relatedIds": [
-        "01019",
-        "01018"
+        "01011",
+        "01010"
       ],
       "packId": "vol11",
       "style": {
@@ -642,7 +386,7 @@
       }
     },
     {
-      "id": "01021",
+      "id": "01013",
       "japanese": "びしびし",
       "romaji": "BISHI BISHI",
       "categoryIds": [
@@ -657,14 +401,14 @@
           "exampleEnglish": "The coach trains us hard."
         }
       ],
-      "artwork": "01021_01",
-      "audio": "01021",
+      "artwork": "01013_01",
+      "audio": "01013",
       "backgroundColor": "#F2CACF",
       "primaryTextColor": "#371015",
       "secondaryTextColor": "#7E444C",
       "relatedIds": [
-        "01027",
-        "01040"
+        "01019",
+        "01032"
       ],
       "packId": "vol11",
       "style": {
@@ -674,7 +418,7 @@
       }
     },
     {
-      "id": "01022",
+      "id": "01014",
       "japanese": "もりもり",
       "romaji": "MORI MORI",
       "categoryIds": [
@@ -689,14 +433,14 @@
           "exampleEnglish": "I eat heartily."
         }
       ],
-      "artwork": "01022_01",
-      "audio": "01022",
+      "artwork": "01014_01",
+      "audio": "01014",
       "backgroundColor": "#56261F",
       "primaryTextColor": "#F5E7E5",
       "secondaryTextColor": "#C9ABA6",
       "relatedIds": [
-        "01016",
-        "01049"
+        "01008",
+        "01040"
       ],
       "packId": "vol11",
       "style": {
@@ -706,7 +450,7 @@
       }
     },
     {
-      "id": "01023",
+      "id": "01015",
       "japanese": "がばがば",
       "romaji": "GABA GABA",
       "categoryIds": [
@@ -721,14 +465,14 @@
           "exampleEnglish": "My shoes are way too loose."
         }
       ],
-      "artwork": "01023_01",
-      "audio": "01023",
+      "artwork": "01015_01",
+      "audio": "01015",
       "backgroundColor": "#EBCDC2",
       "primaryTextColor": "#371B10",
       "secondaryTextColor": "#7E5444",
       "relatedIds": [
-        "01024",
-        "01017"
+        "01016",
+        "01009"
       ],
       "packId": "vol11",
       "style": {
@@ -738,7 +482,7 @@
       }
     },
     {
-      "id": "01024",
+      "id": "01016",
       "japanese": "すけすけ",
       "romaji": "SUKE SUKE",
       "categoryIds": [
@@ -753,14 +497,14 @@
           "exampleEnglish": "A see-through curtain."
         }
       ],
-      "artwork": "01024_01",
-      "audio": "01024",
+      "artwork": "01016_01",
+      "audio": "01016",
       "backgroundColor": "#EAC2C2",
       "primaryTextColor": "#371010",
       "secondaryTextColor": "#7E4444",
       "relatedIds": [
-        "01023",
-        "01017"
+        "01015",
+        "01009"
       ],
       "packId": "vol11",
       "style": {
@@ -770,7 +514,7 @@
       }
     },
     {
-      "id": "01025",
+      "id": "01017",
       "japanese": "きんきら",
       "romaji": "KINKIRA",
       "categoryIds": [
@@ -784,14 +528,14 @@
           "exampleEnglish": "A glittering gold costume."
         }
       ],
-      "artwork": "01025_01",
-      "audio": "01025",
+      "artwork": "01017_01",
+      "audio": "01017",
       "backgroundColor": "#F8F1D3",
       "primaryTextColor": "#372F10",
       "secondaryTextColor": "#7E7244",
       "relatedIds": [
-        "01026",
-        "01011"
+        "01018",
+        "01003"
       ],
       "packId": "vol11",
       "style": {
@@ -801,7 +545,7 @@
       }
     },
     {
-      "id": "01026",
+      "id": "01018",
       "japanese": "ぼわっ",
       "romaji": "BOWATTO",
       "categoryIds": [
@@ -816,14 +560,14 @@
           "exampleEnglish": "The flames billowed up."
         }
       ],
-      "artwork": "01026_01",
-      "audio": "01026",
+      "artwork": "01018_01",
+      "audio": "01018",
       "backgroundColor": "#463910",
       "primaryTextColor": "#F5F1E5",
       "secondaryTextColor": "#C9C1A6",
       "relatedIds": [
-        "01025",
-        "01011"
+        "01017",
+        "01003"
       ],
       "packId": "vol11",
       "style": {
@@ -833,7 +577,7 @@
       }
     },
     {
-      "id": "01027",
+      "id": "01019",
       "japanese": "ほわん",
       "romaji": "HOWAN",
       "categoryIds": [
@@ -848,14 +592,14 @@
           "exampleEnglish": "My heart felt softly warm."
         }
       ],
-      "artwork": "01027_01",
-      "audio": "01027",
+      "artwork": "01019_01",
+      "audio": "01019",
       "backgroundColor": "#331433",
       "primaryTextColor": "#F5E5F5",
       "secondaryTextColor": "#C9A6C9",
       "relatedIds": [
-        "01021",
-        "01040"
+        "01013",
+        "01032"
       ],
       "packId": "vol11",
       "style": {
@@ -865,7 +609,7 @@
       }
     },
     {
-      "id": "01028",
+      "id": "01020",
       "japanese": "ぴたぴた",
       "romaji": "PITA PITA",
       "categoryIds": [
@@ -880,14 +624,14 @@
           "exampleEnglish": "I pat the lotion into my skin."
         }
       ],
-      "artwork": "01028_01",
-      "audio": "01028",
+      "artwork": "01020_01",
+      "audio": "01020",
       "backgroundColor": "#F0D6EF",
       "primaryTextColor": "#371035",
       "secondaryTextColor": "#7E447B",
       "relatedIds": [
-        "01029",
-        "01030"
+        "01021",
+        "01022"
       ],
       "packId": "vol11",
       "style": {
@@ -897,7 +641,7 @@
       }
     },
     {
-      "id": "01029",
+      "id": "01021",
       "japanese": "がたぴし",
       "romaji": "GATAPISHI",
       "categoryIds": [
@@ -912,14 +656,14 @@
           "exampleEnglish": "A rickety old door."
         }
       ],
-      "artwork": "01029_01",
-      "audio": "01029",
+      "artwork": "01021_01",
+      "audio": "01021",
       "backgroundColor": "#DCCAF7",
       "primaryTextColor": "#201037",
       "secondaryTextColor": "#5B447E",
       "relatedIds": [
-        "01028",
-        "01030"
+        "01020",
+        "01022"
       ],
       "packId": "vol11",
       "style": {
@@ -929,7 +673,7 @@
       }
     },
     {
-      "id": "01030",
+      "id": "01022",
       "japanese": "ぎこぎこ",
       "romaji": "GIKO GIKO",
       "categoryIds": [
@@ -944,14 +688,14 @@
           "exampleEnglish": "I pedal the creaky old bike."
         }
       ],
-      "artwork": "01030_01",
-      "audio": "01030",
+      "artwork": "01022_01",
+      "audio": "01022",
       "backgroundColor": "#311137",
       "primaryTextColor": "#F3E5F5",
       "secondaryTextColor": "#C4A6C9",
       "relatedIds": [
-        "01029",
-        "01031"
+        "01021",
+        "01023"
       ],
       "packId": "vol11",
       "style": {
@@ -961,7 +705,7 @@
       }
     },
     {
-      "id": "01031",
+      "id": "01023",
       "japanese": "ぎっこんばったん",
       "romaji": "GIKKON BATTAN",
       "categoryIds": [
@@ -976,14 +720,14 @@
           "exampleEnglish": "The seesaw goes up and down."
         }
       ],
-      "artwork": "01031_01",
-      "audio": "01031",
+      "artwork": "01023_01",
+      "audio": "01023",
       "backgroundColor": "#CED8F7",
       "primaryTextColor": "#101937",
       "secondaryTextColor": "#44517E",
       "relatedIds": [
-        "01030",
-        "01032"
+        "01022",
+        "01024"
       ],
       "packId": "vol11",
       "style": {
@@ -993,7 +737,7 @@
       }
     },
     {
-      "id": "01032",
+      "id": "01024",
       "japanese": "しゃらしゃら",
       "romaji": "SHARA SHARA",
       "categoryIds": [
@@ -1008,14 +752,14 @@
           "exampleEnglish": "The chimes tinkle in the wind."
         }
       ],
-      "artwork": "01032_01",
-      "audio": "01032",
+      "artwork": "01024_01",
+      "audio": "01024",
       "backgroundColor": "#16173C",
       "primaryTextColor": "#E5E6F5",
       "secondaryTextColor": "#A6A7C9",
       "relatedIds": [
-        "01031",
-        "01033"
+        "01023",
+        "01025"
       ],
       "packId": "vol11",
       "style": {
@@ -1025,7 +769,7 @@
       }
     },
     {
-      "id": "01033",
+      "id": "01025",
       "japanese": "とぽとぽ",
       "romaji": "TOPO TOPO",
       "categoryIds": [
@@ -1040,14 +784,14 @@
           "exampleEnglish": "I pour the tea with a gentle glug."
         }
       ],
-      "artwork": "01033_01",
-      "audio": "01033",
+      "artwork": "01025_01",
+      "audio": "01025",
       "backgroundColor": "#D2D6EF",
       "primaryTextColor": "#101637",
       "secondaryTextColor": "#444D7E",
       "relatedIds": [
-        "01032",
-        "01034"
+        "01024",
+        "01026"
       ],
       "packId": "vol11",
       "style": {
@@ -1057,7 +801,7 @@
       }
     },
     {
-      "id": "01034",
+      "id": "01026",
       "japanese": "じょぼじょぼ",
       "romaji": "JOBO JOBO",
       "categoryIds": [
@@ -1071,14 +815,14 @@
           "exampleEnglish": "I water the plants with a splashy pour."
         }
       ],
-      "artwork": "01034_01",
-      "audio": "01034",
+      "artwork": "01026_01",
+      "audio": "01026",
       "backgroundColor": "#D5C2F5",
       "primaryTextColor": "#1F1037",
       "secondaryTextColor": "#5A447E",
       "relatedIds": [
-        "01033",
-        "01035"
+        "01025",
+        "01027"
       ],
       "packId": "vol11",
       "style": {
@@ -1088,7 +832,7 @@
       }
     },
     {
-      "id": "01035",
+      "id": "01027",
       "japanese": "ざっぱーん",
       "romaji": "ZAPPAAN",
       "categoryIds": [
@@ -1103,14 +847,14 @@
           "exampleEnglish": "The wave crashed onto the rocks."
         }
       ],
-      "artwork": "01035_01",
-      "audio": "01035",
+      "artwork": "01027_01",
+      "audio": "01027",
       "backgroundColor": "#F0CEF3",
       "primaryTextColor": "#341037",
       "secondaryTextColor": "#79447E",
       "relatedIds": [
-        "01034",
-        "01036"
+        "01026",
+        "01028"
       ],
       "packId": "vol11",
       "style": {
@@ -1120,7 +864,7 @@
       }
     },
     {
-      "id": "01036",
+      "id": "01028",
       "japanese": "ざざーん",
       "romaji": "ZAZAAN",
       "categoryIds": [
@@ -1135,14 +879,14 @@
           "exampleEnglish": "Waves wash onto the beach."
         }
       ],
-      "artwork": "01036_01",
-      "audio": "01036",
+      "artwork": "01028_01",
+      "audio": "01028",
       "backgroundColor": "#DFD2F4",
       "primaryTextColor": "#1F1037",
       "secondaryTextColor": "#5A447E",
       "relatedIds": [
-        "01035",
-        "01034"
+        "01027",
+        "01026"
       ],
       "packId": "vol11",
       "style": {
@@ -1152,7 +896,7 @@
       }
     },
     {
-      "id": "01037",
+      "id": "01029",
       "japanese": "ぽちゃぽちゃ",
       "romaji": "POCHA POCHA",
       "categoryIds": [
@@ -1167,14 +911,14 @@
           "exampleEnglish": "Plump little hands."
         }
       ],
-      "artwork": "01037_01",
-      "audio": "01037",
+      "artwork": "01029_01",
+      "audio": "01029",
       "backgroundColor": "#F7DCD4",
       "primaryTextColor": "#371910",
       "secondaryTextColor": "#7E5044",
       "relatedIds": [
-        "01067",
-        "01068"
+        "01058",
+        "01059"
       ],
       "packId": "vol11",
       "style": {
@@ -1184,7 +928,7 @@
       }
     },
     {
-      "id": "01038",
+      "id": "01030",
       "japanese": "むわっ",
       "romaji": "MUWATTO",
       "categoryIds": [
@@ -1199,13 +943,13 @@
           "exampleEnglish": "A blast of humid heat hit me at the door."
         }
       ],
-      "artwork": "01038_01",
-      "audio": "01038",
+      "artwork": "01030_01",
+      "audio": "01030",
       "backgroundColor": "#DDF3E1",
       "primaryTextColor": "#103717",
       "secondaryTextColor": "#447E4E",
       "relatedIds": [
-        "01052"
+        "01043"
       ],
       "packId": "vol11",
       "style": {
@@ -1215,7 +959,7 @@
       }
     },
     {
-      "id": "01039",
+      "id": "01031",
       "japanese": "ぷーん",
       "romaji": "PUUN",
       "categoryIds": [
@@ -1230,14 +974,14 @@
           "exampleEnglish": "A mosquito came whining by."
         }
       ],
-      "artwork": "01039_01",
-      "audio": "01039",
+      "artwork": "01031_01",
+      "audio": "01031",
       "backgroundColor": "#331939",
       "primaryTextColor": "#F3E5F5",
       "secondaryTextColor": "#C3A6C9",
       "relatedIds": [
-        "01036",
-        "01035"
+        "01028",
+        "01027"
       ],
       "packId": "vol11",
       "style": {
@@ -1247,7 +991,7 @@
       }
     },
     {
-      "id": "01040",
+      "id": "01032",
       "japanese": "ほんわり",
       "romaji": "HONWARI",
       "categoryIds": [
@@ -1262,14 +1006,14 @@
           "exampleEnglish": "A hot-water bottle warms me softly."
         }
       ],
-      "artwork": "01040_01",
-      "audio": "01040",
+      "artwork": "01032_01",
+      "audio": "01032",
       "backgroundColor": "#F7D4D8",
       "primaryTextColor": "#371015",
       "secondaryTextColor": "#7E444C",
       "relatedIds": [
-        "01041",
-        "01027"
+        "01033",
+        "01019"
       ],
       "packId": "vol11",
       "style": {
@@ -1279,7 +1023,7 @@
       }
     },
     {
-      "id": "01041",
+      "id": "01033",
       "japanese": "ぞぞっ",
       "romaji": "ZOZOTTO",
       "categoryIds": [
@@ -1294,14 +1038,14 @@
           "exampleEnglish": "A chill crept up my spine at the scary story."
         }
       ],
-      "artwork": "01041_01",
-      "audio": "01041",
+      "artwork": "01033_01",
+      "audio": "01033",
       "backgroundColor": "#441D44",
       "primaryTextColor": "#F5E5F5",
       "secondaryTextColor": "#C9A6C9",
       "relatedIds": [
-        "01040",
-        "01027"
+        "01032",
+        "01019"
       ],
       "packId": "vol11",
       "style": {
@@ -1311,7 +1055,7 @@
       }
     },
     {
-      "id": "01042",
+      "id": "01034",
       "japanese": "ぐりぐり",
       "romaji": "GURI GURI",
       "categoryIds": [
@@ -1326,14 +1070,14 @@
           "exampleEnglish": "I press the pressure point hard."
         }
       ],
-      "artwork": "01042_01",
-      "audio": "01042",
+      "artwork": "01034_01",
+      "audio": "01034",
       "backgroundColor": "#DCF4F4",
       "primaryTextColor": "#103637",
       "secondaryTextColor": "#447C7E",
       "relatedIds": [
-        "01047",
-        "01069"
+        "01038",
+        "01060"
       ],
       "packId": "vol11",
       "style": {
@@ -1343,7 +1087,7 @@
       }
     },
     {
-      "id": "01043",
+      "id": "01035",
       "japanese": "ごりごり",
       "romaji": "GORI GORI",
       "categoryIds": [
@@ -1358,14 +1102,14 @@
           "exampleEnglish": "I grind sesame in a mortar."
         }
       ],
-      "artwork": "01043_01",
-      "audio": "01043",
+      "artwork": "01035_01",
+      "audio": "01035",
       "backgroundColor": "#22124A",
       "primaryTextColor": "#EAE5F5",
       "secondaryTextColor": "#B0A6C9",
       "relatedIds": [
-        "01044",
-        "01045"
+        "01036",
+        "01037"
       ],
       "packId": "vol11",
       "style": {
@@ -1375,7 +1119,7 @@
       }
     },
     {
-      "id": "01044",
+      "id": "01036",
       "japanese": "じょりじょり",
       "romaji": "JORI JORI",
       "categoryIds": [
@@ -1390,14 +1134,14 @@
           "exampleEnglish": "I shave my stubble with a rasp."
         }
       ],
-      "artwork": "01044_01",
-      "audio": "01044",
+      "artwork": "01036_01",
+      "audio": "01036",
       "backgroundColor": "#2B1637",
       "primaryTextColor": "#F0E5F5",
       "secondaryTextColor": "#BDA6C9",
       "relatedIds": [
-        "01043",
-        "01045"
+        "01035",
+        "01037"
       ],
       "packId": "vol11",
       "style": {
@@ -1407,7 +1151,7 @@
       }
     },
     {
-      "id": "01045",
+      "id": "01037",
       "japanese": "ぷすっ",
       "romaji": "PUSUTTO",
       "categoryIds": [
@@ -1422,14 +1166,14 @@
           "exampleEnglish": "A pin pricked the balloon."
         }
       ],
-      "artwork": "01045_01",
-      "audio": "01045",
+      "artwork": "01037_01",
+      "audio": "01037",
       "backgroundColor": "#461B5A",
       "primaryTextColor": "#F0E5F5",
       "secondaryTextColor": "#BEA6C9",
       "relatedIds": [
-        "01044",
-        "01046"
+        "01036",
+        "01035"
       ],
       "packId": "vol11",
       "style": {
@@ -1439,38 +1183,7 @@
       }
     },
     {
-      "id": "01046",
-      "japanese": "しゅーっ",
-      "romaji": "SHUUTTO",
-      "categoryIds": [
-        "sounds"
-      ],
-      "meanings": [
-        {
-          "translation": "Hiss of air",
-          "description": "Air or spray escaping steadily.",
-          "exampleJapanese": "スプレーをしゅーっと吹きつけた。",
-          "exampleEnglish": "I sprayed with a long hiss."
-        }
-      ],
-      "artwork": "01046_01",
-      "audio": "01046",
-      "backgroundColor": "#D9D4F7",
-      "primaryTextColor": "#151037",
-      "secondaryTextColor": "#4C447E",
-      "relatedIds": [
-        "01045",
-        "01044"
-      ],
-      "packId": "vol11",
-      "style": {
-        "typeface": "mincho",
-        "layout": "low",
-        "accentColor": "#DB9824"
-      }
-    },
-    {
-      "id": "01047",
+      "id": "01038",
       "japanese": "のらりくらり",
       "romaji": "NORARI KURARI",
       "categoryIds": [
@@ -1485,14 +1198,14 @@
           "exampleEnglish": "He evades the questions."
         }
       ],
-      "artwork": "01047_01",
-      "audio": "01047",
+      "artwork": "01038_01",
+      "audio": "01038",
       "backgroundColor": "#173632",
       "primaryTextColor": "#E5F5F3",
       "secondaryTextColor": "#A6C9C5",
       "relatedIds": [
-        "01042",
-        "01069"
+        "01034",
+        "01060"
       ],
       "packId": "vol11",
       "style": {
@@ -1502,7 +1215,7 @@
       }
     },
     {
-      "id": "01048",
+      "id": "01039",
       "japanese": "のっぺり",
       "romaji": "NOPPERI",
       "categoryIds": [
@@ -1517,14 +1230,14 @@
           "exampleEnglish": "A kokeshi doll with a flat, plain face."
         }
       ],
-      "artwork": "01048_01",
-      "audio": "01048",
+      "artwork": "01039_01",
+      "audio": "01039",
       "backgroundColor": "#44311D",
       "primaryTextColor": "#F5EDE5",
       "secondaryTextColor": "#C9B8A6",
       "relatedIds": [
-        "01054",
-        "01024"
+        "01045",
+        "01016"
       ],
       "packId": "vol11",
       "style": {
@@ -1534,7 +1247,7 @@
       }
     },
     {
-      "id": "01049",
+      "id": "01040",
       "japanese": "こてこて",
       "romaji": "KOTE KOTE",
       "categoryIds": [
@@ -1549,14 +1262,14 @@
           "exampleEnglish": "Thick, classic Osaka dialect."
         }
       ],
-      "artwork": "01049_01",
-      "audio": "01049",
+      "artwork": "01040_01",
+      "audio": "01040",
       "backgroundColor": "#34191E",
       "primaryTextColor": "#F5E5E8",
       "secondaryTextColor": "#C9A6AC",
       "relatedIds": [
-        "01072",
-        "01073"
+        "01063",
+        "01064"
       ],
       "packId": "vol11",
       "style": {
@@ -1566,7 +1279,7 @@
       }
     },
     {
-      "id": "01050",
+      "id": "01041",
       "japanese": "ごてごて",
       "romaji": "GOTE GOTE",
       "categoryIds": [
@@ -1580,14 +1293,14 @@
           "exampleEnglish": "An overdecorated cake."
         }
       ],
-      "artwork": "01050_01",
-      "audio": "01050",
+      "artwork": "01041_01",
+      "audio": "01041",
       "backgroundColor": "#1F3F42",
       "primaryTextColor": "#E5F4F5",
       "secondaryTextColor": "#A6C6C9",
       "relatedIds": [
-        "01051",
-        "01086"
+        "01042",
+        "01077"
       ],
       "packId": "vol11",
       "style": {
@@ -1597,7 +1310,7 @@
       }
     },
     {
-      "id": "01051",
+      "id": "01042",
       "japanese": "ちょこなん",
       "romaji": "CHOKONAN",
       "categoryIds": [
@@ -1612,14 +1325,14 @@
           "exampleEnglish": "The rabbit sits small and sweet."
         }
       ],
-      "artwork": "01051_01",
-      "audio": "01051",
+      "artwork": "01042_01",
+      "audio": "01042",
       "backgroundColor": "#15494C",
       "primaryTextColor": "#E5F4F5",
       "secondaryTextColor": "#A6C8C9",
       "relatedIds": [
-        "01050",
-        "01086"
+        "01041",
+        "01077"
       ],
       "packId": "vol11",
       "style": {
@@ -1629,7 +1342,7 @@
       }
     },
     {
-      "id": "01052",
+      "id": "01043",
       "japanese": "ぽっかり",
       "romaji": "POKKARI",
       "categoryIds": [
@@ -1644,13 +1357,13 @@
           "exampleEnglish": "A cloud floats alone in the sky."
         }
       ],
-      "artwork": "01052_01",
-      "audio": "01052",
+      "artwork": "01043_01",
+      "audio": "01043",
       "backgroundColor": "#D0F6E9",
       "primaryTextColor": "#10372A",
       "secondaryTextColor": "#447E6A",
       "relatedIds": [
-        "01038"
+        "01030"
       ],
       "packId": "vol11",
       "style": {
@@ -1660,7 +1373,7 @@
       }
     },
     {
-      "id": "01053",
+      "id": "01044",
       "japanese": "きりり",
       "romaji": "KIRIRI",
       "categoryIds": [
@@ -1675,14 +1388,14 @@
           "exampleEnglish": "She faced forward with resolve."
         }
       ],
-      "artwork": "01053_01",
-      "audio": "01053",
+      "artwork": "01044_01",
+      "audio": "01044",
       "backgroundColor": "#5E4817",
       "primaryTextColor": "#F5F0E5",
       "secondaryTextColor": "#C9BEA6",
       "relatedIds": [
-        "01055",
-        "01056"
+        "01046",
+        "01047"
       ],
       "packId": "vol11",
       "style": {
@@ -1692,7 +1405,7 @@
       }
     },
     {
-      "id": "01054",
+      "id": "01045",
       "japanese": "きゅうきゅう",
       "romaji": "KYUU KYUU",
       "categoryIds": [
@@ -1707,14 +1420,14 @@
           "exampleEnglish": "My new shoes squeak."
         }
       ],
-      "artwork": "01054_01",
-      "audio": "01054",
+      "artwork": "01045_01",
+      "audio": "01045",
       "backgroundColor": "#F7F7CA",
       "primaryTextColor": "#373710",
       "secondaryTextColor": "#7E7E44",
       "relatedIds": [
-        "01048",
-        "01024"
+        "01039",
+        "01016"
       ],
       "packId": "vol11",
       "style": {
@@ -1724,7 +1437,7 @@
       }
     },
     {
-      "id": "01055",
+      "id": "01046",
       "japanese": "じろり",
       "romaji": "JIRORI",
       "categoryIds": [
@@ -1738,14 +1451,14 @@
           "exampleEnglish": "The shopkeeper glared at us."
         }
       ],
-      "artwork": "01055_01",
-      "audio": "01055",
+      "artwork": "01046_01",
+      "audio": "01046",
       "backgroundColor": "#E6F8CE",
       "primaryTextColor": "#263710",
       "secondaryTextColor": "#657E44",
       "relatedIds": [
-        "01056",
-        "01053"
+        "01047",
+        "01044"
       ],
       "packId": "vol11",
       "style": {
@@ -1755,7 +1468,7 @@
       }
     },
     {
-      "id": "01056",
+      "id": "01047",
       "japanese": "にっ",
       "romaji": "NITTO",
       "categoryIds": [
@@ -1769,14 +1482,14 @@
           "exampleEnglish": "He flashed a quick grin."
         }
       ],
-      "artwork": "01056_01",
-      "audio": "01056",
+      "artwork": "01047_01",
+      "audio": "01047",
       "backgroundColor": "#4D5418",
       "primaryTextColor": "#F3F5E5",
       "secondaryTextColor": "#C5C9A6",
       "relatedIds": [
-        "01055",
-        "01053"
+        "01046",
+        "01044"
       ],
       "packId": "vol11",
       "style": {
@@ -1786,7 +1499,7 @@
       }
     },
     {
-      "id": "01057",
+      "id": "01048",
       "japanese": "ばしゃり",
       "romaji": "BASHARI",
       "categoryIds": [
@@ -1800,14 +1513,14 @@
           "exampleEnglish": "A fish leapt with a splash."
         }
       ],
-      "artwork": "01057_01",
-      "audio": "01057",
+      "artwork": "01048_01",
+      "audio": "01048",
       "backgroundColor": "#2E1B46",
       "primaryTextColor": "#ECE5F5",
       "secondaryTextColor": "#B5A6C9",
       "relatedIds": [
-        "01058",
-        "01059"
+        "01049",
+        "01050"
       ],
       "packId": "vol11",
       "style": {
@@ -1817,7 +1530,7 @@
       }
     },
     {
-      "id": "01058",
+      "id": "01049",
       "japanese": "ぱしゃり",
       "romaji": "PASHARI",
       "categoryIds": [
@@ -1831,14 +1544,14 @@
           "exampleEnglish": "I snapped a souvenir photo."
         }
       ],
-      "artwork": "01058_01",
-      "audio": "01058",
+      "artwork": "01049_01",
+      "audio": "01049",
       "backgroundColor": "#481452",
       "primaryTextColor": "#F3E5F5",
       "secondaryTextColor": "#C3A6C9",
       "relatedIds": [
-        "01057",
-        "01059"
+        "01048",
+        "01050"
       ],
       "packId": "vol11",
       "style": {
@@ -1848,7 +1561,7 @@
       }
     },
     {
-      "id": "01059",
+      "id": "01050",
       "japanese": "ぴちゃり",
       "romaji": "PICHARI",
       "categoryIds": [
@@ -1862,14 +1575,14 @@
           "exampleEnglish": "A drop landed on my cheek."
         }
       ],
-      "artwork": "01059_01",
-      "audio": "01059",
+      "artwork": "01050_01",
+      "audio": "01050",
       "backgroundColor": "#E5CCF5",
       "primaryTextColor": "#281037",
       "secondaryTextColor": "#67447E",
       "relatedIds": [
-        "01058",
-        "01060"
+        "01049",
+        "01051"
       ],
       "packId": "vol11",
       "style": {
@@ -1879,7 +1592,7 @@
       }
     },
     {
-      "id": "01060",
+      "id": "01051",
       "japanese": "ぽつっ",
       "romaji": "POTSUTTO",
       "categoryIds": [
@@ -1894,14 +1607,14 @@
           "exampleEnglish": "A first drop of rain fell."
         }
       ],
-      "artwork": "01060_01",
-      "audio": "01060",
+      "artwork": "01051_01",
+      "audio": "01051",
       "backgroundColor": "#C9CFF3",
       "primaryTextColor": "#101637",
       "secondaryTextColor": "#444D7E",
       "relatedIds": [
-        "01059",
-        "01061"
+        "01050",
+        "01052"
       ],
       "packId": "vol11",
       "style": {
@@ -1911,7 +1624,7 @@
       }
     },
     {
-      "id": "01061",
+      "id": "01052",
       "japanese": "うわっ",
       "romaji": "UWATTO",
       "categoryIds": [
@@ -1926,14 +1639,14 @@
           "exampleEnglish": "Whoa, you scared me!"
         }
       ],
-      "artwork": "01061_01",
-      "audio": "01061",
+      "artwork": "01052_01",
+      "audio": "01052",
       "backgroundColor": "#23153C",
       "primaryTextColor": "#EBE5F5",
       "secondaryTextColor": "#B2A6C9",
       "relatedIds": [
-        "01060",
-        "01062"
+        "01051",
+        "01053"
       ],
       "packId": "vol11",
       "style": {
@@ -1943,7 +1656,7 @@
       }
     },
     {
-      "id": "01062",
+      "id": "01053",
       "japanese": "ぷつり",
       "romaji": "PUTSURI",
       "categoryIds": [
@@ -1957,14 +1670,14 @@
           "exampleEnglish": "The thread snapped quietly."
         }
       ],
-      "artwork": "01062_01",
-      "audio": "01062",
+      "artwork": "01053_01",
+      "audio": "01053",
       "backgroundColor": "#4B1E57",
       "primaryTextColor": "#F2E5F5",
       "secondaryTextColor": "#C2A6C9",
       "relatedIds": [
-        "01061",
-        "01063"
+        "01052",
+        "01054"
       ],
       "packId": "vol11",
       "style": {
@@ -1974,7 +1687,7 @@
       }
     },
     {
-      "id": "01063",
+      "id": "01054",
       "japanese": "ぶつり",
       "romaji": "BUTSURI",
       "categoryIds": [
@@ -1988,14 +1701,14 @@
           "exampleEnglish": "The rope snapped."
         }
       ],
-      "artwork": "01063_01",
-      "audio": "01063",
+      "artwork": "01054_01",
+      "audio": "01054",
       "backgroundColor": "#2B1C3B",
       "primaryTextColor": "#EDE5F5",
       "secondaryTextColor": "#B7A6C9",
       "relatedIds": [
-        "01062",
-        "01064"
+        "01053",
+        "01055"
       ],
       "packId": "vol11",
       "style": {
@@ -2005,7 +1718,7 @@
       }
     },
     {
-      "id": "01064",
+      "id": "01055",
       "japanese": "ぐえっ",
       "romaji": "GUETTO",
       "categoryIds": [
@@ -2020,14 +1733,14 @@
           "exampleEnglish": "I went oof when someone sat on me."
         }
       ],
-      "artwork": "01064_01",
-      "audio": "01064",
+      "artwork": "01055_01",
+      "audio": "01055",
       "backgroundColor": "#1E2443",
       "primaryTextColor": "#E5E8F5",
       "secondaryTextColor": "#A6ACC9",
       "relatedIds": [
-        "01063",
-        "01065"
+        "01054",
+        "01056"
       ],
       "packId": "vol11",
       "style": {
@@ -2037,7 +1750,7 @@
       }
     },
     {
-      "id": "01065",
+      "id": "01056",
       "japanese": "ぐはっ",
       "romaji": "GUHATTO",
       "categoryIds": [
@@ -2052,14 +1765,14 @@
           "exampleEnglish": "That painful remark hit me hard."
         }
       ],
-      "artwork": "01065_01",
-      "audio": "01065",
+      "artwork": "01056_01",
+      "audio": "01056",
       "backgroundColor": "#C1C5F0",
       "primaryTextColor": "#101337",
       "secondaryTextColor": "#44487E",
       "relatedIds": [
-        "01064",
-        "01066"
+        "01055",
+        "01057"
       ],
       "packId": "vol11",
       "style": {
@@ -2069,7 +1782,7 @@
       }
     },
     {
-      "id": "01066",
+      "id": "01057",
       "japanese": "ぶちん",
       "romaji": "BUCHIN",
       "categoryIds": [
@@ -2084,14 +1797,14 @@
           "exampleEnglish": "The rubber band snapped loudly."
         }
       ],
-      "artwork": "01066_01",
-      "audio": "01066",
+      "artwork": "01057_01",
+      "audio": "01057",
       "backgroundColor": "#DCD5F6",
       "primaryTextColor": "#191037",
       "secondaryTextColor": "#50447E",
       "relatedIds": [
-        "01065",
-        "01064"
+        "01056",
+        "01055"
       ],
       "packId": "vol11",
       "style": {
@@ -2101,7 +1814,7 @@
       }
     },
     {
-      "id": "01067",
+      "id": "01058",
       "japanese": "びくり",
       "romaji": "BIKURI",
       "categoryIds": [
@@ -2116,14 +1829,14 @@
           "exampleEnglish": "I flinched at the noise."
         }
       ],
-      "artwork": "01067_01",
-      "audio": "01067",
+      "artwork": "01058_01",
+      "audio": "01058",
       "backgroundColor": "#F1DBD5",
       "primaryTextColor": "#371910",
       "secondaryTextColor": "#7E5044",
       "relatedIds": [
-        "01068",
-        "01082"
+        "01059",
+        "01073"
       ],
       "packId": "vol11",
       "style": {
@@ -2133,7 +1846,7 @@
       }
     },
     {
-      "id": "01068",
+      "id": "01059",
       "japanese": "ぞくり",
       "romaji": "ZOKURI",
       "categoryIds": [
@@ -2148,14 +1861,14 @@
           "exampleEnglish": "I shivered in the cold wind."
         }
       ],
-      "artwork": "01068_01",
-      "audio": "01068",
+      "artwork": "01059_01",
+      "audio": "01059",
       "backgroundColor": "#351313",
       "primaryTextColor": "#F5E5E5",
       "secondaryTextColor": "#C9A6A6",
       "relatedIds": [
-        "01067",
-        "01082"
+        "01058",
+        "01073"
       ],
       "packId": "vol11",
       "style": {
@@ -2165,7 +1878,7 @@
       }
     },
     {
-      "id": "01069",
+      "id": "01060",
       "japanese": "こくこく",
       "romaji": "KOKU KOKU",
       "categoryIds": [
@@ -2180,14 +1893,14 @@
           "exampleEnglish": "The child gulps water in little sips."
         }
       ],
-      "artwork": "01069_01",
-      "audio": "01069",
+      "artwork": "01060_01",
+      "audio": "01060",
       "backgroundColor": "#D1F5F1",
       "primaryTextColor": "#103733",
       "secondaryTextColor": "#447E78",
       "relatedIds": [
-        "01070",
-        "01071"
+        "01061",
+        "01062"
       ],
       "packId": "vol11",
       "style": {
@@ -2197,7 +1910,7 @@
       }
     },
     {
-      "id": "01070",
+      "id": "01061",
       "japanese": "こくり",
       "romaji": "KOKURI",
       "categoryIds": [
@@ -2211,14 +1924,14 @@
           "exampleEnglish": "She gave a single nod."
         }
       ],
-      "artwork": "01070_01",
-      "audio": "01070",
+      "artwork": "01061_01",
+      "audio": "01061",
       "backgroundColor": "#D4DFF2",
       "primaryTextColor": "#101E37",
       "secondaryTextColor": "#44597E",
       "relatedIds": [
-        "01069",
-        "01071"
+        "01060",
+        "01062"
       ],
       "packId": "vol11",
       "style": {
@@ -2228,7 +1941,7 @@
       }
     },
     {
-      "id": "01071",
+      "id": "01062",
       "japanese": "ふるふる",
       "romaji": "FURU FURU",
       "categoryIds": [
@@ -2243,14 +1956,14 @@
           "exampleEnglish": "The puppy is trembling softly."
         }
       ],
-      "artwork": "01071_01",
-      "audio": "01071",
+      "artwork": "01062_01",
+      "audio": "01062",
       "backgroundColor": "#BCF0EB",
       "primaryTextColor": "#103733",
       "secondaryTextColor": "#447E78",
       "relatedIds": [
-        "01070",
-        "01069"
+        "01061",
+        "01060"
       ],
       "packId": "vol11",
       "style": {
@@ -2260,7 +1973,7 @@
       }
     },
     {
-      "id": "01072",
+      "id": "01063",
       "japanese": "もしゃもしゃ",
       "romaji": "MOSHA MOSHA",
       "categoryIds": [
@@ -2275,14 +1988,14 @@
           "exampleEnglish": "The rabbit munches on cabbage."
         }
       ],
-      "artwork": "01072_01",
-      "audio": "01072",
+      "artwork": "01063_01",
+      "audio": "01063",
       "backgroundColor": "#38170F",
       "primaryTextColor": "#F5E8E5",
       "secondaryTextColor": "#C9ACA6",
       "relatedIds": [
-        "01073",
-        "01049"
+        "01064",
+        "01040"
       ],
       "packId": "vol11",
       "style": {
@@ -2292,7 +2005,7 @@
       }
     },
     {
-      "id": "01073",
+      "id": "01064",
       "japanese": "はぐはぐ",
       "romaji": "HAGU HAGU",
       "categoryIds": [
@@ -2306,14 +2019,14 @@
           "exampleEnglish": "The puppy munches its food eagerly."
         }
       ],
-      "artwork": "01073_01",
-      "audio": "01073",
+      "artwork": "01064_01",
+      "audio": "01064",
       "backgroundColor": "#EDE7C4",
       "primaryTextColor": "#373110",
       "secondaryTextColor": "#7E7544",
       "relatedIds": [
-        "01072",
-        "01049"
+        "01063",
+        "01040"
       ],
       "packId": "vol11",
       "style": {
@@ -2323,7 +2036,7 @@
       }
     },
     {
-      "id": "01074",
+      "id": "01065",
       "japanese": "くちゃくちゃ",
       "romaji": "KUCHA KUCHA",
       "categoryIds": [
@@ -2338,14 +2051,14 @@
           "exampleEnglish": "He chews gum noisily."
         }
       ],
-      "artwork": "01074_01",
-      "audio": "01074",
+      "artwork": "01065_01",
+      "audio": "01065",
       "backgroundColor": "#491650",
       "primaryTextColor": "#F3E5F5",
       "secondaryTextColor": "#C5A6C9",
       "relatedIds": [
-        "01075",
-        "01076"
+        "01066",
+        "01067"
       ],
       "packId": "vol11",
       "style": {
@@ -2355,7 +2068,7 @@
       }
     },
     {
-      "id": "01075",
+      "id": "01066",
       "japanese": "しゅぽっ",
       "romaji": "SHUPOTTO",
       "categoryIds": [
@@ -2369,14 +2082,14 @@
           "exampleEnglish": "The cork popped out."
         }
       ],
-      "artwork": "01075_01",
-      "audio": "01075",
+      "artwork": "01066_01",
+      "audio": "01066",
       "backgroundColor": "#411254",
       "primaryTextColor": "#F1E5F5",
       "secondaryTextColor": "#BFA6C9",
       "relatedIds": [
-        "01074",
-        "01076"
+        "01065",
+        "01067"
       ],
       "packId": "vol11",
       "style": {
@@ -2386,7 +2099,7 @@
       }
     },
     {
-      "id": "01076",
+      "id": "01067",
       "japanese": "ぱかーん",
       "romaji": "PAKAAN",
       "categoryIds": [
@@ -2401,14 +2114,14 @@
           "exampleEnglish": "The watermelon cracked wide open."
         }
       ],
-      "artwork": "01076_01",
-      "audio": "01076",
+      "artwork": "01067_01",
+      "audio": "01067",
       "backgroundColor": "#ECD9F7",
       "primaryTextColor": "#2A1037",
       "secondaryTextColor": "#6A447E",
       "relatedIds": [
-        "01075",
-        "01077"
+        "01066",
+        "01068"
       ],
       "packId": "vol11",
       "style": {
@@ -2418,7 +2131,7 @@
       }
     },
     {
-      "id": "01077",
+      "id": "01068",
       "japanese": "すこーん",
       "romaji": "SUKOON",
       "categoryIds": [
@@ -2433,14 +2146,14 @@
           "exampleEnglish": "The sky cleared perfectly."
         }
       ],
-      "artwork": "01077_01",
-      "audio": "01077",
+      "artwork": "01068_01",
+      "audio": "01068",
       "backgroundColor": "#F0C1F6",
       "primaryTextColor": "#331037",
       "secondaryTextColor": "#78447E",
       "relatedIds": [
-        "01076",
-        "01078"
+        "01067",
+        "01069"
       ],
       "packId": "vol11",
       "style": {
@@ -2450,7 +2163,7 @@
       }
     },
     {
-      "id": "01078",
+      "id": "01069",
       "japanese": "かきーん",
       "romaji": "KAKIIN",
       "categoryIds": [
@@ -2464,14 +2177,14 @@
           "exampleEnglish": "Crack! A huge home run."
         }
       ],
-      "artwork": "01078_01",
-      "audio": "01078",
+      "artwork": "01069_01",
+      "audio": "01069",
       "backgroundColor": "#C8C3EE",
       "primaryTextColor": "#151037",
       "secondaryTextColor": "#4B447E",
       "relatedIds": [
-        "01077",
-        "01079"
+        "01068",
+        "01070"
       ],
       "packId": "vol11",
       "style": {
@@ -2481,7 +2194,7 @@
       }
     },
     {
-      "id": "01079",
+      "id": "01070",
       "japanese": "こーん",
       "romaji": "KOON",
       "categoryIds": [
@@ -2496,14 +2209,14 @@
           "exampleEnglish": "A fox cried out in the mountains."
         }
       ],
-      "artwork": "01079_01",
-      "audio": "01079",
+      "artwork": "01070_01",
+      "audio": "01070",
       "backgroundColor": "#E7D9F7",
       "primaryTextColor": "#221037",
       "secondaryTextColor": "#5E447E",
       "relatedIds": [
-        "01078",
-        "01077"
+        "01069",
+        "01068"
       ],
       "packId": "vol11",
       "style": {
@@ -2513,7 +2226,7 @@
       }
     },
     {
-      "id": "01080",
+      "id": "01071",
       "japanese": "ぽーん",
       "romaji": "POON",
       "categoryIds": [
@@ -2528,14 +2241,14 @@
           "exampleEnglish": "I tossed the ball up high."
         }
       ],
-      "artwork": "01080_01",
-      "audio": "01080",
+      "artwork": "01071_01",
+      "audio": "01071",
       "backgroundColor": "#CEE5F2",
       "primaryTextColor": "#102937",
       "secondaryTextColor": "#44697E",
       "relatedIds": [
-        "01083",
-        "01084"
+        "01074",
+        "01075"
       ],
       "packId": "vol11",
       "style": {
@@ -2545,7 +2258,7 @@
       }
     },
     {
-      "id": "01081",
+      "id": "01072",
       "japanese": "ざわっ",
       "romaji": "ZAWATTO",
       "categoryIds": [
@@ -2560,14 +2273,14 @@
           "exampleEnglish": "A stir went through the hall."
         }
       ],
-      "artwork": "01081_01",
-      "audio": "01081",
+      "artwork": "01072_01",
+      "audio": "01072",
       "backgroundColor": "#341323",
       "primaryTextColor": "#F5E5ED",
       "secondaryTextColor": "#C9A6B6",
       "relatedIds": [
-        "01100",
-        "01041"
+        "01091",
+        "01033"
       ],
       "packId": "vol11",
       "style": {
@@ -2577,7 +2290,7 @@
       }
     },
     {
-      "id": "01082",
+      "id": "01073",
       "japanese": "まんじり",
       "romaji": "MANJIRI",
       "categoryIds": [
@@ -2592,14 +2305,14 @@
           "exampleEnglish": "I didn't sleep a wink from worry."
         }
       ],
-      "artwork": "01082_01",
-      "audio": "01082",
+      "artwork": "01073_01",
+      "audio": "01073",
       "backgroundColor": "#3D2E15",
       "primaryTextColor": "#F5EFE5",
       "secondaryTextColor": "#C9BCA6",
       "relatedIds": [
-        "01068",
-        "01067"
+        "01059",
+        "01058"
       ],
       "packId": "vol11",
       "style": {
@@ -2609,7 +2322,7 @@
       }
     },
     {
-      "id": "01083",
+      "id": "01074",
       "japanese": "ずいずい",
       "romaji": "ZUI ZUI",
       "categoryIds": [
@@ -2623,14 +2336,14 @@
           "exampleEnglish": "He pushed briskly to the front."
         }
       ],
-      "artwork": "01083_01",
-      "audio": "01083",
+      "artwork": "01074_01",
+      "audio": "01074",
       "backgroundColor": "#CAF1ED",
       "primaryTextColor": "#103733",
       "secondaryTextColor": "#447E78",
       "relatedIds": [
-        "01084",
-        "01085"
+        "01075",
+        "01076"
       ],
       "packId": "vol11",
       "style": {
@@ -2640,7 +2353,7 @@
       }
     },
     {
-      "id": "01084",
+      "id": "01075",
       "japanese": "つつっ",
       "romaji": "TSUTSUTTO",
       "categoryIds": [
@@ -2654,14 +2367,14 @@
           "exampleEnglish": "A finger glided across the page."
         }
       ],
-      "artwork": "01084_01",
-      "audio": "01084",
+      "artwork": "01075_01",
+      "audio": "01075",
       "backgroundColor": "#1E3B57",
       "primaryTextColor": "#E5EDF5",
       "secondaryTextColor": "#A6B8C9",
       "relatedIds": [
-        "01083",
-        "01085"
+        "01074",
+        "01076"
       ],
       "packId": "vol11",
       "style": {
@@ -2671,7 +2384,7 @@
       }
     },
     {
-      "id": "01085",
+      "id": "01076",
       "japanese": "ぱぱっ",
       "romaji": "PAPATTO",
       "categoryIds": [
@@ -2686,14 +2399,14 @@
           "exampleEnglish": "I changed clothes in a flash."
         }
       ],
-      "artwork": "01085_01",
-      "audio": "01085",
+      "artwork": "01076_01",
+      "audio": "01076",
       "backgroundColor": "#C3E3E9",
       "primaryTextColor": "#103137",
       "secondaryTextColor": "#44747E",
       "relatedIds": [
-        "01084",
-        "01083"
+        "01075",
+        "01074"
       ],
       "packId": "vol11",
       "style": {
@@ -2703,7 +2416,7 @@
       }
     },
     {
-      "id": "01086",
+      "id": "01077",
       "japanese": "とことん",
       "romaji": "TOKOTON",
       "categoryIds": [
@@ -2718,14 +2431,14 @@
           "exampleEnglish": "Let's talk it through to the end."
         }
       ],
-      "artwork": "01086_01",
-      "audio": "01086",
+      "artwork": "01077_01",
+      "audio": "01077",
       "backgroundColor": "#CCF5F2",
       "primaryTextColor": "#103735",
       "secondaryTextColor": "#447E7A",
       "relatedIds": [
-        "01087",
-        "01088"
+        "01078",
+        "01079"
       ],
       "packId": "vol11",
       "style": {
@@ -2735,7 +2448,7 @@
       }
     },
     {
-      "id": "01087",
+      "id": "01078",
       "japanese": "ちょびっと",
       "romaji": "CHOBITTO",
       "categoryIds": [
@@ -2749,14 +2462,14 @@
           "exampleEnglish": "I add a tiny bit of sugar."
         }
       ],
-      "artwork": "01087_01",
-      "audio": "01087",
+      "artwork": "01078_01",
+      "audio": "01078",
       "backgroundColor": "#DCE5F4",
       "primaryTextColor": "#101E37",
       "secondaryTextColor": "#44597E",
       "relatedIds": [
-        "01086",
-        "01088"
+        "01077",
+        "01079"
       ],
       "packId": "vol11",
       "style": {
@@ -2766,7 +2479,7 @@
       }
     },
     {
-      "id": "01088",
+      "id": "01079",
       "japanese": "たんまり",
       "romaji": "TANMARI",
       "categoryIds": [
@@ -2780,14 +2493,14 @@
           "exampleEnglish": "I got plenty of New Year's money."
         }
       ],
-      "artwork": "01088_01",
-      "audio": "01088",
+      "artwork": "01079_01",
+      "audio": "01079",
       "backgroundColor": "#1F3C56",
       "primaryTextColor": "#E5EDF5",
       "secondaryTextColor": "#A6B8C9",
       "relatedIds": [
-        "01087",
-        "01089"
+        "01078",
+        "01080"
       ],
       "packId": "vol11",
       "style": {
@@ -2797,7 +2510,7 @@
       }
     },
     {
-      "id": "01089",
+      "id": "01080",
       "japanese": "わんさか",
       "romaji": "WANSAKA",
       "categoryIds": [
@@ -2812,14 +2525,14 @@
           "exampleEnglish": "Customers came in droves."
         }
       ],
-      "artwork": "01089_01",
-      "audio": "01089",
+      "artwork": "01080_01",
+      "audio": "01080",
       "backgroundColor": "#1F2C42",
       "primaryTextColor": "#E5EBF5",
       "secondaryTextColor": "#A6B3C9",
       "relatedIds": [
-        "01088",
-        "01087"
+        "01079",
+        "01078"
       ],
       "packId": "vol11",
       "style": {
@@ -2829,7 +2542,7 @@
       }
     },
     {
-      "id": "01090",
+      "id": "01081",
       "japanese": "うじゃうじゃ",
       "romaji": "UJA UJA",
       "categoryIds": [
@@ -2844,14 +2557,14 @@
           "exampleEnglish": "Bugs were teeming under the stone."
         }
       ],
-      "artwork": "01090_01",
-      "audio": "01090",
+      "artwork": "01081_01",
+      "audio": "01081",
       "backgroundColor": "#163129",
       "primaryTextColor": "#E5F5F0",
       "secondaryTextColor": "#A6C9BE",
       "relatedIds": [
-        "01093",
-        "01094"
+        "01084",
+        "01085"
       ],
       "packId": "vol11",
       "style": {
@@ -2861,7 +2574,7 @@
       }
     },
     {
-      "id": "01091",
+      "id": "01082",
       "japanese": "みっちり",
       "romaji": "MICCHIRI",
       "categoryIds": [
@@ -2876,14 +2589,14 @@
           "exampleEnglish": "I practiced intensively over summer."
         }
       ],
-      "artwork": "01091_01",
-      "audio": "01091",
+      "artwork": "01082_01",
+      "audio": "01082",
       "backgroundColor": "#CAE8F7",
       "primaryTextColor": "#102A37",
       "secondaryTextColor": "#446B7E",
       "relatedIds": [
-        "01089",
-        "01088"
+        "01080",
+        "01079"
       ],
       "packId": "vol11",
       "style": {
@@ -2893,7 +2606,7 @@
       }
     },
     {
-      "id": "01092",
+      "id": "01083",
       "japanese": "びっしり",
       "romaji": "BISSHIRI",
       "categoryIds": [
@@ -2908,14 +2621,14 @@
           "exampleEnglish": "The window is covered in droplets."
         }
       ],
-      "artwork": "01092_01",
-      "audio": "01092",
+      "artwork": "01083_01",
+      "audio": "01083",
       "backgroundColor": "#F5DACC",
       "primaryTextColor": "#371E10",
       "secondaryTextColor": "#7E5844",
       "relatedIds": [
-        "01054",
-        "01048"
+        "01045",
+        "01039"
       ],
       "packId": "vol11",
       "style": {
@@ -2925,7 +2638,7 @@
       }
     },
     {
-      "id": "01093",
+      "id": "01084",
       "japanese": "ずっぽり",
       "romaji": "ZUPPORI",
       "categoryIds": [
@@ -2940,14 +2653,14 @@
           "exampleEnglish": "My leg sank deep into the snow."
         }
       ],
-      "artwork": "01093_01",
-      "audio": "01093",
+      "artwork": "01084_01",
+      "audio": "01084",
       "backgroundColor": "#1F4C45",
       "primaryTextColor": "#E5F5F3",
       "secondaryTextColor": "#A6C9C4",
       "relatedIds": [
-        "01094",
-        "01090"
+        "01085",
+        "01081"
       ],
       "packId": "vol11",
       "style": {
@@ -2957,7 +2670,7 @@
       }
     },
     {
-      "id": "01094",
+      "id": "01085",
       "japanese": "ふりふり",
       "romaji": "FURI FURI",
       "categoryIds": [
@@ -2972,14 +2685,14 @@
           "exampleEnglish": "The dog wags its tail."
         }
       ],
-      "artwork": "01094_01",
-      "audio": "01094",
+      "artwork": "01085_01",
+      "audio": "01085",
       "backgroundColor": "#CCDEEF",
       "primaryTextColor": "#102437",
       "secondaryTextColor": "#44617E",
       "relatedIds": [
-        "01093",
-        "01096"
+        "01084",
+        "01087"
       ],
       "packId": "vol11",
       "style": {
@@ -2989,7 +2702,7 @@
       }
     },
     {
-      "id": "01095",
+      "id": "01086",
       "japanese": "ふんふん",
       "romaji": "FUN FUN",
       "categoryIds": [
@@ -3004,14 +2717,14 @@
           "exampleEnglish": "I hum a tune to myself."
         }
       ],
-      "artwork": "01095_01",
-      "audio": "01095",
+      "artwork": "01086_01",
+      "audio": "01086",
       "backgroundColor": "#F4D9F7",
       "primaryTextColor": "#331037",
       "secondaryTextColor": "#78447E",
       "relatedIds": [
-        "01097",
-        "01098"
+        "01088",
+        "01089"
       ],
       "packId": "vol11",
       "style": {
@@ -3021,7 +2734,7 @@
       }
     },
     {
-      "id": "01096",
+      "id": "01087",
       "japanese": "すくっ",
       "romaji": "SUKUTTO",
       "categoryIds": [
@@ -3035,14 +2748,14 @@
           "exampleEnglish": "He stood up straight at once."
         }
       ],
-      "artwork": "01096_01",
-      "audio": "01096",
+      "artwork": "01087_01",
+      "audio": "01087",
       "backgroundColor": "#16193C",
       "primaryTextColor": "#E5E7F5",
       "secondaryTextColor": "#A6A9C9",
       "relatedIds": [
-        "01094",
-        "01093"
+        "01085",
+        "01084"
       ],
       "packId": "vol11",
       "style": {
@@ -3052,7 +2765,7 @@
       }
     },
     {
-      "id": "01097",
+      "id": "01088",
       "japanese": "ぐしゅぐしゅ",
       "romaji": "GUSHU GUSHU",
       "categoryIds": [
@@ -3067,14 +2780,14 @@
           "exampleEnglish": "I cried and sniffled at the movie."
         }
       ],
-      "artwork": "01097_01",
-      "audio": "01097",
+      "artwork": "01088_01",
+      "audio": "01088",
       "backgroundColor": "#111A3B",
       "primaryTextColor": "#E5E9F5",
       "secondaryTextColor": "#A6ADC9",
       "relatedIds": [
-        "01098",
-        "01095"
+        "01089",
+        "01086"
       ],
       "packId": "vol11",
       "style": {
@@ -3084,7 +2797,7 @@
       }
     },
     {
-      "id": "01098",
+      "id": "01089",
       "japanese": "ぴーぴー",
       "romaji": "PII PII",
       "categoryIds": [
@@ -3099,14 +2812,14 @@
           "exampleEnglish": "The chicks peep for food."
         }
       ],
-      "artwork": "01098_01",
-      "audio": "01098",
+      "artwork": "01089_01",
+      "audio": "01089",
       "backgroundColor": "#351C40",
       "primaryTextColor": "#F0E5F5",
       "secondaryTextColor": "#BEA6C9",
       "relatedIds": [
-        "01097",
-        "01099"
+        "01088",
+        "01090"
       ],
       "packId": "vol11",
       "style": {
@@ -3116,7 +2829,7 @@
       }
     },
     {
-      "id": "01099",
+      "id": "01090",
       "japanese": "びーびー",
       "romaji": "BII BII",
       "categoryIds": [
@@ -3131,14 +2844,14 @@
           "exampleEnglish": "My little brother is wailing."
         }
       ],
-      "artwork": "01099_01",
-      "audio": "01099",
+      "artwork": "01090_01",
+      "audio": "01090",
       "backgroundColor": "#442451",
       "primaryTextColor": "#F1E5F5",
       "secondaryTextColor": "#BFA6C9",
       "relatedIds": [
-        "01098",
-        "01097"
+        "01089",
+        "01088"
       ],
       "packId": "vol11",
       "style": {
@@ -3148,7 +2861,7 @@
       }
     },
     {
-      "id": "01100",
+      "id": "01091",
       "japanese": "からっきし",
       "romaji": "KARAKKISHI",
       "categoryIds": [
@@ -3163,20 +2876,307 @@
           "exampleEnglish": "I'm completely hopeless at sports."
         }
       ],
-      "artwork": "01100_01",
-      "audio": "01100",
+      "artwork": "01091_01",
+      "audio": "01091",
       "backgroundColor": "#521926",
       "primaryTextColor": "#F5E5E9",
       "secondaryTextColor": "#C9A6AE",
       "relatedIds": [
-        "01081",
-        "01041"
+        "01072",
+        "01033"
       ],
       "packId": "vol11",
       "style": {
         "typeface": "mincho",
         "layout": "left",
         "accentColor": "#5CEB82"
+      }
+    },
+    {
+      "id": "01092",
+      "japanese": "ぽたり",
+      "romaji": "POTARI",
+      "categoryIds": [
+        "sounds",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "A single drip",
+          "description": "One drop falling quietly.",
+          "exampleJapanese": "蛇口から水がぽたりと落ちた。",
+          "exampleEnglish": "A single drop fell from the tap."
+        }
+      ],
+      "artwork": "01092_01",
+      "audio": "01092",
+      "backgroundColor": "#CCC0ED",
+      "primaryTextColor": "#1B1037",
+      "secondaryTextColor": "#54447E",
+      "relatedIds": [
+        "01093",
+        "01090"
+      ],
+      "packId": "vol11",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#DBB424"
+      }
+    },
+    {
+      "id": "01093",
+      "japanese": "ぴしゃぴしゃ",
+      "romaji": "PISHA PISHA",
+      "categoryIds": [
+        "sounds",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Light splashing slaps",
+          "description": "Patting water or a surface with light slaps.",
+          "exampleJapanese": "顔に水をぴしゃぴしゃかけた。",
+          "exampleEnglish": "I splashed water on my face."
+        }
+      ],
+      "artwork": "01093_01",
+      "audio": "01093",
+      "backgroundColor": "#D3C3EF",
+      "primaryTextColor": "#1E1037",
+      "secondaryTextColor": "#59447E",
+      "relatedIds": [
+        "01092",
+        "01094"
+      ],
+      "packId": "vol11",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#DBC324"
+      }
+    },
+    {
+      "id": "01094",
+      "japanese": "じゃぶん",
+      "romaji": "JABUN",
+      "categoryIds": [
+        "sounds",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "A plunge",
+          "description": "Jumping or dropping into water with a splash.",
+          "exampleJapanese": "プールにじゃぶんと飛びこんだ。",
+          "exampleEnglish": "I plunged into the pool."
+        }
+      ],
+      "artwork": "01094_01",
+      "audio": "01094",
+      "backgroundColor": "#E9CCF0",
+      "primaryTextColor": "#301037",
+      "secondaryTextColor": "#73447E",
+      "relatedIds": [
+        "01093",
+        "01095"
+      ],
+      "packId": "vol11",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#A1DB24"
+      }
+    },
+    {
+      "id": "01095",
+      "japanese": "ざばーん",
+      "romaji": "ZABAAN",
+      "categoryIds": [
+        "sounds",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Big surging splash",
+          "description": "A large mass of water crashing or pouring over.",
+          "exampleJapanese": "湯船からお湯がざばーんとあふれた。",
+          "exampleEnglish": "Hot water surged over the tub."
+        }
+      ],
+      "artwork": "01095_01",
+      "audio": "01095",
+      "backgroundColor": "#D3C7EF",
+      "primaryTextColor": "#1C1037",
+      "secondaryTextColor": "#55447E",
+      "relatedIds": [
+        "01094",
+        "01096"
+      ],
+      "packId": "vol11",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#DBB724"
+      }
+    },
+    {
+      "id": "01096",
+      "japanese": "じゃーじゃー",
+      "romaji": "JAA JAA",
+      "categoryIds": [
+        "sounds",
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Gushing water",
+          "description": "Water running hard and continuously.",
+          "exampleJapanese": "水をじゃーじゃー出しっぱなしにする。",
+          "exampleEnglish": "The water keeps gushing from the tap."
+        }
+      ],
+      "artwork": "01096_01",
+      "audio": "01096",
+      "backgroundColor": "#18195D",
+      "primaryTextColor": "#E5E5F5",
+      "secondaryTextColor": "#A6A6C9",
+      "relatedIds": [
+        "01095",
+        "01097"
+      ],
+      "packId": "vol11",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#EBA15C"
+      }
+    },
+    {
+      "id": "01097",
+      "japanese": "じょろじょろ",
+      "romaji": "JORO JORO",
+      "categoryIds": [
+        "sounds",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Trickling",
+          "description": "Water running in a thin, steady stream.",
+          "exampleJapanese": "雨どいから水がじょろじょろ流れる。",
+          "exampleEnglish": "Water trickles from the gutter."
+        }
+      ],
+      "artwork": "01097_01",
+      "audio": "01097",
+      "backgroundColor": "#E3CCF5",
+      "primaryTextColor": "#261037",
+      "secondaryTextColor": "#65447E",
+      "relatedIds": [
+        "01096",
+        "01095"
+      ],
+      "packId": "vol11",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#CFDB24"
+      }
+    },
+    {
+      "id": "01098",
+      "japanese": "たらたら",
+      "romaji": "TARA TARA",
+      "categoryIds": [
+        "body",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Dripping / Grumbling on",
+          "description": "Liquid dripping steadily, or complaints going on and on.",
+          "exampleJapanese": "汗がたらたら流れる。",
+          "exampleEnglish": "Sweat keeps dripping down."
+        }
+      ],
+      "artwork": "01098_01",
+      "audio": "01098",
+      "backgroundColor": "#321618",
+      "primaryTextColor": "#F5E5E6",
+      "secondaryTextColor": "#C9A6A8",
+      "relatedIds": [
+        "01099",
+        "01100"
+      ],
+      "packId": "vol11",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#5CEB9A"
+      }
+    },
+    {
+      "id": "01099",
+      "japanese": "たらり",
+      "romaji": "TARARI",
+      "categoryIds": [
+        "body",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "A bead of sweat",
+          "description": "One drop running down, often from nerves.",
+          "exampleJapanese": "冷や汗がたらりと流れた。",
+          "exampleEnglish": "A cold sweat trickled down."
+        }
+      ],
+      "artwork": "01099_01",
+      "audio": "01099",
+      "backgroundColor": "#3A2117",
+      "primaryTextColor": "#F5EAE5",
+      "secondaryTextColor": "#C9B0A6",
+      "relatedIds": [
+        "01098",
+        "01100"
+      ],
+      "packId": "vol11",
+      "style": {
+        "typeface": "mincho",
+        "layout": "left",
+        "accentColor": "#5CEBCC"
+      }
+    },
+    {
+      "id": "01100",
+      "japanese": "だくだく",
+      "romaji": "DAKU DAKU",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Pouring with sweat",
+          "description": "Sweat streaming out heavily.",
+          "exampleJapanese": "走って汗がだくだくだ。",
+          "exampleEnglish": "I'm pouring with sweat from running."
+        }
+      ],
+      "artwork": "01100_01",
+      "audio": "01100",
+      "backgroundColor": "#F2EACF",
+      "primaryTextColor": "#372E10",
+      "secondaryTextColor": "#7E7044",
+      "relatedIds": [
+        "01099",
+        "01098"
+      ],
+      "packId": "vol11",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#24AADB"
       }
     }
   ]

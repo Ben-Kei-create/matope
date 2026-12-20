@@ -9,26 +9,6 @@
       "artwork": "00501_01",
       "file": "MATOPE/Resources/Artwork/00501_01.webp",
       "wordId": "00501",
-      "japanese": "ぴょこんぴょこん",
-      "romaji": "PYOKON PYOKON",
-      "meaning": "Hopping cutely",
-      "style": "bauhaus-geometric",
-      "styleJa": "バウハウス風の幾何学",
-      "summaryJa": "ぴょこんぴょこん跳ねるうさぎ",
-      "colors": {
-        "background": "#C9DFED",
-        "primary": "#102837",
-        "secondary": "#44677E",
-        "accent": "#DB2436"
-      },
-      "prompt": "Bauhaus-style geometric composition, circles, half-circles, triangles and bars in flat color, precise edges. Subject: A small rabbit bouncing along. Composition: Subject on a gentle diagonal from lower left to upper right. Mood: cute, light, bouncy. It expresses the Japanese onomatopoeia \"pyokon pyokon\" (Hopping cutely). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #C9DFED background, so choose the subject's colours to sit beautifully on #C9DFED: #102837 and #DB2436 as the main colours, #44677E as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
-      "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
-      "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #C9DFED edge to edge instead, with nothing else in the background."
-    },
-    {
-      "artwork": "00502_01",
-      "file": "MATOPE/Resources/Artwork/00502_01.webp",
-      "wordId": "00502",
       "japanese": "ぽちゃんぽちゃん",
       "romaji": "POCHAN POCHAN",
       "meaning": "Plop after plop",
@@ -46,9 +26,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #E4D7F9 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00503_01",
-      "file": "MATOPE/Resources/Artwork/00503_01.webp",
-      "wordId": "00503",
+      "artwork": "00502_01",
+      "file": "MATOPE/Resources/Artwork/00502_01.webp",
+      "wordId": "00502",
       "japanese": "ごうごう",
       "romaji": "GOU GOU",
       "meaning": "Roaring",
@@ -66,9 +46,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #193E2B edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00504_01",
-      "file": "MATOPE/Resources/Artwork/00504_01.webp",
-      "wordId": "00504",
+      "artwork": "00503_01",
+      "file": "MATOPE/Resources/Artwork/00503_01.webp",
+      "wordId": "00503",
       "japanese": "びゅうびゅう",
       "romaji": "BYUU BYUU",
       "meaning": "Howling wind",
@@ -86,14 +66,14 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #113B34 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00505_01",
-      "file": "MATOPE/Resources/Artwork/00505_01.webp",
-      "wordId": "00505",
+      "artwork": "00504_01",
+      "file": "MATOPE/Resources/Artwork/00504_01.webp",
+      "wordId": "00504",
       "japanese": "なよなよ",
       "romaji": "NAYO NAYO",
       "meaning": "Limp, feeble",
-      "style": "papier-mache",
-      "styleJa": "張り子",
+      "style": "x-ray-glow",
+      "styleJa": "X線のように透ける表現",
       "summaryJa": "なよなよとしなる細い茎",
       "colors": {
         "background": "#F5E8DB",
@@ -101,14 +81,14 @@
         "secondary": "#7E6244",
         "accent": "#24D8DB"
       },
-      "prompt": "Papier-mâché sculpture, layered paper strips, matte painted surface, slightly lumpy handmade form. Subject: A thin flower stem bending weakly to one side. Composition: Subject on a gentle diagonal from lower left to upper right. Mood: weak, delicate, soft. It expresses the Japanese onomatopoeia \"nayo nayo\" (Limp, feeble). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #F5E8DB background, so choose the subject's colours to sit beautifully on #F5E8DB: #372410 and #24D8DB as the main colours, #7E6244 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Translucent x-ray-like render, glowing inner structure, soft luminous edges. Subject: A thin flower stem bending weakly to one side. Composition: Subject on a gentle diagonal from lower left to upper right. Mood: weak, delicate, soft. It expresses the Japanese onomatopoeia \"nayo nayo\" (Limp, feeble). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #F5E8DB background, so choose the subject's colours to sit beautifully on #F5E8DB: #372410 and #24D8DB as the main colours, #7E6244 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #F5E8DB edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00506_01",
-      "file": "MATOPE/Resources/Artwork/00506_01.webp",
-      "wordId": "00506",
+      "artwork": "00505_01",
+      "file": "MATOPE/Resources/Artwork/00505_01.webp",
+      "wordId": "00505",
       "japanese": "ゆさゆさ",
       "romaji": "YUSA YUSA",
       "meaning": "Swaying heavily",
@@ -126,9 +106,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #162A4B edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00507_01",
-      "file": "MATOPE/Resources/Artwork/00507_01.webp",
-      "wordId": "00507",
+      "artwork": "00506_01",
+      "file": "MATOPE/Resources/Artwork/00506_01.webp",
+      "wordId": "00506",
       "japanese": "わさわさ",
       "romaji": "WASA WASA",
       "meaning": "Rustling, bustling",
@@ -146,9 +126,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #244715 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00508_01",
-      "file": "MATOPE/Resources/Artwork/00508_01.webp",
-      "wordId": "00508",
+      "artwork": "00507_01",
+      "file": "MATOPE/Resources/Artwork/00507_01.webp",
+      "wordId": "00507",
       "japanese": "もこもこ",
       "romaji": "MOKO MOKO",
       "meaning": "Fluffy and bulky",
@@ -166,9 +146,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #472510 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00509_01",
-      "file": "MATOPE/Resources/Artwork/00509_01.webp",
-      "wordId": "00509",
+      "artwork": "00508_01",
+      "file": "MATOPE/Resources/Artwork/00508_01.webp",
+      "wordId": "00508",
       "japanese": "もふもふ",
       "romaji": "MOFU MOFU",
       "meaning": "Fluffy fur",
@@ -186,9 +166,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #F1C6C8 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00510_01",
-      "file": "MATOPE/Resources/Artwork/00510_01.webp",
-      "wordId": "00510",
+      "artwork": "00509_01",
+      "file": "MATOPE/Resources/Artwork/00509_01.webp",
+      "wordId": "00509",
       "japanese": "ほわほわ",
       "romaji": "HOWA HOWA",
       "meaning": "Soft and fuzzy",
@@ -206,9 +186,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #4F262E edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00511_01",
-      "file": "MATOPE/Resources/Artwork/00511_01.webp",
-      "wordId": "00511",
+      "artwork": "00510_01",
+      "file": "MATOPE/Resources/Artwork/00510_01.webp",
+      "wordId": "00510",
       "japanese": "ぬるっ",
       "romaji": "NURUTTO",
       "meaning": "Slippery slide",
@@ -226,9 +206,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #3B360D edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00512_01",
-      "file": "MATOPE/Resources/Artwork/00512_01.webp",
-      "wordId": "00512",
+      "artwork": "00511_01",
+      "file": "MATOPE/Resources/Artwork/00511_01.webp",
+      "wordId": "00511",
       "japanese": "ちゃぽん",
       "romaji": "CHAPON",
       "meaning": "Plop",
@@ -246,9 +226,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #D3D7F8 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00513_01",
-      "file": "MATOPE/Resources/Artwork/00513_01.webp",
-      "wordId": "00513",
+      "artwork": "00512_01",
+      "file": "MATOPE/Resources/Artwork/00512_01.webp",
+      "wordId": "00512",
       "japanese": "ざぶん",
       "romaji": "ZABUN",
       "meaning": "Splash in",
@@ -266,9 +246,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #10103D edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00514_01",
-      "file": "MATOPE/Resources/Artwork/00514_01.webp",
-      "wordId": "00514",
+      "artwork": "00513_01",
+      "file": "MATOPE/Resources/Artwork/00513_01.webp",
+      "wordId": "00513",
       "japanese": "ぴちょん",
       "romaji": "PICHON",
       "meaning": "Drip",
@@ -286,9 +266,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #32183A edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00515_01",
-      "file": "MATOPE/Resources/Artwork/00515_01.webp",
-      "wordId": "00515",
+      "artwork": "00514_01",
+      "file": "MATOPE/Resources/Artwork/00514_01.webp",
+      "wordId": "00514",
       "japanese": "しずしず",
       "romaji": "SHIZU SHIZU",
       "meaning": "Quietly, gracefully",
@@ -306,9 +286,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #D3E9F3 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00516_01",
-      "file": "MATOPE/Resources/Artwork/00516_01.webp",
-      "wordId": "00516",
+      "artwork": "00515_01",
+      "file": "MATOPE/Resources/Artwork/00515_01.webp",
+      "wordId": "00515",
       "japanese": "そろり",
       "romaji": "SORORI",
       "meaning": "Stealthily",
@@ -326,9 +306,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #D8EFF3 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00517_01",
-      "file": "MATOPE/Resources/Artwork/00517_01.webp",
-      "wordId": "00517",
+      "artwork": "00516_01",
+      "file": "MATOPE/Resources/Artwork/00516_01.webp",
+      "wordId": "00516",
       "japanese": "ひっそり",
       "romaji": "HISSORI",
       "meaning": "Quietly, out of sight",
@@ -346,9 +326,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #F9D8E3 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00518_01",
-      "file": "MATOPE/Resources/Artwork/00518_01.webp",
-      "wordId": "00518",
+      "artwork": "00517_01",
+      "file": "MATOPE/Resources/Artwork/00517_01.webp",
+      "wordId": "00517",
       "japanese": "じっと",
       "romaji": "JITTO",
       "meaning": "Still, patiently",
@@ -366,9 +346,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #D8DFF8 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00519_01",
-      "file": "MATOPE/Resources/Artwork/00519_01.webp",
-      "wordId": "00519",
+      "artwork": "00518_01",
+      "file": "MATOPE/Resources/Artwork/00518_01.webp",
+      "wordId": "00518",
       "japanese": "ぽつり",
       "romaji": "POTSURI",
       "meaning": "A single drop / A few words",
@@ -386,9 +366,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #F2CAEB edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00520_01",
-      "file": "MATOPE/Resources/Artwork/00520_01.webp",
-      "wordId": "00520",
+      "artwork": "00519_01",
+      "file": "MATOPE/Resources/Artwork/00519_01.webp",
+      "wordId": "00519",
       "japanese": "ぼつぼつ",
       "romaji": "BOTSU BOTSU",
       "meaning": "Gradually / Dotted",
@@ -406,9 +386,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #121E4F edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00521_01",
-      "file": "MATOPE/Resources/Artwork/00521_01.webp",
-      "wordId": "00521",
+      "artwork": "00520_01",
+      "file": "MATOPE/Resources/Artwork/00520_01.webp",
+      "wordId": "00520",
       "japanese": "ちょっぴり",
       "romaji": "CHOPPIRI",
       "meaning": "Just a little",
@@ -426,9 +406,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #154C43 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00522_01",
-      "file": "MATOPE/Resources/Artwork/00522_01.webp",
-      "wordId": "00522",
+      "artwork": "00521_01",
+      "file": "MATOPE/Resources/Artwork/00521_01.webp",
+      "wordId": "00521",
       "japanese": "たっぷり",
       "romaji": "TAPPURI",
       "meaning": "Plenty, generous",
@@ -446,9 +426,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #1C214A edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00523_01",
-      "file": "MATOPE/Resources/Artwork/00523_01.webp",
-      "wordId": "00523",
+      "artwork": "00522_01",
+      "file": "MATOPE/Resources/Artwork/00522_01.webp",
+      "wordId": "00522",
       "japanese": "どっさり",
       "romaji": "DOSSARI",
       "meaning": "Heaps of",
@@ -466,9 +446,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #C8C1F0 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00524_01",
-      "file": "MATOPE/Resources/Artwork/00524_01.webp",
-      "wordId": "00524",
+      "artwork": "00523_01",
+      "file": "MATOPE/Resources/Artwork/00523_01.webp",
+      "wordId": "00523",
       "japanese": "ごっそり",
       "romaji": "GOSSORI",
       "meaning": "All of it, en masse",
@@ -486,9 +466,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #155652 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00525_01",
-      "file": "MATOPE/Resources/Artwork/00525_01.webp",
-      "wordId": "00525",
+      "artwork": "00524_01",
+      "file": "MATOPE/Resources/Artwork/00524_01.webp",
+      "wordId": "00524",
       "japanese": "ずらり",
       "romaji": "ZURARI",
       "meaning": "Lined up in a row",
@@ -506,9 +486,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #CFF1F2 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00526_01",
-      "file": "MATOPE/Resources/Artwork/00526_01.webp",
-      "wordId": "00526",
+      "artwork": "00525_01",
+      "file": "MATOPE/Resources/Artwork/00525_01.webp",
+      "wordId": "00525",
       "japanese": "めきめき",
       "romaji": "MEKI MEKI",
       "meaning": "Rapidly improving",
@@ -526,9 +506,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #152456 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00527_01",
-      "file": "MATOPE/Resources/Artwork/00527_01.webp",
-      "wordId": "00527",
+      "artwork": "00526_01",
+      "file": "MATOPE/Resources/Artwork/00526_01.webp",
+      "wordId": "00526",
       "japanese": "めっきり",
       "romaji": "MEKKIRI",
       "meaning": "Noticeably",
@@ -546,9 +526,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #123345 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00528_01",
-      "file": "MATOPE/Resources/Artwork/00528_01.webp",
-      "wordId": "00528",
+      "artwork": "00527_01",
+      "file": "MATOPE/Resources/Artwork/00527_01.webp",
+      "wordId": "00527",
       "japanese": "ずんずん",
       "romaji": "ZUN ZUN",
       "meaning": "Striding forward",
@@ -566,9 +546,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #C9EAEE edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00529_01",
-      "file": "MATOPE/Resources/Artwork/00529_01.webp",
-      "wordId": "00529",
+      "artwork": "00528_01",
+      "file": "MATOPE/Resources/Artwork/00528_01.webp",
+      "wordId": "00528",
       "japanese": "ずかずか",
       "romaji": "ZUKA ZUKA",
       "meaning": "Barging in",
@@ -586,9 +566,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #D7F4F0 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00530_01",
-      "file": "MATOPE/Resources/Artwork/00530_01.webp",
-      "wordId": "00530",
+      "artwork": "00529_01",
+      "file": "MATOPE/Resources/Artwork/00529_01.webp",
+      "wordId": "00529",
       "japanese": "ずけずけ",
       "romaji": "ZUKE ZUKE",
       "meaning": "Bluntly",
@@ -606,9 +586,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #F8DCD8 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00531_01",
-      "file": "MATOPE/Resources/Artwork/00531_01.webp",
-      "wordId": "00531",
+      "artwork": "00530_01",
+      "file": "MATOPE/Resources/Artwork/00530_01.webp",
+      "wordId": "00530",
       "japanese": "ぬけぬけ",
       "romaji": "NUKE NUKE",
       "meaning": "Brazenly",
@@ -626,9 +606,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #F0D7D6 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00532_01",
-      "file": "MATOPE/Resources/Artwork/00532_01.webp",
-      "wordId": "00532",
+      "artwork": "00531_01",
+      "file": "MATOPE/Resources/Artwork/00531_01.webp",
+      "wordId": "00531",
       "japanese": "のこのこ",
       "romaji": "NOKO NOKO",
       "meaning": "Nonchalantly showing up",
@@ -646,9 +626,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #1A3837 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00533_01",
-      "file": "MATOPE/Resources/Artwork/00533_01.webp",
-      "wordId": "00533",
+      "artwork": "00532_01",
+      "file": "MATOPE/Resources/Artwork/00532_01.webp",
+      "wordId": "00532",
       "japanese": "ひょっこり",
       "romaji": "HYOKKORI",
       "meaning": "Popping up unexpectedly",
@@ -666,9 +646,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #163C37 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00534_01",
-      "file": "MATOPE/Resources/Artwork/00534_01.webp",
-      "wordId": "00534",
+      "artwork": "00533_01",
+      "file": "MATOPE/Resources/Artwork/00533_01.webp",
+      "wordId": "00533",
       "japanese": "ひょこひょこ",
       "romaji": "HYOKO HYOKO",
       "meaning": "Bobbing along",
@@ -686,9 +666,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #D4E0F2 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00535_01",
-      "file": "MATOPE/Resources/Artwork/00535_01.webp",
-      "wordId": "00535",
+      "artwork": "00534_01",
+      "file": "MATOPE/Resources/Artwork/00534_01.webp",
+      "wordId": "00534",
       "japanese": "にょろにょろ",
       "romaji": "NYORO NYORO",
       "meaning": "Slithering",
@@ -706,9 +686,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #DAF0F1 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00536_01",
-      "file": "MATOPE/Resources/Artwork/00536_01.webp",
-      "wordId": "00536",
+      "artwork": "00535_01",
+      "file": "MATOPE/Resources/Artwork/00535_01.webp",
+      "wordId": "00535",
       "japanese": "するり",
       "romaji": "SURURI",
       "meaning": "Slipping through",
@@ -726,9 +706,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #24464C edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00537_01",
-      "file": "MATOPE/Resources/Artwork/00537_01.webp",
-      "wordId": "00537",
+      "artwork": "00536_01",
+      "file": "MATOPE/Resources/Artwork/00536_01.webp",
+      "wordId": "00536",
       "japanese": "すいっ",
       "romaji": "SUITTO",
       "meaning": "Gliding lightly",
@@ -746,9 +726,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #114F4D edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00538_01",
-      "file": "MATOPE/Resources/Artwork/00538_01.webp",
-      "wordId": "00538",
+      "artwork": "00537_01",
+      "file": "MATOPE/Resources/Artwork/00537_01.webp",
+      "wordId": "00537",
       "japanese": "じわっ",
       "romaji": "JIWATTO",
       "meaning": "Seeping",
@@ -766,9 +746,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #12193A edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00539_01",
-      "file": "MATOPE/Resources/Artwork/00539_01.webp",
-      "wordId": "00539",
+      "artwork": "00538_01",
+      "file": "MATOPE/Resources/Artwork/00538_01.webp",
+      "wordId": "00538",
       "japanese": "ちゅっ",
       "romaji": "CHUTTO",
       "meaning": "A little kiss",
@@ -786,9 +766,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #2B2249 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00540_01",
-      "file": "MATOPE/Resources/Artwork/00540_01.webp",
-      "wordId": "00540",
+      "artwork": "00539_01",
+      "file": "MATOPE/Resources/Artwork/00539_01.webp",
+      "wordId": "00539",
       "japanese": "ぽろん",
       "romaji": "PORON",
       "meaning": "Plink",
@@ -806,9 +786,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #D8BEF3 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00541_01",
-      "file": "MATOPE/Resources/Artwork/00541_01.webp",
-      "wordId": "00541",
+      "artwork": "00540_01",
+      "file": "MATOPE/Resources/Artwork/00540_01.webp",
+      "wordId": "00540",
       "japanese": "ぱっかぱっか",
       "romaji": "PAKKA PAKKA",
       "meaning": "Clip-clop",
@@ -826,9 +806,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #341835 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00542_01",
-      "file": "MATOPE/Resources/Artwork/00542_01.webp",
-      "wordId": "00542",
+      "artwork": "00541_01",
+      "file": "MATOPE/Resources/Artwork/00541_01.webp",
+      "wordId": "00541",
       "japanese": "ひひーん",
       "romaji": "HIHIIN",
       "meaning": "Neigh",
@@ -846,9 +826,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #ECCBEC edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00543_01",
-      "file": "MATOPE/Resources/Artwork/00543_01.webp",
-      "wordId": "00543",
+      "artwork": "00542_01",
+      "file": "MATOPE/Resources/Artwork/00542_01.webp",
+      "wordId": "00542",
       "japanese": "めえめえ",
       "romaji": "MEE MEE",
       "meaning": "Baa",
@@ -866,9 +846,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #242253 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00544_01",
-      "file": "MATOPE/Resources/Artwork/00544_01.webp",
-      "wordId": "00544",
+      "artwork": "00543_01",
+      "file": "MATOPE/Resources/Artwork/00543_01.webp",
+      "wordId": "00543",
       "japanese": "がおー",
       "romaji": "GAOO",
       "meaning": "Roar!",
@@ -886,9 +866,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #331E3E edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00545_01",
-      "file": "MATOPE/Resources/Artwork/00545_01.webp",
-      "wordId": "00545",
+      "artwork": "00544_01",
+      "file": "MATOPE/Resources/Artwork/00544_01.webp",
+      "wordId": "00544",
       "japanese": "ほーほー",
       "romaji": "HOO HOO",
       "meaning": "Hoot",
@@ -906,9 +886,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #1A2347 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00546_01",
-      "file": "MATOPE/Resources/Artwork/00546_01.webp",
-      "wordId": "00546",
+      "artwork": "00545_01",
+      "file": "MATOPE/Resources/Artwork/00545_01.webp",
+      "wordId": "00545",
       "japanese": "かあかあ",
       "romaji": "KAA KAA",
       "meaning": "Caw",
@@ -926,9 +906,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #F2D2F3 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00547_01",
-      "file": "MATOPE/Resources/Artwork/00547_01.webp",
-      "wordId": "00547",
+      "artwork": "00546_01",
+      "file": "MATOPE/Resources/Artwork/00546_01.webp",
+      "wordId": "00546",
       "japanese": "ぴょん",
       "romaji": "PYON",
       "meaning": "Hop!",
@@ -946,9 +926,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #134144 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00548_01",
-      "file": "MATOPE/Resources/Artwork/00548_01.webp",
-      "wordId": "00548",
+      "artwork": "00547_01",
+      "file": "MATOPE/Resources/Artwork/00547_01.webp",
+      "wordId": "00547",
       "japanese": "ぶんっ",
       "romaji": "BUNTTO",
       "meaning": "Whoosh",
@@ -966,9 +946,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #BCC4F5 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00549_01",
-      "file": "MATOPE/Resources/Artwork/00549_01.webp",
-      "wordId": "00549",
+      "artwork": "00548_01",
+      "file": "MATOPE/Resources/Artwork/00548_01.webp",
+      "wordId": "00548",
       "japanese": "しゅるしゅる",
       "romaji": "SHURU SHURU",
       "meaning": "Unwinding, hissing",
@@ -986,9 +966,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #C6BEF4 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00550_01",
-      "file": "MATOPE/Resources/Artwork/00550_01.webp",
-      "wordId": "00550",
+      "artwork": "00549_01",
+      "file": "MATOPE/Resources/Artwork/00549_01.webp",
+      "wordId": "00549",
       "japanese": "しゃかしゃか",
       "romaji": "SHAKA SHAKA",
       "meaning": "Shaking briskly",
@@ -1006,9 +986,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #2A1943 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00551_01",
-      "file": "MATOPE/Resources/Artwork/00551_01.webp",
-      "wordId": "00551",
+      "artwork": "00550_01",
+      "file": "MATOPE/Resources/Artwork/00550_01.webp",
+      "wordId": "00550",
       "japanese": "しゃりしゃり",
       "romaji": "SHARI SHARI",
       "meaning": "Crunchy, icy",
@@ -1026,9 +1006,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #51301A edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00552_01",
-      "file": "MATOPE/Resources/Artwork/00552_01.webp",
-      "wordId": "00552",
+      "artwork": "00551_01",
+      "file": "MATOPE/Resources/Artwork/00551_01.webp",
+      "wordId": "00551",
       "japanese": "じゃりじゃり",
       "romaji": "JARI JARI",
       "meaning": "Gritty",
@@ -1046,9 +1026,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #4F1A17 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00553_01",
-      "file": "MATOPE/Resources/Artwork/00553_01.webp",
-      "wordId": "00553",
+      "artwork": "00552_01",
+      "file": "MATOPE/Resources/Artwork/00552_01.webp",
+      "wordId": "00552",
       "japanese": "ぱりっ",
       "romaji": "PARITTO",
       "meaning": "Crisp",
@@ -1066,9 +1046,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #462D11 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00554_01",
-      "file": "MATOPE/Resources/Artwork/00554_01.webp",
-      "wordId": "00554",
+      "artwork": "00553_01",
+      "file": "MATOPE/Resources/Artwork/00553_01.webp",
+      "wordId": "00553",
       "japanese": "ばりばり",
       "romaji": "BARI BARI",
       "meaning": "Crunching / Full steam",
@@ -1086,9 +1066,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #EED5F1 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00555_01",
-      "file": "MATOPE/Resources/Artwork/00555_01.webp",
-      "wordId": "00555",
+      "artwork": "00554_01",
+      "file": "MATOPE/Resources/Artwork/00554_01.webp",
+      "wordId": "00554",
       "japanese": "べりっ",
       "romaji": "BERITTO",
       "meaning": "Peeling off",
@@ -1106,9 +1086,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #DCC9ED edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00556_01",
-      "file": "MATOPE/Resources/Artwork/00556_01.webp",
-      "wordId": "00556",
+      "artwork": "00555_01",
+      "file": "MATOPE/Resources/Artwork/00555_01.webp",
+      "wordId": "00555",
       "japanese": "ぱかっ",
       "romaji": "PAKATTO",
       "meaning": "Popping open",
@@ -1126,9 +1106,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #D9D3F3 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00557_01",
-      "file": "MATOPE/Resources/Artwork/00557_01.webp",
-      "wordId": "00557",
+      "artwork": "00556_01",
+      "file": "MATOPE/Resources/Artwork/00556_01.webp",
+      "wordId": "00556",
       "japanese": "ことっ",
       "romaji": "KOTOTTO",
       "meaning": "A small clunk",
@@ -1146,9 +1126,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #EFC7EF edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00558_01",
-      "file": "MATOPE/Resources/Artwork/00558_01.webp",
-      "wordId": "00558",
+      "artwork": "00557_01",
+      "file": "MATOPE/Resources/Artwork/00557_01.webp",
+      "wordId": "00557",
       "japanese": "ごとん",
       "romaji": "GOTON",
       "meaning": "A heavy clunk",
@@ -1166,9 +1146,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #DAD7F4 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00559_01",
-      "file": "MATOPE/Resources/Artwork/00559_01.webp",
-      "wordId": "00559",
+      "artwork": "00558_01",
+      "file": "MATOPE/Resources/Artwork/00558_01.webp",
+      "wordId": "00558",
       "japanese": "がたっ",
       "romaji": "GATATTO",
       "meaning": "A jolt",
@@ -1186,9 +1166,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #CFCDEF edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00560_01",
-      "file": "MATOPE/Resources/Artwork/00560_01.webp",
-      "wordId": "00560",
+      "artwork": "00559_01",
+      "file": "MATOPE/Resources/Artwork/00559_01.webp",
+      "wordId": "00559",
       "japanese": "がちゃん",
       "romaji": "GACHAN",
       "meaning": "Clank",
@@ -1206,9 +1186,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #17195E edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00561_01",
-      "file": "MATOPE/Resources/Artwork/00561_01.webp",
-      "wordId": "00561",
+      "artwork": "00560_01",
+      "file": "MATOPE/Resources/Artwork/00560_01.webp",
+      "wordId": "00560",
       "japanese": "ぴろりん",
       "romaji": "PIRORIN",
       "meaning": "Ping",
@@ -1226,9 +1206,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #DAD0F1 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00562_01",
-      "file": "MATOPE/Resources/Artwork/00562_01.webp",
-      "wordId": "00562",
+      "artwork": "00561_01",
+      "file": "MATOPE/Resources/Artwork/00561_01.webp",
+      "wordId": "00561",
       "japanese": "ぶーん",
       "romaji": "BUUN",
       "meaning": "Humming, zooming",
@@ -1246,9 +1226,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #3E1F42 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00563_01",
-      "file": "MATOPE/Resources/Artwork/00563_01.webp",
-      "wordId": "00563",
+      "artwork": "00562_01",
+      "file": "MATOPE/Resources/Artwork/00562_01.webp",
+      "wordId": "00562",
       "japanese": "ぶぶぶ",
       "romaji": "BUBUBU",
       "meaning": "Buzzing vibration",
@@ -1266,9 +1246,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #161349 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00564_01",
-      "file": "MATOPE/Resources/Artwork/00564_01.webp",
-      "wordId": "00564",
+      "artwork": "00563_01",
+      "file": "MATOPE/Resources/Artwork/00563_01.webp",
+      "wordId": "00563",
       "japanese": "ちりちり",
       "romaji": "CHIRI CHIRI",
       "meaning": "Frizzy / Sizzling",
@@ -1286,9 +1266,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #342118 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00565_01",
-      "file": "MATOPE/Resources/Artwork/00565_01.webp",
-      "wordId": "00565",
+      "artwork": "00564_01",
+      "file": "MATOPE/Resources/Artwork/00564_01.webp",
+      "wordId": "00564",
       "japanese": "めりめり",
       "romaji": "MERI MERI",
       "meaning": "Cracking apart",
@@ -1306,9 +1286,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #DAD9F2 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00566_01",
-      "file": "MATOPE/Resources/Artwork/00566_01.webp",
-      "wordId": "00566",
+      "artwork": "00565_01",
+      "file": "MATOPE/Resources/Artwork/00565_01.webp",
+      "wordId": "00565",
       "japanese": "みしみし",
       "romaji": "MISHI MISHI",
       "meaning": "Creaking",
@@ -1326,9 +1306,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #E3D6F0 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00567_01",
-      "file": "MATOPE/Resources/Artwork/00567_01.webp",
-      "wordId": "00567",
+      "artwork": "00566_01",
+      "file": "MATOPE/Resources/Artwork/00566_01.webp",
+      "wordId": "00566",
       "japanese": "ぎいっ",
       "romaji": "GIITTO",
       "meaning": "Creak",
@@ -1346,9 +1326,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #4B1A5B edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00568_01",
-      "file": "MATOPE/Resources/Artwork/00568_01.webp",
-      "wordId": "00568",
+      "artwork": "00567_01",
+      "file": "MATOPE/Resources/Artwork/00567_01.webp",
+      "wordId": "00567",
       "japanese": "ぼこっ",
       "romaji": "BOKOTTO",
       "meaning": "A dent / A pop",
@@ -1366,9 +1346,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #461551 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00569_01",
-      "file": "MATOPE/Resources/Artwork/00569_01.webp",
-      "wordId": "00569",
+      "artwork": "00568_01",
+      "file": "MATOPE/Resources/Artwork/00568_01.webp",
+      "wordId": "00568",
       "japanese": "でこぼこ",
       "romaji": "DEKOBOKO",
       "meaning": "Bumpy, uneven",
@@ -1386,9 +1366,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #EFD9D2 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00570_01",
-      "file": "MATOPE/Resources/Artwork/00570_01.webp",
-      "wordId": "00570",
+      "artwork": "00569_01",
+      "file": "MATOPE/Resources/Artwork/00569_01.webp",
+      "wordId": "00569",
       "japanese": "しゅん",
       "romaji": "SHUN",
       "meaning": "Dejected",
@@ -1406,9 +1386,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #341819 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00571_01",
-      "file": "MATOPE/Resources/Artwork/00571_01.webp",
-      "wordId": "00571",
+      "artwork": "00570_01",
+      "file": "MATOPE/Resources/Artwork/00570_01.webp",
+      "wordId": "00570",
       "japanese": "がっくり",
       "romaji": "GAKKURI",
       "meaning": "Crestfallen",
@@ -1426,9 +1406,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #3E0E12 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00572_01",
-      "file": "MATOPE/Resources/Artwork/00572_01.webp",
-      "wordId": "00572",
+      "artwork": "00571_01",
+      "file": "MATOPE/Resources/Artwork/00571_01.webp",
+      "wordId": "00571",
       "japanese": "げんなり",
       "romaji": "GENNARI",
       "meaning": "Fed up",
@@ -1446,9 +1426,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #F6C6CC edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00573_01",
-      "file": "MATOPE/Resources/Artwork/00573_01.webp",
-      "wordId": "00573",
+      "artwork": "00572_01",
+      "file": "MATOPE/Resources/Artwork/00572_01.webp",
+      "wordId": "00572",
       "japanese": "うんざり",
       "romaji": "UNZARI",
       "meaning": "Sick of it",
@@ -1466,9 +1446,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #5A1644 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00574_01",
-      "file": "MATOPE/Resources/Artwork/00574_01.webp",
-      "wordId": "00574",
+      "artwork": "00573_01",
+      "file": "MATOPE/Resources/Artwork/00573_01.webp",
+      "wordId": "00573",
       "japanese": "ぞっこん",
       "romaji": "ZOKKON",
       "meaning": "Head over heels",
@@ -1486,9 +1466,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #521E2D edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00575_01",
-      "file": "MATOPE/Resources/Artwork/00575_01.webp",
-      "wordId": "00575",
+      "artwork": "00574_01",
+      "file": "MATOPE/Resources/Artwork/00574_01.webp",
+      "wordId": "00574",
       "japanese": "めろめろ",
       "romaji": "MERO MERO",
       "meaning": "Smitten",
@@ -1506,9 +1486,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #EAC0F2 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00576_01",
-      "file": "MATOPE/Resources/Artwork/00576_01.webp",
-      "wordId": "00576",
+      "artwork": "00575_01",
+      "file": "MATOPE/Resources/Artwork/00575_01.webp",
+      "wordId": "00575",
       "japanese": "でれでれ",
       "romaji": "DERE DERE",
       "meaning": "Lovestruck, mushy",
@@ -1526,9 +1506,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #EECECE edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00577_01",
-      "file": "MATOPE/Resources/Artwork/00577_01.webp",
-      "wordId": "00577",
+      "artwork": "00576_01",
+      "file": "MATOPE/Resources/Artwork/00576_01.webp",
+      "wordId": "00576",
       "japanese": "いちゃいちゃ",
       "romaji": "ICHA ICHA",
       "meaning": "Lovey-dovey",
@@ -1546,9 +1526,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #49183B edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00578_01",
-      "file": "MATOPE/Resources/Artwork/00578_01.webp",
-      "wordId": "00578",
+      "artwork": "00577_01",
+      "file": "MATOPE/Resources/Artwork/00577_01.webp",
+      "wordId": "00577",
       "japanese": "つんつん",
       "romaji": "TSUN TSUN",
       "meaning": "Aloof / Poking",
@@ -1566,9 +1546,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #EDCEE2 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00579_01",
-      "file": "MATOPE/Resources/Artwork/00579_01.webp",
-      "wordId": "00579",
+      "artwork": "00578_01",
+      "file": "MATOPE/Resources/Artwork/00578_01.webp",
+      "wordId": "00578",
       "japanese": "つーん",
       "romaji": "TSUUN",
       "meaning": "Stinging smell / Aloof",
@@ -1586,9 +1566,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #3E1416 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00580_01",
-      "file": "MATOPE/Resources/Artwork/00580_01.webp",
-      "wordId": "00580",
+      "artwork": "00579_01",
+      "file": "MATOPE/Resources/Artwork/00579_01.webp",
+      "wordId": "00579",
       "japanese": "ぷいっ",
       "romaji": "PUITTO",
       "meaning": "Turning away in a huff",
@@ -1606,9 +1586,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #ECC4ED edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00581_01",
-      "file": "MATOPE/Resources/Artwork/00581_01.webp",
-      "wordId": "00581",
+      "artwork": "00580_01",
+      "file": "MATOPE/Resources/Artwork/00580_01.webp",
+      "wordId": "00580",
       "japanese": "けろっ",
       "romaji": "KEROTTO",
       "meaning": "Nonchalantly",
@@ -1626,9 +1606,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #F1CBCC edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00582_01",
-      "file": "MATOPE/Resources/Artwork/00582_01.webp",
-      "wordId": "00582",
+      "artwork": "00581_01",
+      "file": "MATOPE/Resources/Artwork/00581_01.webp",
+      "wordId": "00581",
       "japanese": "しれっ",
       "romaji": "SHIRETTO",
       "meaning": "With a straight face",
@@ -1646,9 +1626,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #421030 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00583_01",
-      "file": "MATOPE/Resources/Artwork/00583_01.webp",
-      "wordId": "00583",
+      "artwork": "00582_01",
+      "file": "MATOPE/Resources/Artwork/00582_01.webp",
+      "wordId": "00582",
       "japanese": "のほほん",
       "romaji": "NOHOHON",
       "meaning": "Carefree",
@@ -1666,9 +1646,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #502031 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00584_01",
-      "file": "MATOPE/Resources/Artwork/00584_01.webp",
-      "wordId": "00584",
+      "artwork": "00583_01",
+      "file": "MATOPE/Resources/Artwork/00583_01.webp",
+      "wordId": "00583",
       "japanese": "おっとり",
       "romaji": "OTTORI",
       "meaning": "Easygoing, gentle",
@@ -1686,9 +1666,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #4F2246 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00585_01",
-      "file": "MATOPE/Resources/Artwork/00585_01.webp",
-      "wordId": "00585",
+      "artwork": "00584_01",
+      "file": "MATOPE/Resources/Artwork/00584_01.webp",
+      "wordId": "00584",
       "japanese": "ぎくしゃく",
       "romaji": "GIKUSHAKU",
       "meaning": "Awkward, jerky",
@@ -1706,9 +1686,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #F6D7D5 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00586_01",
-      "file": "MATOPE/Resources/Artwork/00586_01.webp",
-      "wordId": "00586",
+      "artwork": "00585_01",
+      "file": "MATOPE/Resources/Artwork/00585_01.webp",
+      "wordId": "00585",
       "japanese": "ちぐはぐ",
       "romaji": "CHIGUHAGU",
       "meaning": "Mismatched",
@@ -1726,9 +1706,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #1B3846 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00587_01",
-      "file": "MATOPE/Resources/Artwork/00587_01.webp",
-      "wordId": "00587",
+      "artwork": "00586_01",
+      "file": "MATOPE/Resources/Artwork/00586_01.webp",
+      "wordId": "00586",
       "japanese": "ひやり",
       "romaji": "HIYARI",
       "meaning": "A chill",
@@ -1746,9 +1726,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #3F3213 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00588_01",
-      "file": "MATOPE/Resources/Artwork/00588_01.webp",
-      "wordId": "00588",
+      "artwork": "00587_01",
+      "file": "MATOPE/Resources/Artwork/00587_01.webp",
+      "wordId": "00587",
       "japanese": "ぴくぴく",
       "romaji": "PIKU PIKU",
       "meaning": "Twitching",
@@ -1766,9 +1746,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #EFE2BE edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00589_01",
-      "file": "MATOPE/Resources/Artwork/00589_01.webp",
-      "wordId": "00589",
+      "artwork": "00588_01",
+      "file": "MATOPE/Resources/Artwork/00588_01.webp",
+      "wordId": "00588",
       "japanese": "ぞわぞわ",
       "romaji": "ZOWA ZOWA",
       "meaning": "Creepy-crawly",
@@ -1786,9 +1766,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #F6D5DE edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00590_01",
-      "file": "MATOPE/Resources/Artwork/00590_01.webp",
-      "wordId": "00590",
+      "artwork": "00589_01",
+      "file": "MATOPE/Resources/Artwork/00589_01.webp",
+      "wordId": "00589",
       "japanese": "すかっ",
       "romaji": "SUKATTO",
       "meaning": "Refreshingly satisfying",
@@ -1806,9 +1786,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #4E1D18 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00591_01",
-      "file": "MATOPE/Resources/Artwork/00591_01.webp",
-      "wordId": "00591",
+      "artwork": "00590_01",
+      "file": "MATOPE/Resources/Artwork/00590_01.webp",
+      "wordId": "00590",
       "japanese": "こてんぱん",
       "romaji": "KOTENPAN",
       "meaning": "Thoroughly beaten",
@@ -1826,9 +1806,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #F5DFDB edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00592_01",
-      "file": "MATOPE/Resources/Artwork/00592_01.webp",
-      "wordId": "00592",
+      "artwork": "00591_01",
+      "file": "MATOPE/Resources/Artwork/00591_01.webp",
+      "wordId": "00591",
       "japanese": "よれよれ",
       "romaji": "YORE YORE",
       "meaning": "Worn and shabby",
@@ -1846,9 +1826,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #5B4C15 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00593_01",
-      "file": "MATOPE/Resources/Artwork/00593_01.webp",
-      "wordId": "00593",
+      "artwork": "00592_01",
+      "file": "MATOPE/Resources/Artwork/00592_01.webp",
+      "wordId": "00592",
       "japanese": "ぴくっ",
       "romaji": "PIKUTTO",
       "meaning": "A twitch",
@@ -1866,9 +1846,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #3C201B edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00594_01",
-      "file": "MATOPE/Resources/Artwork/00594_01.webp",
-      "wordId": "00594",
+      "artwork": "00593_01",
+      "file": "MATOPE/Resources/Artwork/00593_01.webp",
+      "wordId": "00593",
       "japanese": "ぼこぼこ",
       "romaji": "BOKO BOKO",
       "meaning": "Bumpy / Bubbling",
@@ -1886,9 +1866,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #F2D1C4 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00595_01",
-      "file": "MATOPE/Resources/Artwork/00595_01.webp",
-      "wordId": "00595",
+      "artwork": "00594_01",
+      "file": "MATOPE/Resources/Artwork/00594_01.webp",
+      "wordId": "00594",
       "japanese": "もじゃもじゃ",
       "romaji": "MOJA MOJA",
       "meaning": "Shaggy, tangled",
@@ -1906,9 +1886,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #F8D3D8 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00596_01",
-      "file": "MATOPE/Resources/Artwork/00596_01.webp",
-      "wordId": "00596",
+      "artwork": "00595_01",
+      "file": "MATOPE/Resources/Artwork/00595_01.webp",
+      "wordId": "00595",
       "japanese": "きゅるきゅる",
       "romaji": "KYURU KYURU",
       "meaning": "Rumbling stomach / Squeaking",
@@ -1926,9 +1906,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #3C1551 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00597_01",
-      "file": "MATOPE/Resources/Artwork/00597_01.webp",
-      "wordId": "00597",
+      "artwork": "00596_01",
+      "file": "MATOPE/Resources/Artwork/00596_01.webp",
+      "wordId": "00596",
       "japanese": "ぐうぐう",
       "romaji": "GUU GUU",
       "meaning": "Snoring / Growling",
@@ -1946,9 +1926,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #45341C edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00598_01",
-      "file": "MATOPE/Resources/Artwork/00598_01.webp",
-      "wordId": "00598",
+      "artwork": "00597_01",
+      "file": "MATOPE/Resources/Artwork/00597_01.webp",
+      "wordId": "00597",
       "japanese": "ごろり",
       "romaji": "GORORI",
       "meaning": "Rolling over",
@@ -1966,9 +1946,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #1A4F56 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00599_01",
-      "file": "MATOPE/Resources/Artwork/00599_01.webp",
-      "wordId": "00599",
+      "artwork": "00598_01",
+      "file": "MATOPE/Resources/Artwork/00598_01.webp",
+      "wordId": "00598",
       "japanese": "ころん",
       "romaji": "KORON",
       "meaning": "Tumbling over",
@@ -1986,9 +1966,9 @@
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #1B2A50 edge to edge instead, with nothing else in the background."
     },
     {
-      "artwork": "00600_01",
-      "file": "MATOPE/Resources/Artwork/00600_01.webp",
-      "wordId": "00600",
+      "artwork": "00599_01",
+      "file": "MATOPE/Resources/Artwork/00599_01.webp",
+      "wordId": "00599",
       "japanese": "ぽよんぽよん",
       "romaji": "POYON POYON",
       "meaning": "Bouncing softly",
@@ -2004,6 +1984,26 @@
       "prompt": "Inflated glossy vinyl 3D, puffy balloon-like forms, soft specular highlights, seams visible. Subject: A soft round jelly ball bouncing with squash shapes. Composition: Subject on a gentle diagonal from lower left to upper right. Mood: bouncy, soft, playful. It expresses the Japanese onomatopoeia \"poyon poyon\" (Bouncing softly). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #CAF3F7 background, so choose the subject's colours to sit beautifully on #CAF3F7: #103437 and #DB2470 as the main colours, #44797E as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #CAF3F7 edge to edge instead, with nothing else in the background."
+    },
+    {
+      "artwork": "00600_01",
+      "file": "MATOPE/Resources/Artwork/00600_01.webp",
+      "wordId": "00600",
+      "japanese": "ぽてぽて",
+      "romaji": "POTE POTE",
+      "meaning": "Plodding cutely",
+      "style": "watercolor-wobble",
+      "styleJa": "揺れる水彩の線",
+      "summaryJa": "ぽてぽて歩く丸い子犬",
+      "colors": {
+        "background": "#131949",
+        "primary": "#E5E7F5",
+        "secondary": "#A6AAC9",
+        "accent": "#EB925C"
+      },
+      "prompt": "Loose watercolor with soft bleeding edges and wobbly, wavering brush lines. Subject: A round puppy plodding with short legs. Composition: Subject large and centered, nearly filling the safe area. Mood: cute, slow, round. It expresses the Japanese onomatopoeia \"pote pote\" (Plodding cutely). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #131949 background, so choose the subject's colours to sit beautifully on #131949: #E5E7F5 and #EB925C as the main colours, #A6AAC9 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
+      "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #131949 edge to edge instead, with nothing else in the background."
     }
   ]
 }
