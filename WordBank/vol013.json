@@ -409,10 +409,7 @@
       "backgroundColor": "#F3D3D3",
       "primaryTextColor": "#371010",
       "secondaryTextColor": "#7E4444",
-      "relatedIds": [
-        "01286",
-        "01296"
-      ],
+      "relatedIds": [],
       "packId": "vol13",
       "style": {
         "typeface": "gothic",
@@ -2185,9 +2182,7 @@
       "backgroundColor": "#4E361D",
       "primaryTextColor": "#F5EDE5",
       "secondaryTextColor": "#C9B8A6",
-      "relatedIds": [
-        "01283"
-      ],
+      "relatedIds": [],
       "packId": "vol13",
       "style": {
         "typeface": "mincho",
@@ -2542,97 +2537,98 @@
     },
     {
       "id": "01281",
-      "japanese": "ばあっ",
-      "romaji": "BAATTO",
+      "japanese": "ぷるり",
+      "romaji": "PURURI",
       "categoryIds": [
-        "sounds",
-        "emotions"
+        "texture",
+        "movement"
       ],
       "meanings": [
         {
-          "translation": "Boo! / Peekaboo",
-          "description": "Popping out to surprise someone.",
-          "exampleJapanese": "いないいないばあっ！",
-          "exampleEnglish": "Peekaboo!"
+          "translation": "A soft wobble",
+          "description": "Something jelly-like wobbling once.",
+          "exampleJapanese": "水まんじゅうがぷるりと揺れた。",
+          "exampleEnglish": "The clear sweet wobbled."
         }
       ],
       "artwork": "01281_01",
       "audio": "01281",
-      "backgroundColor": "#181551",
-      "primaryTextColor": "#E6E5F5",
-      "secondaryTextColor": "#A8A6C9",
+      "backgroundColor": "#EFE5CD",
+      "primaryTextColor": "#372C10",
+      "secondaryTextColor": "#7E6D44",
       "relatedIds": [
         "01282",
-        "01279"
-      ],
-      "packId": "vol13",
-      "style": {
-        "typeface": "gothic",
-        "layout": "overlap",
-        "accentColor": "#EBAA5C"
-      }
-    },
-    {
-      "id": "01282",
-      "japanese": "べー",
-      "romaji": "BEE",
-      "categoryIds": [
-        "sounds",
-        "facial-expressions"
-      ],
-      "meanings": [
-        {
-          "translation": "Bleh",
-          "description": "Sticking the tongue out at someone.",
-          "exampleJapanese": "弟がべーと舌を出した。",
-          "exampleEnglish": "My brother stuck his tongue out."
-        }
-      ],
-      "artwork": "01282_01",
-      "audio": "01282",
-      "backgroundColor": "#F0C1F5",
-      "primaryTextColor": "#331037",
-      "secondaryTextColor": "#78447E",
-      "relatedIds": [
-        "01281",
-        "01279"
-      ],
-      "packId": "vol13",
-      "style": {
-        "typeface": "gothic",
-        "layout": "center",
-        "accentColor": "#92DB24"
-      }
-    },
-    {
-      "id": "01283",
-      "japanese": "あっかんべー",
-      "romaji": "AKKANBEE",
-      "categoryIds": [
-        "facial-expressions",
-        "emotions"
-      ],
-      "meanings": [
-        {
-          "translation": "Nyah nyah",
-          "description": "Pulling down an eyelid and sticking out the tongue to tease.",
-          "exampleJapanese": "妹があっかんべーをした。",
-          "exampleEnglish": "My sister made a teasing face."
-        }
-      ],
-      "artwork": "01283_01",
-      "audio": "01283",
-      "backgroundColor": "#363810",
-      "primaryTextColor": "#F5F5E5",
-      "secondaryTextColor": "#C8C9A6",
-      "relatedIds": [
-        "01269"
+        "01288"
       ],
       "packId": "vol13",
       "style": {
         "typeface": "mincho",
-        "layout": "overlap",
-        "accentColor": "#5C9EEB"
+        "layout": "center",
+        "accentColor": "#24B7DB"
+      }
+    },
+    {
+      "id": "01282",
+      "japanese": "ぶよん",
+      "romaji": "BUYON",
+      "categoryIds": [
+        "texture",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "A flabby bounce",
+          "description": "Something soft and flabby jiggling.",
+          "exampleJapanese": "ゴムボールがぶよんとへこんだ。",
+          "exampleEnglish": "The soft ball squished in."
+        }
+      ],
+      "artwork": "01282_01",
+      "audio": "01282",
+      "backgroundColor": "#F6E7C1",
+      "primaryTextColor": "#372C10",
+      "secondaryTextColor": "#7E6D44",
+      "relatedIds": [
+        "01281",
+        "01288"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#24B4DB"
+      }
+    },
+    {
+      "id": "01283",
+      "japanese": "ぬちゃっ",
+      "romaji": "NUCHATTO",
+      "categoryIds": [
+        "sounds",
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "A slimy squelch",
+          "description": "A wet, sticky sound once.",
+          "exampleJapanese": "泥をぬちゃっと踏んだ。",
+          "exampleEnglish": "I stepped in the mud with a squelch."
+        }
+      ],
+      "artwork": "01283_01",
+      "audio": "01283",
+      "backgroundColor": "#431F47",
+      "primaryTextColor": "#F3E5F5",
+      "secondaryTextColor": "#C5A6C9",
+      "relatedIds": [
+        "01286",
+        "01279"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#B4EB5C"
       }
     },
     {
@@ -2700,34 +2696,34 @@
     },
     {
       "id": "01286",
-      "japanese": "よしよし",
-      "romaji": "YOSHI YOSHI",
+      "japanese": "ねちゃっ",
+      "romaji": "NECHATTO",
       "categoryIds": [
-        "emotions",
-        "movement"
+        "sounds",
+        "texture"
       ],
       "meanings": [
         {
-          "translation": "There, there",
-          "description": "Comforting someone gently.",
-          "exampleJapanese": "泣かないで、よしよし。",
-          "exampleEnglish": "Don't cry, there there."
+          "translation": "A sticky smack",
+          "description": "Something gooey sticking or pulling apart.",
+          "exampleJapanese": "キャラメルが歯にねちゃっとついた。",
+          "exampleEnglish": "The caramel stuck to my teeth."
         }
       ],
       "artwork": "01286_01",
       "audio": "01286",
-      "backgroundColor": "#F3C8F2",
-      "primaryTextColor": "#371036",
-      "secondaryTextColor": "#7E447C",
+      "backgroundColor": "#C7BDEF",
+      "primaryTextColor": "#181037",
+      "secondaryTextColor": "#4F447E",
       "relatedIds": [
-        "01296",
-        "01213"
+        "01283",
+        "01279"
       ],
       "packId": "vol13",
       "style": {
-        "typeface": "gothic",
-        "layout": "center",
-        "accentColor": "#79DB24"
+        "typeface": "rounded",
+        "layout": "overlap",
+        "accentColor": "#DBA424"
       }
     },
     {
@@ -2764,34 +2760,33 @@
     },
     {
       "id": "01288",
-      "japanese": "しっしっ",
-      "romaji": "SHISSHI",
+      "japanese": "べちょべちょ",
+      "romaji": "BECHO BECHO",
       "categoryIds": [
-        "sounds",
-        "movement"
+        "texture"
       ],
       "meanings": [
         {
-          "translation": "Shoo shoo",
-          "description": "Waving something away.",
-          "exampleJapanese": "猫をしっしっと追い払った。",
-          "exampleEnglish": "I shooed the cat away."
+          "translation": "Soggy all over",
+          "description": "Wet and mushy.",
+          "exampleJapanese": "雨で段ボールがべちょべちょだ。",
+          "exampleEnglish": "The cardboard is soggy from rain."
         }
       ],
       "artwork": "01288_01",
       "audio": "01288",
-      "backgroundColor": "#C3CCF3",
-      "primaryTextColor": "#101737",
-      "secondaryTextColor": "#444E7E",
+      "backgroundColor": "#F6F5D0",
+      "primaryTextColor": "#373610",
+      "secondaryTextColor": "#7E7C44",
       "relatedIds": [
-        "01282",
-        "01294"
+        "01290",
+        "01292"
       ],
       "packId": "vol13",
       "style": {
         "typeface": "mincho",
         "layout": "center",
-        "accentColor": "#DB5E24"
+        "accentColor": "#2486DB"
       }
     },
     {
@@ -2847,8 +2842,8 @@
       "primaryTextColor": "#F5F1E5",
       "secondaryTextColor": "#C9C1A6",
       "relatedIds": [
-        "01292",
-        "01263"
+        "01288",
+        "01292"
       ],
       "packId": "vol13",
       "style": {
@@ -2911,7 +2906,7 @@
       "secondaryTextColor": "#7E5144",
       "relatedIds": [
         "01290",
-        "01263"
+        "01288"
       ],
       "packId": "vol13",
       "style": {
@@ -3017,33 +3012,33 @@
     },
     {
       "id": "01296",
-      "japanese": "がちょーん",
-      "romaji": "GACHOON",
+      "japanese": "ぐちょぐちょ",
+      "romaji": "GUCHO GUCHO",
       "categoryIds": [
-        "emotions"
+        "texture"
       ],
       "meanings": [
         {
-          "translation": "Comic shock",
-          "description": "A dramatic old-fashioned reaction to a letdown.",
-          "exampleJapanese": "雨で中止、がちょーん。",
-          "exampleEnglish": "Called off for rain? Oh no!"
+          "translation": "Squelchy and soaked",
+          "description": "Wet and squishy through and through.",
+          "exampleJapanese": "靴の中がぐちょぐちょだ。",
+          "exampleEnglish": "It's squelchy inside my shoes."
         }
       ],
       "artwork": "01296_01",
       "audio": "01296",
-      "backgroundColor": "#411129",
-      "primaryTextColor": "#F5E5ED",
-      "secondaryTextColor": "#C9A6B8",
+      "backgroundColor": "#492422",
+      "primaryTextColor": "#F5E6E5",
+      "secondaryTextColor": "#C9A7A6",
       "relatedIds": [
-        "01286",
-        "01213"
+        "01298",
+        "01292"
       ],
       "packId": "vol13",
       "style": {
-        "typeface": "mincho",
-        "layout": "low",
-        "accentColor": "#5CEB5C"
+        "typeface": "rounded",
+        "layout": "left",
+        "accentColor": "#5CEBA8"
       }
     },
     {
@@ -3068,46 +3063,46 @@
       "primaryTextColor": "#EFE5F5",
       "secondaryTextColor": "#BCA6C9",
       "relatedIds": [
-        "01298",
-        "01295"
+        "01295",
+        "01299"
       ],
       "packId": "vol13",
       "style": {
         "typeface": "mincho",
-        "layout": "center",
+        "layout": "low",
         "accentColor": "#D8EB5C"
       }
     },
     {
       "id": "01298",
-      "japanese": "うほっ",
-      "romaji": "UHOTTO",
+      "japanese": "ぐしょっ",
+      "romaji": "GUSHOTTO",
       "categoryIds": [
-        "sounds",
-        "emotions"
+        "texture",
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Ooh! (delighted)",
-          "description": "A sound of sudden delight at something good.",
-          "exampleJapanese": "うほっ、ごちそうだ！",
-          "exampleEnglish": "Ooh, a feast!"
+          "translation": "A soggy squish",
+          "description": "Something soaked squishing once.",
+          "exampleJapanese": "濡れたスポンジをぐしょっと握った。",
+          "exampleEnglish": "I squeezed the soaked sponge."
         }
       ],
       "artwork": "01298_01",
       "audio": "01298",
-      "backgroundColor": "#BEB8F4",
-      "primaryTextColor": "#141037",
-      "secondaryTextColor": "#4A447E",
+      "backgroundColor": "#5B2615",
+      "primaryTextColor": "#F5E9E5",
+      "secondaryTextColor": "#C9AFA6",
       "relatedIds": [
-        "01297",
-        "01299"
+        "01296",
+        "01300"
       ],
       "packId": "vol13",
       "style": {
-        "typeface": "gothic",
+        "typeface": "rounded",
         "layout": "left",
-        "accentColor": "#DB9224"
+        "accentColor": "#5CEBC7"
       }
     },
     {
@@ -3132,8 +3127,8 @@
       "primaryTextColor": "#251037",
       "secondaryTextColor": "#63447E",
       "relatedIds": [
-        "01298",
-        "01300"
+        "01297",
+        "01295"
       ],
       "packId": "vol13",
       "style": {
@@ -3144,34 +3139,34 @@
     },
     {
       "id": "01300",
-      "japanese": "はうっ",
-      "romaji": "HAUTTO",
+      "japanese": "じゅくっ",
+      "romaji": "JUKUTTO",
       "categoryIds": [
-        "sounds",
-        "emotions"
+        "texture",
+        "food"
       ],
       "meanings": [
         {
-          "translation": "Gah! (struck by cuteness)",
-          "description": "A gasp when hit by something adorable.",
-          "exampleJapanese": "子猫のしぐさにはうっとなった。",
-          "exampleEnglish": "The kitten's gesture made me gasp."
+          "translation": "Oozing juice",
+          "description": "Something soft releasing liquid.",
+          "exampleJapanese": "熟れた桃からじゅくっと果汁が出た。",
+          "exampleEnglish": "Juice oozed from the ripe peach."
         }
       ],
       "artwork": "01300_01",
       "audio": "01300",
-      "backgroundColor": "#EDCBF6",
-      "primaryTextColor": "#2F1037",
-      "secondaryTextColor": "#72447E",
+      "backgroundColor": "#603B15",
+      "primaryTextColor": "#F5EDE5",
+      "secondaryTextColor": "#C9B8A6",
       "relatedIds": [
-        "01299",
-        "01298"
+        "01298",
+        "01296"
       ],
       "packId": "vol13",
       "style": {
-        "typeface": "mincho",
-        "layout": "low",
-        "accentColor": "#A4DB24"
+        "typeface": "rounded",
+        "layout": "left",
+        "accentColor": "#5CEBEB"
       }
     }
   ]

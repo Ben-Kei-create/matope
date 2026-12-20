@@ -534,8 +534,8 @@
       "primaryTextColor": "#373510",
       "secondaryTextColor": "#7E7B44",
       "relatedIds": [
-        "01841",
-        "01848"
+        "01830",
+        "01841"
       ],
       "packId": "vol19",
       "style": {
@@ -657,7 +657,9 @@
       "backgroundColor": "#EBD5C1",
       "primaryTextColor": "#372210",
       "secondaryTextColor": "#7E5F44",
-      "relatedIds": [],
+      "relatedIds": [
+        "01827"
+      ],
       "packId": "vol19",
       "style": {
         "typeface": "mincho",
@@ -752,7 +754,7 @@
       "secondaryTextColor": "#AFA6C9",
       "relatedIds": [
         "01823",
-        "01825"
+        "01822"
       ],
       "packId": "vol19",
       "style": {
@@ -763,92 +765,151 @@
     },
     {
       "id": "01825",
-      "japanese": "よーいどん",
-      "romaji": "YOOIDON",
+      "japanese": "わっくわく",
+      "romaji": "WAKKUWAKU",
       "categoryIds": [
-        "sounds",
-        "movement"
+        "emotions"
       ],
       "meanings": [
         {
-          "translation": "Ready, set, go!",
-          "description": "The call that starts a race.",
-          "exampleJapanese": "よーいどんで走り出した。",
-          "exampleEnglish": "We started running on \"go\"."
+          "translation": "Super excited",
+          "description": "Bursting with excitement.",
+          "exampleJapanese": "明日の旅行にわっくわくだ。",
+          "exampleEnglish": "I'm super excited for tomorrow's trip."
         }
       ],
       "artwork": "01825_01",
       "audio": "01825",
-      "backgroundColor": "#F4DCF4",
-      "primaryTextColor": "#371037",
-      "secondaryTextColor": "#7E447D",
+      "backgroundColor": "#3A171B",
+      "primaryTextColor": "#F5E5E7",
+      "secondaryTextColor": "#C9A6AA",
       "relatedIds": [
-        "01824",
-        "01826"
+        "01826",
+        "01846"
       ],
       "packId": "vol19",
       "style": {
         "typeface": "mincho",
-        "layout": "center",
-        "accentColor": "#7CDB24"
+        "layout": "overlap",
+        "accentColor": "#5CEB92"
       }
     },
     {
       "id": "01826",
-      "japanese": "じゃんけんぽん",
-      "romaji": "JANKENPON",
+      "japanese": "うっきうき",
+      "romaji": "UKKIUKI",
       "categoryIds": [
-        "sounds",
-        "daily-life"
+        "emotions"
       ],
       "meanings": [
         {
-          "translation": "Rock-paper-scissors",
-          "description": "The chant for playing rock-paper-scissors.",
-          "exampleJapanese": "じゃんけんぽんで決めよう。",
-          "exampleEnglish": "Let's decide with rock-paper-scissors."
+          "translation": "Over the moon",
+          "description": "Very cheerful and light-hearted.",
+          "exampleJapanese": "新しい服でうっきうきだ。",
+          "exampleEnglish": "I'm over the moon in new clothes."
         }
       ],
       "artwork": "01826_01",
       "audio": "01826",
-      "backgroundColor": "#EAD6F5",
-      "primaryTextColor": "#2A1037",
-      "secondaryTextColor": "#6A447E",
+      "backgroundColor": "#F5CCEF",
+      "primaryTextColor": "#371031",
+      "secondaryTextColor": "#7E4475",
       "relatedIds": [
         "01825",
-        "01827"
+        "01846"
+      ],
+      "packId": "vol19",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#64DB24"
+      }
+    },
+    {
+      "id": "01827",
+      "japanese": "ぎらっぎら",
+      "romaji": "GIRAGGIRA",
+      "categoryIds": [
+        "light"
+      ],
+      "meanings": [
+        {
+          "translation": "Blazing glare",
+          "description": "Shining harshly and intensely.",
+          "exampleJapanese": "真夏の太陽がぎらっぎらだ。",
+          "exampleEnglish": "The midsummer sun is blazing."
+        }
+      ],
+      "artwork": "01827_01",
+      "audio": "01827",
+      "backgroundColor": "#F1E0D0",
+      "primaryTextColor": "#372410",
+      "secondaryTextColor": "#7E6144",
+      "relatedIds": [
+        "01821"
+      ],
+      "packId": "vol19",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#24DBDB"
+      }
+    },
+    {
+      "id": "01828",
+      "japanese": "ずっしーん",
+      "romaji": "ZUSSHIIN",
+      "categoryIds": [
+        "sounds",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "A huge heavy thud",
+          "description": "A very heavy impact, or a heavy feeling.",
+          "exampleJapanese": "岩がずっしーんと落ちた。",
+          "exampleEnglish": "The boulder landed with a heavy thud."
+        }
+      ],
+      "artwork": "01828_01",
+      "audio": "01828",
+      "backgroundColor": "#321E4D",
+      "primaryTextColor": "#ECE5F5",
+      "secondaryTextColor": "#B5A6C9",
+      "relatedIds": [
+        "01829",
+        "01824"
       ],
       "packId": "vol19",
       "style": {
         "typeface": "gothic",
         "layout": "left",
-        "accentColor": "#C0DB24"
+        "accentColor": "#EBE15C"
       }
     },
     {
-      "id": "01827",
-      "japanese": "あっちむいてほい",
-      "romaji": "ACCHIMUITEHOI",
+      "id": "01829",
+      "japanese": "ばっしゃーん",
+      "romaji": "BASSHAAN",
       "categoryIds": [
-        "sounds",
-        "movement"
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Look-away game",
-          "description": "The call for a game where you point and the other looks away.",
-          "exampleJapanese": "あっちむいてほいで勝った。",
-          "exampleEnglish": "I won at the look-away game."
+          "translation": "A huge splash",
+          "description": "An enormous splash of water.",
+          "exampleJapanese": "子どもたちがプールにばっしゃーんと飛びこんだ。",
+          "exampleEnglish": "The kids leapt into the pool with a huge splash."
         }
       ],
-      "artwork": "01827_01",
-      "audio": "01827",
-      "backgroundColor": "#1F1439",
+      "artwork": "01829_01",
+      "audio": "01829",
+      "backgroundColor": "#271C40",
       "primaryTextColor": "#EAE5F5",
       "secondaryTextColor": "#B0A6C9",
       "relatedIds": [
-        "01826",
-        "01828"
+        "01828",
+        "01832"
       ],
       "packId": "vol19",
       "style": {
@@ -858,131 +919,66 @@
       }
     },
     {
-      "id": "01828",
-      "japanese": "いないいないばあ",
-      "romaji": "INAIINAIBAA",
-      "categoryIds": [
-        "sounds",
-        "emotions"
-      ],
-      "meanings": [
-        {
-          "translation": "Peekaboo",
-          "description": "The classic game of hiding the face and revealing it.",
-          "exampleJapanese": "いないいないばあで赤ちゃんが笑った。",
-          "exampleEnglish": "The baby laughed at peekaboo."
-        }
-      ],
-      "artwork": "01828_01",
-      "audio": "01828",
-      "backgroundColor": "#5A1C5A",
-      "primaryTextColor": "#F5E5F5",
-      "secondaryTextColor": "#C9A6C9",
-      "relatedIds": [
-        "01827",
-        "01829"
-      ],
-      "packId": "vol19",
-      "style": {
-        "typeface": "gothic",
-        "layout": "left",
-        "accentColor": "#A3EB5C"
-      }
-    },
-    {
-      "id": "01829",
-      "japanese": "へいへい",
-      "romaji": "HEI HEI",
-      "categoryIds": [
-        "sounds",
-        "emotions"
-      ],
-      "meanings": [
-        {
-          "translation": "Yeah, yeah",
-          "description": "A grudging or casual \"okay\".",
-          "exampleJapanese": "へいへい、わかりましたよ。",
-          "exampleEnglish": "Yeah, yeah, I got it."
-        }
-      ],
-      "artwork": "01829_01",
-      "audio": "01829",
-      "backgroundColor": "#DCC7F0",
-      "primaryTextColor": "#241037",
-      "secondaryTextColor": "#62447E",
-      "relatedIds": [
-        "01828",
-        "01830"
-      ],
-      "packId": "vol19",
-      "style": {
-        "typeface": "mincho",
-        "layout": "low",
-        "accentColor": "#D8DB24"
-      }
-    },
-    {
       "id": "01830",
-      "japanese": "やいやい",
-      "romaji": "YAI YAI",
+      "japanese": "ごっくごく",
+      "romaji": "GOKKUGOKU",
       "categoryIds": [
-        "sounds",
-        "emotions"
+        "food",
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Hey, hey! (taunting)",
-          "description": "Pestering or taunting someone loudly.",
-          "exampleJapanese": "やいやいと文句を言う。",
-          "exampleEnglish": "They pester loudly with complaints."
+          "translation": "Gulping heartily",
+          "description": "Drinking with big, rapid gulps.",
+          "exampleJapanese": "冷たい水をごっくごく飲んだ。",
+          "exampleEnglish": "I gulped down cold water."
         }
       ],
       "artwork": "01830_01",
       "audio": "01830",
-      "backgroundColor": "#C1BFED",
-      "primaryTextColor": "#111037",
-      "secondaryTextColor": "#46447E",
+      "backgroundColor": "#F3E0CE",
+      "primaryTextColor": "#372310",
+      "secondaryTextColor": "#7E6044",
       "relatedIds": [
-        "01829",
-        "01831"
+        "01841",
+        "01817"
       ],
       "packId": "vol19",
       "style": {
-        "typeface": "mincho",
-        "layout": "center",
-        "accentColor": "#DB8624"
+        "typeface": "rounded",
+        "layout": "overlap",
+        "accentColor": "#24DBD8"
       }
     },
     {
       "id": "01831",
-      "japanese": "おーい",
-      "romaji": "OOI",
+      "japanese": "ぐらっぐら",
+      "romaji": "GURAGGURA",
       "categoryIds": [
-        "sounds",
-        "daily-life"
+        "movement"
       ],
       "meanings": [
         {
-          "translation": "Hey there!",
-          "description": "A call to get someone's attention from afar.",
-          "exampleJapanese": "おーい、こっちだよ。",
-          "exampleEnglish": "Hey, over here!"
+          "translation": "Very wobbly",
+          "description": "Badly unsteady and shaking.",
+          "exampleJapanese": "抜けかけの歯がぐらっぐらだ。",
+          "exampleEnglish": "The loose tooth is very wobbly."
         }
       ],
       "artwork": "01831_01",
       "audio": "01831",
-      "backgroundColor": "#D0C2F4",
-      "primaryTextColor": "#1B1037",
-      "secondaryTextColor": "#54447E",
+      "backgroundColor": "#0F3A3E",
+      "primaryTextColor": "#E5F4F5",
+      "secondaryTextColor": "#A6C7C9",
       "relatedIds": [
-        "01830",
-        "01832"
+        "01835",
+        "01843"
       ],
       "packId": "vol19",
       "style": {
-        "typeface": "gothic",
-        "layout": "left",
-        "accentColor": "#DBB424"
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#EB5C9A"
       }
     },
     {
@@ -1007,13 +1003,13 @@
       "primaryTextColor": "#2C1037",
       "secondaryTextColor": "#6D447E",
       "relatedIds": [
-        "01831",
-        "01833"
+        "01833",
+        "01834"
       ],
       "packId": "vol19",
       "style": {
         "typeface": "rounded",
-        "layout": "center",
+        "layout": "left",
         "accentColor": "#B4DB24"
       }
     },
@@ -1102,8 +1098,8 @@
       "primaryTextColor": "#101C37",
       "secondaryTextColor": "#44557E",
       "relatedIds": [
-        "01843",
-        "01844"
+        "01831",
+        "01843"
       ],
       "packId": "vol19",
       "style": {
@@ -1450,7 +1446,8 @@
       "primaryTextColor": "#37102E",
       "secondaryTextColor": "#7E4470",
       "relatedIds": [
-        "01851"
+        "01851",
+        "01826"
       ],
       "packId": "vol19",
       "style": {
@@ -1607,7 +1604,8 @@
       "primaryTextColor": "#371023",
       "secondaryTextColor": "#7E4460",
       "relatedIds": [
-        "01846"
+        "01846",
+        "01826"
       ],
       "packId": "vol19",
       "style": {
@@ -3126,6 +3124,38 @@
         "typeface": "rounded",
         "layout": "left",
         "accentColor": "#EB5CA6"
+      }
+    },
+    {
+      "id": "01900",
+      "japanese": "ふらっふら",
+      "romaji": "FURAFFURA",
+      "categoryIds": [
+        "body",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Totally woozy",
+          "description": "Very dizzy and unsteady.",
+          "exampleJapanese": "疲れてふらっふらだ。",
+          "exampleEnglish": "I'm totally woozy from tiredness."
+        }
+      ],
+      "artwork": "01900_01",
+      "audio": "01900",
+      "backgroundColor": "#40251C",
+      "primaryTextColor": "#F5E9E5",
+      "secondaryTextColor": "#C9AFA6",
+      "relatedIds": [
+        "01889",
+        "01888"
+      ],
+      "packId": "vol19",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#5CEBC7"
       }
     }
   ]

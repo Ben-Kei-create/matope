@@ -1235,8 +1235,8 @@
       "primaryTextColor": "#1D1037",
       "secondaryTextColor": "#57447E",
       "relatedIds": [
-        "00857",
-        "00818"
+        "00853",
+        "00857"
       ],
       "packId": "vol9",
       "style": {
@@ -1615,7 +1615,7 @@
       "secondaryTextColor": "#C9A6AA",
       "relatedIds": [
         "00852",
-        "00853"
+        "00810"
       ],
       "packId": "vol9",
       "style": {
@@ -1647,7 +1647,7 @@
       "secondaryTextColor": "#7E445E",
       "relatedIds": [
         "00851",
-        "00853"
+        "00810"
       ],
       "packId": "vol9",
       "style": {
@@ -1658,34 +1658,34 @@
     },
     {
       "id": "00853",
-      "japanese": "わーい",
-      "romaji": "WAAI",
+      "japanese": "ざぶっ",
+      "romaji": "ZABUTTO",
       "categoryIds": [
-        "emotions",
-        "sounds"
+        "sounds",
+        "movement"
       ],
       "meanings": [
         {
-          "translation": "Yay!",
-          "description": "A cheerful shout of joy.",
-          "exampleJapanese": "わーい、遠足だ！",
-          "exampleEnglish": "Yay, a field trip!"
+          "translation": "A wading splash",
+          "description": "Stepping or plunging into water once.",
+          "exampleJapanese": "川にざぶっと足を入れた。",
+          "exampleEnglish": "I stepped into the river with a splash."
         }
       ],
       "artwork": "00853_01",
       "audio": "00853",
-      "backgroundColor": "#F6C1E5",
-      "primaryTextColor": "#37102B",
-      "secondaryTextColor": "#7E446C",
+      "backgroundColor": "#192052",
+      "primaryTextColor": "#E5E7F5",
+      "secondaryTextColor": "#A6ABC9",
       "relatedIds": [
-        "00852",
-        "00851"
+        "00857",
+        "00862"
       ],
       "packId": "vol9",
       "style": {
-        "typeface": "gothic",
-        "layout": "left",
-        "accentColor": "#45DB24"
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#EB905C"
       }
     },
     {
@@ -1715,7 +1715,7 @@
       "packId": "vol9",
       "style": {
         "typeface": "gothic",
-        "layout": "center",
+        "layout": "left",
         "accentColor": "#244BDB"
       }
     },
@@ -1747,7 +1747,7 @@
       "packId": "vol9",
       "style": {
         "typeface": "rounded",
-        "layout": "left",
+        "layout": "center",
         "accentColor": "#5CCCEB"
       }
     },
@@ -1805,8 +1805,8 @@
       "primaryTextColor": "#311037",
       "secondaryTextColor": "#75447E",
       "relatedIds": [
-        "00862",
-        "00863"
+        "00853",
+        "00862"
       ],
       "packId": "vol9",
       "style": {

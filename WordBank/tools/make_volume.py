@@ -138,7 +138,7 @@ def main():
     existing = load_all_words(exclude=out_words)
     seen_jp = {w["japanese"] for w in existing}
     used_bg = {w["backgroundColor"].upper() for w in existing}
-    next_id = max(int(w["id"]) for w in existing) + 1
+    next_id = (vol - 1) * 100 + 1  # vol002 starts at 00101, so IDs never shift on rebuild
 
     lines = [l for l in open(src, encoding="utf-8").read().splitlines() if l.strip() and not l.startswith("#")]
     items, briefs = [], []

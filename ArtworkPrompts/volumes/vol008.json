@@ -509,21 +509,21 @@
       "artwork": "00726_01",
       "file": "MATOPE/Resources/Artwork/00726_01.webp",
       "wordId": "00726",
-      "japanese": "えっへん",
-      "romaji": "EHHEN",
-      "meaning": "Ahem! (proudly)",
-      "style": "crosshatch-ink",
-      "styleJa": "クロスハッチングのペン画",
-      "summaryJa": "胸を張ってえっへんと威張る人",
+      "japanese": "がたり",
+      "romaji": "GATARI",
+      "meaning": "A heavy rattle",
+      "style": "tin-toy",
+      "styleJa": "ブリキのおもちゃ",
+      "summaryJa": "がたりと揺れる戸棚",
       "colors": {
-        "background": "#EACCF5",
-        "primary": "#2D1037",
-        "secondary": "#6E447E",
-        "accent": "#B0DB24"
+        "background": "#D8CDEE",
+        "primary": "#1D1037",
+        "secondary": "#56447E",
+        "accent": "#DBBA24"
       },
-      "prompt": "Editorial pen-and-ink drawing, dense crosshatching, loose confident linework, a single accent color. Subject: A small figure with chest puffed out and a ribbon medal. Composition: Subject slightly above center, small details drifting outward. Mood: proud, cute, puffed-up. It expresses the Japanese onomatopoeia \"ehhen\" (Ahem! (proudly)). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #EACCF5 background, so choose the subject's colours to sit beautifully on #EACCF5: #2D1037 and #B0DB24 as the main colours, #6E447E as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Vintage tin toy look, lithographed printed metal, rounded seams and tabs, small wind-up key. Subject: A wooden cupboard door rattling. Composition: Subject centered with generous empty space all around. Mood: heavy, old, startling. It expresses the Japanese onomatopoeia \"gatari\" (A heavy rattle). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #D8CDEE background, so choose the subject's colours to sit beautifully on #D8CDEE: #1D1037 and #DBBA24 as the main colours, #56447E as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
-      "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #EACCF5 edge to edge instead, with nothing else in the background."
+      "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #D8CDEE edge to edge instead, with nothing else in the background."
     },
     {
       "artwork": "00727_01",
@@ -532,8 +532,8 @@
       "japanese": "ごほん",
       "romaji": "GOHON",
       "meaning": "Ahem / A cough",
-      "style": "rubber-stamp-print",
-      "styleJa": "ゴム版スタンプの刷り",
+      "style": "pixel-art",
+      "styleJa": "ピクセルアート",
       "summaryJa": "ごほんと咳ばらいする口元",
       "colors": {
         "background": "#F1D9F2",
@@ -541,7 +541,7 @@
         "secondary": "#7C447E",
         "accent": "#86DB24"
       },
-      "prompt": "Rubber stamp print, uneven ink coverage, slightly faded edges, bold simple shapes. Subject: A fist held to a mouth with one round puff. Composition: Subject slightly low in the frame, open space above it. Mood: formal, dry, awkward. It expresses the Japanese onomatopoeia \"gohon\" (Ahem / A cough). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #F1D9F2 background, so choose the subject's colours to sit beautifully on #F1D9F2: #361037 and #86DB24 as the main colours, #7C447E as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Crisp pixel art, limited palette, clean hard pixel edges, no anti-aliasing. Subject: A fist held to a mouth with one round puff. Composition: Subject slightly low in the frame, open space above it. Mood: formal, dry, awkward. It expresses the Japanese onomatopoeia \"gohon\" (Ahem / A cough). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #F1D9F2 background, so choose the subject's colours to sit beautifully on #F1D9F2: #361037 and #86DB24 as the main colours, #7C447E as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #F1D9F2 edge to edge instead, with nothing else in the background."
     },
@@ -552,8 +552,8 @@
       "japanese": "しーっ",
       "romaji": "SHIITTO",
       "meaning": "Shh",
-      "style": "mosaic-tile",
-      "styleJa": "モザイクタイル",
+      "style": "bauhaus-geometric",
+      "styleJa": "バウハウス風の幾何学",
       "summaryJa": "唇に人差し指を当ててしーっ",
       "colors": {
         "background": "#E3CBEC",
@@ -561,7 +561,7 @@
         "secondary": "#6E447E",
         "accent": "#B0DB24"
       },
-      "prompt": "Mosaic made of small square ceramic tiles, visible grout lines, slightly uneven tile colors. Subject: A single finger pressed to closed lips. Composition: Subject centered with generous empty space all around. Mood: quiet, gentle, hushed. It expresses the Japanese onomatopoeia \"shiitto\" (Shh). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #E3CBEC background, so choose the subject's colours to sit beautifully on #E3CBEC: #2D1037 and #B0DB24 as the main colours, #6E447E as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Bauhaus-style geometric composition, circles, half-circles, triangles and bars in flat color, precise edges. Subject: A single finger pressed to closed lips. Composition: Subject centered with generous empty space all around. Mood: quiet, gentle, hushed. It expresses the Japanese onomatopoeia \"shiitto\" (Shh). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #E3CBEC background, so choose the subject's colours to sit beautifully on #E3CBEC: #2D1037 and #B0DB24 as the main colours, #6E447E as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #E3CBEC edge to edge instead, with nothing else in the background."
     },
@@ -572,8 +572,8 @@
       "japanese": "ちっ",
       "romaji": "CHITTO",
       "meaning": "Tsk",
-      "style": "glitch-digital",
-      "styleJa": "グリッチアート",
+      "style": "origami-fold",
+      "styleJa": "折り紙",
       "summaryJa": "ちっと舌打ちする横顔",
       "colors": {
         "background": "#120D3A",
@@ -581,7 +581,7 @@
         "secondary": "#AAA6C9",
         "accent": "#EBB45C"
       },
-      "prompt": "Digital glitch art, color channel shifts, sliced and displaced scanlines across the subject. Subject: A side face with a sharp tiny spark at the mouth. Composition: Subject on a gentle diagonal from lower left to upper right. Mood: annoyed, sharp, curt. It expresses the Japanese onomatopoeia \"chitto\" (Tsk). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #120D3A background, so choose the subject's colours to sit beautifully on #120D3A: #E7E5F5 and #EBB45C as the main colours, #AAA6C9 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Folded paper origami, crisp creases, soft directional light and gentle shadows. Subject: A side face with a sharp tiny spark at the mouth. Composition: Subject on a gentle diagonal from lower left to upper right. Mood: annoyed, sharp, curt. It expresses the Japanese onomatopoeia \"chitto\" (Tsk). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #120D3A background, so choose the subject's colours to sit beautifully on #120D3A: #E7E5F5 and #EBB45C as the main colours, #AAA6C9 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #120D3A edge to edge instead, with nothing else in the background."
     },
@@ -592,8 +592,8 @@
       "japanese": "ふんっ",
       "romaji": "FUNTTO",
       "meaning": "Hmph",
-      "style": "kinetic-photo",
-      "styleJa": "高速度写真",
+      "style": "rubber-stamp-print",
+      "styleJa": "ゴム版スタンプの刷り",
       "summaryJa": "ふんっと顔をそむける人",
       "colors": {
         "background": "#471F47",
@@ -601,7 +601,7 @@
         "secondary": "#C9A6C9",
         "accent": "#A3EB5C"
       },
-      "prompt": "High-speed photograph, frozen splashes and droplets, crisp detail with slight motion blur at the edges. Subject: A figure turning its nose up with a puff from the nostrils. Composition: Subject centered with generous empty space all around. Mood: proud, huffy, cool. It expresses the Japanese onomatopoeia \"funtto\" (Hmph). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #471F47 background, so choose the subject's colours to sit beautifully on #471F47: #F5E5F5 and #A3EB5C as the main colours, #C9A6C9 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Rubber stamp print, uneven ink coverage, slightly faded edges, bold simple shapes. Subject: A figure turning its nose up with a puff from the nostrils. Composition: Subject centered with generous empty space all around. Mood: proud, huffy, cool. It expresses the Japanese onomatopoeia \"funtto\" (Hmph). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #471F47 background, so choose the subject's colours to sit beautifully on #471F47: #F5E5F5 and #A3EB5C as the main colours, #C9A6C9 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #471F47 edge to edge instead, with nothing else in the background."
     },
@@ -612,8 +612,8 @@
       "japanese": "すーすー",
       "romaji": "SUU SUU",
       "meaning": "Soft breathing / Drafty",
-      "style": "knitted-yarn",
-      "styleJa": "毛糸の編み物",
+      "style": "expressionist-crayon",
+      "styleJa": "表現主義のクレヨン殴り描き",
       "summaryJa": "すーすー眠る赤ちゃん",
       "colors": {
         "background": "#EBC7EF",
@@ -621,7 +621,7 @@
         "secondary": "#77447E",
         "accent": "#95DB24"
       },
-      "prompt": "Knitted yarn texture, chunky stitches, soft fuzzy fibers. Subject: A sleeping baby with soft airy lines rising. Composition: Subject large and centered, nearly filling the safe area. Mood: peaceful, soft, airy. It expresses the Japanese onomatopoeia \"suu suu\" (Soft breathing / Drafty). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #EBC7EF background, so choose the subject's colours to sit beautifully on #EBC7EF: #331037 and #95DB24 as the main colours, #77447E as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Aggressive crayon and oil-pastel scribbles on the subject, expressionist, hard pressure marks, jagged strokes. Subject: A sleeping baby with soft airy lines rising. Composition: Subject large and centered, nearly filling the safe area. Mood: peaceful, soft, airy. It expresses the Japanese onomatopoeia \"suu suu\" (Soft breathing / Drafty). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #EBC7EF background, so choose the subject's colours to sit beautifully on #EBC7EF: #331037 and #95DB24 as the main colours, #77447E as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #EBC7EF edge to edge instead, with nothing else in the background."
     },
@@ -632,8 +632,8 @@
       "japanese": "ぷにっ",
       "romaji": "PUNITTO",
       "meaning": "A soft poke",
-      "style": "inflatable-vinyl-3d",
-      "styleJa": "ふくらんだビニールの3D",
+      "style": "pastel-airbrush",
+      "styleJa": "パステルのエアブラシ",
       "summaryJa": "ほっぺをぷにっとつつく指",
       "colors": {
         "background": "#F4E6C8",
@@ -641,7 +641,7 @@
         "secondary": "#7E6C44",
         "accent": "#24BADB"
       },
-      "prompt": "Inflated glossy vinyl 3D, puffy balloon-like forms, soft specular highlights, seams visible. Subject: A fingertip pressing into a soft round cheek. Composition: Subject slightly left of center, a few small elements trailing to the right. Mood: squishy, cute, gentle. It expresses the Japanese onomatopoeia \"punitto\" (A soft poke). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #F4E6C8 background, so choose the subject's colours to sit beautifully on #F4E6C8: #372B10 and #24BADB as the main colours, #7E6C44 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Soft airbrush illustration, pastel gradients on the subject, dreamy soft focus, powdery light. Subject: A fingertip pressing into a soft round cheek. Composition: Subject slightly left of center, a few small elements trailing to the right. Mood: squishy, cute, gentle. It expresses the Japanese onomatopoeia \"punitto\" (A soft poke). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #F4E6C8 background, so choose the subject's colours to sit beautifully on #F4E6C8: #372B10 and #24BADB as the main colours, #7E6C44 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #F4E6C8 edge to edge instead, with nothing else in the background."
     },
@@ -652,8 +652,8 @@
       "japanese": "もちっ",
       "romaji": "MOCHITTO",
       "meaning": "Chewy springiness",
-      "style": "pastel-airbrush",
-      "styleJa": "パステルのエアブラシ",
+      "style": "acrylic-impasto",
+      "styleJa": "厚塗りのアクリル画",
       "summaryJa": "もちっと伸びるちぎったパン",
       "colors": {
         "background": "#F4DEBD",
@@ -661,7 +661,7 @@
         "secondary": "#7E6744",
         "accent": "#24C9DB"
       },
-      "prompt": "Soft airbrush illustration, pastel gradients on the subject, dreamy soft focus, powdery light. Subject: A torn piece of bread stretching softly. Composition: Subject slightly above center, small details drifting outward. Mood: soft, chewy, satisfying. It expresses the Japanese onomatopoeia \"mochitto\" (Chewy springiness). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #F4DEBD background, so choose the subject's colours to sit beautifully on #F4DEBD: #372810 and #24C9DB as the main colours, #7E6744 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Thick acrylic impasto painting, heavy palette-knife texture and visible ridges of paint on the subject. Subject: A torn piece of bread stretching softly. Composition: Subject slightly above center, small details drifting outward. Mood: soft, chewy, satisfying. It expresses the Japanese onomatopoeia \"mochitto\" (Chewy springiness). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #F4DEBD background, so choose the subject's colours to sit beautifully on #F4DEBD: #372810 and #24C9DB as the main colours, #7E6744 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #F4DEBD edge to edge instead, with nothing else in the background."
     },
@@ -732,8 +732,8 @@
       "japanese": "けばけば",
       "romaji": "KEBA KEBA",
       "meaning": "Fuzzy / Garish",
-      "style": "acrylic-impasto",
-      "styleJa": "厚塗りのアクリル画",
+      "style": "inflatable-vinyl-3d",
+      "styleJa": "ふくらんだビニールの3D",
       "summaryJa": "毛羽立ってけばけばしたセーターの袖",
       "colors": {
         "background": "#F5F1D1",
@@ -741,7 +741,7 @@
         "secondary": "#7E7844",
         "accent": "#2492DB"
       },
-      "prompt": "Thick acrylic impasto painting, heavy palette-knife texture and visible ridges of paint on the subject. Subject: A frayed fuzzy sweater sleeve with loose fibers. Composition: Subject centered with generous empty space all around. Mood: rough, gaudy, loud. It expresses the Japanese onomatopoeia \"keba keba\" (Fuzzy / Garish). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #F5F1D1 background, so choose the subject's colours to sit beautifully on #F5F1D1: #373310 and #2492DB as the main colours, #7E7844 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Inflated glossy vinyl 3D, puffy balloon-like forms, soft specular highlights, seams visible. Subject: A frayed fuzzy sweater sleeve with loose fibers. Composition: Subject centered with generous empty space all around. Mood: rough, gaudy, loud. It expresses the Japanese onomatopoeia \"keba keba\" (Fuzzy / Garish). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #F5F1D1 background, so choose the subject's colours to sit beautifully on #F5F1D1: #373310 and #2492DB as the main colours, #7E7844 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #F5F1D1 edge to edge instead, with nothing else in the background."
     },
@@ -752,8 +752,8 @@
       "japanese": "ねちょねちょ",
       "romaji": "NECHO NECHO",
       "meaning": "Gooey and sticky",
-      "style": "inflatable-vinyl-3d",
-      "styleJa": "ふくらんだビニールの3D",
+      "style": "acrylic-impasto",
+      "styleJa": "厚塗りのアクリル画",
       "summaryJa": "指のあいだでねちょねちょ伸びるスライム",
       "colors": {
         "background": "#F7E6CF",
@@ -761,7 +761,7 @@
         "secondary": "#7E6644",
         "accent": "#24CCDB"
       },
-      "prompt": "Inflated glossy vinyl 3D, puffy balloon-like forms, soft specular highlights, seams visible. Subject: A blob of slime stretching between two fingers. Composition: Subject large and centered, nearly filling the safe area. Mood: gooey, gross, playful. It expresses the Japanese onomatopoeia \"necho necho\" (Gooey and sticky). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #F7E6CF background, so choose the subject's colours to sit beautifully on #F7E6CF: #372710 and #24CCDB as the main colours, #7E6644 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Thick acrylic impasto painting, heavy palette-knife texture and visible ridges of paint on the subject. Subject: A blob of slime stretching between two fingers. Composition: Subject large and centered, nearly filling the safe area. Mood: gooey, gross, playful. It expresses the Japanese onomatopoeia \"necho necho\" (Gooey and sticky). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #F7E6CF background, so choose the subject's colours to sit beautifully on #F7E6CF: #372710 and #24CCDB as the main colours, #7E6644 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #F7E6CF edge to edge instead, with nothing else in the background."
     },
@@ -1129,61 +1129,61 @@
       "artwork": "00757_01",
       "file": "MATOPE/Resources/Artwork/00757_01.webp",
       "wordId": "00757",
-      "japanese": "よいしょ",
-      "romaji": "YOISHO",
-      "meaning": "Heave-ho",
-      "style": "vector-isometric-line",
-      "styleJa": "線だけのアイソメトリック図",
-      "summaryJa": "よいしょと箱を持ち上げる人",
+      "japanese": "ぎしり",
+      "romaji": "GISHIRI",
+      "meaning": "A deep creak",
+      "style": "linocut-print",
+      "styleJa": "リノカット版画",
+      "summaryJa": "ぎしりと鳴る古い床",
       "colors": {
-        "background": "#162860",
-        "primary": "#E5E9F5",
-        "secondary": "#A6AFC9",
-        "accent": "#EB7F5C"
+        "background": "#EEC4F2",
+        "primary": "#331037",
+        "secondary": "#78447E",
+        "accent": "#92DB24"
       },
-      "prompt": "Clean isometric line illustration, uniform line weight, minimal flat fills. Subject: A small figure lifting a big box with effort. Composition: Subject on a gentle diagonal from lower left to upper right. Mood: effortful, honest, warm. It expresses the Japanese onomatopoeia \"yoisho\" (Heave-ho). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #162860 background, so choose the subject's colours to sit beautifully on #162860: #E5E9F5 and #EB7F5C as the main colours, #A6AFC9 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Linocut relief print, bold carved lines, chunky ink edges, visible carving marks. Subject: An old floorboard bowing under a foot. Composition: Subject large and centered, nearly filling the safe area. Mood: old, heavy, tense. It expresses the Japanese onomatopoeia \"gishiri\" (A deep creak). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #EEC4F2 background, so choose the subject's colours to sit beautifully on #EEC4F2: #331037 and #92DB24 as the main colours, #78447E as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
-      "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #162860 edge to edge instead, with nothing else in the background."
+      "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #EEC4F2 edge to edge instead, with nothing else in the background."
     },
     {
       "artwork": "00758_01",
       "file": "MATOPE/Resources/Artwork/00758_01.webp",
       "wordId": "00758",
-      "japanese": "えいっ",
-      "romaji": "EITTO",
-      "meaning": "Hyah!",
-      "style": "watercolor-wobble",
-      "styleJa": "揺れる水彩の線",
-      "summaryJa": "えいっとボールを投げる人",
+      "japanese": "みしり",
+      "romaji": "MISHIRI",
+      "meaning": "A strained creak",
+      "style": "two-color-risograph",
+      "styleJa": "2色刷りのリソグラフ",
+      "summaryJa": "本の重みでみしりと鳴る棚",
       "colors": {
-        "background": "#144D46",
-        "primary": "#E5F5F3",
-        "secondary": "#A6C9C5",
-        "accent": "#EB5CB4"
+        "background": "#DDC0F1",
+        "primary": "#271037",
+        "secondary": "#66447E",
+        "accent": "#CCDB24"
       },
-      "prompt": "Loose watercolor with soft bleeding edges and wobbly, wavering brush lines. Subject: A figure throwing a ball with full force. Composition: Subject slightly low in the frame, open space above it. Mood: spirited, quick, brave. It expresses the Japanese onomatopoeia \"eitto\" (Hyah!). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #144D46 background, so choose the subject's colours to sit beautifully on #144D46: #E5F5F3 and #EB5CB4 as the main colours, #A6C9C5 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Risograph print look, two inks overprinted with slight misregistration, visible grain and halftone dots. Subject: A shelf bending under heavy books. Composition: Subject slightly left of center, a few small elements trailing to the right. Mood: strained, slow, uneasy. It expresses the Japanese onomatopoeia \"mishiri\" (A strained creak). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #DDC0F1 background, so choose the subject's colours to sit beautifully on #DDC0F1: #271037 and #CCDB24 as the main colours, #66447E as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
-      "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #144D46 edge to edge instead, with nothing else in the background."
+      "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #DDC0F1 edge to edge instead, with nothing else in the background."
     },
     {
       "artwork": "00759_01",
       "file": "MATOPE/Resources/Artwork/00759_01.webp",
       "wordId": "00759",
-      "japanese": "どっこいしょ",
-      "romaji": "DOKKOISHO",
-      "meaning": "Oof (sitting down)",
-      "style": "matchstick-figure-photo",
-      "styleJa": "小さなジオラマ写真",
-      "summaryJa": "どっこいしょとベンチに腰を下ろす老人",
+      "japanese": "ちゃぷっ",
+      "romaji": "CHAPUTTO",
+      "meaning": "A small slosh",
+      "style": "neon-tube",
+      "styleJa": "ネオン管",
+      "summaryJa": "ちゃぷっと揺れるお湯とあひる",
       "colors": {
-        "background": "#D4EBF2",
-        "primary": "#102E37",
-        "secondary": "#44707E",
-        "accent": "#DB2455"
+        "background": "#EBC4ED",
+        "primary": "#351037",
+        "secondary": "#7B447E",
+        "accent": "#89DB24"
       },
-      "prompt": "Miniature diorama photograph, tiny handmade figures, tilt-shift depth of field, isolated on nothing. Subject: An old man lowering himself onto a bench. Composition: Subject on a gentle diagonal from lower left to upper right. Mood: tired, warm, homely. It expresses the Japanese onomatopoeia \"dokkoisho\" (Oof (sitting down)). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #D4EBF2 background, so choose the subject's colours to sit beautifully on #D4EBF2: #102E37 and #DB2455 as the main colours, #44707E as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Bent glass neon tube look, bright core with a soft glow. Subject: A rubber duck bobbing in bathwater. Composition: Subject slightly low in the frame, open space above it. Mood: soft, warm, homely. It expresses the Japanese onomatopoeia \"chaputto\" (A small slosh). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #EBC4ED background, so choose the subject's colours to sit beautifully on #EBC4ED: #351037 and #89DB24 as the main colours, #7B447E as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
-      "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #D4EBF2 edge to edge instead, with nothing else in the background."
+      "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #EBC4ED edge to edge instead, with nothing else in the background."
     },
     {
       "artwork": "00760_01",
@@ -1192,8 +1192,8 @@
       "japanese": "びしっ",
       "romaji": "BISHITTO",
       "meaning": "Sharp and crisp",
-      "style": "tin-toy",
-      "styleJa": "ブリキのおもちゃ",
+      "style": "chalk-drawing",
+      "styleJa": "チョーク画",
       "summaryJa": "背筋をびしっと伸ばして敬礼する人",
       "colors": {
         "background": "#C1F5F5",
@@ -1201,7 +1201,7 @@
         "secondary": "#447E7E",
         "accent": "#DB2480"
       },
-      "prompt": "Vintage tin toy look, lithographed printed metal, rounded seams and tabs, small wind-up key. Subject: A figure saluting with a perfectly straight posture. Composition: Subject slightly left of center, a few small elements trailing to the right. Mood: crisp, firm, disciplined. It expresses the Japanese onomatopoeia \"bishitto\" (Sharp and crisp). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #C1F5F5 background, so choose the subject's colours to sit beautifully on #C1F5F5: #103737 and #DB2480 as the main colours, #447E7E as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Chalk drawing look, dusty textured strokes and soft smudges on the subject. Subject: A figure saluting with a perfectly straight posture. Composition: Subject slightly left of center, a few small elements trailing to the right. Mood: crisp, firm, disciplined. It expresses the Japanese onomatopoeia \"bishitto\" (Sharp and crisp). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #C1F5F5 background, so choose the subject's colours to sit beautifully on #C1F5F5: #103737 and #DB2480 as the main colours, #447E7E as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #C1F5F5 edge to edge instead, with nothing else in the background."
     },
@@ -1212,8 +1212,8 @@
       "japanese": "しゃきーん",
       "romaji": "SHAKIIN",
       "meaning": "Shing!",
-      "style": "geometric-low-relief",
-      "styleJa": "幾何学のレリーフ",
+      "style": "blueprint-diagram",
+      "styleJa": "設計図の線画",
       "summaryJa": "しゃきーんと抜かれる刀",
       "colors": {
         "background": "#172440",
@@ -1221,7 +1221,7 @@
         "secondary": "#A6B1C9",
         "accent": "#EB765C"
       },
-      "prompt": "Low-relief sculpted plaster, geometric forms, soft directional light and gentle shadows on the object. Subject: A katana flashing out of its sheath with a gleam. Composition: Subject on a gentle diagonal from lower left to upper right. Mood: cool, sharp, dramatic. It expresses the Japanese onomatopoeia \"shakiin\" (Shing!). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #172440 background, so choose the subject's colours to sit beautifully on #172440: #E5EAF5 and #EB765C as the main colours, #A6B1C9 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Technical blueprint drawing, thin precise lines and guide marks, no numbers or labels. Subject: A katana flashing out of its sheath with a gleam. Composition: Subject on a gentle diagonal from lower left to upper right. Mood: cool, sharp, dramatic. It expresses the Japanese onomatopoeia \"shakiin\" (Shing!). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #172440 background, so choose the subject's colours to sit beautifully on #172440: #E5EAF5 and #EB765C as the main colours, #A6B1C9 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #172440 edge to edge instead, with nothing else in the background."
     },
@@ -1232,8 +1232,8 @@
       "japanese": "がばっ",
       "romaji": "GABATTO",
       "meaning": "Suddenly and all at once",
-      "style": "pop-art-halftone",
-      "styleJa": "ポップアートのハーフトーン",
+      "style": "watercolor-wobble",
+      "styleJa": "揺れる水彩の線",
       "summaryJa": "がばっと飛び起きる人",
       "colors": {
         "background": "#CEEBF3",
@@ -1241,7 +1241,7 @@
         "secondary": "#44717E",
         "accent": "#DB2458"
       },
-      "prompt": "Pop-art comic style, bold black outlines, Ben-Day halftone dots, punchy flat color. Subject: A figure sitting bolt upright in bed with the blanket flung. Composition: Subject slightly low in the frame, open space above it. Mood: sudden, startled, big. It expresses the Japanese onomatopoeia \"gabatto\" (Suddenly and all at once). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #CEEBF3 background, so choose the subject's colours to sit beautifully on #CEEBF3: #102F37 and #DB2458 as the main colours, #44717E as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Loose watercolor with soft bleeding edges and wobbly, wavering brush lines. Subject: A figure sitting bolt upright in bed with the blanket flung. Composition: Subject slightly low in the frame, open space above it. Mood: sudden, startled, big. It expresses the Japanese onomatopoeia \"gabatto\" (Suddenly and all at once). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #CEEBF3 background, so choose the subject's colours to sit beautifully on #CEEBF3: #102F37 and #DB2458 as the main colours, #44717E as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #CEEBF3 edge to edge instead, with nothing else in the background."
     },
@@ -1252,8 +1252,8 @@
       "japanese": "くいっ",
       "romaji": "KUITTO",
       "meaning": "A little tilt",
-      "style": "watercolor-wobble",
-      "styleJa": "揺れる水彩の線",
+      "style": "pixel-art",
+      "styleJa": "ピクセルアート",
       "summaryJa": "くいっと傾けられた小さなグラス",
       "colors": {
         "background": "#162F3B",
@@ -1261,7 +1261,7 @@
         "secondary": "#A6BEC9",
         "accent": "#EB5C73"
       },
-      "prompt": "Loose watercolor with soft bleeding edges and wobbly, wavering brush lines. Subject: A small glass tipped up with a flick of the wrist. Composition: Subject centered with generous empty space all around. Mood: light, quick, smooth. It expresses the Japanese onomatopoeia \"kuitto\" (A little tilt). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #162F3B background, so choose the subject's colours to sit beautifully on #162F3B: #E5F0F5 and #EB5C73 as the main colours, #A6BEC9 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Crisp pixel art, limited palette, clean hard pixel edges, no anti-aliasing. Subject: A small glass tipped up with a flick of the wrist. Composition: Subject centered with generous empty space all around. Mood: light, quick, smooth. It expresses the Japanese onomatopoeia \"kuitto\" (A little tilt). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #162F3B background, so choose the subject's colours to sit beautifully on #162F3B: #E5F0F5 and #EB5C73 as the main colours, #A6BEC9 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #162F3B edge to edge instead, with nothing else in the background."
     },
@@ -1272,8 +1272,8 @@
       "japanese": "ちょいちょい",
       "romaji": "CHOI CHOI",
       "meaning": "Now and then / Beckoning",
-      "style": "cut-paper-silhouette",
-      "styleJa": "切り絵のシルエット",
+      "style": "matchstick-figure-photo",
+      "styleJa": "小さなジオラマ写真",
       "summaryJa": "ひもをちょいちょい触る猫の前足",
       "colors": {
         "background": "#124033",
@@ -1281,7 +1281,7 @@
         "secondary": "#A6C9BF",
         "accent": "#EB5CCC"
       },
-      "prompt": "Crisp single-color cut-paper silhouette, intricate negative space, razor-clean edges. Subject: A cat batting at a dangling string with one paw. Composition: Subject large and centered, nearly filling the safe area. Mood: playful, light, curious. It expresses the Japanese onomatopoeia \"choi choi\" (Now and then / Beckoning). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #124033 background, so choose the subject's colours to sit beautifully on #124033: #E5F5F1 and #EB5CCC as the main colours, #A6C9BF as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Miniature diorama photograph, tiny handmade figures, tilt-shift depth of field, isolated on nothing. Subject: A cat batting at a dangling string with one paw. Composition: Subject large and centered, nearly filling the safe area. Mood: playful, light, curious. It expresses the Japanese onomatopoeia \"choi choi\" (Now and then / Beckoning). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #124033 background, so choose the subject's colours to sit beautifully on #124033: #E5F5F1 and #EB5CCC as the main colours, #A6C9BF as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #124033 edge to edge instead, with nothing else in the background."
     },
@@ -1292,8 +1292,8 @@
       "japanese": "だらり",
       "romaji": "DARARI",
       "meaning": "Hanging limp",
-      "style": "tin-toy",
-      "styleJa": "ブリキのおもちゃ",
+      "style": "jittery-boiling-line",
+      "styleJa": "震えるアニメ線",
       "summaryJa": "腕をだらりと下げた疲れた人",
       "colors": {
         "background": "#133529",
@@ -1301,7 +1301,7 @@
         "secondary": "#A6C9BD",
         "accent": "#EB5CD5"
       },
-      "prompt": "Vintage tin toy look, lithographed printed metal, rounded seams and tabs, small wind-up key. Subject: A tired figure with arms hanging loosely down. Composition: Subject slightly low in the frame, open space above it. Mood: limp, tired, heavy. It expresses the Japanese onomatopoeia \"darari\" (Hanging limp). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #133529 background, so choose the subject's colours to sit beautifully on #133529: #E5F5F0 and #EB5CD5 as the main colours, #A6C9BD as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Hand-drawn animation frame with 'boiling' lines: several slightly offset, overlapping wobbly outlines of the same drawing. Subject: A tired figure with arms hanging loosely down. Composition: Subject slightly low in the frame, open space above it. Mood: limp, tired, heavy. It expresses the Japanese onomatopoeia \"darari\" (Hanging limp). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #133529 background, so choose the subject's colours to sit beautifully on #133529: #E5F5F0 and #EB5CD5 as the main colours, #A6C9BD as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #133529 edge to edge instead, with nothing else in the background."
     },
@@ -1312,8 +1312,8 @@
       "japanese": "ぶらん",
       "romaji": "BURAN",
       "meaning": "Dangling",
-      "style": "pixel-art",
-      "styleJa": "ピクセルアート",
+      "style": "pressed-botanical-collage",
+      "styleJa": "押し花のボタニカルコラージュ",
       "summaryJa": "鉄棒にぶらんとぶら下がる子ども",
       "colors": {
         "background": "#14332E",
@@ -1321,7 +1321,7 @@
         "secondary": "#A6C9C3",
         "accent": "#EB5CBD"
       },
-      "prompt": "Crisp pixel art, limited palette, clean hard pixel edges, no anti-aliasing. Subject: A child hanging from a bar with legs dangling. Composition: Subject large and centered, nearly filling the safe area. Mood: loose, playful, light. It expresses the Japanese onomatopoeia \"buran\" (Dangling). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #14332E background, so choose the subject's colours to sit beautifully on #14332E: #E5F5F2 and #EB5CBD as the main colours, #A6C9C3 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Pressed-flower botanical collage, delicate translucent petals and thin silk ribbon, natural paper-like softness on the subject. Subject: A child hanging from a bar with legs dangling. Composition: Subject large and centered, nearly filling the safe area. Mood: loose, playful, light. It expresses the Japanese onomatopoeia \"buran\" (Dangling). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #14332E background, so choose the subject's colours to sit beautifully on #14332E: #E5F5F2 and #EB5CBD as the main colours, #A6C9C3 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #14332E edge to edge instead, with nothing else in the background."
     },
@@ -1352,8 +1352,8 @@
       "japanese": "ぎゃふん",
       "romaji": "GYAFUN",
       "meaning": "Utterly beaten",
-      "style": "stained-glass",
-      "styleJa": "ステンドグラス",
+      "style": "tin-toy",
+      "styleJa": "ブリキのおもちゃ",
       "summaryJa": "ぎゃふんと言わされて倒れた人",
       "colors": {
         "background": "#561858",
@@ -1361,7 +1361,7 @@
         "secondary": "#C8A6C9",
         "accent": "#A8EB5C"
       },
-      "prompt": "Stained glass panel look, bold dark lead lines, luminous translucent color cells. Subject: A figure knocked flat with a tiny white flag. Composition: Subject slightly low in the frame, open space above it. Mood: defeated, comic, sudden. It expresses the Japanese onomatopoeia \"gyafun\" (Utterly beaten). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #561858 background, so choose the subject's colours to sit beautifully on #561858: #F5E5F5 and #A8EB5C as the main colours, #C8A6C9 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Vintage tin toy look, lithographed printed metal, rounded seams and tabs, small wind-up key. Subject: A figure knocked flat with a tiny white flag. Composition: Subject slightly low in the frame, open space above it. Mood: defeated, comic, sudden. It expresses the Japanese onomatopoeia \"gyafun\" (Utterly beaten). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #561858 background, so choose the subject's colours to sit beautifully on #561858: #F5E5F5 and #A8EB5C as the main colours, #C8A6C9 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #561858 edge to edge instead, with nothing else in the background."
     },
@@ -1372,8 +1372,8 @@
       "japanese": "がびーん",
       "romaji": "GABIIN",
       "meaning": "Shocked dismay",
-      "style": "dreamy-gouache-night",
-      "styleJa": "夢見るガウッシュ画",
+      "style": "expressionist-crayon",
+      "styleJa": "表現主義のクレヨン殴り描き",
       "summaryJa": "縦線が入ってがびーんとなる顔",
       "colors": {
         "background": "#4F1723",
@@ -1381,7 +1381,7 @@
         "secondary": "#C9A6AD",
         "accent": "#5CEB84"
       },
-      "prompt": "Gouache illustration, matte opaque paint, soft brush texture, gentle glow. Subject: A face with vertical shock lines and a jaw drop. Composition: Subject slightly above center, small details drifting outward. Mood: shocked, comic, dramatic. It expresses the Japanese onomatopoeia \"gabiin\" (Shocked dismay). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #4F1723 background, so choose the subject's colours to sit beautifully on #4F1723: #F5E5E9 and #5CEB84 as the main colours, #C9A6AD as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Aggressive crayon and oil-pastel scribbles on the subject, expressionist, hard pressure marks, jagged strokes. Subject: A face with vertical shock lines and a jaw drop. Composition: Subject slightly above center, small details drifting outward. Mood: shocked, comic, dramatic. It expresses the Japanese onomatopoeia \"gabiin\" (Shocked dismay). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #4F1723 background, so choose the subject's colours to sit beautifully on #4F1723: #F5E5E9 and #5CEB84 as the main colours, #C9A6AD as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #4F1723 edge to edge instead, with nothing else in the background."
     },
@@ -1392,8 +1392,8 @@
       "japanese": "ぐぬぬ",
       "romaji": "GUNUNU",
       "meaning": "Grrr (frustrated)",
-      "style": "smoke-ink-in-water",
-      "styleJa": "水中に広がるインク",
+      "style": "ink-wash-abstract",
+      "styleJa": "墨のにじみの抽象画",
       "summaryJa": "ハンカチを噛んでぐぬぬとうなる顔",
       "colors": {
         "background": "#4E1D53",
@@ -1401,7 +1401,7 @@
         "secondary": "#C6A6C9",
         "accent": "#B2EB5C"
       },
-      "prompt": "Ink dispersing in water, soft billowing clouds of pigment, high-speed macro look. Subject: A face with clenched teeth and a bitten handkerchief. Composition: Subject centered with generous empty space all around. Mood: frustrated, stubborn, comic. It expresses the Japanese onomatopoeia \"gununu\" (Grrr (frustrated)). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #4E1D53 background, so choose the subject's colours to sit beautifully on #4E1D53: #F4E5F5 and #B2EB5C as the main colours, #C6A6C9 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Abstract ink wash, soft bleeding gray tones and dry-brush edges, minimal shapes. Subject: A face with clenched teeth and a bitten handkerchief. Composition: Subject centered with generous empty space all around. Mood: frustrated, stubborn, comic. It expresses the Japanese onomatopoeia \"gununu\" (Grrr (frustrated)). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #4E1D53 background, so choose the subject's colours to sit beautifully on #4E1D53: #F4E5F5 and #B2EB5C as the main colours, #C6A6C9 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #4E1D53 edge to edge instead, with nothing else in the background."
     },
@@ -1412,8 +1412,8 @@
       "japanese": "ぷんすか",
       "romaji": "PUNSUKA",
       "meaning": "Huffy and cross",
-      "style": "origami-fold",
-      "styleJa": "折り紙",
+      "style": "linocut-print",
+      "styleJa": "リノカット版画",
       "summaryJa": "腕を組んでぷんすか怒る子",
       "colors": {
         "background": "#EBC7C1",
@@ -1421,7 +1421,7 @@
         "secondary": "#7E4C44",
         "accent": "#24DB98"
       },
-      "prompt": "Folded paper origami, crisp creases, soft directional light and gentle shadows. Subject: A small figure with steam puffs and crossed arms. Composition: Subject slightly low in the frame, open space above it. Mood: cute, cross, puffy. It expresses the Japanese onomatopoeia \"punsuka\" (Huffy and cross). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #EBC7C1 background, so choose the subject's colours to sit beautifully on #EBC7C1: #371510 and #24DB98 as the main colours, #7E4C44 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Linocut relief print, bold carved lines, chunky ink edges, visible carving marks. Subject: A small figure with steam puffs and crossed arms. Composition: Subject slightly low in the frame, open space above it. Mood: cute, cross, puffy. It expresses the Japanese onomatopoeia \"punsuka\" (Huffy and cross). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #EBC7C1 background, so choose the subject's colours to sit beautifully on #EBC7C1: #371510 and #24DB98 as the main colours, #7E4C44 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #EBC7C1 edge to edge instead, with nothing else in the background."
     },
@@ -1432,8 +1432,8 @@
       "japanese": "かちん",
       "romaji": "KACHIN",
       "meaning": "Getting irked",
-      "style": "pixel-art",
-      "styleJa": "ピクセルアート",
+      "style": "chalk-drawing",
+      "styleJa": "チョーク画",
       "summaryJa": "言葉にかちんとくる瞬間",
       "colors": {
         "background": "#491318",
@@ -1441,7 +1441,7 @@
         "secondary": "#C9A6A9",
         "accent": "#5CEB97"
       },
-      "prompt": "Crisp pixel art, limited palette, clean hard pixel edges, no anti-aliasing. Subject: A small hard spark striking a head-shaped stone. Composition: Subject centered with generous empty space all around. Mood: sharp, irritated, sudden. It expresses the Japanese onomatopoeia \"kachin\" (Getting irked). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #491318 background, so choose the subject's colours to sit beautifully on #491318: #F5E5E6 and #5CEB97 as the main colours, #C9A6A9 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Chalk drawing look, dusty textured strokes and soft smudges on the subject. Subject: A small hard spark striking a head-shaped stone. Composition: Subject centered with generous empty space all around. Mood: sharp, irritated, sudden. It expresses the Japanese onomatopoeia \"kachin\" (Getting irked). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #491318 background, so choose the subject's colours to sit beautifully on #491318: #F5E5E6 and #5CEB97 as the main colours, #C9A6A9 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #491318 edge to edge instead, with nothing else in the background."
     },
@@ -1452,8 +1452,8 @@
       "japanese": "もやっ",
       "romaji": "MOYATTO",
       "meaning": "A vague unease",
-      "style": "soft-plush-toy",
-      "styleJa": "ぬいぐるみ写真",
+      "style": "stained-glass",
+      "styleJa": "ステンドグラス",
       "summaryJa": "頭の上にもやっと浮かぶ雲",
       "colors": {
         "background": "#522344",
@@ -1461,7 +1461,7 @@
         "secondary": "#C9A6BF",
         "accent": "#78EB5C"
       },
-      "prompt": "Soft plush toy photograph, fuzzy fabric, stitched seams, button details, warm studio light. Subject: A small gray cloud forming over a figure's head. Composition: Subject slightly above center, small details drifting outward. Mood: cloudy, uneasy, quiet. It expresses the Japanese onomatopoeia \"moyatto\" (A vague unease). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #522344 background, so choose the subject's colours to sit beautifully on #522344: #F5E5F0 and #78EB5C as the main colours, #C9A6BF as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Stained glass panel look, bold dark lead lines, luminous translucent color cells. Subject: A small gray cloud forming over a figure's head. Composition: Subject slightly above center, small details drifting outward. Mood: cloudy, uneasy, quiet. It expresses the Japanese onomatopoeia \"moyatto\" (A vague unease). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #522344 background, so choose the subject's colours to sit beautifully on #522344: #F5E5F0 and #78EB5C as the main colours, #C9A6BF as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #522344 edge to edge instead, with nothing else in the background."
     },
@@ -1472,8 +1472,8 @@
       "japanese": "うしし",
       "romaji": "USHISHI",
       "meaning": "Heh heh (sneaky)",
-      "style": "crosshatch-ink",
-      "styleJa": "クロスハッチングのペン画",
+      "style": "jittery-boiling-line",
+      "styleJa": "震えるアニメ線",
       "summaryJa": "手をすり合わせてうししと笑う人",
       "colors": {
         "background": "#F3DDDF",
@@ -1481,7 +1481,7 @@
         "secondary": "#7E444A",
         "accent": "#24DB6D"
       },
-      "prompt": "Editorial pen-and-ink drawing, dense crosshatching, loose confident linework, a single accent color. Subject: A figure rubbing hands with a cheeky grin. Composition: Subject large and centered, nearly filling the safe area. Mood: sly, cheeky, pleased. It expresses the Japanese onomatopoeia \"ushishi\" (Heh heh (sneaky)). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #F3DDDF background, so choose the subject's colours to sit beautifully on #F3DDDF: #371014 and #24DB6D as the main colours, #7E444A as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Hand-drawn animation frame with 'boiling' lines: several slightly offset, overlapping wobbly outlines of the same drawing. Subject: A figure rubbing hands with a cheeky grin. Composition: Subject large and centered, nearly filling the safe area. Mood: sly, cheeky, pleased. It expresses the Japanese onomatopoeia \"ushishi\" (Heh heh (sneaky)). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #F3DDDF background, so choose the subject's colours to sit beautifully on #F3DDDF: #371014 and #24DB6D as the main colours, #7E444A as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #F3DDDF edge to edge instead, with nothing else in the background."
     },
@@ -1489,41 +1489,41 @@
       "artwork": "00775_01",
       "file": "MATOPE/Resources/Artwork/00775_01.webp",
       "wordId": "00775",
-      "japanese": "しめしめ",
-      "romaji": "SHIME SHIME",
-      "meaning": "Just as planned",
-      "style": "cel-anime-frame",
-      "styleJa": "セル画風のアニメ一コマ",
-      "summaryJa": "木の陰でしめしめとほくそ笑むキツネ",
+      "japanese": "ちゃぽっ",
+      "romaji": "CHAPOTTO",
+      "meaning": "A little plop",
+      "style": "wood-carving",
+      "styleJa": "木彫り",
+      "summaryJa": "ちゃぽっと沈む釣りの浮き",
       "colors": {
-        "background": "#491320",
-        "primary": "#F5E5E9",
-        "secondary": "#C9A6AE",
-        "accent": "#5CEB82"
+        "background": "#F2D6F5",
+        "primary": "#331037",
+        "secondary": "#77447E",
+        "accent": "#95DB24"
       },
-      "prompt": "Original cel-shaded animation frame, clean line art, two-tone shading, no existing characters. Subject: A fox peeking from behind a tree with a sly smile. Composition: Subject centered with generous empty space all around. Mood: sly, gleeful, sneaky. It expresses the Japanese onomatopoeia \"shime shime\" (Just as planned). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #491320 background, so choose the subject's colours to sit beautifully on #491320: #F5E5E9 and #5CEB82 as the main colours, #C9A6AE as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Hand-carved wooden object, visible chisel marks, warm wood grain, a few painted accents. Subject: A red fishing float dipping under water. Composition: Subject slightly above center, small details drifting outward. Mood: quiet, hopeful, light. It expresses the Japanese onomatopoeia \"chapotto\" (A little plop). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #F2D6F5 background, so choose the subject's colours to sit beautifully on #F2D6F5: #331037 and #95DB24 as the main colours, #77447E as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
-      "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #491320 edge to edge instead, with nothing else in the background."
+      "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #F2D6F5 edge to edge instead, with nothing else in the background."
     },
     {
       "artwork": "00776_01",
       "file": "MATOPE/Resources/Artwork/00776_01.webp",
       "wordId": "00776",
-      "japanese": "やれやれ",
-      "romaji": "YARE YARE",
-      "meaning": "Oh well / Phew",
+      "japanese": "どぼっ",
+      "romaji": "DOBOTTO",
+      "meaning": "A heavy glug",
       "style": "glitch-digital",
       "styleJa": "グリッチアート",
-      "summaryJa": "やれやれとため息をつく人",
+      "summaryJa": "どぼっとあけられるバケツの水",
       "colors": {
-        "background": "#F2D9DD",
-        "primary": "#371016",
-        "secondary": "#7E444D",
-        "accent": "#24DB64"
+        "background": "#D6C6EB",
+        "primary": "#201037",
+        "secondary": "#5C447E",
+        "accent": "#DBCC24"
       },
-      "prompt": "Digital glitch art, color channel shifts, sliced and displaced scanlines across the subject. Subject: A figure slumping with one long sigh cloud. Composition: Subject on a gentle diagonal from lower left to upper right. Mood: tired, relieved, wry. It expresses the Japanese onomatopoeia \"yare yare\" (Oh well / Phew). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #F2D9DD background, so choose the subject's colours to sit beautifully on #F2D9DD: #371016 and #24DB64 as the main colours, #7E444D as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Digital glitch art, color channel shifts, sliced and displaced scanlines across the subject. Subject: A bucket tipping out a heavy splash. Composition: Subject on a gentle diagonal from lower left to upper right. Mood: heavy, wet, sudden. It expresses the Japanese onomatopoeia \"dobotto\" (A heavy glug). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #D6C6EB background, so choose the subject's colours to sit beautifully on #D6C6EB: #201037 and #DBCC24 as the main colours, #5C447E as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
-      "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #F2D9DD edge to edge instead, with nothing else in the background."
+      "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #D6C6EB edge to edge instead, with nothing else in the background."
     },
     {
       "artwork": "00777_01",
@@ -1532,8 +1532,8 @@
       "japanese": "てへっ",
       "romaji": "TEHETTO",
       "meaning": "Oops, silly me",
-      "style": "felt-tip-doodle",
-      "styleJa": "フェルトペンの落書き",
+      "style": "cel-anime-frame",
+      "styleJa": "セル画風のアニメ一コマ",
       "summaryJa": "舌を出して頭をこつんとてへっ",
       "colors": {
         "background": "#34131C",
@@ -1541,7 +1541,7 @@
         "secondary": "#C9A6AF",
         "accent": "#5CEB7D"
       },
-      "prompt": "Bold felt-tip marker doodle, confident wobbly lines, flat marker fills. Subject: A figure with tongue out and a fist tapping its head. Composition: Subject slightly above center, small details drifting outward. Mood: cute, sheepish, light. It expresses the Japanese onomatopoeia \"tehetto\" (Oops, silly me). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #34131C background, so choose the subject's colours to sit beautifully on #34131C: #F5E5E9 and #5CEB7D as the main colours, #C9A6AF as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Original cel-shaded animation frame, clean line art, two-tone shading, no existing characters. Subject: A figure with tongue out and a fist tapping its head. Composition: Subject slightly above center, small details drifting outward. Mood: cute, sheepish, light. It expresses the Japanese onomatopoeia \"tehetto\" (Oops, silly me). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #34131C background, so choose the subject's colours to sit beautifully on #34131C: #F5E5E9 and #5CEB7D as the main colours, #C9A6AF as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #34131C edge to edge instead, with nothing else in the background."
     },
@@ -1612,8 +1612,8 @@
       "japanese": "さあさあ",
       "romaji": "SAA SAA",
       "meaning": "Gentle steady rain",
-      "style": "cel-anime-frame",
-      "styleJa": "セル画風のアニメ一コマ",
+      "style": "mosaic-tile",
+      "styleJa": "モザイクタイル",
       "summaryJa": "さあさあ降る雨とあじさい",
       "colors": {
         "background": "#BFF3D9",
@@ -1621,7 +1621,7 @@
         "secondary": "#447E61",
         "accent": "#DB24DB"
       },
-      "prompt": "Original cel-shaded animation frame, clean line art, two-tone shading, no existing characters. Subject: Fine parallel rain lines falling on a single hydrangea. Composition: Subject centered with generous empty space all around. Mood: soft, steady, calm. It expresses the Japanese onomatopoeia \"saa saa\" (Gentle steady rain). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #BFF3D9 background, so choose the subject's colours to sit beautifully on #BFF3D9: #103724 and #DB24DB as the main colours, #447E61 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Mosaic made of small square ceramic tiles, visible grout lines, slightly uneven tile colors. Subject: Fine parallel rain lines falling on a single hydrangea. Composition: Subject centered with generous empty space all around. Mood: soft, steady, calm. It expresses the Japanese onomatopoeia \"saa saa\" (Gentle steady rain). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #BFF3D9 background, so choose the subject's colours to sit beautifully on #BFF3D9: #103724 and #DB24DB as the main colours, #447E61 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #BFF3D9 edge to edge instead, with nothing else in the background."
     },
@@ -1632,8 +1632,8 @@
       "japanese": "びしゃびしゃ",
       "romaji": "BISHA BISHA",
       "meaning": "Sopping wet",
-      "style": "oil-pastel-soft",
-      "styleJa": "やわらかなオイルパステル",
+      "style": "wet-on-wet-watercolor",
+      "styleJa": "にじむ水彩",
       "summaryJa": "水たまりでびしゃびしゃのスニーカー",
       "colors": {
         "background": "#C3F2BF",
@@ -1641,7 +1641,7 @@
         "secondary": "#497E44",
         "accent": "#7024DB"
       },
-      "prompt": "Soft blended oil pastel, creamy strokes, warm smudged edges. Subject: A sneaker soaked through in a splashing puddle. Composition: Subject large and centered, nearly filling the safe area. Mood: wet, messy, cold. It expresses the Japanese onomatopoeia \"bisha bisha\" (Sopping wet). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #C3F2BF background, so choose the subject's colours to sit beautifully on #C3F2BF: #133710 and #7024DB as the main colours, #497E44 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Watercolor with wet-on-wet bleeding, soft streaks, splashes and drips on the subject. Subject: A sneaker soaked through in a splashing puddle. Composition: Subject large and centered, nearly filling the safe area. Mood: wet, messy, cold. It expresses the Japanese onomatopoeia \"bisha bisha\" (Sopping wet). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #C3F2BF background, so choose the subject's colours to sit beautifully on #C3F2BF: #133710 and #7024DB as the main colours, #497E44 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #C3F2BF edge to edge instead, with nothing else in the background."
     },
@@ -1652,8 +1652,8 @@
       "japanese": "どうどう",
       "romaji": "DOU DOU",
       "meaning": "Roaring water",
-      "style": "acrylic-impasto",
-      "styleJa": "厚塗りのアクリル画",
+      "style": "tin-toy",
+      "styleJa": "ブリキのおもちゃ",
       "summaryJa": "どうどうと落ちる滝",
       "colors": {
         "background": "#124513",
@@ -1661,7 +1661,7 @@
         "secondary": "#A6C9A7",
         "accent": "#A85CEB"
       },
-      "prompt": "Thick acrylic impasto painting, heavy palette-knife texture and visible ridges of paint on the subject. Subject: A powerful waterfall crashing into white spray. Composition: Subject on a gentle diagonal from lower left to upper right. Mood: mighty, roaring, majestic. It expresses the Japanese onomatopoeia \"dou dou\" (Roaring water). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #124513 background, so choose the subject's colours to sit beautifully on #124513: #E5F5E6 and #A85CEB as the main colours, #A6C9A7 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Vintage tin toy look, lithographed printed metal, rounded seams and tabs, small wind-up key. Subject: A powerful waterfall crashing into white spray. Composition: Subject on a gentle diagonal from lower left to upper right. Mood: mighty, roaring, majestic. It expresses the Japanese onomatopoeia \"dou dou\" (Roaring water). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #124513 background, so choose the subject's colours to sit beautifully on #124513: #E5F5E6 and #A85CEB as the main colours, #A6C9A7 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #124513 edge to edge instead, with nothing else in the background."
     },
@@ -1672,8 +1672,8 @@
       "japanese": "ちらり",
       "romaji": "CHIRARI",
       "meaning": "A quick glimpse",
-      "style": "soft-plush-toy",
-      "styleJa": "ぬいぐるみ写真",
+      "style": "light-painting",
+      "styleJa": "長時間露光の光の軌跡",
       "summaryJa": "ちらりと時計を見る目",
       "colors": {
         "background": "#B9D8F3",
@@ -1681,7 +1681,7 @@
         "secondary": "#44637E",
         "accent": "#DB242A"
       },
-      "prompt": "Soft plush toy photograph, fuzzy fabric, stitched seams, button details, warm studio light. Subject: An eye glancing sideways at a pocket watch. Composition: Subject on a gentle diagonal from lower left to upper right. Mood: brief, subtle, curious. It expresses the Japanese onomatopoeia \"chirari\" (A quick glimpse). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #B9D8F3 background, so choose the subject's colours to sit beautifully on #B9D8F3: #102537 and #DB242A as the main colours, #44637E as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Long-exposure light painting, luminous glowing trails, smooth light streaks. Subject: An eye glancing sideways at a pocket watch. Composition: Subject on a gentle diagonal from lower left to upper right. Mood: brief, subtle, curious. It expresses the Japanese onomatopoeia \"chirari\" (A quick glimpse). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #B9D8F3 background, so choose the subject's colours to sit beautifully on #B9D8F3: #102537 and #DB242A as the main colours, #44637E as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #B9D8F3 edge to edge instead, with nothing else in the background."
     },
@@ -1692,8 +1692,8 @@
       "japanese": "ぼうぼう",
       "romaji": "BOU BOU",
       "meaning": "Blazing / Overgrown",
-      "style": "mosaic-tile",
-      "styleJa": "モザイクタイル",
+      "style": "kinetic-photo",
+      "styleJa": "高速度写真",
       "summaryJa": "ぼうぼうに伸びた草むら",
       "colors": {
         "background": "#243C15",
@@ -1701,7 +1701,7 @@
         "secondary": "#B3C9A6",
         "accent": "#6F5CEB"
       },
-      "prompt": "Mosaic made of small square ceramic tiles, visible grout lines, slightly uneven tile colors. Subject: A wild tuft of grass growing tall and messy. Composition: Subject centered with generous empty space all around. Mood: wild, untamed, lush. It expresses the Japanese onomatopoeia \"bou bou\" (Blazing / Overgrown). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #243C15 background, so choose the subject's colours to sit beautifully on #243C15: #EBF5E5 and #6F5CEB as the main colours, #B3C9A6 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "High-speed photograph, frozen splashes and droplets, crisp detail with slight motion blur at the edges. Subject: A wild tuft of grass growing tall and messy. Composition: Subject centered with generous empty space all around. Mood: wild, untamed, lush. It expresses the Japanese onomatopoeia \"bou bou\" (Blazing / Overgrown). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #243C15 background, so choose the subject's colours to sit beautifully on #243C15: #EBF5E5 and #6F5CEB as the main colours, #B3C9A6 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #243C15 edge to edge instead, with nothing else in the background."
     },
@@ -1712,8 +1712,8 @@
       "japanese": "ぽうっ",
       "romaji": "POUTTO",
       "meaning": "A faint glow",
-      "style": "glitch-digital",
-      "styleJa": "グリッチアート",
+      "style": "smoke-ink-in-water",
+      "styleJa": "水中に広がるインク",
       "summaryJa": "ぽうっと光る一匹の蛍",
       "colors": {
         "background": "#2E3D10",
@@ -1721,7 +1721,7 @@
         "secondary": "#BEC9A6",
         "accent": "#5C73EB"
       },
-      "prompt": "Digital glitch art, color channel shifts, sliced and displaced scanlines across the subject. Subject: A single firefly glowing softly in the dark. Composition: Subject large and centered, nearly filling the safe area. Mood: faint, magical, quiet. It expresses the Japanese onomatopoeia \"poutto\" (A faint glow). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #2E3D10 background, so choose the subject's colours to sit beautifully on #2E3D10: #F0F5E5 and #5C73EB as the main colours, #BEC9A6 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Ink dispersing in water, soft billowing clouds of pigment, high-speed macro look. Subject: A single firefly glowing softly in the dark. Composition: Subject large and centered, nearly filling the safe area. Mood: faint, magical, quiet. It expresses the Japanese onomatopoeia \"poutto\" (A faint glow). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #2E3D10 background, so choose the subject's colours to sit beautifully on #2E3D10: #F0F5E5 and #5C73EB as the main colours, #BEC9A6 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #2E3D10 edge to edge instead, with nothing else in the background."
     },
@@ -1732,8 +1732,8 @@
       "japanese": "ちろちろ",
       "romaji": "CHIRO CHIRO",
       "meaning": "Flickering small flame",
-      "style": "neon-tube",
-      "styleJa": "ネオン管",
+      "style": "glass-blown",
+      "styleJa": "吹きガラス",
       "summaryJa": "ちろちろ揺れるろうそくの火",
       "colors": {
         "background": "#59431D",
@@ -1741,7 +1741,7 @@
         "secondary": "#C9BCA6",
         "accent": "#5CD8EB"
       },
-      "prompt": "Bent glass neon tube look, bright core with a soft glow. Subject: A short candle with a tiny flickering flame. Composition: Subject large and centered, nearly filling the safe area. Mood: delicate, quiet, warm. It expresses the Japanese onomatopoeia \"chiro chiro\" (Flickering small flame). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #59431D background, so choose the subject's colours to sit beautifully on #59431D: #F5EFE5 and #5CD8EB as the main colours, #C9BCA6 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Hand-blown glass object, swirls of color inside, glossy highlights, slight bubbles. Subject: A short candle with a tiny flickering flame. Composition: Subject large and centered, nearly filling the safe area. Mood: delicate, quiet, warm. It expresses the Japanese onomatopoeia \"chiro chiro\" (Flickering small flame). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #59431D background, so choose the subject's colours to sit beautifully on #59431D: #F5EFE5 and #5CD8EB as the main colours, #C9BCA6 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #59431D edge to edge instead, with nothing else in the background."
     },
@@ -1752,8 +1752,8 @@
       "japanese": "からり",
       "romaji": "KARARI",
       "meaning": "Crisp and dry",
-      "style": "claymation",
-      "styleJa": "粘土のストップモーション風",
+      "style": "wet-on-wet-watercolor",
+      "styleJa": "にじむ水彩",
       "summaryJa": "からりと揚がったえび天",
       "colors": {
         "background": "#C9F0C7",
@@ -1761,7 +1761,7 @@
         "secondary": "#477E44",
         "accent": "#7624DB"
       },
-      "prompt": "Plasticine clay stop-motion look, fingerprints in the clay, soft studio lighting, chunky handmade shapes. Subject: A golden shrimp tempura lifted from oil with crisp edges. Composition: Subject large and centered, nearly filling the safe area. Mood: crisp, light, bright. It expresses the Japanese onomatopoeia \"karari\" (Crisp and dry). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #C9F0C7 background, so choose the subject's colours to sit beautifully on #C9F0C7: #123710 and #7624DB as the main colours, #477E44 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Watercolor with wet-on-wet bleeding, soft streaks, splashes and drips on the subject. Subject: A golden shrimp tempura lifted from oil with crisp edges. Composition: Subject large and centered, nearly filling the safe area. Mood: crisp, light, bright. It expresses the Japanese onomatopoeia \"karari\" (Crisp and dry). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #C9F0C7 background, so choose the subject's colours to sit beautifully on #C9F0C7: #123710 and #7624DB as the main colours, #477E44 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #C9F0C7 edge to edge instead, with nothing else in the background."
     },
@@ -1772,8 +1772,8 @@
       "japanese": "どんより",
       "romaji": "DONYORI",
       "meaning": "Gloomy and overcast",
-      "style": "ink-wash-abstract",
-      "styleJa": "墨のにじみの抽象画",
+      "style": "soft-plush-toy",
+      "styleJa": "ぬいぐるみ写真",
       "summaryJa": "どんより垂れこめる雲",
       "colors": {
         "background": "#D2F5C1",
@@ -1781,7 +1781,7 @@
         "secondary": "#567E44",
         "accent": "#4524DB"
       },
-      "prompt": "Abstract ink wash, soft bleeding gray tones and dry-brush edges, minimal shapes. Subject: A thick heavy gray cloud hanging low. Composition: Subject slightly low in the frame, open space above it. Mood: gloomy, heavy, dull. It expresses the Japanese onomatopoeia \"donyori\" (Gloomy and overcast). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #D2F5C1 background, so choose the subject's colours to sit beautifully on #D2F5C1: #1D3710 and #4524DB as the main colours, #567E44 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
+      "prompt": "Soft plush toy photograph, fuzzy fabric, stitched seams, button details, warm studio light. Subject: A thick heavy gray cloud hanging low. Composition: Subject slightly low in the frame, open space above it. Mood: gloomy, heavy, dull. It expresses the Japanese onomatopoeia \"donyori\" (Gloomy and overcast). Square 1:1 image, 1600 x 1600 px, exported as PNG with a fully transparent background (alpha channel). Isolated subject only: no backdrop, no scenery behind it, no floor, no cast shadow on the ground, no vignette, no border, no frame. Everything outside the subject is 100% transparent. One clear subject, centered, with generous empty margin (about 12% on every side). It must still read at thumbnail size, with a clean, crisp silhouette edge (no halo, no fringe of a different colour). The app places this image on a flat #D2F5C1 background, so choose the subject's colours to sit beautifully on #D2F5C1: #1D3710 and #4524DB as the main colours, #567E44 as a supporting tone. No text of any kind: no letters, kana, kanji, numbers, sound-effect lettering, speech bubbles, logos, watermarks or signatures. Original design. Do not imitate existing characters, mascots, brands, logos or any living artist's style. Avoid stock 'Japan' shorthand (torii gates, Mount Fuji, kimono patterns, rising-sun rays, cherry-blossom wallpaper) unless the brief names it. Art-book quality: considered composition, intentional negative space, one strong idea.",
       "negativePrompt": "background, backdrop, scenery, environment, floor, ground shadow, drop shadow on background, white background, checkerboard pattern, gradient background, vignette, frame, border, text, letters, typography, kana, kanji, numbers, watermark, signature, logo, multiple panels, grid, collage of several images, cropped subject, blurry, low resolution, halo around edges, extra limbs, distorted face",
       "fallback": "If the image tool cannot output transparency, use one flat, seamless field of exactly #D2F5C1 edge to edge instead, with nothing else in the background."
     },

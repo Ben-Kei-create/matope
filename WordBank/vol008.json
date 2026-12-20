@@ -805,34 +805,33 @@
     },
     {
       "id": "00726",
-      "japanese": "えっへん",
-      "romaji": "EHHEN",
+      "japanese": "がたり",
+      "romaji": "GATARI",
       "categoryIds": [
-        "sounds",
-        "emotions"
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Ahem! (proudly)",
-          "description": "A proud clearing of the throat.",
-          "exampleJapanese": "一等賞をとってえっへんと胸を張った。",
-          "exampleEnglish": "I puffed out my chest proudly after winning."
+          "translation": "A heavy rattle",
+          "description": "Something solid shifting with one clatter.",
+          "exampleJapanese": "戸棚ががたりと揺れた。",
+          "exampleEnglish": "The cupboard rattled."
         }
       ],
       "artwork": "00726_01",
       "audio": "00726",
-      "backgroundColor": "#EACCF5",
-      "primaryTextColor": "#2D1037",
-      "secondaryTextColor": "#6E447E",
+      "backgroundColor": "#D8CDEE",
+      "primaryTextColor": "#1D1037",
+      "secondaryTextColor": "#56447E",
       "relatedIds": [
         "00725",
         "00727"
       ],
       "packId": "vol8",
       "style": {
-        "typeface": "rounded",
-        "layout": "center",
-        "accentColor": "#B0DB24"
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#DBBA24"
       }
     },
     {
@@ -863,7 +862,7 @@
       "packId": "vol8",
       "style": {
         "typeface": "rounded",
-        "layout": "left",
+        "layout": "center",
         "accentColor": "#86DB24"
       }
     },
@@ -1495,8 +1494,8 @@
       "primaryTextColor": "#151037",
       "secondaryTextColor": "#4C447E",
       "relatedIds": [
-        "00731",
-        "00730"
+        "00757",
+        "00758"
       ],
       "packId": "vol8",
       "style": {
@@ -1780,7 +1779,7 @@
       "secondaryTextColor": "#445E7E",
       "relatedIds": [
         "00755",
-        "00757"
+        "00754"
       ],
       "packId": "vol8",
       "style": {
@@ -1791,98 +1790,95 @@
     },
     {
       "id": "00757",
-      "japanese": "よいしょ",
-      "romaji": "YOISHO",
+      "japanese": "ぎしり",
+      "romaji": "GISHIRI",
       "categoryIds": [
-        "movement",
-        "body"
-      ],
-      "meanings": [
-        {
-          "translation": "Heave-ho",
-          "description": "A word you say when lifting or getting up.",
-          "exampleJapanese": "よいしょと箱を持ち上げた。",
-          "exampleEnglish": "I lifted the box with a heave."
-        }
-      ],
-      "artwork": "00757_01",
-      "audio": "00757",
-      "backgroundColor": "#162860",
-      "primaryTextColor": "#E5E9F5",
-      "secondaryTextColor": "#A6AFC9",
-      "relatedIds": [
-        "00756",
-        "00758"
-      ],
-      "packId": "vol8",
-      "style": {
-        "typeface": "mincho",
-        "layout": "low",
-        "accentColor": "#EB7F5C"
-      }
-    },
-    {
-      "id": "00758",
-      "japanese": "えいっ",
-      "romaji": "EITTO",
-      "categoryIds": [
-        "movement",
         "sounds"
       ],
       "meanings": [
         {
-          "translation": "Hyah!",
-          "description": "A shout of effort when throwing or striking.",
-          "exampleJapanese": "えいっとボールを投げた。",
-          "exampleEnglish": "I threw the ball with a hyah!"
+          "translation": "A deep creak",
+          "description": "Wood straining with a heavy creak.",
+          "exampleJapanese": "古い床がぎしりと鳴った。",
+          "exampleEnglish": "The old floor creaked heavily."
+        }
+      ],
+      "artwork": "00757_01",
+      "audio": "00757",
+      "backgroundColor": "#EEC4F2",
+      "primaryTextColor": "#331037",
+      "secondaryTextColor": "#78447E",
+      "relatedIds": [
+        "00758",
+        "00759"
+      ],
+      "packId": "vol8",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#92DB24"
+      }
+    },
+    {
+      "id": "00758",
+      "japanese": "みしり",
+      "romaji": "MISHIRI",
+      "categoryIds": [
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "A strained creak",
+          "description": "A slow creak of something under pressure.",
+          "exampleJapanese": "棚がみしりと鳴った。",
+          "exampleEnglish": "The shelf creaked under the weight."
         }
       ],
       "artwork": "00758_01",
       "audio": "00758",
-      "backgroundColor": "#144D46",
-      "primaryTextColor": "#E5F5F3",
-      "secondaryTextColor": "#A6C9C5",
+      "backgroundColor": "#DDC0F1",
+      "primaryTextColor": "#271037",
+      "secondaryTextColor": "#66447E",
       "relatedIds": [
         "00757",
         "00759"
       ],
       "packId": "vol8",
       "style": {
-        "typeface": "rounded",
-        "layout": "center",
-        "accentColor": "#EB5CB4"
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#CCDB24"
       }
     },
     {
       "id": "00759",
-      "japanese": "どっこいしょ",
-      "romaji": "DOKKOISHO",
+      "japanese": "ちゃぷっ",
+      "romaji": "CHAPUTTO",
       "categoryIds": [
-        "movement",
-        "body"
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Oof (sitting down)",
-          "description": "An effortful word when sitting or lifting something heavy.",
-          "exampleJapanese": "どっこいしょと腰を下ろした。",
-          "exampleEnglish": "I sat down with an oof."
+          "translation": "A small slosh",
+          "description": "Water moving lightly once.",
+          "exampleJapanese": "湯船のお湯がちゃぷっと揺れた。",
+          "exampleEnglish": "The bathwater sloshed softly."
         }
       ],
       "artwork": "00759_01",
       "audio": "00759",
-      "backgroundColor": "#D4EBF2",
-      "primaryTextColor": "#102E37",
-      "secondaryTextColor": "#44707E",
+      "backgroundColor": "#EBC4ED",
+      "primaryTextColor": "#351037",
+      "secondaryTextColor": "#7B447E",
       "relatedIds": [
         "00758",
-        "00760"
+        "00757"
       ],
       "packId": "vol8",
       "style": {
         "typeface": "gothic",
-        "layout": "left",
-        "accentColor": "#DB2455"
+        "layout": "low",
+        "accentColor": "#89DB24"
       }
     },
     {
@@ -1907,8 +1903,8 @@
       "primaryTextColor": "#103737",
       "secondaryTextColor": "#447E7E",
       "relatedIds": [
-        "00759",
-        "00761"
+        "00761",
+        "00762"
       ],
       "packId": "vol8",
       "style": {
@@ -2349,7 +2345,7 @@
       "secondaryTextColor": "#7E444A",
       "relatedIds": [
         "00773",
-        "00775"
+        "00772"
       ],
       "packId": "vol8",
       "style": {
@@ -2360,64 +2356,64 @@
     },
     {
       "id": "00775",
-      "japanese": "しめしめ",
-      "romaji": "SHIME SHIME",
+      "japanese": "ちゃぽっ",
+      "romaji": "CHAPOTTO",
       "categoryIds": [
-        "emotions"
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Just as planned",
-          "description": "Quiet glee that things went your way.",
-          "exampleJapanese": "しめしめ、うまくいった。",
-          "exampleEnglish": "Heh, it worked just as planned."
+          "translation": "A little plop",
+          "description": "Something small dipping into water.",
+          "exampleJapanese": "釣り糸の浮きがちゃぽっと沈んだ。",
+          "exampleEnglish": "The fishing float bobbed under."
         }
       ],
       "artwork": "00775_01",
       "audio": "00775",
-      "backgroundColor": "#491320",
-      "primaryTextColor": "#F5E5E9",
-      "secondaryTextColor": "#C9A6AE",
+      "backgroundColor": "#F2D6F5",
+      "primaryTextColor": "#331037",
+      "secondaryTextColor": "#77447E",
       "relatedIds": [
-        "00774",
-        "00776"
+        "00776",
+        "00759"
       ],
       "packId": "vol8",
       "style": {
-        "typeface": "gothic",
-        "layout": "low",
-        "accentColor": "#5CEB82"
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#95DB24"
       }
     },
     {
       "id": "00776",
-      "japanese": "やれやれ",
-      "romaji": "YARE YARE",
+      "japanese": "どぼっ",
+      "romaji": "DOBOTTO",
       "categoryIds": [
-        "emotions"
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Oh well / Phew",
-          "description": "A sigh of relief or tired exasperation.",
-          "exampleJapanese": "やれやれ、やっと終わった。",
-          "exampleEnglish": "Phew, it's finally over."
+          "translation": "A heavy glug",
+          "description": "Liquid pouring out heavily all at once.",
+          "exampleJapanese": "バケツの水をどぼっとあけた。",
+          "exampleEnglish": "I dumped the bucket of water."
         }
       ],
       "artwork": "00776_01",
       "audio": "00776",
-      "backgroundColor": "#F2D9DD",
-      "primaryTextColor": "#371016",
-      "secondaryTextColor": "#7E444D",
+      "backgroundColor": "#D6C6EB",
+      "primaryTextColor": "#201037",
+      "secondaryTextColor": "#5C447E",
       "relatedIds": [
         "00775",
-        "00777"
+        "00759"
       ],
       "packId": "vol8",
       "style": {
-        "typeface": "gothic",
-        "layout": "center",
-        "accentColor": "#24DB64"
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#DBCC24"
       }
     },
     {
@@ -2442,8 +2438,8 @@
       "primaryTextColor": "#F5E5E9",
       "secondaryTextColor": "#C9A6AF",
       "relatedIds": [
-        "00776",
-        "00778"
+        "00778",
+        "00779"
       ],
       "packId": "vol8",
       "style": {
@@ -2984,8 +2980,8 @@
       "primaryTextColor": "#F4E5F5",
       "secondaryTextColor": "#C6A6C9",
       "relatedIds": [
-        "00747",
-        "00731"
+        "00776",
+        "00775"
       ],
       "packId": "vol8",
       "style": {

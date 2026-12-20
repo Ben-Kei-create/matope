@@ -1237,130 +1237,127 @@
     },
     {
       "id": "01340",
-      "japanese": "よっこらしょ",
-      "romaji": "YOKKORASHO",
+      "japanese": "こてん",
+      "romaji": "KOTEN",
       "categoryIds": [
-        "movement",
-        "body"
+        "movement"
       ],
       "meanings": [
         {
-          "translation": "Upsy-daisy",
-          "description": "A word said when lifting or getting up with effort.",
-          "exampleJapanese": "よっこらしょと荷物を持つ。",
-          "exampleEnglish": "I lift the bag with an upsy-daisy."
+          "translation": "Tipping over softly",
+          "description": "Something small falling over lightly.",
+          "exampleJapanese": "子どもがこてんと眠った。",
+          "exampleEnglish": "The child tipped over asleep."
         }
       ],
       "artwork": "01340_01",
       "audio": "01340",
-      "backgroundColor": "#CCF5F5",
-      "primaryTextColor": "#103737",
-      "secondaryTextColor": "#447D7E",
+      "backgroundColor": "#185359",
+      "primaryTextColor": "#E5F4F5",
+      "secondaryTextColor": "#A6C6C9",
       "relatedIds": [
         "01339",
         "01341"
       ],
       "packId": "vol14",
       "style": {
-        "typeface": "gothic",
-        "layout": "overlap",
-        "accentColor": "#DB247C"
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#EB5C97"
       }
     },
     {
       "id": "01341",
-      "japanese": "えんやこら",
-      "romaji": "ENYAKORA",
+      "japanese": "ぽてん",
+      "romaji": "POTEN",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Plopping softly",
+          "description": "Something round dropping lightly.",
+          "exampleJapanese": "毛糸玉がぽてんと落ちた。",
+          "exampleEnglish": "The ball of yarn plopped down."
+        }
+      ],
+      "artwork": "01341_01",
+      "audio": "01341",
+      "backgroundColor": "#1C2A40",
+      "primaryTextColor": "#E5EBF5",
+      "secondaryTextColor": "#A6B3C9",
+      "relatedIds": [
+        "01340",
+        "01342"
+      ],
+      "packId": "vol14",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#EB6C5C"
+      }
+    },
+    {
+      "id": "01342",
+      "japanese": "どてん",
+      "romaji": "DOTEN",
       "categoryIds": [
         "movement",
         "sounds"
       ],
       "meanings": [
         {
-          "translation": "Heave-ho chant",
-          "description": "A work chant for pulling together.",
-          "exampleJapanese": "えんやこらと綱を引く。",
-          "exampleEnglish": "We pull the rope with a heave-ho."
-        }
-      ],
-      "artwork": "01341_01",
-      "audio": "01341",
-      "backgroundColor": "#C7EFF5",
-      "primaryTextColor": "#103237",
-      "secondaryTextColor": "#44767E",
-      "relatedIds": [
-        "01340",
-        "01339"
-      ],
-      "packId": "vol14",
-      "style": {
-        "typeface": "mincho",
-        "layout": "low",
-        "accentColor": "#DB2467"
-      }
-    },
-    {
-      "id": "01342",
-      "japanese": "わっしょい",
-      "romaji": "WASSHOI",
-      "categoryIds": [
-        "sounds",
-        "movement"
-      ],
-      "meanings": [
-        {
-          "translation": "Festival chant",
-          "description": "The rhythmic shout of people carrying a portable shrine.",
-          "exampleJapanese": "わっしょいわっしょいとみこしを担ぐ。",
-          "exampleEnglish": "They carry the shrine, chanting wasshoi."
+          "translation": "A heavy tumble",
+          "description": "Falling over heavily.",
+          "exampleJapanese": "雪だるまがどてんと倒れた。",
+          "exampleEnglish": "The snowman toppled over heavily."
         }
       ],
       "artwork": "01342_01",
       "audio": "01342",
-      "backgroundColor": "#411A42",
-      "primaryTextColor": "#F5E5F5",
-      "secondaryTextColor": "#C9A6C9",
+      "backgroundColor": "#153B47",
+      "primaryTextColor": "#E5F1F5",
+      "secondaryTextColor": "#A6C1C9",
       "relatedIds": [
-        "01343",
-        "01346"
+        "01341",
+        "01343"
+      ],
+      "packId": "vol14",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#EB5C82"
+      }
+    },
+    {
+      "id": "01343",
+      "japanese": "ずるん",
+      "romaji": "ZURUN",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "A heavy slip",
+          "description": "Sliding down heavily once.",
+          "exampleJapanese": "布団がずるんと床に落ちた。",
+          "exampleEnglish": "The quilt slid onto the floor."
+        }
+      ],
+      "artwork": "01343_01",
+      "audio": "01343",
+      "backgroundColor": "#CAF2E2",
+      "primaryTextColor": "#103728",
+      "secondaryTextColor": "#447E67",
+      "relatedIds": [
+        "01342",
+        "01341"
       ],
       "packId": "vol14",
       "style": {
         "typeface": "mincho",
         "layout": "center",
-        "accentColor": "#A6EB5C"
-      }
-    },
-    {
-      "id": "01343",
-      "japanese": "せーの",
-      "romaji": "SEENO",
-      "categoryIds": [
-        "sounds",
-        "daily-life"
-      ],
-      "meanings": [
-        {
-          "translation": "Ready, set",
-          "description": "A call to do something all together at once.",
-          "exampleJapanese": "せーので持ち上げよう。",
-          "exampleEnglish": "Let's lift on three."
-        }
-      ],
-      "artwork": "01343_01",
-      "audio": "01343",
-      "backgroundColor": "#161A4B",
-      "primaryTextColor": "#E5E6F5",
-      "secondaryTextColor": "#A6A9C9",
-      "relatedIds": [
-        "01342",
-        "01346"
-      ],
-      "packId": "vol14",
-      "style": {
-        "typeface": "rounded",
-        "layout": "left",
-        "accentColor": "#EB975C"
+        "accentColor": "#DB24C9"
       }
     },
     {
@@ -1391,7 +1388,7 @@
       "packId": "vol14",
       "style": {
         "typeface": "rounded",
-        "layout": "center",
+        "layout": "left",
         "accentColor": "#24DB98"
       }
     },
@@ -1450,7 +1447,7 @@
       "secondaryTextColor": "#66447E",
       "relatedIds": [
         "01347",
-        "01343"
+        "01352"
       ],
       "packId": "vol14",
       "style": {
@@ -1482,7 +1479,7 @@
       "secondaryTextColor": "#444A7E",
       "relatedIds": [
         "01346",
-        "01343"
+        "01352"
       ],
       "packId": "vol14",
       "style": {
@@ -1545,8 +1542,8 @@
       "primaryTextColor": "#102037",
       "secondaryTextColor": "#445B7E",
       "relatedIds": [
-        "01341",
-        "01340"
+        "01351",
+        "01343"
       ],
       "packId": "vol14",
       "style": {
@@ -1577,8 +1574,8 @@
       "primaryTextColor": "#371410",
       "secondaryTextColor": "#7E4A44",
       "relatedIds": [
-        "01351",
-        "01348"
+        "01348",
+        "01345"
       ],
       "packId": "vol14",
       "style": {
@@ -1589,33 +1586,33 @@
     },
     {
       "id": "01351",
-      "japanese": "いけいけ",
-      "romaji": "IKE IKE",
+      "japanese": "するん",
+      "romaji": "SURUN",
       "categoryIds": [
-        "emotions"
+        "movement"
       ],
       "meanings": [
         {
-          "translation": "Go-go",
-          "description": "Full of drive and pushing forward boldly.",
-          "exampleJapanese": "チームはいけいけの雰囲気だ。",
-          "exampleEnglish": "The team is on a roll."
+          "translation": "A smooth slip",
+          "description": "Sliding off smoothly.",
+          "exampleJapanese": "手袋がするんと抜けた。",
+          "exampleEnglish": "The glove slipped right off."
         }
       ],
       "artwork": "01351_01",
       "audio": "01351",
-      "backgroundColor": "#F5DBEA",
-      "primaryTextColor": "#371026",
-      "secondaryTextColor": "#7E4465",
+      "backgroundColor": "#C0E0EC",
+      "primaryTextColor": "#102C37",
+      "secondaryTextColor": "#446D7E",
       "relatedIds": [
-        "01350",
-        "01348"
+        "01349",
+        "01343"
       ],
       "packId": "vol14",
       "style": {
         "typeface": "gothic",
-        "layout": "low",
-        "accentColor": "#30DB24"
+        "layout": "overlap",
+        "accentColor": "#DB244B"
       }
     },
     {
@@ -1646,7 +1643,7 @@
       "packId": "vol14",
       "style": {
         "typeface": "gothic",
-        "layout": "overlap",
+        "layout": "low",
         "accentColor": "#D5EB5C"
       }
     },
@@ -1678,7 +1675,7 @@
       "packId": "vol14",
       "style": {
         "typeface": "mincho",
-        "layout": "low",
+        "layout": "center",
         "accentColor": "#DB7924"
       }
     },
@@ -1710,7 +1707,7 @@
       "packId": "vol14",
       "style": {
         "typeface": "rounded",
-        "layout": "center",
+        "layout": "left",
         "accentColor": "#D5DB24"
       }
     },
@@ -1865,7 +1862,7 @@
       "secondaryTextColor": "#447E75",
       "relatedIds": [
         "01360",
-        "01366"
+        "01363"
       ],
       "packId": "vol14",
       "style": {
@@ -1897,7 +1894,7 @@
       "secondaryTextColor": "#A6BCC9",
       "relatedIds": [
         "01359",
-        "01366"
+        "01363"
       ],
       "packId": "vol14",
       "style": {
@@ -1928,8 +1925,8 @@
       "primaryTextColor": "#E5E8F5",
       "secondaryTextColor": "#A6ACC9",
       "relatedIds": [
-        "01362",
-        "01363"
+        "01358",
+        "01356"
       ],
       "packId": "vol14",
       "style": {
@@ -1940,98 +1937,97 @@
     },
     {
       "id": "01362",
-      "japanese": "よっ",
-      "romaji": "YOTTO",
+      "japanese": "ぬるん",
+      "romaji": "NURUN",
       "categoryIds": [
-        "sounds",
+        "texture",
         "movement"
       ],
       "meanings": [
         {
-          "translation": "Hup! / Hey!",
-          "description": "A light grunt of effort, or a casual greeting.",
-          "exampleJapanese": "よっと跳んで水たまりを越えた。",
-          "exampleEnglish": "I hopped over the puddle with a hup."
+          "translation": "A slippery slide",
+          "description": "Sliding out slickly.",
+          "exampleJapanese": "うなぎが手からぬるんと逃げた。",
+          "exampleEnglish": "The eel slid out of my hands."
         }
       ],
       "artwork": "01362_01",
       "audio": "01362",
-      "backgroundColor": "#211C40",
-      "primaryTextColor": "#E8E5F5",
-      "secondaryTextColor": "#ABA6C9",
+      "backgroundColor": "#EBD4C2",
+      "primaryTextColor": "#372210",
+      "secondaryTextColor": "#7E5E44",
       "relatedIds": [
-        "01361",
-        "01363"
+        "01367",
+        "01368"
       ],
       "packId": "vol14",
       "style": {
-        "typeface": "mincho",
-        "layout": "low",
-        "accentColor": "#EBB95C"
+        "typeface": "rounded",
+        "layout": "left",
+        "accentColor": "#24DBD2"
       }
     },
     {
       "id": "01363",
-      "japanese": "ほいっ",
-      "romaji": "HOITTO",
+      "japanese": "ふわん",
+      "romaji": "FUWAN",
       "categoryIds": [
-        "sounds",
-        "movement"
+        "movement",
+        "texture"
       ],
       "meanings": [
         {
-          "translation": "Here you go!",
-          "description": "A light call when tossing or handing something.",
-          "exampleJapanese": "ほいっとみかんを投げた。",
-          "exampleEnglish": "I tossed a mandarin, here you go!"
+          "translation": "A soft float",
+          "description": "Floating up softly.",
+          "exampleJapanese": "風船がふわんと浮いた。",
+          "exampleEnglish": "The balloon floated up softly."
         }
       ],
       "artwork": "01363_01",
       "audio": "01363",
-      "backgroundColor": "#E2CFF7",
-      "primaryTextColor": "#231037",
-      "secondaryTextColor": "#60447E",
+      "backgroundColor": "#BEE7EE",
+      "primaryTextColor": "#103137",
+      "secondaryTextColor": "#44757E",
       "relatedIds": [
-        "01362",
-        "01364"
+        "01364",
+        "01360"
       ],
       "packId": "vol14",
       "style": {
-        "typeface": "gothic",
-        "layout": "left",
-        "accentColor": "#DBD824"
+        "typeface": "rounded",
+        "layout": "overlap",
+        "accentColor": "#DB2464"
       }
     },
     {
       "id": "01364",
-      "japanese": "それっ",
-      "romaji": "SORETTO",
+      "japanese": "ゆらん",
+      "romaji": "YURAN",
       "categoryIds": [
-        "sounds",
         "movement"
       ],
       "meanings": [
         {
-          "translation": "Go!",
-          "description": "A shout to start an action with energy.",
-          "exampleJapanese": "それっと全員で走り出した。",
-          "exampleEnglish": "On \"go!\" we all started running."
+          "translation": "A gentle sway",
+          "description": "Swaying softly once.",
+          "exampleJapanese": "吊り下げた飾りがゆらんと揺れた。",
+          "exampleEnglish": "The hanging ornament swayed."
         }
       ],
       "artwork": "01364_01",
       "audio": "01364",
-      "backgroundColor": "#F1D8F9",
-      "primaryTextColor": "#2F1037",
-      "secondaryTextColor": "#71447E",
+      "backgroundColor": "#BEC9EE",
+      "primaryTextColor": "#101937",
+      "secondaryTextColor": "#44507E",
       "relatedIds": [
         "01363",
-        "01362"
+        "01366"
       ],
       "packId": "vol14",
       "style": {
         "typeface": "gothic",
-        "layout": "overlap",
-        "accentColor": "#A7DB24"
+        "layout": "low",
+        "accentColor": "#DB5824"
       }
     },
     {
@@ -2062,7 +2058,7 @@
       "packId": "vol14",
       "style": {
         "typeface": "mincho",
-        "layout": "low",
+        "layout": "overlap",
         "accentColor": "#EB5C9E"
       }
     },
@@ -2088,13 +2084,13 @@
       "primaryTextColor": "#E5F5F2",
       "secondaryTextColor": "#A6C9C2",
       "relatedIds": [
-        "01360",
-        "01359"
+        "01364",
+        "01363"
       ],
       "packId": "vol14",
       "style": {
         "typeface": "gothic",
-        "layout": "center",
+        "layout": "low",
         "accentColor": "#EB5CC0"
       }
     },
@@ -2121,12 +2117,12 @@
       "secondaryTextColor": "#7E7C44",
       "relatedIds": [
         "01368",
-        "01380"
+        "01362"
       ],
       "packId": "vol14",
       "style": {
         "typeface": "mincho",
-        "layout": "low",
+        "layout": "center",
         "accentColor": "#2486DB"
       }
     },
@@ -2153,12 +2149,12 @@
       "secondaryTextColor": "#C9ADA6",
       "relatedIds": [
         "01367",
-        "01380"
+        "01362"
       ],
       "packId": "vol14",
       "style": {
         "typeface": "rounded",
-        "layout": "center",
+        "layout": "left",
         "accentColor": "#5CEBC2"
       }
     },
@@ -2279,8 +2275,8 @@
       "primaryTextColor": "#311037",
       "secondaryTextColor": "#74447E",
       "relatedIds": [
-        "01351",
-        "01350"
+        "01350",
+        "01348"
       ],
       "packId": "vol14",
       "style": {
@@ -2631,7 +2627,7 @@
       "secondaryTextColor": "#6F447E",
       "relatedIds": [
         "01382",
-        "01384"
+        "01381"
       ],
       "packId": "vol14",
       "style": {
@@ -2642,34 +2638,33 @@
     },
     {
       "id": "01384",
-      "japanese": "ひゃっほー",
-      "romaji": "HYAHHOO",
+      "japanese": "ぷらん",
+      "romaji": "PURAN",
       "categoryIds": [
-        "sounds",
-        "emotions"
+        "movement"
       ],
       "meanings": [
         {
-          "translation": "Woo-hoo!",
-          "description": "A loud whoop of excitement.",
-          "exampleJapanese": "雪山をひゃっほーと滑り降りた。",
-          "exampleEnglish": "I whooped as I skied down."
+          "translation": "A light dangle",
+          "description": "Hanging and swinging lightly.",
+          "exampleJapanese": "キーホルダーがぷらんと揺れる。",
+          "exampleEnglish": "The key charm dangles."
         }
       ],
       "artwork": "01384_01",
       "audio": "01384",
-      "backgroundColor": "#15183C",
-      "primaryTextColor": "#E5E6F5",
-      "secondaryTextColor": "#A6A8C9",
+      "backgroundColor": "#183F36",
+      "primaryTextColor": "#E5F5F2",
+      "secondaryTextColor": "#A6C9C2",
       "relatedIds": [
-        "01383",
-        "01385"
+        "01378",
+        "01376"
       ],
       "packId": "vol14",
       "style": {
         "typeface": "gothic",
-        "layout": "left",
-        "accentColor": "#EB9A5C"
+        "layout": "low",
+        "accentColor": "#EB5CC2"
       }
     },
     {
@@ -2694,13 +2689,13 @@
       "primaryTextColor": "#E6E5F5",
       "secondaryTextColor": "#A8A6C9",
       "relatedIds": [
-        "01384",
-        "01386"
+        "01386",
+        "01383"
       ],
       "packId": "vol14",
       "style": {
         "typeface": "rounded",
-        "layout": "overlap",
+        "layout": "left",
         "accentColor": "#EBAD5C"
       }
     },
@@ -2951,7 +2946,7 @@
       "secondaryTextColor": "#A6C5C9",
       "relatedIds": [
         "01395",
-        "01378"
+        "01384"
       ],
       "packId": "vol14",
       "style": {
@@ -3013,7 +3008,7 @@
       "secondaryTextColor": "#446D7E",
       "relatedIds": [
         "01393",
-        "01378"
+        "01384"
       ],
       "packId": "vol14",
       "style": {

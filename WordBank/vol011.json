@@ -262,25 +262,24 @@
     },
     {
       "id": "01009",
-      "japanese": "やっほー",
-      "romaji": "YAHHOO",
+      "japanese": "じゃぶっ",
+      "romaji": "JABUTTO",
       "categoryIds": [
-        "sounds",
-        "emotions"
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Yoo-hoo!",
-          "description": "A cheerful call, as from a mountaintop.",
-          "exampleJapanese": "山の上でやっほーと叫んだ。",
-          "exampleEnglish": "I called out yoo-hoo from the summit."
+          "translation": "A dunk",
+          "description": "Dipping something into water with a splash.",
+          "exampleJapanese": "洗濯物をたらいにじゃぶっとつけた。",
+          "exampleEnglish": "I dunked the laundry in the tub."
         }
       ],
       "artwork": "01009_01",
       "audio": "01009",
-      "backgroundColor": "#1F2242",
-      "primaryTextColor": "#E5E7F5",
-      "secondaryTextColor": "#A6A9C9",
+      "backgroundColor": "#2D2056",
+      "primaryTextColor": "#E9E5F5",
+      "secondaryTextColor": "#AFA6C9",
       "relatedIds": [
         "01008",
         "01007"
@@ -289,7 +288,7 @@
       "style": {
         "typeface": "gothic",
         "layout": "overlap",
-        "accentColor": "#EB955C"
+        "accentColor": "#EBC75C"
       }
     },
     {
@@ -1174,7 +1173,8 @@
       "primaryTextColor": "#371910",
       "secondaryTextColor": "#7E5044",
       "relatedIds": [
-        "01082"
+        "01067",
+        "01068"
       ],
       "packId": "vol11",
       "style": {
@@ -1787,25 +1787,24 @@
     },
     {
       "id": "01057",
-      "japanese": "へっ",
-      "romaji": "HETTO",
+      "japanese": "ばしゃり",
+      "romaji": "BASHARI",
       "categoryIds": [
-        "sounds",
-        "emotions"
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Heh / Huh",
-          "description": "A short scoff or a puzzled sound.",
-          "exampleJapanese": "へっ、たいしたことないね。",
-          "exampleEnglish": "Heh, that's nothing."
+          "translation": "A single splash",
+          "description": "Water hitting with one loud splash.",
+          "exampleJapanese": "魚がばしゃりと跳ねた。",
+          "exampleEnglish": "A fish leapt with a splash."
         }
       ],
       "artwork": "01057_01",
       "audio": "01057",
-      "backgroundColor": "#D9CEF2",
-      "primaryTextColor": "#1C1037",
-      "secondaryTextColor": "#55447E",
+      "backgroundColor": "#2E1B46",
+      "primaryTextColor": "#ECE5F5",
+      "secondaryTextColor": "#B5A6C9",
       "relatedIds": [
         "01058",
         "01059"
@@ -1814,103 +1813,101 @@
       "style": {
         "typeface": "gothic",
         "layout": "overlap",
-        "accentColor": "#DBB724"
+        "accentColor": "#EBE15C"
       }
     },
     {
       "id": "01058",
-      "japanese": "けっ",
-      "romaji": "KETTO",
+      "japanese": "ぱしゃり",
+      "romaji": "PASHARI",
       "categoryIds": [
-        "sounds",
-        "emotions"
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Pah!",
-          "description": "A sound of disgust or contempt.",
-          "exampleJapanese": "けっ、くだらない。",
-          "exampleEnglish": "Pah, how stupid."
+          "translation": "A light splash / Camera snap",
+          "description": "A small splash, or the click of a photo.",
+          "exampleJapanese": "記念写真をぱしゃりと撮った。",
+          "exampleEnglish": "I snapped a souvenir photo."
         }
       ],
       "artwork": "01058_01",
       "audio": "01058",
-      "backgroundColor": "#3F194D",
-      "primaryTextColor": "#F1E5F5",
-      "secondaryTextColor": "#C0A6C9",
+      "backgroundColor": "#481452",
+      "primaryTextColor": "#F3E5F5",
+      "secondaryTextColor": "#C3A6C9",
       "relatedIds": [
         "01057",
         "01059"
       ],
       "packId": "vol11",
       "style": {
-        "typeface": "mincho",
-        "layout": "low",
-        "accentColor": "#C9EB5C"
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#BBEB5C"
       }
     },
     {
       "id": "01059",
-      "japanese": "ちぇっ",
-      "romaji": "CHETTO",
+      "japanese": "ぴちゃり",
+      "romaji": "PICHARI",
       "categoryIds": [
-        "sounds",
-        "emotions"
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Darn",
-          "description": "A small sound of disappointment.",
-          "exampleJapanese": "ちぇっ、負けた。",
-          "exampleEnglish": "Darn, I lost."
+          "translation": "A small wet slap",
+          "description": "A light wet sound once.",
+          "exampleJapanese": "しずくが頬にぴちゃりと落ちた。",
+          "exampleEnglish": "A drop landed on my cheek."
         }
       ],
       "artwork": "01059_01",
       "audio": "01059",
-      "backgroundColor": "#4E1F51",
-      "primaryTextColor": "#F4E5F5",
-      "secondaryTextColor": "#C8A6C9",
+      "backgroundColor": "#E5CCF5",
+      "primaryTextColor": "#281037",
+      "secondaryTextColor": "#67447E",
       "relatedIds": [
         "01058",
         "01060"
       ],
       "packId": "vol11",
       "style": {
-        "typeface": "rounded",
-        "layout": "center",
-        "accentColor": "#AAEB5C"
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#C9DB24"
       }
     },
     {
       "id": "01060",
-      "japanese": "あちゃー",
-      "romaji": "ACHAA",
+      "japanese": "ぽつっ",
+      "romaji": "POTSUTTO",
       "categoryIds": [
         "sounds",
-        "emotions"
+        "nature"
       ],
       "meanings": [
         {
-          "translation": "Oops / Oh no",
-          "description": "A reaction to a small mistake or mishap.",
-          "exampleJapanese": "あちゃー、こぼしちゃった。",
-          "exampleEnglish": "Oops, I spilled it."
+          "translation": "A single spot",
+          "description": "One drop or one small dot appearing.",
+          "exampleJapanese": "雨がぽつっと落ちてきた。",
+          "exampleEnglish": "A first drop of rain fell."
         }
       ],
       "artwork": "01060_01",
       "audio": "01060",
-      "backgroundColor": "#212046",
-      "primaryTextColor": "#E6E5F5",
-      "secondaryTextColor": "#A7A6C9",
+      "backgroundColor": "#C9CFF3",
+      "primaryTextColor": "#101637",
+      "secondaryTextColor": "#444D7E",
       "relatedIds": [
         "01059",
         "01061"
       ],
       "packId": "vol11",
       "style": {
-        "typeface": "gothic",
-        "layout": "overlap",
-        "accentColor": "#EBA85C"
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#DB6424"
       }
     },
     {
@@ -1941,31 +1938,30 @@
       "packId": "vol11",
       "style": {
         "typeface": "rounded",
-        "layout": "center",
+        "layout": "left",
         "accentColor": "#EBD55C"
       }
     },
     {
       "id": "01062",
-      "japanese": "ひょえー",
-      "romaji": "HYOEE",
+      "japanese": "ぷつり",
+      "romaji": "PUTSURI",
       "categoryIds": [
-        "sounds",
-        "emotions"
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Yikes (amazed)",
-          "description": "A comic cry of shock or amazement.",
-          "exampleJapanese": "その値段にひょえーと驚いた。",
-          "exampleEnglish": "I went yikes at the price."
+          "translation": "A thin snap",
+          "description": "A thread or connection breaking quietly.",
+          "exampleJapanese": "糸がぷつりと切れた。",
+          "exampleEnglish": "The thread snapped quietly."
         }
       ],
       "artwork": "01062_01",
       "audio": "01062",
-      "backgroundColor": "#DED4F7",
-      "primaryTextColor": "#1C1037",
-      "secondaryTextColor": "#55447E",
+      "backgroundColor": "#4B1E57",
+      "primaryTextColor": "#F2E5F5",
+      "secondaryTextColor": "#C2A6C9",
       "relatedIds": [
         "01061",
         "01063"
@@ -1973,40 +1969,39 @@
       "packId": "vol11",
       "style": {
         "typeface": "gothic",
-        "layout": "left",
-        "accentColor": "#DBB724"
+        "layout": "overlap",
+        "accentColor": "#C2EB5C"
       }
     },
     {
       "id": "01063",
-      "japanese": "どひゃー",
-      "romaji": "DOHYAA",
+      "japanese": "ぶつり",
+      "romaji": "BUTSURI",
       "categoryIds": [
-        "sounds",
-        "emotions"
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Holy cow!",
-          "description": "A big cry of astonishment.",
-          "exampleJapanese": "宝くじが当たってどひゃー！",
-          "exampleEnglish": "Holy cow, I won the lottery!"
+          "translation": "A blunt snap",
+          "description": "Something thick cut off bluntly.",
+          "exampleJapanese": "縄がぶつりと切れた。",
+          "exampleEnglish": "The rope snapped."
         }
       ],
       "artwork": "01063_01",
       "audio": "01063",
-      "backgroundColor": "#281744",
-      "primaryTextColor": "#EBE5F5",
-      "secondaryTextColor": "#B3A6C9",
+      "backgroundColor": "#2B1C3B",
+      "primaryTextColor": "#EDE5F5",
+      "secondaryTextColor": "#B7A6C9",
       "relatedIds": [
         "01062",
         "01064"
       ],
       "packId": "vol11",
       "style": {
-        "typeface": "rounded",
-        "layout": "center",
-        "accentColor": "#EBD85C"
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#EBE85C"
       }
     },
     {
@@ -2037,7 +2032,7 @@
       "packId": "vol11",
       "style": {
         "typeface": "rounded",
-        "layout": "left",
+        "layout": "center",
         "accentColor": "#EB8B5C"
       }
     },
@@ -2075,98 +2070,98 @@
     },
     {
       "id": "01066",
-      "japanese": "むむっ",
-      "romaji": "MUMUTTO",
+      "japanese": "ぶちん",
+      "romaji": "BUCHIN",
       "categoryIds": [
         "sounds",
         "emotions"
       ],
       "meanings": [
         {
-          "translation": "Hmm?!",
-          "description": "A sound of suspicion or sudden thought.",
-          "exampleJapanese": "むむっ、怪しいぞ。",
-          "exampleEnglish": "Hmm, that's suspicious."
+          "translation": "A loud snap",
+          "description": "Something snapping hard, or temper breaking.",
+          "exampleJapanese": "輪ゴムがぶちんと切れた。",
+          "exampleEnglish": "The rubber band snapped loudly."
         }
       ],
       "artwork": "01066_01",
       "audio": "01066",
-      "backgroundColor": "#E6C6F1",
-      "primaryTextColor": "#2E1037",
-      "secondaryTextColor": "#6F447E",
+      "backgroundColor": "#DCD5F6",
+      "primaryTextColor": "#191037",
+      "secondaryTextColor": "#50447E",
       "relatedIds": [
         "01065",
-        "01067"
+        "01064"
       ],
       "packId": "vol11",
       "style": {
-        "typeface": "gothic",
-        "layout": "overlap",
-        "accentColor": "#ADDB24"
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#DBA724"
       }
     },
     {
       "id": "01067",
-      "japanese": "ふむふむ",
-      "romaji": "FUMU FUMU",
+      "japanese": "びくり",
+      "romaji": "BIKURI",
       "categoryIds": [
-        "sounds",
+        "body",
         "emotions"
       ],
       "meanings": [
         {
-          "translation": "I see, I see",
-          "description": "Nodding along while listening or reading.",
-          "exampleJapanese": "説明をふむふむと聞いた。",
-          "exampleEnglish": "I listened, nodding along."
+          "translation": "A startled flinch",
+          "description": "Jumping a little in surprise.",
+          "exampleJapanese": "物音にびくりとした。",
+          "exampleEnglish": "I flinched at the noise."
         }
       ],
       "artwork": "01067_01",
       "audio": "01067",
-      "backgroundColor": "#37164B",
-      "primaryTextColor": "#EFE5F5",
-      "secondaryTextColor": "#BCA6C9",
+      "backgroundColor": "#F1DBD5",
+      "primaryTextColor": "#371910",
+      "secondaryTextColor": "#7E5044",
       "relatedIds": [
-        "01066",
-        "01068"
+        "01068",
+        "01082"
       ],
       "packId": "vol11",
       "style": {
         "typeface": "mincho",
-        "layout": "low",
-        "accentColor": "#DAEB5C"
+        "layout": "overlap",
+        "accentColor": "#24DBA7"
       }
     },
     {
       "id": "01068",
-      "japanese": "うんうん",
-      "romaji": "UN UN",
+      "japanese": "ぞくり",
+      "romaji": "ZOKURI",
       "categoryIds": [
-        "sounds",
-        "movement"
+        "body",
+        "emotions"
       ],
       "meanings": [
         {
-          "translation": "Uh-huh",
-          "description": "Nodding in agreement.",
-          "exampleJapanese": "母は話をうんうんと聞いてくれた。",
-          "exampleEnglish": "Mom listened, nodding along."
+          "translation": "A single shiver",
+          "description": "A chill running through you once.",
+          "exampleJapanese": "冷たい風にぞくりとした。",
+          "exampleEnglish": "I shivered in the cold wind."
         }
       ],
       "artwork": "01068_01",
       "audio": "01068",
-      "backgroundColor": "#BEC5EF",
-      "primaryTextColor": "#101637",
-      "secondaryTextColor": "#444D7E",
+      "backgroundColor": "#351313",
+      "primaryTextColor": "#F5E5E5",
+      "secondaryTextColor": "#C9A6A6",
       "relatedIds": [
         "01067",
-        "01066"
+        "01082"
       ],
       "packId": "vol11",
       "style": {
         "typeface": "mincho",
-        "layout": "center",
-        "accentColor": "#DB6424"
+        "layout": "left",
+        "accentColor": "#5CEBA1"
       }
     },
     {
@@ -2603,7 +2598,8 @@
       "primaryTextColor": "#F5EFE5",
       "secondaryTextColor": "#C9BCA6",
       "relatedIds": [
-        "01037"
+        "01068",
+        "01067"
       ],
       "packId": "vol11",
       "style": {

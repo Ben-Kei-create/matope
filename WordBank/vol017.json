@@ -341,7 +341,7 @@
       "secondaryTextColor": "#A6ADC9",
       "relatedIds": [
         "01610",
-        "01617"
+        "01603"
       ],
       "packId": "vol17",
       "style": {
@@ -499,8 +499,8 @@
       "primaryTextColor": "#103734",
       "secondaryTextColor": "#447E79",
       "relatedIds": [
-        "01609",
-        "01608"
+        "01617",
+        "01609"
       ],
       "packId": "vol17",
       "style": {
@@ -511,34 +511,33 @@
     },
     {
       "id": "01617",
-      "japanese": "どっこい",
-      "romaji": "DOKKOI",
+      "japanese": "のしのし",
+      "romaji": "NOSHI NOSHI",
       "categoryIds": [
-        "sounds",
         "movement"
       ],
       "meanings": [
         {
-          "translation": "Hold it! / Heave",
-          "description": "A grunt of effort, or \"not so fast\".",
-          "exampleJapanese": "どっこい、そうはいかない。",
-          "exampleEnglish": "Not so fast, that won't work."
+          "translation": "Plodding heavily",
+          "description": "Walking with heavy, slow steps.",
+          "exampleJapanese": "牛がのしのし歩く。",
+          "exampleEnglish": "The ox plods heavily."
         }
       ],
       "artwork": "01617_01",
       "audio": "01617",
-      "backgroundColor": "#EED3F8",
-      "primaryTextColor": "#2D1037",
-      "secondaryTextColor": "#6E447E",
+      "backgroundColor": "#0F343E",
+      "primaryTextColor": "#E5F2F5",
+      "secondaryTextColor": "#A6C2C9",
       "relatedIds": [
-        "01622",
-        "01611"
+        "01616",
+        "01609"
       ],
       "packId": "vol17",
       "style": {
-        "typeface": "rounded",
-        "layout": "center",
-        "accentColor": "#B0DB24"
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#EB5C84"
       }
     },
     {
@@ -568,7 +567,7 @@
       "packId": "vol17",
       "style": {
         "typeface": "rounded",
-        "layout": "left",
+        "layout": "center",
         "accentColor": "#EBB95C"
       }
     },
@@ -599,7 +598,7 @@
       "packId": "vol17",
       "style": {
         "typeface": "gothic",
-        "layout": "overlap",
+        "layout": "left",
         "accentColor": "#5CEBA8"
       }
     },
@@ -630,7 +629,7 @@
       "packId": "vol17",
       "style": {
         "typeface": "gothic",
-        "layout": "left",
+        "layout": "overlap",
         "accentColor": "#24DB86"
       }
     },
@@ -662,7 +661,7 @@
       "packId": "vol17",
       "style": {
         "typeface": "rounded",
-        "layout": "overlap",
+        "layout": "left",
         "accentColor": "#5CEB71"
       }
     },
@@ -688,8 +687,8 @@
       "primaryTextColor": "#2C1037",
       "secondaryTextColor": "#6D447E",
       "relatedIds": [
-        "01617",
-        "01628"
+        "01628",
+        "01630"
       ],
       "packId": "vol17",
       "style": {
@@ -2177,34 +2176,34 @@
     },
     {
       "id": "01670",
-      "japanese": "ふーん",
-      "romaji": "FUUN",
+      "japanese": "にゃおーん",
+      "romaji": "NYAOON",
       "categoryIds": [
         "sounds",
-        "emotions"
+        "nature"
       ],
       "meanings": [
         {
-          "translation": "Hmm, I see",
-          "description": "A noncommittal reaction, sometimes uninterested.",
-          "exampleJapanese": "ふーん、そうなんだ。",
-          "exampleEnglish": "Hmm, is that so."
+          "translation": "Cat yowl",
+          "description": "A long, drawn-out cat cry.",
+          "exampleJapanese": "夜に猫がにゃおーんと鳴いた。",
+          "exampleEnglish": "A cat yowled in the night."
         }
       ],
       "artwork": "01670_01",
       "audio": "01670",
-      "backgroundColor": "#16245A",
-      "primaryTextColor": "#E5E8F5",
-      "secondaryTextColor": "#A6ADC9",
+      "backgroundColor": "#411541",
+      "primaryTextColor": "#F5E5F5",
+      "secondaryTextColor": "#C9A6C9",
       "relatedIds": [
         "01676",
         "01677"
       ],
       "packId": "vol17",
       "style": {
-        "typeface": "gothic",
-        "layout": "overlap",
-        "accentColor": "#EB875C"
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#A6EB5C"
       }
     },
     {
@@ -2235,7 +2234,7 @@
       "packId": "vol17",
       "style": {
         "typeface": "rounded",
-        "layout": "center",
+        "layout": "left",
         "accentColor": "#EB7F5C"
       }
     },
@@ -2266,7 +2265,7 @@
       "packId": "vol17",
       "style": {
         "typeface": "gothic",
-        "layout": "left",
+        "layout": "overlap",
         "accentColor": "#DB2467"
       }
     },
@@ -2297,7 +2296,7 @@
       "packId": "vol17",
       "style": {
         "typeface": "gothic",
-        "layout": "overlap",
+        "layout": "low",
         "accentColor": "#DB2442"
       }
     },
@@ -2329,7 +2328,7 @@
       "packId": "vol17",
       "style": {
         "typeface": "gothic",
-        "layout": "low",
+        "layout": "overlap",
         "accentColor": "#DB5224"
       }
     },
@@ -2354,13 +2353,13 @@
       "primaryTextColor": "#E5E5F5",
       "secondaryTextColor": "#A6A6C9",
       "relatedIds": [
-        "01700",
-        "01627"
+        "01627",
+        "01625"
       ],
       "packId": "vol17",
       "style": {
         "typeface": "gothic",
-        "layout": "overlap",
+        "layout": "low",
         "accentColor": "#EBA65C"
       }
     },
@@ -3048,8 +3047,8 @@
       "primaryTextColor": "#101437",
       "secondaryTextColor": "#444A7E",
       "relatedIds": [
-        "01690",
-        "01688"
+        "01700",
+        "01690"
       ],
       "packId": "vol17",
       "style": {
@@ -3123,33 +3122,33 @@
     },
     {
       "id": "01700",
-      "japanese": "ほにゃらら",
-      "romaji": "HONYARARA",
+      "japanese": "ぶひっ",
+      "romaji": "BUHITTO",
       "categoryIds": [
-        "daily-life"
+        "sounds"
       ],
       "meanings": [
         {
-          "translation": "Blah blah / So-and-so",
-          "description": "A filler word for something unnamed.",
-          "exampleJapanese": "ほにゃららについて話します。",
-          "exampleEnglish": "I'll talk about a certain something."
+          "translation": "A snort",
+          "description": "A pig's short snort, or a snorty laugh.",
+          "exampleJapanese": "子ブタがぶひっと鳴いた。",
+          "exampleEnglish": "The piglet snorted."
         }
       ],
       "artwork": "01700_01",
       "audio": "01700",
-      "backgroundColor": "#194043",
-      "primaryTextColor": "#E5F4F5",
-      "secondaryTextColor": "#A6C7C9",
+      "backgroundColor": "#141E43",
+      "primaryTextColor": "#E5E9F5",
+      "secondaryTextColor": "#A6ADC9",
       "relatedIds": [
-        "01675",
-        "01627"
+        "01697",
+        "01690"
       ],
       "packId": "vol17",
       "style": {
-        "typeface": "gothic",
-        "layout": "left",
-        "accentColor": "#EB5C9A"
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#EB845C"
       }
     }
   ]
