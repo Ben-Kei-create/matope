@@ -20,6 +20,21 @@
       "type" : "NonConsumable"
     },
     {
+      "displayPrice" : "2.99",
+      "familyShareable" : false,
+      "internalID" : "6740000003",
+      "localizations" : [
+        {
+          "description" : "Unlocks the Vol. 2 words and artworks.",
+          "displayName" : "Volume 2",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.benkeicreate.matope.vol2",
+      "referenceName" : "Volume 2",
+      "type" : "NonConsumable"
+    },
+    {
       "displayPrice" : "9.99",
       "familyShareable" : false,
       "internalID" : "6740000002",

@@ -10,6 +10,14 @@
       "detail": "Unlocks the Vol. 1 words and artworks."
     },
     {
+      "id": "com.benkeicreate.matope.vol2",
+      "packIds": [
+        "vol2"
+      ],
+      "headline": "Volume 2",
+      "detail": "Unlocks the Vol. 2 words and artworks."
+    },
+    {
       "id": "com.benkeicreate.matope.complete",
       "packIds": [
         "*"
@@ -23,6 +31,10 @@
     {
       "id": "vol1",
       "name": "Vol. 1"
+    },
+    {
+      "id": "vol2",
+      "name": "Vol. 2"
     }
   ],
   "ads": {
