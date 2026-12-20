@@ -48,10 +48,10 @@ IDを変えるときは：
    - `com.benkeicreate.matope.words500.vol3to7`：500 More Words、$3.99（201語目以降を入れるときでよい）
    - `com.benkeicreate.matope.lifetime`：Every Word, Forever、$29.99（オンにするときでよい）
 3. サブスクリプションはオンにするときに：グループ「MATOPE Plus」に `com.benkeicreate.matope.plus.monthly`（$2.99/月）と `com.benkeicreate.matope.plus.yearly`（$14.99/年）。オンにする前に、App Store の説明文に利用規約（EULA）とプライバシーポリシーのリンクを入れる（審査で必須）
-4. 「App のプライバシー」を AdMob に合わせて回答し直す（Google の案内「Prepare for Apple's App Store data disclosure requirements」に沿う）。おおむね、デバイスID・製品の操作・広告データ・診断・おおよその位置情報を「サードパーティ広告」「分析」目的で収集、トラッキングに使用「あり」
+4. 「App のプライバシー」を AdMob に合わせて回答し直す（回答案は `docs/APP_STORE_SUBMISSION.md` の3章）。おおむね、デバイスID・製品の操作・広告データ・診断・おおよその位置情報を「サードパーティ広告」「分析」目的で収集、トラッキングに使用「あり」
 5. 年齢区分の質問で、広告が入ることを反映する
 6. App Store Small Business Program に申し込む（手数料15%）
-7. 審査メモに「広告は、ユーザーが無料の語を得るために自分で選んだときだけ再生されるリワード動画のみ」と書いておくと話が早い
+7. 審査メモには、バナー広告（購入者には出さない）とリワード動画（押したときだけ）の両方を書く。文面の案は `docs/APP_STORE_SUBMISSION.md` の5章
 
 ### Xcode
 1. プロジェクトを開くと Google Mobile Ads と User Messaging Platform のパッケージが自動で取得される（File → Packages → Resolve Package Versions でも可）
