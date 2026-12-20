@@ -1,0 +1,3178 @@
+{
+  "volume": 13,
+  "packId": "vol13",
+  "status": "bank",
+  "note": "Word bank volume. Not in the app yet; merge with WordBank/tools/merge_volume.py when releasing.",
+  "items": [
+    {
+      "id": "01201",
+      "japanese": "ぱらっ",
+      "romaji": "PARATTO",
+      "categoryIds": [
+        "nature",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "A light sprinkle",
+          "description": "A few drops of rain, or flicking something lightly.",
+          "exampleJapanese": "雨がぱらっと降ってきた。",
+          "exampleEnglish": "A few drops of rain fell."
+        }
+      ],
+      "artwork": "01201_01",
+      "audio": "01201",
+      "backgroundColor": "#C2EBCE",
+      "primaryTextColor": "#10371C",
+      "secondaryTextColor": "#447E55",
+      "relatedIds": [
+        "01203",
+        "01204"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#B724DB"
+      }
+    },
+    {
+      "id": "01202",
+      "japanese": "ざっ",
+      "romaji": "ZATTO",
+      "categoryIds": [
+        "movement",
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Roughly / A sudden rush",
+          "description": "Doing something quickly and broadly, or a sudden burst.",
+          "exampleJapanese": "資料にざっと目を通した。",
+          "exampleEnglish": "I skimmed the papers quickly."
+        }
+      ],
+      "artwork": "01202_01",
+      "audio": "01202",
+      "backgroundColor": "#D4E3F7",
+      "primaryTextColor": "#102037",
+      "secondaryTextColor": "#445C7E",
+      "relatedIds": [
+        "01205",
+        "01206"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#DB3324"
+      }
+    },
+    {
+      "id": "01203",
+      "japanese": "どしゃどしゃ",
+      "romaji": "DOSHA DOSHA",
+      "categoryIds": [
+        "nature",
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Pouring buckets",
+          "description": "Rain falling extremely hard.",
+          "exampleJapanese": "雨がどしゃどしゃ降る。",
+          "exampleEnglish": "It's pouring buckets."
+        }
+      ],
+      "artwork": "01203_01",
+      "audio": "01203",
+      "backgroundColor": "#21452F",
+      "primaryTextColor": "#E5F5EC",
+      "secondaryTextColor": "#A6C9B4",
+      "relatedIds": [
+        "01204",
+        "01201"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#DC5CEB"
+      }
+    },
+    {
+      "id": "01204",
+      "japanese": "そよっ",
+      "romaji": "SOYOTTO",
+      "categoryIds": [
+        "nature",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "A faint breeze",
+          "description": "A single soft breath of wind.",
+          "exampleJapanese": "風がそよっと頬をなでた。",
+          "exampleEnglish": "A breeze softly brushed my cheek."
+        }
+      ],
+      "artwork": "01204_01",
+      "audio": "01204",
+      "backgroundColor": "#D9F7EE",
+      "primaryTextColor": "#10372B",
+      "secondaryTextColor": "#447E6C",
+      "relatedIds": [
+        "01203",
+        "01201"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "overlap",
+        "accentColor": "#DB24BA"
+      }
+    },
+    {
+      "id": "01205",
+      "japanese": "びゅっ",
+      "romaji": "BYUTTO",
+      "categoryIds": [
+        "movement",
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "A sharp gust",
+          "description": "A sudden burst of wind or a fast swing.",
+          "exampleJapanese": "風がびゅっと吹いた。",
+          "exampleEnglish": "A sharp gust blew."
+        }
+      ],
+      "artwork": "01205_01",
+      "audio": "01205",
+      "backgroundColor": "#DBF5ED",
+      "primaryTextColor": "#10372B",
+      "secondaryTextColor": "#447E6C",
+      "relatedIds": [
+        "01206",
+        "01202"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#DB24BA"
+      }
+    },
+    {
+      "id": "01206",
+      "japanese": "ひゅっ",
+      "romaji": "HYUTTO",
+      "categoryIds": [
+        "movement",
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "A swift whoosh",
+          "description": "Something light flying past very fast.",
+          "exampleJapanese": "矢がひゅっと飛んだ。",
+          "exampleEnglish": "The arrow whooshed past."
+        }
+      ],
+      "artwork": "01206_01",
+      "audio": "01206",
+      "backgroundColor": "#1E4B57",
+      "primaryTextColor": "#E5F2F5",
+      "secondaryTextColor": "#A6C2C9",
+      "relatedIds": [
+        "01205",
+        "01202"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#EB5C84"
+      }
+    },
+    {
+      "id": "01207",
+      "japanese": "びゅおー",
+      "romaji": "BYUOO",
+      "categoryIds": [
+        "sounds",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Howling gust",
+          "description": "A strong, roaring blast of wind.",
+          "exampleJapanese": "吹雪がびゅおーと吹き荒れる。",
+          "exampleEnglish": "The blizzard howls."
+        }
+      ],
+      "artwork": "01207_01",
+      "audio": "01207",
+      "backgroundColor": "#3E1D44",
+      "primaryTextColor": "#F3E5F5",
+      "secondaryTextColor": "#C4A6C9",
+      "relatedIds": [
+        "01208",
+        "01211"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#B9EB5C"
+      }
+    },
+    {
+      "id": "01208",
+      "japanese": "ぴしぴし",
+      "romaji": "PISHI PISHI",
+      "categoryIds": [
+        "sounds",
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Cracking / Strictly",
+          "description": "Ice cracking, or treating someone strictly.",
+          "exampleJapanese": "池の氷がぴしぴし鳴る。",
+          "exampleEnglish": "The pond ice is cracking."
+        }
+      ],
+      "artwork": "01208_01",
+      "audio": "01208",
+      "backgroundColor": "#D7BEEE",
+      "primaryTextColor": "#241037",
+      "secondaryTextColor": "#62447E",
+      "relatedIds": [
+        "01207",
+        "01211"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#D8DB24"
+      }
+    },
+    {
+      "id": "01209",
+      "japanese": "きーん",
+      "romaji": "KIIN",
+      "categoryIds": [
+        "body",
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Ringing / Brain freeze",
+          "description": "A high ringing, or a sharp cold ache in the head.",
+          "exampleJapanese": "かき氷で頭がきーんとした。",
+          "exampleEnglish": "Shaved ice gave me brain freeze."
+        }
+      ],
+      "artwork": "01209_01",
+      "audio": "01209",
+      "backgroundColor": "#F1D0DD",
+      "primaryTextColor": "#371020",
+      "secondaryTextColor": "#7E445B",
+      "relatedIds": [
+        "01225",
+        "01228"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#24DB36"
+      }
+    },
+    {
+      "id": "01210",
+      "japanese": "ぴきぴき",
+      "romaji": "PIKI PIKI",
+      "categoryIds": [
+        "texture",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Cracking / Seething",
+          "description": "Little cracks forming, or anger bubbling up.",
+          "exampleJapanese": "額に青筋がぴきぴき立つ。",
+          "exampleEnglish": "Veins throb on his forehead in anger."
+        }
+      ],
+      "artwork": "01210_01",
+      "audio": "01210",
+      "backgroundColor": "#F4DFC3",
+      "primaryTextColor": "#372610",
+      "secondaryTextColor": "#7E6544",
+      "relatedIds": [
+        "01226",
+        "01227"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#24CFDB"
+      }
+    },
+    {
+      "id": "01211",
+      "japanese": "ぴろりろりん",
+      "romaji": "PIRORIRORIN",
+      "categoryIds": [
+        "sounds",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Magic chime",
+          "description": "A cheerful chime, like leveling up in a game.",
+          "exampleJapanese": "レベルアップでぴろりろりんと鳴った。",
+          "exampleEnglish": "A chime rang as I leveled up."
+        }
+      ],
+      "artwork": "01211_01",
+      "audio": "01211",
+      "backgroundColor": "#362650",
+      "primaryTextColor": "#ECE5F5",
+      "secondaryTextColor": "#B4A6C9",
+      "relatedIds": [
+        "01212",
+        "01208"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#EBDC5C"
+      }
+    },
+    {
+      "id": "01212",
+      "japanese": "ちゃらーん",
+      "romaji": "CHARAAN",
+      "categoryIds": [
+        "sounds",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Ta-da",
+          "description": "A flourish when showing something off.",
+          "exampleJapanese": "ちゃらーん、新しい帽子！",
+          "exampleEnglish": "Ta-da, a new hat!"
+        }
+      ],
+      "artwork": "01212_01",
+      "audio": "01212",
+      "backgroundColor": "#D8C6F6",
+      "primaryTextColor": "#1F1037",
+      "secondaryTextColor": "#5A447E",
+      "relatedIds": [
+        "01211",
+        "01215"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#DBC624"
+      }
+    },
+    {
+      "id": "01213",
+      "japanese": "てれてれ",
+      "romaji": "TERE TERE",
+      "categoryIds": [
+        "emotions",
+        "facial-expressions"
+      ],
+      "meanings": [
+        {
+          "translation": "Shyly bashful",
+          "description": "Acting shy and embarrassed when praised.",
+          "exampleJapanese": "褒められててれてれした。",
+          "exampleEnglish": "I got all bashful when praised."
+        }
+      ],
+      "artwork": "01213_01",
+      "audio": "01213",
+      "backgroundColor": "#F3D3D3",
+      "primaryTextColor": "#371010",
+      "secondaryTextColor": "#7E4444",
+      "relatedIds": [
+        "01286",
+        "01296"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#24DB80"
+      }
+    },
+    {
+      "id": "01214",
+      "japanese": "どろん",
+      "romaji": "DORON",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Vanishing in smoke",
+          "description": "A ninja or ghost disappearing in a puff.",
+          "exampleJapanese": "忍者がどろんと消えた。",
+          "exampleEnglish": "The ninja vanished in a puff of smoke."
+        }
+      ],
+      "artwork": "01214_01",
+      "audio": "01214",
+      "backgroundColor": "#CDD3EF",
+      "primaryTextColor": "#101737",
+      "secondaryTextColor": "#444E7E",
+      "relatedIds": [
+        "01216",
+        "01206"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#DB5E24"
+      }
+    },
+    {
+      "id": "01215",
+      "japanese": "ひゅーどろどろ",
+      "romaji": "HYUU DORODORO",
+      "categoryIds": [
+        "sounds",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Spooky ghost entrance",
+          "description": "The eerie sound effect when a ghost appears.",
+          "exampleJapanese": "ひゅーどろどろ、お化けが出た。",
+          "exampleEnglish": "Woooo, a ghost appeared."
+        }
+      ],
+      "artwork": "01215_01",
+      "audio": "01215",
+      "backgroundColor": "#261A3D",
+      "primaryTextColor": "#EBE5F5",
+      "secondaryTextColor": "#B2A6C9",
+      "relatedIds": [
+        "01217",
+        "01212"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#EBD55C"
+      }
+    },
+    {
+      "id": "01216",
+      "japanese": "ぼわん",
+      "romaji": "BOWAN",
+      "categoryIds": [
+        "movement",
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "A puff of smoke",
+          "description": "Something appearing or bursting in a soft puff.",
+          "exampleJapanese": "魔法でぼわんとうさぎが出た。",
+          "exampleEnglish": "A rabbit appeared in a puff of magic."
+        }
+      ],
+      "artwork": "01216_01",
+      "audio": "01216",
+      "backgroundColor": "#214A40",
+      "primaryTextColor": "#E5F5F1",
+      "secondaryTextColor": "#A6C9C1",
+      "relatedIds": [
+        "01214",
+        "01223"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#EB5CC7"
+      }
+    },
+    {
+      "id": "01217",
+      "japanese": "ばばーん",
+      "romaji": "BABAAN",
+      "categoryIds": [
+        "sounds",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Dramatic entrance",
+          "description": "A bold sound announcing someone's arrival.",
+          "exampleJapanese": "ヒーローがばばーんと登場した。",
+          "exampleEnglish": "The hero made a dramatic entrance."
+        }
+      ],
+      "artwork": "01217_01",
+      "audio": "01217",
+      "backgroundColor": "#D4D3EE",
+      "primaryTextColor": "#111037",
+      "secondaryTextColor": "#46447E",
+      "relatedIds": [
+        "01218",
+        "01215"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#DB8624"
+      }
+    },
+    {
+      "id": "01218",
+      "japanese": "どどーん",
+      "romaji": "DODOON",
+      "categoryIds": [
+        "sounds",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Big reveal",
+          "description": "A heavy, dramatic boom for something impressive.",
+          "exampleJapanese": "巨大なケーキがどどーんと出てきた。",
+          "exampleEnglish": "A giant cake appeared with a boom."
+        }
+      ],
+      "artwork": "01218_01",
+      "audio": "01218",
+      "backgroundColor": "#F5CFF7",
+      "primaryTextColor": "#351037",
+      "secondaryTextColor": "#7B447E",
+      "relatedIds": [
+        "01217",
+        "01219"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#89DB24"
+      }
+    },
+    {
+      "id": "01219",
+      "japanese": "ぴんぽんぱんぽーん",
+      "romaji": "PINPONPANPOON",
+      "categoryIds": [
+        "sounds",
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Announcement chime",
+          "description": "The chime before a public announcement.",
+          "exampleJapanese": "ぴんぽんぱんぽーん、お知らせです。",
+          "exampleEnglish": "Ding-dong, here's an announcement."
+        }
+      ],
+      "artwork": "01219_01",
+      "audio": "01219",
+      "backgroundColor": "#BDBFF4",
+      "primaryTextColor": "#101137",
+      "secondaryTextColor": "#44467E",
+      "relatedIds": [
+        "01218",
+        "01220"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#DB7924"
+      }
+    },
+    {
+      "id": "01220",
+      "japanese": "ぴろん",
+      "romaji": "PIRON",
+      "categoryIds": [
+        "sounds",
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Notification ping",
+          "description": "A short electronic sound for a new message.",
+          "exampleJapanese": "スマホがぴろんと鳴った。",
+          "exampleEnglish": "My phone pinged."
+        }
+      ],
+      "artwork": "01220_01",
+      "audio": "01220",
+      "backgroundColor": "#341859",
+      "primaryTextColor": "#ECE5F5",
+      "secondaryTextColor": "#B5A6C9",
+      "relatedIds": [
+        "01219",
+        "01221"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#EBE15C"
+      }
+    },
+    {
+      "id": "01221",
+      "japanese": "しゃっしゃっ",
+      "romaji": "SHASSHA",
+      "categoryIds": [
+        "sounds",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Brisk strokes",
+          "description": "Quick, rhythmic brushing or whisking.",
+          "exampleJapanese": "抹茶をしゃっしゃっと点てる。",
+          "exampleEnglish": "I whisk the matcha briskly."
+        }
+      ],
+      "artwork": "01221_01",
+      "audio": "01221",
+      "backgroundColor": "#161F5A",
+      "primaryTextColor": "#E5E7F5",
+      "secondaryTextColor": "#A6ABC9",
+      "relatedIds": [
+        "01220",
+        "01222"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#EB905C"
+      }
+    },
+    {
+      "id": "01222",
+      "japanese": "かしゃかしゃ",
+      "romaji": "KASHA KASHA",
+      "categoryIds": [
+        "sounds",
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Rustling / Whisking",
+          "description": "A light, papery rattle or rustle.",
+          "exampleJapanese": "卵をかしゃかしゃ混ぜる。",
+          "exampleEnglish": "I whisk the eggs."
+        }
+      ],
+      "artwork": "01222_01",
+      "audio": "01222",
+      "backgroundColor": "#D7CFED",
+      "primaryTextColor": "#1B1037",
+      "secondaryTextColor": "#54447E",
+      "relatedIds": [
+        "01221",
+        "01220"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#DBB424"
+      }
+    },
+    {
+      "id": "01223",
+      "japanese": "さっさっ",
+      "romaji": "SASSA",
+      "categoryIds": [
+        "movement",
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Quick strokes",
+          "description": "Light, swift repeated motions.",
+          "exampleJapanese": "筆をさっさっと走らせる。",
+          "exampleEnglish": "I make quick strokes with the brush."
+        }
+      ],
+      "artwork": "01223_01",
+      "audio": "01223",
+      "backgroundColor": "#C9F3EA",
+      "primaryTextColor": "#10372F",
+      "secondaryTextColor": "#447E71",
+      "relatedIds": [
+        "01216",
+        "01214"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#DB24A7"
+      }
+    },
+    {
+      "id": "01224",
+      "japanese": "つけつけ",
+      "romaji": "TSUKE TSUKE",
+      "categoryIds": [
+        "daily-life",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Bluntly",
+          "description": "Saying unpleasant things straight out.",
+          "exampleJapanese": "つけつけと文句を言う。",
+          "exampleEnglish": "She complains bluntly."
+        }
+      ],
+      "artwork": "01224_01",
+      "audio": "01224",
+      "backgroundColor": "#C7DCEA",
+      "primaryTextColor": "#102737",
+      "secondaryTextColor": "#44667E",
+      "relatedIds": [],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#DB2433"
+      }
+    },
+    {
+      "id": "01225",
+      "japanese": "ぎゅるる",
+      "romaji": "GYURURU",
+      "categoryIds": [
+        "body",
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Tummy rumble",
+          "description": "A loud, twisting gurgle of the stomach.",
+          "exampleJapanese": "お腹がぎゅるると鳴った。",
+          "exampleEnglish": "My stomach gave a loud rumble."
+        }
+      ],
+      "artwork": "01225_01",
+      "audio": "01225",
+      "backgroundColor": "#3D0F18",
+      "primaryTextColor": "#F5E5E8",
+      "secondaryTextColor": "#C9A6AD",
+      "relatedIds": [
+        "01228",
+        "01232"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#5CEB87"
+      }
+    },
+    {
+      "id": "01226",
+      "japanese": "かちんこちん",
+      "romaji": "KACHINKOCHIN",
+      "categoryIds": [
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "Frozen rock-solid",
+          "description": "Completely frozen or stiff as stone.",
+          "exampleJapanese": "アイスがかちんこちんに固まった。",
+          "exampleEnglish": "The ice cream froze rock-solid."
+        }
+      ],
+      "artwork": "01226_01",
+      "audio": "01226",
+      "backgroundColor": "#361612",
+      "primaryTextColor": "#F5E7E5",
+      "secondaryTextColor": "#C9AAA6",
+      "relatedIds": [
+        "01227",
+        "01237"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#5CEBB4"
+      }
+    },
+    {
+      "id": "01227",
+      "japanese": "むにゅむにゅ",
+      "romaji": "MUNYU MUNYU",
+      "categoryIds": [
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "Squishing softly",
+          "description": "Soft things being squeezed over and over.",
+          "exampleJapanese": "スライムをむにゅむにゅこねる。",
+          "exampleEnglish": "I knead the slime."
+        }
+      ],
+      "artwork": "01227_01",
+      "audio": "01227",
+      "backgroundColor": "#49222A",
+      "primaryTextColor": "#F5E5E8",
+      "secondaryTextColor": "#C9A6AD",
+      "relatedIds": [
+        "01226",
+        "01237"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#5CEB87"
+      }
+    },
+    {
+      "id": "01228",
+      "japanese": "ぽちゃっ",
+      "romaji": "POCHATTO",
+      "categoryIds": [
+        "body",
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Plump / A little plop",
+          "description": "Soft and chubby, or a small splash.",
+          "exampleJapanese": "カエルが池にぽちゃっと飛びこんだ。",
+          "exampleEnglish": "A frog plopped into the pond."
+        }
+      ],
+      "artwork": "01228_01",
+      "audio": "01228",
+      "backgroundColor": "#F4C8D4",
+      "primaryTextColor": "#37101B",
+      "secondaryTextColor": "#7E4454",
+      "relatedIds": [
+        "01225",
+        "01232"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#24DB4B"
+      }
+    },
+    {
+      "id": "01229",
+      "japanese": "ぱしゃぱしゃ",
+      "romaji": "PASHA PASHA",
+      "categoryIds": [
+        "sounds",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Splashing lightly",
+          "description": "Hands or feet splashing water again and again.",
+          "exampleJapanese": "足で水をぱしゃぱしゃ蹴る。",
+          "exampleEnglish": "I kick the water with my feet."
+        }
+      ],
+      "artwork": "01229_01",
+      "audio": "01229",
+      "backgroundColor": "#272046",
+      "primaryTextColor": "#E8E5F5",
+      "secondaryTextColor": "#ACA6C9",
+      "relatedIds": [
+        "01230",
+        "01231"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#EBBD5C"
+      }
+    },
+    {
+      "id": "01230",
+      "japanese": "ちゃぽちゃぽ",
+      "romaji": "CHAPO CHAPO",
+      "categoryIds": [
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Little sloshes",
+          "description": "Small waves of liquid moving in a container.",
+          "exampleJapanese": "水筒の中がちゃぽちゃぽ鳴る。",
+          "exampleEnglish": "The water sloshes in my flask."
+        }
+      ],
+      "artwork": "01230_01",
+      "audio": "01230",
+      "backgroundColor": "#D5BCF0",
+      "primaryTextColor": "#231037",
+      "secondaryTextColor": "#60447E",
+      "relatedIds": [
+        "01229",
+        "01231"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#DBD824"
+      }
+    },
+    {
+      "id": "01231",
+      "japanese": "しょろしょろ",
+      "romaji": "SHORO SHORO",
+      "categoryIds": [
+        "sounds",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Thin trickle",
+          "description": "A small stream of water flowing quietly.",
+          "exampleJapanese": "小川がしょろしょろ流れる。",
+          "exampleEnglish": "A tiny stream trickles along."
+        }
+      ],
+      "artwork": "01231_01",
+      "audio": "01231",
+      "backgroundColor": "#D2BEF3",
+      "primaryTextColor": "#1E1037",
+      "secondaryTextColor": "#59447E",
+      "relatedIds": [
+        "01230",
+        "01229"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#DBC324"
+      }
+    },
+    {
+      "id": "01232",
+      "japanese": "どくっ",
+      "romaji": "DOKUTTO",
+      "categoryIds": [
+        "body",
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "A heavy pulse",
+          "description": "One strong heartbeat, or a gush.",
+          "exampleJapanese": "胸がどくっと鳴った。",
+          "exampleEnglish": "My heart gave a heavy thud."
+        }
+      ],
+      "artwork": "01232_01",
+      "audio": "01232",
+      "backgroundColor": "#561A25",
+      "primaryTextColor": "#F5E5E8",
+      "secondaryTextColor": "#C9A6AC",
+      "relatedIds": [
+        "01228",
+        "01225"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#5CEB89"
+      }
+    },
+    {
+      "id": "01233",
+      "japanese": "ころりん",
+      "romaji": "KORORIN",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Rolling cutely",
+          "description": "Rolling over lightly once.",
+          "exampleJapanese": "おむすびがころりんと転がった。",
+          "exampleEnglish": "The rice ball rolled away."
+        }
+      ],
+      "artwork": "01233_01",
+      "audio": "01233",
+      "backgroundColor": "#183239",
+      "primaryTextColor": "#E5F1F5",
+      "secondaryTextColor": "#A6C1C9",
+      "relatedIds": [
+        "01234",
+        "01240"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#EB5C82"
+      }
+    },
+    {
+      "id": "01234",
+      "japanese": "ぐわっ",
+      "romaji": "GUWATTO",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "A sudden big motion",
+          "description": "Opening or rising suddenly and wide.",
+          "exampleJapanese": "ワニが口をぐわっと開けた。",
+          "exampleEnglish": "The crocodile opened its jaws wide."
+        }
+      ],
+      "artwork": "01234_01",
+      "audio": "01234",
+      "backgroundColor": "#BECAF3",
+      "primaryTextColor": "#101937",
+      "secondaryTextColor": "#44507E",
+      "relatedIds": [
+        "01233",
+        "01240"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#DB5824"
+      }
+    },
+    {
+      "id": "01235",
+      "japanese": "がつっ",
+      "romaji": "GATSUTTO",
+      "categoryIds": [
+        "sounds",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "A hard knock",
+          "description": "Hitting something hard with force.",
+          "exampleJapanese": "足を机にがつっとぶつけた。",
+          "exampleEnglish": "I banged my foot on the desk."
+        }
+      ],
+      "artwork": "01235_01",
+      "audio": "01235",
+      "backgroundColor": "#BFBEEF",
+      "primaryTextColor": "#111037",
+      "secondaryTextColor": "#46447E",
+      "relatedIds": [
+        "01236",
+        "01238"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#DB8624"
+      }
+    },
+    {
+      "id": "01236",
+      "japanese": "かちゃっ",
+      "romaji": "KACHATTO",
+      "categoryIds": [
+        "sounds",
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "A light click",
+          "description": "A small metallic click, like a door unlocking.",
+          "exampleJapanese": "ドアがかちゃっと開いた。",
+          "exampleEnglish": "The door clicked open."
+        }
+      ],
+      "artwork": "01236_01",
+      "audio": "01236",
+      "backgroundColor": "#BBC9F1",
+      "primaryTextColor": "#101A37",
+      "secondaryTextColor": "#44527E",
+      "relatedIds": [
+        "01235",
+        "01238"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "rounded",
+        "layout": "left",
+        "accentColor": "#DB5224"
+      }
+    },
+    {
+      "id": "01237",
+      "japanese": "からっから",
+      "romaji": "KARAKKARA",
+      "categoryIds": [
+        "texture",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Bone-dry",
+          "description": "Completely dried out.",
+          "exampleJapanese": "喉がからっからだ。",
+          "exampleEnglish": "My throat is bone-dry."
+        }
+      ],
+      "artwork": "01237_01",
+      "audio": "01237",
+      "backgroundColor": "#F4C1BE",
+      "primaryTextColor": "#371310",
+      "secondaryTextColor": "#7E4844",
+      "relatedIds": [
+        "01227",
+        "01226"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "overlap",
+        "accentColor": "#24DB8C"
+      }
+    },
+    {
+      "id": "01238",
+      "japanese": "びしゃっ",
+      "romaji": "BISHATTO",
+      "categoryIds": [
+        "sounds",
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "A splatter",
+          "description": "Water or mud splashing hard all at once.",
+          "exampleJapanese": "車に泥をびしゃっとかけられた。",
+          "exampleEnglish": "A car splattered me with mud."
+        }
+      ],
+      "artwork": "01238_01",
+      "audio": "01238",
+      "backgroundColor": "#E9C6F1",
+      "primaryTextColor": "#301037",
+      "secondaryTextColor": "#73447E",
+      "relatedIds": [
+        "01239",
+        "01236"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "rounded",
+        "layout": "low",
+        "accentColor": "#A1DB24"
+      }
+    },
+    {
+      "id": "01239",
+      "japanese": "ぴしゃーん",
+      "romaji": "PISHAAN",
+      "categoryIds": [
+        "sounds",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "A thunder crack",
+          "description": "A sharp crack of lightning.",
+          "exampleJapanese": "雷がぴしゃーんと落ちた。",
+          "exampleEnglish": "Lightning struck with a crack."
+        }
+      ],
+      "artwork": "01239_01",
+      "audio": "01239",
+      "backgroundColor": "#1B114A",
+      "primaryTextColor": "#E8E5F5",
+      "secondaryTextColor": "#ACA6C9",
+      "relatedIds": [
+        "01238",
+        "01241"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#EBBB5C"
+      }
+    },
+    {
+      "id": "01240",
+      "japanese": "どかっ",
+      "romaji": "DOKATTO",
+      "categoryIds": [
+        "movement",
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Plonking down",
+          "description": "Sitting or dropping heavily and bluntly.",
+          "exampleJapanese": "ソファにどかっと座った。",
+          "exampleEnglish": "I plonked myself down on the sofa."
+        }
+      ],
+      "artwork": "01240_01",
+      "audio": "01240",
+      "backgroundColor": "#183134",
+      "primaryTextColor": "#E5F4F5",
+      "secondaryTextColor": "#A6C6C9",
+      "relatedIds": [
+        "01243",
+        "01234"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "rounded",
+        "layout": "left",
+        "accentColor": "#EB5C95"
+      }
+    },
+    {
+      "id": "01241",
+      "japanese": "ぼこん",
+      "romaji": "BOKON",
+      "categoryIds": [
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "A hollow thump",
+          "description": "A dull, hollow bump.",
+          "exampleJapanese": "ボールが壁にぼこんと当たった。",
+          "exampleEnglish": "The ball thumped against the wall."
+        }
+      ],
+      "artwork": "01241_01",
+      "audio": "01241",
+      "backgroundColor": "#D2D7EF",
+      "primaryTextColor": "#101737",
+      "secondaryTextColor": "#444E7E",
+      "relatedIds": [
+        "01242",
+        "01239"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#DB6124"
+      }
+    },
+    {
+      "id": "01242",
+      "japanese": "ぽこん",
+      "romaji": "POKON",
+      "categoryIds": [
+        "sounds",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "A light pop",
+          "description": "Something small popping or tapping lightly.",
+          "exampleJapanese": "泡がぽこんと浮かんだ。",
+          "exampleEnglish": "A bubble popped up."
+        }
+      ],
+      "artwork": "01242_01",
+      "audio": "01242",
+      "backgroundColor": "#212E54",
+      "primaryTextColor": "#E5E9F5",
+      "secondaryTextColor": "#A6AFC9",
+      "relatedIds": [
+        "01241",
+        "01239"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#EB7F5C"
+      }
+    },
+    {
+      "id": "01243",
+      "japanese": "ぎゅん",
+      "romaji": "GYUN",
+      "categoryIds": [
+        "movement",
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "A sharp zoom",
+          "description": "Speeding or turning very suddenly.",
+          "exampleJapanese": "車がぎゅんと曲がった。",
+          "exampleEnglish": "The car swerved sharply."
+        }
+      ],
+      "artwork": "01243_01",
+      "audio": "01243",
+      "backgroundColor": "#BDF4EB",
+      "primaryTextColor": "#103731",
+      "secondaryTextColor": "#447E74",
+      "relatedIds": [
+        "01240",
+        "01251"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#DB249E"
+      }
+    },
+    {
+      "id": "01244",
+      "japanese": "きゅーっ",
+      "romaji": "KYUUTTO",
+      "categoryIds": [
+        "body",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "A tight squeeze",
+          "description": "Tightening, or the chest feeling tight.",
+          "exampleJapanese": "胸がきゅーっと締めつけられた。",
+          "exampleEnglish": "My chest tightened."
+        }
+      ],
+      "artwork": "01244_01",
+      "audio": "01244",
+      "backgroundColor": "#EEC8DD",
+      "primaryTextColor": "#371025",
+      "secondaryTextColor": "#7E4463",
+      "relatedIds": [
+        "01246",
+        "01247"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "overlap",
+        "accentColor": "#2ADB24"
+      }
+    },
+    {
+      "id": "01245",
+      "japanese": "ちゅー",
+      "romaji": "CHUU",
+      "categoryIds": [
+        "food",
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Sipping through a straw",
+          "description": "Drinking with a long sip.",
+          "exampleJapanese": "ジュースをちゅーと吸う。",
+          "exampleEnglish": "I sip juice through a straw."
+        }
+      ],
+      "artwork": "01245_01",
+      "audio": "01245",
+      "backgroundColor": "#342919",
+      "primaryTextColor": "#F5EFE5",
+      "secondaryTextColor": "#C9BBA6",
+      "relatedIds": [
+        "01260",
+        "01293"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#5CDCEB"
+      }
+    },
+    {
+      "id": "01246",
+      "japanese": "ずきっ",
+      "romaji": "ZUKITTO",
+      "categoryIds": [
+        "body",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "A stab of pain",
+          "description": "A sudden sharp pain, or a pang of guilt.",
+          "exampleJapanese": "胸がずきっと痛んだ。",
+          "exampleEnglish": "I felt a stab of pain in my chest."
+        }
+      ],
+      "artwork": "01246_01",
+      "audio": "01246",
+      "backgroundColor": "#EEE7D3",
+      "primaryTextColor": "#372E10",
+      "secondaryTextColor": "#7E6F44",
+      "relatedIds": [
+        "01247",
+        "01244"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#24ADDB"
+      }
+    },
+    {
+      "id": "01247",
+      "japanese": "ふわー",
+      "romaji": "FUWAA",
+      "categoryIds": [
+        "body",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "A big yawn / Floating",
+          "description": "A wide yawn, or drifting lightly.",
+          "exampleJapanese": "朝、ふわーとあくびした。",
+          "exampleEnglish": "I gave a big yawn in the morning."
+        }
+      ],
+      "artwork": "01247_01",
+      "audio": "01247",
+      "backgroundColor": "#EFBDCB",
+      "primaryTextColor": "#37101B",
+      "secondaryTextColor": "#7E4454",
+      "relatedIds": [
+        "01246",
+        "01244"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "overlap",
+        "accentColor": "#24DB4B"
+      }
+    },
+    {
+      "id": "01248",
+      "japanese": "ほわっ",
+      "romaji": "HOWATTO",
+      "categoryIds": [
+        "light",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "A soft warmth",
+          "description": "Warmth or light spreading gently.",
+          "exampleJapanese": "湯気がほわっと立った。",
+          "exampleEnglish": "Steam rose softly."
+        }
+      ],
+      "artwork": "01248_01",
+      "audio": "01248",
+      "backgroundColor": "#442A17",
+      "primaryTextColor": "#F5ECE5",
+      "secondaryTextColor": "#C9B5A6",
+      "relatedIds": [
+        "01252",
+        "01253"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#5CEBDF"
+      }
+    },
+    {
+      "id": "01249",
+      "japanese": "ぷにゅ",
+      "romaji": "PUNYU",
+      "categoryIds": [
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "A soft squish",
+          "description": "Pressing into something soft and springy.",
+          "exampleJapanese": "指でマシュマロをぷにゅと押す。",
+          "exampleEnglish": "I squish the marshmallow with my finger."
+        }
+      ],
+      "artwork": "01249_01",
+      "audio": "01249",
+      "backgroundColor": "#EDE0CF",
+      "primaryTextColor": "#372710",
+      "secondaryTextColor": "#7E6644",
+      "relatedIds": [
+        "01250",
+        "01258"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#24CCDB"
+      }
+    },
+    {
+      "id": "01250",
+      "japanese": "ぷよん",
+      "romaji": "PUYON",
+      "categoryIds": [
+        "texture",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "A wobbly bounce",
+          "description": "A soft, jelly-like bounce.",
+          "exampleJapanese": "ゼリーがぷよんと揺れた。",
+          "exampleEnglish": "The jelly gave a wobbly bounce."
+        }
+      ],
+      "artwork": "01250_01",
+      "audio": "01250",
+      "backgroundColor": "#F6F7CF",
+      "primaryTextColor": "#373710",
+      "secondaryTextColor": "#7D7E44",
+      "relatedIds": [
+        "01249",
+        "01258"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#247CDB"
+      }
+    },
+    {
+      "id": "01251",
+      "japanese": "びよん",
+      "romaji": "BIYON",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "A springy pop",
+          "description": "Something springing out or stretching once.",
+          "exampleJapanese": "びっくり箱から人形がびよんと飛び出した。",
+          "exampleEnglish": "The jack-in-the-box sprang out."
+        }
+      ],
+      "artwork": "01251_01",
+      "audio": "01251",
+      "backgroundColor": "#153851",
+      "primaryTextColor": "#E5EEF5",
+      "secondaryTextColor": "#A6BBC9",
+      "relatedIds": [
+        "01255",
+        "01243"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#EB5C68"
+      }
+    },
+    {
+      "id": "01252",
+      "japanese": "きらりん",
+      "romaji": "KIRARIN",
+      "categoryIds": [
+        "light"
+      ],
+      "meanings": [
+        {
+          "translation": "A cute sparkle",
+          "description": "A bright, twinkling glint.",
+          "exampleJapanese": "指輪がきらりんと光った。",
+          "exampleEnglish": "The ring twinkled."
+        }
+      ],
+      "artwork": "01252_01",
+      "audio": "01252",
+      "backgroundColor": "#3E3C19",
+      "primaryTextColor": "#F5F4E5",
+      "secondaryTextColor": "#C9C8A6",
+      "relatedIds": [
+        "01253",
+        "01248"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#5CAAEB"
+      }
+    },
+    {
+      "id": "01253",
+      "japanese": "ぎらっ",
+      "romaji": "GIRATTO",
+      "categoryIds": [
+        "light",
+        "facial-expressions"
+      ],
+      "meanings": [
+        {
+          "translation": "A fierce flash",
+          "description": "A harsh glint of light, or a fierce glare.",
+          "exampleJapanese": "刃がぎらっと光った。",
+          "exampleEnglish": "The blade flashed."
+        }
+      ],
+      "artwork": "01253_01",
+      "audio": "01253",
+      "backgroundColor": "#3C3F12",
+      "primaryTextColor": "#F4F5E5",
+      "secondaryTextColor": "#C7C9A6",
+      "relatedIds": [
+        "01252",
+        "01248"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "rounded",
+        "layout": "overlap",
+        "accentColor": "#5C9AEB"
+      }
+    },
+    {
+      "id": "01254",
+      "japanese": "わーん",
+      "romaji": "WAAN",
+      "categoryIds": [
+        "sounds",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Waah",
+          "description": "Crying loudly like a child.",
+          "exampleJapanese": "弟がわーんと泣き出した。",
+          "exampleEnglish": "My little brother burst out crying."
+        }
+      ],
+      "artwork": "01254_01",
+      "audio": "01254",
+      "backgroundColor": "#381036",
+      "primaryTextColor": "#F5E5F5",
+      "secondaryTextColor": "#C9A6C8",
+      "relatedIds": [
+        "01256",
+        "01257"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#9EEB5C"
+      }
+    },
+    {
+      "id": "01255",
+      "japanese": "ぐるっ",
+      "romaji": "GURUTTO",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "All the way around",
+          "description": "Going around something once, or looking all around.",
+          "exampleJapanese": "公園をぐるっと一周した。",
+          "exampleEnglish": "I went all the way around the park."
+        }
+      ],
+      "artwork": "01255_01",
+      "audio": "01255",
+      "backgroundColor": "#D8DCF3",
+      "primaryTextColor": "#101637",
+      "secondaryTextColor": "#444D7E",
+      "relatedIds": [
+        "01251",
+        "01243"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#DB6424"
+      }
+    },
+    {
+      "id": "01256",
+      "japanese": "ぱこっ",
+      "romaji": "PAKOTTO",
+      "categoryIds": [
+        "sounds",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "A little pop open",
+          "description": "Something opening or fitting with a light pop.",
+          "exampleJapanese": "弁当のふたがぱこっと開いた。",
+          "exampleEnglish": "The lunchbox lid popped open."
+        }
+      ],
+      "artwork": "01256_01",
+      "audio": "01256",
+      "backgroundColor": "#171736",
+      "primaryTextColor": "#E5E5F5",
+      "secondaryTextColor": "#A6A6C9",
+      "relatedIds": [
+        "01257",
+        "01254"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#EBA15C"
+      }
+    },
+    {
+      "id": "01257",
+      "japanese": "ぼかっ",
+      "romaji": "BOKATTO",
+      "categoryIds": [
+        "sounds",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "A wallop",
+          "description": "A heavy blunt hit.",
+          "exampleJapanese": "枕でぼかっとたたかれた。",
+          "exampleEnglish": "I got walloped with a pillow."
+        }
+      ],
+      "artwork": "01257_01",
+      "audio": "01257",
+      "backgroundColor": "#DDCBF0",
+      "primaryTextColor": "#221037",
+      "secondaryTextColor": "#5F447E",
+      "relatedIds": [
+        "01256",
+        "01254"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#DBD524"
+      }
+    },
+    {
+      "id": "01258",
+      "japanese": "ずしり",
+      "romaji": "ZUSHIRI",
+      "categoryIds": [
+        "texture",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Heavy weight",
+          "description": "Feeling the full heaviness of something.",
+          "exampleJapanese": "責任がずしりと肩にのしかかる。",
+          "exampleEnglish": "The responsibility weighs heavily on me."
+        }
+      ],
+      "artwork": "01258_01",
+      "audio": "01258",
+      "backgroundColor": "#412F1B",
+      "primaryTextColor": "#F5EDE5",
+      "secondaryTextColor": "#C9B8A6",
+      "relatedIds": [
+        "01259",
+        "01262"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "left",
+        "accentColor": "#5CE8EB"
+      }
+    },
+    {
+      "id": "01259",
+      "japanese": "ふにゃん",
+      "romaji": "FUNYAN",
+      "categoryIds": [
+        "texture",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Going all soft",
+          "description": "Melting into softness or relaxing completely.",
+          "exampleJapanese": "猫がふにゃんと寝転んだ。",
+          "exampleEnglish": "The cat flopped down all soft."
+        }
+      ],
+      "artwork": "01259_01",
+      "audio": "01259",
+      "backgroundColor": "#F5DFCC",
+      "primaryTextColor": "#372210",
+      "secondaryTextColor": "#7E5F44",
+      "relatedIds": [
+        "01258",
+        "01262"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#24DBD5"
+      }
+    },
+    {
+      "id": "01260",
+      "japanese": "しゃくっ",
+      "romaji": "SHAKUTTO",
+      "categoryIds": [
+        "food",
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "A crisp bite",
+          "description": "Biting cleanly into something crisp and juicy.",
+          "exampleJapanese": "梨をしゃくっとかじった。",
+          "exampleEnglish": "I bit crisply into the pear."
+        }
+      ],
+      "artwork": "01260_01",
+      "audio": "01260",
+      "backgroundColor": "#EFC2CD",
+      "primaryTextColor": "#37101A",
+      "secondaryTextColor": "#7E4452",
+      "relatedIds": [
+        "01245",
+        "01293"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#24DB52"
+      }
+    },
+    {
+      "id": "01261",
+      "japanese": "ぐしゃり",
+      "romaji": "GUSHARI",
+      "categoryIds": [
+        "sounds",
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "Crushed flat",
+          "description": "Something crushed heavily and completely.",
+          "exampleJapanese": "箱がぐしゃりとつぶれた。",
+          "exampleEnglish": "The box was crushed flat."
+        }
+      ],
+      "artwork": "01261_01",
+      "audio": "01261",
+      "backgroundColor": "#30163C",
+      "primaryTextColor": "#F0E5F5",
+      "secondaryTextColor": "#BEA6C9",
+      "relatedIds": [
+        "01264",
+        "01257"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "rounded",
+        "layout": "left",
+        "accentColor": "#D1EB5C"
+      }
+    },
+    {
+      "id": "01262",
+      "japanese": "くしゃり",
+      "romaji": "KUSHARI",
+      "categoryIds": [
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "A light crumple",
+          "description": "Crumpling something soft once.",
+          "exampleJapanese": "手紙をくしゃりと丸めた。",
+          "exampleEnglish": "I crumpled up the letter."
+        }
+      ],
+      "artwork": "01262_01",
+      "audio": "01262",
+      "backgroundColor": "#3B240D",
+      "primaryTextColor": "#F5EDE5",
+      "secondaryTextColor": "#C9B8A6",
+      "relatedIds": [
+        "01263",
+        "01259"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "rounded",
+        "layout": "overlap",
+        "accentColor": "#5CE8EB"
+      }
+    },
+    {
+      "id": "01263",
+      "japanese": "ぺしゃっ",
+      "romaji": "PESHATTO",
+      "categoryIds": [
+        "texture",
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Squashed flat",
+          "description": "Something soft getting flattened.",
+          "exampleJapanese": "パンがぺしゃっとつぶれた。",
+          "exampleEnglish": "The bread got squashed flat."
+        }
+      ],
+      "artwork": "01263_01",
+      "audio": "01263",
+      "backgroundColor": "#401411",
+      "primaryTextColor": "#F5E6E5",
+      "secondaryTextColor": "#C9A8A6",
+      "relatedIds": [
+        "01262",
+        "01259"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#5CEBAD"
+      }
+    },
+    {
+      "id": "01264",
+      "japanese": "ずんっ",
+      "romaji": "ZUNTTO",
+      "categoryIds": [
+        "sounds",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "A heavy drop",
+          "description": "A deep, heavy impact or feeling.",
+          "exampleJapanese": "重い荷物がずんっと置かれた。",
+          "exampleEnglish": "The heavy load landed with a thud."
+        }
+      ],
+      "artwork": "01264_01",
+      "audio": "01264",
+      "backgroundColor": "#371839",
+      "primaryTextColor": "#F4E5F5",
+      "secondaryTextColor": "#C8A6C9",
+      "relatedIds": [
+        "01265",
+        "01266"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#AAEB5C"
+      }
+    },
+    {
+      "id": "01265",
+      "japanese": "どんっ",
+      "romaji": "DONTTO",
+      "categoryIds": [
+        "sounds",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "A bump / A thump",
+          "description": "A strong bump or a push.",
+          "exampleJapanese": "人にどんっとぶつかった。",
+          "exampleEnglish": "I bumped hard into someone."
+        }
+      ],
+      "artwork": "01265_01",
+      "audio": "01265",
+      "backgroundColor": "#1D233F",
+      "primaryTextColor": "#E5E8F5",
+      "secondaryTextColor": "#A6ACC9",
+      "relatedIds": [
+        "01264",
+        "01266"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#EB8B5C"
+      }
+    },
+    {
+      "id": "01266",
+      "japanese": "ぼすっ",
+      "romaji": "BOSUTTO",
+      "categoryIds": [
+        "sounds",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "A muffled punch",
+          "description": "Hitting something soft with a dull sound.",
+          "exampleJapanese": "サンドバッグをぼすっと殴った。",
+          "exampleEnglish": "I punched the sandbag."
+        }
+      ],
+      "artwork": "01266_01",
+      "audio": "01266",
+      "backgroundColor": "#151C41",
+      "primaryTextColor": "#E5E8F5",
+      "secondaryTextColor": "#A6ABC9",
+      "relatedIds": [
+        "01265",
+        "01267"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#EB8E5C"
+      }
+    },
+    {
+      "id": "01267",
+      "japanese": "ぽすぽす",
+      "romaji": "POSU POSU",
+      "categoryIds": [
+        "sounds",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Soft pats",
+          "description": "Gently patting something soft again and again.",
+          "exampleJapanese": "枕をぽすぽすたたいて整える。",
+          "exampleEnglish": "I pat the pillow into shape."
+        }
+      ],
+      "artwork": "01267_01",
+      "audio": "01267",
+      "backgroundColor": "#C4C7E9",
+      "primaryTextColor": "#101337",
+      "secondaryTextColor": "#44497E",
+      "relatedIds": [
+        "01266",
+        "01268"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#DB7024"
+      }
+    },
+    {
+      "id": "01268",
+      "japanese": "ぱふっ",
+      "romaji": "PAFUTTO",
+      "categoryIds": [
+        "sounds",
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "A soft puff",
+          "description": "A light puff of powder or air.",
+          "exampleJapanese": "パフでおしろいをぱふっとつけた。",
+          "exampleEnglish": "I dabbed on powder with a puff."
+        }
+      ],
+      "artwork": "01268_01",
+      "audio": "01268",
+      "backgroundColor": "#D5D5F1",
+      "primaryTextColor": "#101137",
+      "secondaryTextColor": "#44457E",
+      "relatedIds": [
+        "01267",
+        "01266"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "rounded",
+        "layout": "overlap",
+        "accentColor": "#DB7C24"
+      }
+    },
+    {
+      "id": "01269",
+      "japanese": "くわっ",
+      "romaji": "KUWATTO",
+      "categoryIds": [
+        "facial-expressions"
+      ],
+      "meanings": [
+        {
+          "translation": "Eyes flying open",
+          "description": "Opening the eyes or mouth wide suddenly.",
+          "exampleJapanese": "彼は目をくわっと見開いた。",
+          "exampleEnglish": "His eyes flew wide open."
+        }
+      ],
+      "artwork": "01269_01",
+      "audio": "01269",
+      "backgroundColor": "#4E361D",
+      "primaryTextColor": "#F5EDE5",
+      "secondaryTextColor": "#C9B8A6",
+      "relatedIds": [
+        "01283"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#5CE8EB"
+      }
+    },
+    {
+      "id": "01270",
+      "japanese": "ずんちゃっちゃ",
+      "romaji": "ZUNCHACCHA",
+      "categoryIds": [
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Oom-pah-pah",
+          "description": "A waltz-like rhythm in three beats.",
+          "exampleJapanese": "ずんちゃっちゃのリズムで踊る。",
+          "exampleEnglish": "We dance to an oom-pah-pah beat."
+        }
+      ],
+      "artwork": "01270_01",
+      "audio": "01270",
+      "backgroundColor": "#2E1136",
+      "primaryTextColor": "#F2E5F5",
+      "secondaryTextColor": "#C2A6C9",
+      "relatedIds": [
+        "01271",
+        "01268"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#C2EB5C"
+      }
+    },
+    {
+      "id": "01271",
+      "japanese": "ぷーぷー",
+      "romaji": "PUU PUU",
+      "categoryIds": [
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Toy trumpet toot",
+          "description": "The tooting of a toy horn or small trumpet.",
+          "exampleJapanese": "おもちゃのラッパをぷーぷー吹く。",
+          "exampleEnglish": "I toot the toy trumpet."
+        }
+      ],
+      "artwork": "01271_01",
+      "audio": "01271",
+      "backgroundColor": "#C8CDEA",
+      "primaryTextColor": "#101637",
+      "secondaryTextColor": "#444D7E",
+      "relatedIds": [
+        "01270",
+        "01272"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#DB6424"
+      }
+    },
+    {
+      "id": "01272",
+      "japanese": "べんべん",
+      "romaji": "BEN BEN",
+      "categoryIds": [
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Shamisen twang",
+          "description": "The plucked sound of a shamisen.",
+          "exampleJapanese": "三味線をべんべん弾く。",
+          "exampleEnglish": "He plucks the shamisen."
+        }
+      ],
+      "artwork": "01272_01",
+      "audio": "01272",
+      "backgroundColor": "#CCCAF1",
+      "primaryTextColor": "#111037",
+      "secondaryTextColor": "#46447E",
+      "relatedIds": [
+        "01271",
+        "01273"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#DB8624"
+      }
+    },
+    {
+      "id": "01273",
+      "japanese": "ちんとんしゃん",
+      "romaji": "CHINTONSHAN",
+      "categoryIds": [
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Koto and shamisen melody",
+          "description": "The light, flowing sound of traditional strings.",
+          "exampleJapanese": "座敷にちんとんしゃんと音が響く。",
+          "exampleEnglish": "Traditional strings sound through the room."
+        }
+      ],
+      "artwork": "01273_01",
+      "audio": "01273",
+      "backgroundColor": "#F1C3F4",
+      "primaryTextColor": "#351037",
+      "secondaryTextColor": "#7B447E",
+      "relatedIds": [
+        "01272",
+        "01274"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#89DB24"
+      }
+    },
+    {
+      "id": "01274",
+      "japanese": "でんでん",
+      "romaji": "DEN DEN",
+      "categoryIds": [
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Little drum rattle",
+          "description": "The patter of a small drum or toy drum.",
+          "exampleJapanese": "でんでん太鼓を鳴らす。",
+          "exampleEnglish": "I twirl the little rattle drum."
+        }
+      ],
+      "artwork": "01274_01",
+      "audio": "01274",
+      "backgroundColor": "#49184E",
+      "primaryTextColor": "#F4E5F5",
+      "secondaryTextColor": "#C6A6C9",
+      "relatedIds": [
+        "01273",
+        "01275"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#AFEB5C"
+      }
+    },
+    {
+      "id": "01275",
+      "japanese": "ぽくぽく",
+      "romaji": "POKU POKU",
+      "categoryIds": [
+        "sounds",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Wooden knock / Clip-clop",
+          "description": "The hollow tap of a wooden drum, or slow hooves.",
+          "exampleJapanese": "木魚がぽくぽく鳴る。",
+          "exampleEnglish": "The wooden fish drum taps."
+        }
+      ],
+      "artwork": "01275_01",
+      "audio": "01275",
+      "backgroundColor": "#222046",
+      "primaryTextColor": "#E6E5F5",
+      "secondaryTextColor": "#A8A6C9",
+      "relatedIds": [
+        "01274",
+        "01276"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#EBAA5C"
+      }
+    },
+    {
+      "id": "01276",
+      "japanese": "すぱーん",
+      "romaji": "SUPAAN",
+      "categoryIds": [
+        "sounds",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "A clean smack",
+          "description": "A sharp, clean hit or cut.",
+          "exampleJapanese": "竹をすぱーんと切った。",
+          "exampleEnglish": "He sliced the bamboo clean through."
+        }
+      ],
+      "artwork": "01276_01",
+      "audio": "01276",
+      "backgroundColor": "#3D1556",
+      "primaryTextColor": "#EFE5F5",
+      "secondaryTextColor": "#BCA6C9",
+      "relatedIds": [
+        "01275",
+        "01277"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#DAEB5C"
+      }
+    },
+    {
+      "id": "01277",
+      "japanese": "ばしーん",
+      "romaji": "BASHIIN",
+      "categoryIds": [
+        "sounds",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "A big smack",
+          "description": "A loud, powerful slap or spike.",
+          "exampleJapanese": "スパイクをばしーんと決めた。",
+          "exampleEnglish": "She slammed home the spike."
+        }
+      ],
+      "artwork": "01277_01",
+      "audio": "01277",
+      "backgroundColor": "#141334",
+      "primaryTextColor": "#E6E5F5",
+      "secondaryTextColor": "#A7A6C9",
+      "relatedIds": [
+        "01276",
+        "01278"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#EBA85C"
+      }
+    },
+    {
+      "id": "01278",
+      "japanese": "ばぶばぶ",
+      "romaji": "BABU BABU",
+      "categoryIds": [
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Baby babble",
+          "description": "The sounds a baby makes before talking.",
+          "exampleJapanese": "赤ちゃんがばぶばぶ言う。",
+          "exampleEnglish": "The baby babbles."
+        }
+      ],
+      "artwork": "01278_01",
+      "audio": "01278",
+      "backgroundColor": "#2F1140",
+      "primaryTextColor": "#EFE5F5",
+      "secondaryTextColor": "#BCA6C9",
+      "relatedIds": [
+        "01277",
+        "01279"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#D8EB5C"
+      }
+    },
+    {
+      "id": "01279",
+      "japanese": "おぎゃー",
+      "romaji": "OGYAA",
+      "categoryIds": [
+        "sounds",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Newborn's first cry",
+          "description": "The cry of a newborn baby.",
+          "exampleJapanese": "赤ちゃんがおぎゃーと生まれた。",
+          "exampleEnglish": "The baby was born with a cry."
+        }
+      ],
+      "artwork": "01279_01",
+      "audio": "01279",
+      "backgroundColor": "#271532",
+      "primaryTextColor": "#EFE5F5",
+      "secondaryTextColor": "#BBA6C9",
+      "relatedIds": [
+        "01278",
+        "01277"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#DCEB5C"
+      }
+    },
+    {
+      "id": "01280",
+      "japanese": "はいはい",
+      "romaji": "HAI HAI",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Crawling",
+          "description": "A baby crawling on hands and knees.",
+          "exampleJapanese": "赤ちゃんがはいはいで進む。",
+          "exampleEnglish": "The baby crawls forward."
+        }
+      ],
+      "artwork": "01280_01",
+      "audio": "01280",
+      "backgroundColor": "#CCF0E4",
+      "primaryTextColor": "#10372A",
+      "secondaryTextColor": "#447E6B",
+      "relatedIds": [
+        "01284",
+        "01285"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#DB24BD"
+      }
+    },
+    {
+      "id": "01281",
+      "japanese": "ばあっ",
+      "romaji": "BAATTO",
+      "categoryIds": [
+        "sounds",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Boo! / Peekaboo",
+          "description": "Popping out to surprise someone.",
+          "exampleJapanese": "いないいないばあっ！",
+          "exampleEnglish": "Peekaboo!"
+        }
+      ],
+      "artwork": "01281_01",
+      "audio": "01281",
+      "backgroundColor": "#181551",
+      "primaryTextColor": "#E6E5F5",
+      "secondaryTextColor": "#A8A6C9",
+      "relatedIds": [
+        "01282",
+        "01279"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#EBAA5C"
+      }
+    },
+    {
+      "id": "01282",
+      "japanese": "べー",
+      "romaji": "BEE",
+      "categoryIds": [
+        "sounds",
+        "facial-expressions"
+      ],
+      "meanings": [
+        {
+          "translation": "Bleh",
+          "description": "Sticking the tongue out at someone.",
+          "exampleJapanese": "弟がべーと舌を出した。",
+          "exampleEnglish": "My brother stuck his tongue out."
+        }
+      ],
+      "artwork": "01282_01",
+      "audio": "01282",
+      "backgroundColor": "#F0C1F5",
+      "primaryTextColor": "#331037",
+      "secondaryTextColor": "#78447E",
+      "relatedIds": [
+        "01281",
+        "01279"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#92DB24"
+      }
+    },
+    {
+      "id": "01283",
+      "japanese": "あっかんべー",
+      "romaji": "AKKANBEE",
+      "categoryIds": [
+        "facial-expressions",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Nyah nyah",
+          "description": "Pulling down an eyelid and sticking out the tongue to tease.",
+          "exampleJapanese": "妹があっかんべーをした。",
+          "exampleEnglish": "My sister made a teasing face."
+        }
+      ],
+      "artwork": "01283_01",
+      "audio": "01283",
+      "backgroundColor": "#363810",
+      "primaryTextColor": "#F5F5E5",
+      "secondaryTextColor": "#C8C9A6",
+      "relatedIds": [
+        "01269"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "overlap",
+        "accentColor": "#5C9EEB"
+      }
+    },
+    {
+      "id": "01284",
+      "japanese": "ちょんちょん",
+      "romaji": "CHON CHON",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Light taps",
+          "description": "Tapping lightly two or more times.",
+          "exampleJapanese": "肩をちょんちょんとつついた。",
+          "exampleEnglish": "I tapped him lightly on the shoulder."
+        }
+      ],
+      "artwork": "01284_01",
+      "audio": "01284",
+      "backgroundColor": "#122E36",
+      "primaryTextColor": "#E5F2F5",
+      "secondaryTextColor": "#A6C2C9",
+      "relatedIds": [
+        "01285",
+        "01280"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#EB5C87"
+      }
+    },
+    {
+      "id": "01285",
+      "japanese": "こちょこちょ",
+      "romaji": "KOCHO KOCHO",
+      "categoryIds": [
+        "movement",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Tickle tickle",
+          "description": "Tickling someone lightly.",
+          "exampleJapanese": "足の裏をこちょこちょする。",
+          "exampleEnglish": "I tickle the soles of the feet."
+        }
+      ],
+      "artwork": "01285_01",
+      "audio": "01285",
+      "backgroundColor": "#164C5F",
+      "primaryTextColor": "#E5F1F5",
+      "secondaryTextColor": "#A6C0C9",
+      "relatedIds": [
+        "01284",
+        "01289"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#EB5C7D"
+      }
+    },
+    {
+      "id": "01286",
+      "japanese": "よしよし",
+      "romaji": "YOSHI YOSHI",
+      "categoryIds": [
+        "emotions",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "There, there",
+          "description": "Comforting someone gently.",
+          "exampleJapanese": "泣かないで、よしよし。",
+          "exampleEnglish": "Don't cry, there there."
+        }
+      ],
+      "artwork": "01286_01",
+      "audio": "01286",
+      "backgroundColor": "#F3C8F2",
+      "primaryTextColor": "#371036",
+      "secondaryTextColor": "#7E447C",
+      "relatedIds": [
+        "01296",
+        "01213"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#79DB24"
+      }
+    },
+    {
+      "id": "01287",
+      "japanese": "ねむねむ",
+      "romaji": "NEMU NEMU",
+      "categoryIds": [
+        "body",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Sleepy-sleepy",
+          "description": "Feeling very sleepy, said cutely.",
+          "exampleJapanese": "赤ちゃんがねむねむの顔をしている。",
+          "exampleEnglish": "The baby looks so sleepy."
+        }
+      ],
+      "artwork": "01287_01",
+      "audio": "01287",
+      "backgroundColor": "#371F16",
+      "primaryTextColor": "#F5EAE5",
+      "secondaryTextColor": "#C9B0A6",
+      "relatedIds": [
+        "01247",
+        "01246"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#5CEBCC"
+      }
+    },
+    {
+      "id": "01288",
+      "japanese": "しっしっ",
+      "romaji": "SHISSHI",
+      "categoryIds": [
+        "sounds",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Shoo shoo",
+          "description": "Waving something away.",
+          "exampleJapanese": "猫をしっしっと追い払った。",
+          "exampleEnglish": "I shooed the cat away."
+        }
+      ],
+      "artwork": "01288_01",
+      "audio": "01288",
+      "backgroundColor": "#C3CCF3",
+      "primaryTextColor": "#101737",
+      "secondaryTextColor": "#444E7E",
+      "relatedIds": [
+        "01282",
+        "01294"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#DB5E24"
+      }
+    },
+    {
+      "id": "01289",
+      "japanese": "ぎゅーっ",
+      "romaji": "GYUUTTO",
+      "categoryIds": [
+        "movement",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "A big tight hug",
+          "description": "Hugging or squeezing tightly for a long moment.",
+          "exampleJapanese": "子どもをぎゅーっと抱きしめた。",
+          "exampleEnglish": "I hugged the child tight."
+        }
+      ],
+      "artwork": "01289_01",
+      "audio": "01289",
+      "backgroundColor": "#10223D",
+      "primaryTextColor": "#E5ECF5",
+      "secondaryTextColor": "#A6B4C9",
+      "relatedIds": [
+        "01291",
+        "01285"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "overlap",
+        "accentColor": "#EB6A5C"
+      }
+    },
+    {
+      "id": "01290",
+      "japanese": "むにっ",
+      "romaji": "MUNITTO",
+      "categoryIds": [
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "A soft pinch",
+          "description": "Pinching or pressing something soft once.",
+          "exampleJapanese": "ほっぺをむにっとつまんだ。",
+          "exampleEnglish": "I pinched the soft cheek."
+        }
+      ],
+      "artwork": "01290_01",
+      "audio": "01290",
+      "backgroundColor": "#4B3E11",
+      "primaryTextColor": "#F5F1E5",
+      "secondaryTextColor": "#C9C1A6",
+      "relatedIds": [
+        "01292",
+        "01263"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#5CC5EB"
+      }
+    },
+    {
+      "id": "01291",
+      "japanese": "すてん",
+      "romaji": "SUTEN",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Slipping over",
+          "description": "Slipping and falling down neatly.",
+          "exampleJapanese": "氷の上ですてんと転んだ。",
+          "exampleEnglish": "I slipped over on the ice."
+        }
+      ],
+      "artwork": "01291_01",
+      "audio": "01291",
+      "backgroundColor": "#11304B",
+      "primaryTextColor": "#E5EEF5",
+      "secondaryTextColor": "#A6B9C9",
+      "relatedIds": [
+        "01289",
+        "01285"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#EB5C60"
+      }
+    },
+    {
+      "id": "01292",
+      "japanese": "ぱっくり",
+      "romaji": "PAKKURI",
+      "categoryIds": [
+        "texture",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Gaping open",
+          "description": "Splitting or opening wide.",
+          "exampleJapanese": "栗のいががぱっくり割れた。",
+          "exampleEnglish": "The chestnut burr split wide open."
+        }
+      ],
+      "artwork": "01292_01",
+      "audio": "01292",
+      "backgroundColor": "#F0C8BC",
+      "primaryTextColor": "#371910",
+      "secondaryTextColor": "#7E5144",
+      "relatedIds": [
+        "01290",
+        "01263"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "rounded",
+        "layout": "left",
+        "accentColor": "#24DBAA"
+      }
+    },
+    {
+      "id": "01293",
+      "japanese": "ぱっくん",
+      "romaji": "PAKKUN",
+      "categoryIds": [
+        "food",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Gobbling in one bite",
+          "description": "Snapping something up in one big bite.",
+          "exampleJapanese": "金魚がえさをぱっくんと食べた。",
+          "exampleEnglish": "The goldfish gobbled up the food."
+        }
+      ],
+      "artwork": "01293_01",
+      "audio": "01293",
+      "backgroundColor": "#4A411C",
+      "primaryTextColor": "#F5F2E5",
+      "secondaryTextColor": "#C9C2A6",
+      "relatedIds": [
+        "01260",
+        "01245"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "rounded",
+        "layout": "overlap",
+        "accentColor": "#5CC0EB"
+      }
+    },
+    {
+      "id": "01294",
+      "japanese": "しゃわしゃわ",
+      "romaji": "SHAWA SHAWA",
+      "categoryIds": [
+        "sounds",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Cicada chorus / Fizzing",
+          "description": "The bright buzz of certain cicadas, or soft fizz.",
+          "exampleJapanese": "クマゼミがしゃわしゃわ鳴く。",
+          "exampleEnglish": "The cicadas buzz loudly."
+        }
+      ],
+      "artwork": "01294_01",
+      "audio": "01294",
+      "backgroundColor": "#F2D8F3",
+      "primaryTextColor": "#351037",
+      "secondaryTextColor": "#7B447E",
+      "relatedIds": [
+        "01295",
+        "01297"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#89DB24"
+      }
+    },
+    {
+      "id": "01295",
+      "japanese": "じじじ",
+      "romaji": "JIJIJI",
+      "categoryIds": [
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Buzzing",
+          "description": "A dry, continuous buzz, like an old bell or insect.",
+          "exampleJapanese": "古い蛍光灯がじじじと鳴る。",
+          "exampleEnglish": "The old fluorescent light buzzes."
+        }
+      ],
+      "artwork": "01295_01",
+      "audio": "01295",
+      "backgroundColor": "#F8D3F7",
+      "primaryTextColor": "#371037",
+      "secondaryTextColor": "#7E447D",
+      "relatedIds": [
+        "01294",
+        "01297"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#7CDB24"
+      }
+    },
+    {
+      "id": "01296",
+      "japanese": "がちょーん",
+      "romaji": "GACHOON",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Comic shock",
+          "description": "A dramatic old-fashioned reaction to a letdown.",
+          "exampleJapanese": "雨で中止、がちょーん。",
+          "exampleEnglish": "Called off for rain? Oh no!"
+        }
+      ],
+      "artwork": "01296_01",
+      "audio": "01296",
+      "backgroundColor": "#411129",
+      "primaryTextColor": "#F5E5ED",
+      "secondaryTextColor": "#C9A6B8",
+      "relatedIds": [
+        "01286",
+        "01213"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#5CEB5C"
+      }
+    },
+    {
+      "id": "01297",
+      "japanese": "うひゃー",
+      "romaji": "UHYAA",
+      "categoryIds": [
+        "sounds",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Whoa! (thrilled)",
+          "description": "A cry of excitement, surprise, or tickles.",
+          "exampleJapanese": "うひゃー、冷たい！",
+          "exampleEnglish": "Whoa, that's cold!"
+        }
+      ],
+      "artwork": "01297_01",
+      "audio": "01297",
+      "backgroundColor": "#351E43",
+      "primaryTextColor": "#EFE5F5",
+      "secondaryTextColor": "#BCA6C9",
+      "relatedIds": [
+        "01298",
+        "01295"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#D8EB5C"
+      }
+    },
+    {
+      "id": "01298",
+      "japanese": "うほっ",
+      "romaji": "UHOTTO",
+      "categoryIds": [
+        "sounds",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Ooh! (delighted)",
+          "description": "A sound of sudden delight at something good.",
+          "exampleJapanese": "うほっ、ごちそうだ！",
+          "exampleEnglish": "Ooh, a feast!"
+        }
+      ],
+      "artwork": "01298_01",
+      "audio": "01298",
+      "backgroundColor": "#BEB8F4",
+      "primaryTextColor": "#141037",
+      "secondaryTextColor": "#4A447E",
+      "relatedIds": [
+        "01297",
+        "01299"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#DB9224"
+      }
+    },
+    {
+      "id": "01299",
+      "japanese": "うっ",
+      "romaji": "UTTO",
+      "categoryIds": [
+        "sounds",
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Ugh / A gasp",
+          "description": "A short sound of pain, shock, or being stuck.",
+          "exampleJapanese": "痛いところを突かれてうっとなった。",
+          "exampleEnglish": "I went \"ugh\" at the painful point."
+        }
+      ],
+      "artwork": "01299_01",
+      "audio": "01299",
+      "backgroundColor": "#E9D9F7",
+      "primaryTextColor": "#251037",
+      "secondaryTextColor": "#63447E",
+      "relatedIds": [
+        "01298",
+        "01300"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#D5DB24"
+      }
+    },
+    {
+      "id": "01300",
+      "japanese": "はうっ",
+      "romaji": "HAUTTO",
+      "categoryIds": [
+        "sounds",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Gah! (struck by cuteness)",
+          "description": "A gasp when hit by something adorable.",
+          "exampleJapanese": "子猫のしぐさにはうっとなった。",
+          "exampleEnglish": "The kitten's gesture made me gasp."
+        }
+      ],
+      "artwork": "01300_01",
+      "audio": "01300",
+      "backgroundColor": "#EDCBF6",
+      "primaryTextColor": "#2F1037",
+      "secondaryTextColor": "#72447E",
+      "relatedIds": [
+        "01299",
+        "01298"
+      ],
+      "packId": "vol13",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#A4DB24"
+      }
+    }
+  ]
+}
