@@ -121,7 +121,7 @@ private struct TopChrome: View {
     }
 }
 
-/// First-run hint (fades once the person has opened a meaning).
+/// First-run hint (fades once the person has opened a meaning) and the ad bar.
 private struct BottomChrome: View {
     @Environment(AppModel.self) private var model
 
@@ -141,6 +141,10 @@ private struct BottomChrome: View {
                 .foregroundStyle((model.currentItem?.secondaryText ?? .white).opacity(0.8))
                 .transition(.opacity)
                 .accessibilityHidden(true)
+            }
+            if model.showsBanner {
+                AdBannerBar()
+                    .background(AdBarBackground(item: model.currentItem).ignoresSafeArea(edges: .bottom))
             }
         }
         .animation(.easeOut(duration: 0.4), value: model.store.hasLearnedGestures)

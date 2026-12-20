@@ -75,7 +75,10 @@ final class AppModel {
     /// Called once the start screen has gone.
     func didEnterViewer() {
         announceFreeWordsIfNew()
-        Task { await rewardedAds.prepare(config: monetization.rewarded) }
+        Task {
+            await rewardedAds.prepare(config: monetization.rewarded,
+                                      bannerWanted: monetization.banner.effectiveAdUnitID != nil)
+        }
     }
 
     /// Called whenever the app comes back to the front (a new day may have started).
@@ -306,6 +309,19 @@ final class AppModel {
         let lockedByPurchase = library.items.filter { !purchases.isUnlocked($0) }.count
         return lockedByPurchase > freeWordAllowance - daily
     }
+
+    // MARK: Banner
+
+    /// The ad bar shows once Google's SDK has started, unless it is switched off
+    /// in monetization.json or the person has bought anything.
+    var showsBanner: Bool {
+        let banner = monetization.banner
+        guard banner.effectiveAdUnitID != nil, rewardedAds.sdkReady else { return false }
+        if banner.hideForPurchasers && purchases.hasPurchasedAnything { return false }
+        return BannerAdSize.height > 0
+    }
+
+    var adBarHeight: CGFloat { showsBanner ? BannerAdSize.height : 0 }
 
     // MARK: Reward video
 

@@ -37,7 +37,7 @@ struct SettingsView: View {
 
                 purchasesSection
 
-                if model.rewardedAds.isAvailable {
+                if model.rewardedAds.isAvailable || model.showsBanner {
                     Section {
                         LabeledContent("Ad tracking", value: TrackingConsent.statusTitle)
                         Button("Change in iOS Settings") {
@@ -51,7 +51,7 @@ struct SettingsView: View {
                     } header: {
                         Text("Privacy")
                     } footer: {
-                        Text("Ads appear only when you choose to watch a video for free words. These settings decide whether those videos can be personalised. MATOPE works the same either way.")
+                        Text("These settings decide whether ads in MATOPE can be personalised. MATOPE works the same either way.")
                     }
                 }
 

@@ -106,22 +106,71 @@ struct MonetizationConfig: Decodable {
         }
     }
 
+    /// The ad bar at the bottom of the viewer (Google AdMob adaptive banner).
+    struct Banner: Decodable {
+        let enabled: Bool
+        /// true: always use Google's test ads. Debug builds use them anyway.
+        let useTestAds: Bool
+        /// Banner ad unit ID from AdMob, "ca-app-pub-…/…".
+        let adUnitID: String
+        /// Hide the bar for anyone who has bought anything (packs, lifetime, Plus).
+        let hideForPurchasers: Bool
+
+        private enum CodingKeys: String, CodingKey {
+            case enabled, useTestAds, adUnitID, hideForPurchasers
+        }
+
+        init(enabled: Bool, useTestAds: Bool, adUnitID: String, hideForPurchasers: Bool) {
+            self.enabled = enabled
+            self.useTestAds = useTestAds
+            self.adUnitID = adUnitID
+            self.hideForPurchasers = hideForPurchasers
+        }
+
+        init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            enabled = try c.decodeIfPresent(Bool.self, forKey: .enabled) ?? false
+            useTestAds = try c.decodeIfPresent(Bool.self, forKey: .useTestAds) ?? true
+            adUnitID = try c.decodeIfPresent(String.self, forKey: .adUnitID) ?? ""
+            hideForPurchasers = try c.decodeIfPresent(Bool.self, forKey: .hideForPurchasers) ?? true
+        }
+
+        static let off = Banner(enabled: false, useTestAds: true, adUnitID: "", hideForPurchasers: true)
+
+        /// Google's public test unit for adaptive banners on iOS.
+        static let testAdUnitID = "ca-app-pub-3940256099942544/2435281174"
+
+        var effectiveAdUnitID: String? {
+            guard enabled else { return nil }
+            #if DEBUG
+            return Self.testAdUnitID
+            #else
+            if useTestAds { return Self.testAdUnitID }
+            let id = adUnitID.trimmingCharacters(in: .whitespaces)
+            return id.hasPrefix("ca-app-pub-") && id.contains("/") ? id : nil
+            #endif
+        }
+    }
+
     let products: [ProductEntry]
     let packs: [Pack]
     let freeWords: FreeWords
     let rewarded: Rewarded
+    let banner: Banner
     /// MATOPE Plus (monthly / yearly). Off until there are enough words to make it worth it.
     let subscriptionsEnabled: Bool
 
     private enum CodingKeys: String, CodingKey {
-        case products, packs, freeWords, rewarded, subscriptionsEnabled
+        case products, packs, freeWords, rewarded, banner, subscriptionsEnabled
     }
 
-    init(products: [ProductEntry], packs: [Pack], freeWords: FreeWords, rewarded: Rewarded, subscriptionsEnabled: Bool) {
+    init(products: [ProductEntry], packs: [Pack], freeWords: FreeWords, rewarded: Rewarded,
+         banner: Banner, subscriptionsEnabled: Bool) {
         self.products = products
         self.packs = packs
         self.freeWords = freeWords
         self.rewarded = rewarded
+        self.banner = banner
         self.subscriptionsEnabled = subscriptionsEnabled
     }
 
@@ -131,11 +180,12 @@ struct MonetizationConfig: Decodable {
         packs = try c.decodeIfPresent([Pack].self, forKey: .packs) ?? []
         freeWords = try c.decodeIfPresent(FreeWords.self, forKey: .freeWords) ?? .fallback
         rewarded = try c.decodeIfPresent(Rewarded.self, forKey: .rewarded) ?? .fallback
+        banner = try c.decodeIfPresent(Banner.self, forKey: .banner) ?? .off
         subscriptionsEnabled = try c.decodeIfPresent(Bool.self, forKey: .subscriptionsEnabled) ?? false
     }
 
     static let fallback = MonetizationConfig(products: [], packs: [], freeWords: .fallback,
-                                             rewarded: .fallback, subscriptionsEnabled: false)
+                                             rewarded: .fallback, banner: .off, subscriptionsEnabled: false)
 
     /// Products the store should offer: enabled, and subscriptions only when switched on.
     var activeProducts: [ProductEntry] {

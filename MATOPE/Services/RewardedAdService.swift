@@ -28,6 +28,8 @@ final class RewardedAdService: NSObject {
     private(set) var privacyOptionsRequired = false
     /// The SDK is in the build and the config allows reward videos.
     private(set) var isAvailable = false
+    /// Google's SDK has started (after consent), so ads such as the banner may load.
+    private(set) var sdkReady = false
 
     @ObservationIgnored private var config: MonetizationConfig.Rewarded = .fallback
     @ObservationIgnored private var prepared = false
@@ -40,13 +42,14 @@ final class RewardedAdService: NSObject {
     @ObservationIgnored private var loadedAd: AnyObject?
 
     /// Call once the start screen has gone.
-    func prepare(config: MonetizationConfig.Rewarded) async {
+    func prepare(config: MonetizationConfig.Rewarded, bannerWanted: Bool = false) async {
         guard !prepared else { return }
         prepared = true
         self.config = config
         #if canImport(GoogleMobileAds)
-        guard config.enabled, config.effectiveAdUnitID != nil else { return }
-        isAvailable = true
+        let rewardedWanted = config.enabled && config.effectiveAdUnitID != nil
+        guard rewardedWanted || bannerWanted else { return }
+        isAvailable = rewardedWanted
         await gatherConsent()
         if config.requestTrackingAuthorization {
             await TrackingConsent.requestIfNeeded()
@@ -140,6 +143,7 @@ final class RewardedAdService: NSObject {
         guard !sdkStarted, canRequestAds else { return }
         sdkStarted = true
         MobileAds.shared.start(completionHandler: nil)
+        sdkReady = true
         #endif
     }
 
