@@ -33,18 +33,22 @@ struct StartView: View {
             VStack(spacing: 0) {
                 Spacer()
 
-                HStack(spacing: 4) {
-                    ForEach(Array(letters.enumerated()), id: \.offset) { index, letter in
-                        Text(String(letter))
-                            .font(MatopeFont.monoFixed(46, bold: true))
-                            .opacity(index < revealed ? 1 : 0)
-                            .offset(y: index < revealed ? 0 : -26)
-                            .scaleEffect(index < revealed ? 1 : 1.25)
+                // The logo is drawn in the word's ink colour so it reads on every
+                // background, and is wiped in left to right as the "letters land".
+                let progress = CGFloat(revealed) / CGFloat(letters.count)
+                Image("Logo")
+                    .renderingMode(.template)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 260)
+                    .foregroundStyle(ink)
+                    .mask(alignment: .leading) {
+                        GeometryReader { geo in
+                            Rectangle().frame(width: geo.size.width * progress)
+                        }
                     }
-                }
-                .foregroundStyle(ink)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("MATOPE")
+                    .offset(y: revealed == letters.count ? 0 : -10)
+                    .accessibilityLabel("MATOPE")
 
                 Text("マトペ")
                     .font(MatopeFont.display(.gothic, size: 20))
