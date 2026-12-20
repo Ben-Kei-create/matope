@@ -4,6 +4,7 @@ import SwiftUI
 struct RootView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.requestReview) private var requestReview
+    @Environment(\.scenePhase) private var scenePhase
     /// Shown once per launch, over the viewer (can be turned off in Settings).
     @State private var showsStart = UserLibraryStore.storedShowsStartScreen()
 
@@ -24,6 +25,9 @@ struct RootView: View {
         }
         .onChange(of: model.reviewRequest) { _, _ in
             requestReview()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { model.didBecomeActive() }
         }
     }
 
@@ -117,7 +121,7 @@ private struct TopChrome: View {
     }
 }
 
-/// First-run hint (fades once the person has opened a meaning) and the ad bar.
+/// First-run hint (fades once the person has opened a meaning).
 private struct BottomChrome: View {
     @Environment(AppModel.self) private var model
 
@@ -137,10 +141,6 @@ private struct BottomChrome: View {
                 .foregroundStyle((model.currentItem?.secondaryText ?? .white).opacity(0.8))
                 .transition(.opacity)
                 .accessibilityHidden(true)
-            }
-            if model.showsAdBar {
-                AdBannerSlot()
-                    .background(AdBarBackground(item: model.currentItem).ignoresSafeArea(edges: .bottom))
             }
         }
         .animation(.easeOut(duration: 0.4), value: model.store.hasLearnedGestures)

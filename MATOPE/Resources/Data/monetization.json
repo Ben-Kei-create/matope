@@ -1,47 +1,166 @@
 {
-  "note": "Product IDs are placeholders. Create matching non-consumable products in App Store Connect, then replace these IDs.",
+  "note": "Product IDs are placeholders: create products with the same IDs in App Store Connect (or change them here). A product only shows in the app when it is enabled and the words it unlocks are in this version. See docs/MONETIZATION.md.",
+  "freeWords": {
+    "dailyUnlocks": 3
+  },
+  "rewarded": {
+    "enabled": true,
+    "wordsPerVideo": 10,
+    "useTestAds": true,
+    "adUnitID": "REPLACE_WITH_REWARDED_AD_UNIT_ID",
+    "requestTrackingAuthorization": true
+  },
+  "subscriptionsEnabled": false,
   "products": [
     {
-      "id": "com.benkeicreate.matope.vol1",
-      "packIds": [
-        "vol1"
-      ],
-      "headline": "Volume 1",
-      "detail": "Unlocks the Vol. 1 words and artworks."
-    },
-    {
       "id": "com.benkeicreate.matope.vol2",
+      "kind": "oneTime",
       "packIds": [
         "vol2"
       ],
-      "headline": "Volume 2",
-      "detail": "Unlocks the Vol. 2 words and artworks."
+      "headline": "100 More Words",
+      "detail": "Words 101 to 200, each with its own artwork."
     },
     {
-      "id": "com.benkeicreate.matope.complete",
+      "id": "com.benkeicreate.matope.words500.vol3to7",
+      "kind": "oneTime",
+      "packIds": [
+        "vol3",
+        "vol4",
+        "vol5",
+        "vol6",
+        "vol7"
+      ],
+      "headline": "500 More Words",
+      "detail": "Words 201 to 700, each with its own artwork."
+    },
+    {
+      "id": "com.benkeicreate.matope.lifetime",
+      "kind": "oneTime",
+      "enabled": false,
       "packIds": [
         "*"
       ],
-      "headline": "Complete Edition",
-      "detail": "Unlocks every word in the app, including future volumes in this edition.",
+      "headline": "Every Word, Forever",
+      "detail": "Unlocks every word in MATOPE, including words added in future updates.",
       "badge": "Best value"
+    },
+    {
+      "id": "com.benkeicreate.matope.plus.monthly",
+      "kind": "subscription",
+      "packIds": [
+        "*"
+      ],
+      "headline": "MATOPE Plus, Monthly",
+      "detail": "Every word, including new ones, while your subscription is active."
+    },
+    {
+      "id": "com.benkeicreate.matope.plus.yearly",
+      "kind": "subscription",
+      "packIds": [
+        "*"
+      ],
+      "headline": "MATOPE Plus, Yearly",
+      "detail": "Every word, including new ones, while your subscription is active.",
+      "badge": "Save 58%"
     }
   ],
   "packs": [
     {
-      "id": "vol1",
-      "name": "Vol. 1"
+      "id": "vol2",
+      "name": "Words 101–200"
     },
     {
-      "id": "vol2",
-      "name": "Vol. 2"
+      "id": "vol3",
+      "name": "Words 201–300"
+    },
+    {
+      "id": "vol4",
+      "name": "Words 301–400"
+    },
+    {
+      "id": "vol5",
+      "name": "Words 401–500"
+    },
+    {
+      "id": "vol6",
+      "name": "Words 501–600"
+    },
+    {
+      "id": "vol7",
+      "name": "Words 601–700"
+    },
+    {
+      "id": "vol8",
+      "name": "Words 701–800"
+    },
+    {
+      "id": "vol9",
+      "name": "Words 801–900"
+    },
+    {
+      "id": "vol10",
+      "name": "Words 901–1000"
+    },
+    {
+      "id": "vol11",
+      "name": "Words 1001–1100"
+    },
+    {
+      "id": "vol12",
+      "name": "Words 1101–1200"
+    },
+    {
+      "id": "vol13",
+      "name": "Words 1201–1300"
+    },
+    {
+      "id": "vol14",
+      "name": "Words 1301–1400"
+    },
+    {
+      "id": "vol15",
+      "name": "Words 1401–1500"
+    },
+    {
+      "id": "vol16",
+      "name": "Words 1501–1600"
+    },
+    {
+      "id": "vol17",
+      "name": "Words 1601–1700"
+    },
+    {
+      "id": "vol18",
+      "name": "Words 1701–1800"
+    },
+    {
+      "id": "vol19",
+      "name": "Words 1801–1900"
+    },
+    {
+      "id": "vol20",
+      "name": "Words 1901–2000"
+    },
+    {
+      "id": "vol21",
+      "name": "Words 2001–2100"
+    },
+    {
+      "id": "vol22",
+      "name": "Words 2101–2200"
+    },
+    {
+      "id": "vol23",
+      "name": "Words 2201–2300"
+    },
+    {
+      "id": "vol24",
+      "name": "Words 2301–2400"
+    },
+    {
+      "id": "vol25",
+      "name": "Words 2401–2500"
     }
-  ],
-  "ads": {
-    "enabled": true,
-    "showPlaceholder": true,
-    "hideForPurchasers": false,
-    "bannerUnitID": "REPLACE_WITH_BANNER_AD_UNIT_ID",
-    "requestTrackingAuthorization": true
-  }
+  ]
 }

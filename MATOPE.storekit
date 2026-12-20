@@ -1,52 +1,50 @@
 {
   "identifier" : "4D41544F",
-  "nonRenewingSubscriptions" : [
-
-  ],
+  "nonRenewingSubscriptions" : [],
   "products" : [
     {
-      "displayPrice" : "2.99",
-      "familyShareable" : false,
-      "internalID" : "6740000001",
-      "localizations" : [
-        {
-          "description" : "Unlocks the Vol. 1 words and artworks.",
-          "displayName" : "Volume 1",
-          "locale" : "en_US"
-        }
-      ],
-      "productID" : "com.benkeicreate.matope.vol1",
-      "referenceName" : "Volume 1",
-      "type" : "NonConsumable"
-    },
-    {
-      "displayPrice" : "2.99",
+      "displayPrice" : "0.99",
       "familyShareable" : false,
       "internalID" : "6740000003",
       "localizations" : [
         {
-          "description" : "Unlocks the Vol. 2 words and artworks.",
-          "displayName" : "Volume 2",
+          "description" : "Words 101 to 200, each with its own artwork.",
+          "displayName" : "100 More Words",
           "locale" : "en_US"
         }
       ],
       "productID" : "com.benkeicreate.matope.vol2",
-      "referenceName" : "Volume 2",
+      "referenceName" : "100 More Words",
       "type" : "NonConsumable"
     },
     {
-      "displayPrice" : "9.99",
+      "displayPrice" : "3.99",
       "familyShareable" : false,
-      "internalID" : "6740000002",
+      "internalID" : "6740000004",
       "localizations" : [
         {
-          "description" : "Unlocks every word in the app.",
-          "displayName" : "Complete Edition",
+          "description" : "Words 201 to 700, each with its own artwork.",
+          "displayName" : "500 More Words",
           "locale" : "en_US"
         }
       ],
-      "productID" : "com.benkeicreate.matope.complete",
-      "referenceName" : "Complete Edition",
+      "productID" : "com.benkeicreate.matope.words500.vol3to7",
+      "referenceName" : "500 More Words",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "29.99",
+      "familyShareable" : false,
+      "internalID" : "6740000005",
+      "localizations" : [
+        {
+          "description" : "Unlocks every word in MATOPE, including future updates.",
+          "displayName" : "Every Word, Forever",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.benkeicreate.matope.lifetime",
+      "referenceName" : "Every Word, Forever",
       "type" : "NonConsumable"
     }
   ],
@@ -54,12 +52,60 @@
     "_failTransactionsEnabled" : false,
     "_locale" : "en_US",
     "_storefront" : "USA",
-    "_storeKitErrors" : [
-
-    ]
+    "_storeKitErrors" : []
   },
   "subscriptionGroups" : [
-
+    {
+      "id" : "4D41544F",
+      "localizations" : [],
+      "name" : "MATOPE Plus",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "14.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6740000007",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Every word while your subscription is active.",
+              "displayName" : "MATOPE Plus, Yearly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.benkeicreate.matope.plus.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "MATOPE Plus, Yearly",
+          "subscriptionGroupID" : "4D41544F",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : []
+        },
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "2.99",
+          "familyShareable" : false,
+          "groupNumber" : 2,
+          "internalID" : "6740000006",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Every word while your subscription is active.",
+              "displayName" : "MATOPE Plus, Monthly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.benkeicreate.matope.plus.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "MATOPE Plus, Monthly",
+          "subscriptionGroupID" : "4D41544F",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : []
+        }
+      ]
+    }
   ],
   "version" : {
     "major" : 3,

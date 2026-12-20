@@ -30,6 +30,10 @@ final class UserLibraryStore {
     private(set) var launchCount = 0
     private(set) var firstLaunchDate = Date()
     private(set) var lastReviewPromptVersion: String?
+    /// Reward videos watched to the end. Each one opens words for good.
+    private(set) var rewardedVideoCount = 0
+    /// The latest day (counted from the first launch) whose free words were announced.
+    private(set) var announcedFreeDay = 0
 
     private let defaults: UserDefaults
 
@@ -51,6 +55,8 @@ final class UserLibraryStore {
         static let launchCount = "matope.launchCount.v1"
         static let firstLaunch = "matope.firstLaunch.v1"
         static let reviewVersion = "matope.lastReviewPromptVersion.v1"
+        static let rewardedVideos = "matope.rewardedVideos.v1"
+        static let announcedFreeDay = "matope.announcedFreeDay.v1"
     }
 
     /// Read before the model exists, so the start screen can be skipped without a flash.
@@ -86,6 +92,8 @@ final class UserLibraryStore {
             defaults.set(firstLaunchDate, forKey: Key.firstLaunch)
         }
         lastReviewPromptVersion = defaults.string(forKey: Key.reviewVersion)
+        rewardedVideoCount = defaults.integer(forKey: Key.rewardedVideos)
+        announcedFreeDay = defaults.integer(forKey: Key.announcedFreeDay)
     }
 
     // MARK: Favourites
@@ -195,6 +203,28 @@ final class UserLibraryStore {
     func markReviewPrompted(version: String) {
         lastReviewPromptVersion = version
         defaults.set(version, forKey: Key.reviewVersion)
+    }
+
+    // MARK: Free words
+
+    /// Whole calendar days since the first launch (0 on the first day).
+    /// It never goes backwards, so setting the clock back loses nothing.
+    func freeDayIndex(now: Date = Date(), calendar: Calendar = .current) -> Int {
+        let start = calendar.startOfDay(for: firstLaunchDate)
+        let today = calendar.startOfDay(for: now)
+        let days = calendar.dateComponents([.day], from: start, to: today).day ?? 0
+        return max(days, announcedFreeDay, 0)
+    }
+
+    func recordRewardedVideo() {
+        rewardedVideoCount += 1
+        defaults.set(rewardedVideoCount, forKey: Key.rewardedVideos)
+    }
+
+    func markFreeDayAnnounced(_ day: Int) {
+        guard day > announcedFreeDay else { return }
+        announcedFreeDay = day
+        defaults.set(day, forKey: Key.announcedFreeDay)
     }
 }
 

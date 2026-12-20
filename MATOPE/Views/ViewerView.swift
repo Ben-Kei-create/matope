@@ -16,7 +16,7 @@ struct ViewerView: View {
 
         GeometryReader { geo in
             let top = geo.safeAreaInsets.top + 44
-            let bottom = geo.safeAreaInsets.bottom + model.adBarHeight + 30
+            let bottom = geo.safeAreaInsets.bottom + 30
 
             ScrollViewReader { proxy in
                 ScrollView(.horizontal) {

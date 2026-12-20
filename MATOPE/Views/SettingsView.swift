@@ -37,16 +37,21 @@ struct SettingsView: View {
 
                 purchasesSection
 
-                if AdService.provider != nil {
+                if model.rewardedAds.isAvailable {
                     Section {
                         LabeledContent("Ad tracking", value: TrackingConsent.statusTitle)
                         Button("Change in iOS Settings") {
                             if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                         }
+                        if model.rewardedAds.privacyOptionsRequired {
+                            Button("Ad Privacy Choices") {
+                                Task { await model.rewardedAds.presentPrivacyOptions() }
+                            }
+                        }
                     } header: {
                         Text("Privacy")
                     } footer: {
-                        Text("Decides whether ads can be personalised. MATOPE works the same either way.")
+                        Text("Ads appear only when you choose to watch a video for free words. These settings decide whether those videos can be personalised. MATOPE works the same either way.")
                     }
                 }
 
@@ -153,6 +158,8 @@ struct SettingsView: View {
 
     private var purchasesSection: some View {
         Section {
+            LabeledContent("Words open",
+                           value: "\(model.library.items.count - model.lockedCount) of \(model.library.items.count)")
             Button("More Words") { showPaywall = true }
             Button {
                 restoring = true
@@ -174,7 +181,7 @@ struct SettingsView: View {
             }
             .disabled(restoring)
         } header: {
-            Text("Purchases")
+            Text("Words and Purchases")
         } footer: {
             if let restoreNotice { Text(restoreNotice) }
         }

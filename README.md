@@ -4,7 +4,7 @@
 
 日本語のオノマトペを、一語一デザインのアートとして眺める英語圏向け iOS アプリ（SwiftUI）。
 
-> データは **200語** です（最初の60語は無料、61〜100語目は課金パック Vol.1、101〜200語目は Vol.2 で解放）。イラストは 00001〜00098 と 00100〜00160 が入っています（00099 と 00161〜00200 は未制作）。ファイルがない語は全語共通の仮の絵を出しています（背景色・文字色・書体・構図は語ごとに別）。イラストの指示文は `ArtworkPrompts/prompts.md` にあります。
+> データは **200語** です（最初の100語は無料。101〜200語目は、毎日3語の無料解放・リワード動画・100語パックで解放）。イラストは 00001〜00098 と 00100〜00160 が入っています（00099 と 00161〜00200 は未制作）。ファイルがない語は全語共通の仮の絵を出しています（背景色・文字色・書体・構図は語ごとに別）。イラストの指示文は `ArtworkPrompts/prompts.md` にあります。
 
 ---
 
@@ -32,7 +32,7 @@
 | 右上 ♡ | お気に入りコレクション |
 | 右上 ▦ | ギャラリー（カテゴリー絞り込み、日本語・ローマ字・英語で検索、シャッフル、設定） |
 
-画面下に広告バー（今はプレースホルダー）があり、表示中の語の色になじむように色が変わります。左上には「No. 012 / 100」のような図録風の番号が出ます。ギャラリーでは、まだ見ていない語の名前の横に小さな点が付きます。
+鍵付きの語には「UNLOCK」と「FREE · 10 WORDS」（リワード動画）のボタンが出ます。左上には「No. 012 / 200」のような図録風の番号が出ます。ギャラリーでは、まだ見ていない語の名前の横に小さな点が付きます。
 
 ## フォルダ構成
 
@@ -40,14 +40,15 @@
 MATOPE/
 ├── MATOPE.xcodeproj
 ├── MATOPE.storekit            ← ローカル課金テスト用
+├── Config/MATOPE-Info.plist    ← AdMob のアプリID・SKAdNetwork
 └── MATOPE/
     ├── MATOPEApp.swift
     ├── Models/                ← Onomatopoeia, Meaning, ArtDirection, WordCategory, MonetizationConfig
     ├── Views/                 ← 鑑賞・詳細・ギャラリー・コレクション・課金・設定・共有画像
-    │   └── Components/        ← ArtworkView, PlaceholderArtwork（仮アート）, AdBannerSlot, Theme
+    │   └── Components/        ← ArtworkView, PlaceholderArtwork（仮アート）, Theme
     ├── ViewModels/            ← AppModel, GalleryViewModel
     ├── Services/              ← AssetLocator, ArtworkProvider, PronunciationService,
-    │                             UserLibraryStore, PurchaseManager, AdService, ShareImageService
+    │                             UserLibraryStore, PurchaseManager, RewardedAdService（AdMob）, ShareImageService
     ├── Resources/
     │   ├── Data/              ← onomatopoeia.json, categories.json, monetization.json
     │   ├── Artwork/           ← 00001_01.webp など
@@ -95,24 +96,15 @@ Xcode 16 の「同期フォルダ」方式なので、`MATOPE/` 以下にファ�
 
 ライセンス文は `Resources/Fonts/OFL-*.txt` に同梱。フォントは起動時に自動登録されます（Info.plist の編集不要）。
 
-## 課金（語彙が増える）
+## 収益化（無料枠・リワード動画・課金）
 
-- StoreKit 2。設定は `Resources/Data/monetization.json`
-- 語に `"packId": "vol1"` を付けると（今は鑑賞順の61〜100語目が `vol1`、101〜200語目が `vol2`）、その語は購入まで鍵付き（ぼかし表示＋課金画面へ）
-- 商品は買い切り（Non-Consumable）。`packIds: ["*"]` は全語を解放
-- **商品IDは仮**（`com.benkeicreate.matope.vol1` / `.complete`）。App Store Connect で同じIDの商品を作るか、作ったIDに書き換える
-- 価格は App Store Connect 側で決めます（`MATOPE.storekit` の価格はテスト用の仮）
-- 有料コンテンツを出す前に、App Store Small Business Program の加入状況と条件を確認
+しくみとオーナーの作業（AdMob、App Store Connect）は [`docs/MONETIZATION.md`](docs/MONETIZATION.md) にまとめています。
 
-## 広告（画面下のバー）
-
-- 今はプレースホルダー表示。`monetization.json` の `ads` で表示／非表示、購入者に隠すかどうか（`hideForPurchasers`）を切り替え
-- 広告SDK（例：Google AdMob）を入れるときは：
-  1. Swift Package Manager で SDK を追加
-  2. `AdBannerProvider` に準拠した型を作り、SDK のバナーを `AnyView` で返す
-  3. 起動時に `AdService.provider = それ` を設定し、`bannerUnitID` を実際の広告ユニットIDに
-  4. SDK が求める Info.plist の項目（AdMob なら `GADApplicationIdentifier`、`SKAdNetworkItems` など）を追加。ATT の許可文言は追加済みで、`AdService.provider` を設定すると、スタート画面のあとに一度だけ許可を尋ねます
-  5. App Store Connect のプライバシー情報（App Privacy）を広告に合わせて更新
+- 最初の100語は無料。毎日3語が無料で開き、リワード動画を1回見ると10語が永久に開く
+- 広告は Google AdMob のリワード動画だけ。ユーザーがボタンを押したときだけ再生（鑑賞中の広告・画面下の広告バーはなし）
+- 課金は StoreKit 2。100語パック、500語パック、永久全解放（買い切り）と、MATOPE Plus（月額・年額、今はオフ）
+- 数や商品は `Resources/Data/monetization.json` で変更（Swift の変更は不要）
+- AdMob のアプリIDはビルド設定 `ADMOB_APP_ID`（`Config/MATOPE-Info.plist` に入る）。今は Google のテストIDです
 
 ## 設定画面とアプリ情報（`app.json`）
 
@@ -132,7 +124,7 @@ Xcode 16 の「同期フォルダ」方式なので、`MATOPE/` 以下にファ�
 - [ ] 実機テスト
 - [ ] 200語の内容確認と本番イラストの残り（00099、00161〜00200。指示文は `ArtworkPrompts/prompts.md` と `ArtworkPrompts/volumes/vol002.md`）
 - [ ] 合成音声のイントネーションを実機で確認（必要なら録音した音声に差し替え）
-- [ ] App Store Connect で課金商品を作成し、IDを `monetization.json` に反映
-- [ ] 広告SDKの導入と広告アカウントの設定
+- [ ] App Store Connect で課金商品を作成し、IDを `monetization.json` に反映（`docs/MONETIZATION.md`）
+- [ ] AdMob のアプリIDとリワード広告ユニットIDの設定、同意メッセージの公開
 - [ ] `app.json` にお問い合わせメール・プライバシーポリシーURL・App Store ID を記入
 - [ ] アプリアイコンの本番デザイン（今は仮）
