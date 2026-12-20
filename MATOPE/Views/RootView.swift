@@ -2,12 +2,27 @@ import SwiftUI
 
 struct RootView: View {
     @Environment(AppModel.self) private var model
+    /// Shown once per launch, over the viewer.
+    @State private var showsStart = true
 
     var body: some View {
+        ZStack {
+            mainContent
+            if showsStart {
+                StartView {
+                    withAnimation(.easeInOut(duration: 0.55)) { showsStart = false }
+                }
+                .transition(.opacity)
+                .zIndex(1)
+            }
+        }
+    }
+
+    private var mainContent: some View {
         @Bindable var model = model
         let item = model.currentItem
 
-        ZStack {
+        return ZStack {
             (item?.background ?? .black).ignoresSafeArea()
             if model.orderedItems.isEmpty {
                 EmptyLibraryView(message: model.loadError)
@@ -15,8 +30,8 @@ struct RootView: View {
                 ViewerView()
             }
         }
-        .overlay(alignment: .top) { TopChrome() }
-        .overlay(alignment: .bottom) { BottomChrome() }
+        .overlay(alignment: .top) { TopChrome().opacity(showsStart ? 0 : 1) }
+        .overlay(alignment: .bottom) { BottomChrome().opacity(showsStart ? 0 : 1) }
         .overlay(alignment: .top) {
             if let message = model.toast {
                 ToastView(message: message).padding(.top, 52)

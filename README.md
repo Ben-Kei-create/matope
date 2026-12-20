@@ -4,7 +4,7 @@
 
 日本語のオノマトペを、一語一デザインのアートとして眺める英語圏向け iOS アプリ（SwiftUI）。
 
-> データは **初回リリース分の100語** です（最初の60語は無料、残り40語は課金パック Vol.1 で解放）。イラストは未制作のため、ファイルがない語は仮アートをコードで描画しています（20種類の描き分けを語に割り当て、割り当てのない語はIDから構図を自動で変え、色はどの語も別）。イラストの指示文は `ArtworkPrompts/prompts.md` にあります。
+> データは **初回リリース分の100語** です（最初の60語は無料、残り40語は課金パック Vol.1 で解放）。イラストは未制作のため、ファイルがない語は全語共通の仮の絵を出しています（背景色・文字色・書体・構図は語ごとに別）。イラストの指示文は `ArtworkPrompts/prompts.md` にあります。
 
 ---
 
@@ -20,6 +20,8 @@
 **Product → Scheme → Edit Scheme → Run → Options → StoreKit Configuration** で `MATOPE.storekit` を選んでください。
 
 ## 操作
+
+起動すると短いアニメーション（いくつかの語の色が切り替わり、MATOPE の文字が1文字ずつ落ちてくる）のあとスタート画面になり、タップかスワイプで最後に見ていた語から鑑賞が始まります。
 
 | 操作 | 動き |
 |---|---|
@@ -59,7 +61,7 @@ Xcode 16 の「同期フォルダ」方式なので、`MATOPE/` 以下にファ�
 ## 語・イラスト・音声の追加（Swift の変更は不要）
 
 - **語**：`Resources/Data/onomatopoeia.json` の `items` に追加。配列の順番＝鑑賞順で、ID（`00001`〜）とは独立
-- **イラスト**：`Resources/Artwork/` に `artwork` の値と同じ名前で置く（例 `00021_01.webp`。webp/png/jpg/heic）。ファイルがあればそれを表示し、なければ仮アート
+- **イラスト**：`Resources/Artwork/` に `artwork` の値と同じ名前で置く（例 `00021_01.webp`。背景透過の webp/png 推奨）。ファイルがあればそれを表示し、なければ共通の仮の絵
 - **音声**：`Resources/Audio/` に `audio` の値と同じ名前で置く（例 `00021.m4a`）。なければ日本語の合成音声（ja-JP）で読み上げ
 - **意味が複数**：`meanings` に複数書く（例：ゴロゴロ＝雷・転がる・のんびり）。意味ごとの絵は `meanings[].artwork`、追加の絵は `artworks`
 
@@ -71,7 +73,6 @@ Xcode 16 の「同期フォルダ」方式なので、`MATOPE/` 以下にファ�
 
 ```json
 "style": {
-  "motif": "sparkle",        // 仮アートの描き分け（イラストが入れば不要）
   "typeface": "gothic",      // gothic / mincho / rounded
   "layout": "center",        // center / left / overlap / low
   "accentColor": "#FFD86B",
@@ -79,7 +80,7 @@ Xcode 16 の「同期フォルダ」方式なので、`MATOPE/` 以下にファ�
 }
 ```
 
-背景色・文字色（`backgroundColor` / `primaryTextColor` / `secondaryTextColor`）と合わせて、語ごとに色・書体・構図・印象を変えられます。サンプル20語はすべて別の絵柄・配色にしてあります。
+背景色・文字色（`backgroundColor` / `primaryTextColor` / `secondaryTextColor`）と合わせて、語ごとに色・書体・構図・印象を変えられます。
 
 ## フォント（Google Fonts / SIL Open Font License 1.1）
 

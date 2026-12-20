@@ -75,6 +75,7 @@ def main():
             "colors": colors,
             "prompt": prompt,
             "negativePrompt": base["negative"],
+            "fallback": base.get("fallback", "").format(**colors),
         })
 
     # Every word should have at least one brief.
@@ -114,7 +115,7 @@ def main():
             f"- 画風：{e['styleJa']}（`{e['style']}`）",
             f"- 内容：{e['summaryJa']}",
             f"- 色：背景 {e['colors']['background']} / 主 {e['colors']['primary']} / アクセント {e['colors']['accent']} / 補助 {e['colors']['secondary']}",
-            f"- 保存先：`{e['file']}`",
+            f"- 保存先：`{e['file']}`（背景透過のPNGをwebpに変換）",
             "",
             "**Prompt**",
             "",
@@ -129,6 +130,8 @@ def main():
             "```",
             "",
         ]
+        if e.get("fallback"):
+            lines += [f"透過できないツールの場合：{e['fallback']}", ""]
     with open(HERE / "prompts.md", "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
 
