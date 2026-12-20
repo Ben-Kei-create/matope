@@ -3064,8 +3064,8 @@
       "primaryTextColor": "#F5E5E6",
       "secondaryTextColor": "#C9A6A9",
       "relatedIds": [
-        "02768",
-        "02766"
+        "02800",
+        "02768"
       ],
       "packId": "vol28",
       "style": {
@@ -3104,6 +3104,37 @@
         "typeface": "mincho",
         "layout": "low",
         "accentColor": "#DBB724"
+      }
+    },
+    {
+      "id": "02800",
+      "japanese": "ぷにゅっ",
+      "romaji": "PUNYUTTO",
+      "categoryIds": [
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "A soft squish",
+          "description": "Pressing into something soft and springy.",
+          "exampleJapanese": "肉球をぷにゅっと押した。",
+          "exampleEnglish": "I squished the paw pad."
+        }
+      ],
+      "artwork": "02800_01",
+      "audio": "02800",
+      "backgroundColor": "#463820",
+      "primaryTextColor": "#F5EFE5",
+      "secondaryTextColor": "#C9BCA6",
+      "relatedIds": [
+        "02798",
+        "02768"
+      ],
+      "packId": "vol28",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#5CD8EB"
       }
     }
   ]
