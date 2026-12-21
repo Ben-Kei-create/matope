@@ -293,11 +293,15 @@ final class AppModel {
         if let item = currentItem { speak(item) }
     }
 
-    /// Reads an example sentence aloud.
-    func speakExample(_ text: String) {
+    /// Plays a meaning's example sentence: the recording when there is one,
+    /// otherwise the system voice reads the text.
+    func speakExample(of item: Onomatopoeia, meaningIndex: Int) {
+        guard item.meanings.indices.contains(meaningIndex) else { return }
         pronunciation.speed = store.speechSpeed
+        pronunciation.preferRecordedAudio = store.preferRecordedAudio
         pronunciation.playsInSilentMode = store.playsInSilentMode
-        pronunciation.speak(text: text)
+        pronunciation.voice = activeVoice
+        pronunciation.playExample(of: item, meaningIndex: meaningIndex)
     }
 
     func toggleFavorite(_ item: Onomatopoeia) {

@@ -39,29 +39,50 @@ final class PronunciationService: NSObject {
     func play(_ item: Onomatopoeia) {
         stop()
 
-        if preferRecordedAudio,
-           let url = recordedAudioURL(for: item),
-           let audioPlayer = try? AVAudioPlayer(contentsOf: url) {
-            activateSession()
-            player = audioPlayer
-            audioPlayer.delegate = self
-            audioPlayer.prepareToPlay()
-            audioPlayer.play()
+        if preferRecordedAudio, let url = recordedAudioURL(for: item), playFile(url) { return }
+        speak(text: item.reading ?? item.japanese, rateFactor: 0.92)
+    }
+
+    /// Plays a meaning's example sentence (recorded when available).
+    func playExample(of item: Onomatopoeia, meaningIndex: Int) {
+        stop()
+        if preferRecordedAudio, let url = exampleAudioURL(for: item, meaningIndex: meaningIndex), playFile(url) {
             return
         }
-
-        speak(text: item.reading ?? item.japanese, rateFactor: 0.92)
+        speak(text: item.meanings[meaningIndex].exampleJapanese, rateFactor: 0.88)
     }
 
     /// The chosen voice's file, else the free voice's, else a single unnamed
     /// recording (`audio` or the word ID). Nil means the system voice reads it.
     func recordedAudioURL(for item: Onomatopoeia) -> URL? {
         let base = item.audio ?? item.id
-        let names = [voice.audioName(for: base), PronunciationVoice.free.audioName(for: base), base]
+        return firstAudio(named: [voice.audioName(for: base), PronunciationVoice.free.audioName(for: base), base])
+    }
+
+    /// Example recordings are `<id>_<meaning number, 2 digits>_<voice>.m4a`
+    /// (e.g. `00003_02_trencherd.m4a` for ゴロゴロ's second meaning), in
+    /// Resources/Audio/examples/. The chosen voice wins, then the free voice.
+    func exampleAudioURL(for item: Onomatopoeia, meaningIndex: Int) -> URL? {
+        let base = String(format: "%@_%02d", item.id, meaningIndex + 1)
+        return firstAudio(named: [voice.audioName(for: base), PronunciationVoice.free.audioName(for: base)])
+    }
+
+    private func firstAudio(named names: [String]) -> URL? {
         for name in names {
             if let url = AssetLocator.shared.url(for: name, kind: .audio) { return url }
         }
         return nil
+    }
+
+    /// Starts a recorded file. False when it can't be opened.
+    private func playFile(_ url: URL) -> Bool {
+        guard let audioPlayer = try? AVAudioPlayer(contentsOf: url) else { return false }
+        activateSession()
+        player = audioPlayer
+        audioPlayer.delegate = self
+        audioPlayer.prepareToPlay()
+        audioPlayer.play()
+        return true
     }
 
     /// Reads any Japanese text, e.g. an example sentence.

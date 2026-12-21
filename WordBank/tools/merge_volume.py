@@ -6,7 +6,8 @@
   (com.benkeicreate.matope.volN, $0.99 planned) to monetization.json
 - Moves artwork already stored in WordBank/artwork into the app
 - Moves each voice's audio from WordBank/audio/<voice>/ into
-  MATOPE/Resources/Audio/<voice>/ (files are <id>_<voice>.m4a)
+  MATOPE/Resources/Audio/<voice>/ (files are <id>_<voice>.m4a), and example
+  sentences from WordBank/audio/examples/ (<id>_<NN>_<voice>.m4a)
 - Marks the volume file as released
 
 Usage: python3 WordBank/tools/merge_volume.py 2
@@ -68,13 +69,14 @@ def main():
             moved += 1
     print(f"moved {moved} artwork files from WordBank/artwork")
 
-    # Move each voice's recordings for these words (WordBank/audio/<voice>/<id>_<voice>.m4a).
-    ids = {w.get("audio") or w["id"] for w in added}
+    # Move each voice's recordings for these words (WordBank/audio/<voice>/<id>_<voice>.m4a)
+    # and their example sentences (WordBank/audio/examples/<id>_<NN>_<voice>.m4a).
+    ids = {w["id"] for w in added} | {w["audio"] for w in added if w.get("audio")}
     moved = 0
     for voice_dir in sorted(d for d in BANK_AUDIO.glob("*") if d.is_dir()):
         target = APP_AUDIO / voice_dir.name
         for f in voice_dir.glob("*.*"):
-            if f.stem.rsplit("_", 1)[0] in ids and not (target / f.name).exists():
+            if f.stem.split("_", 1)[0] in ids and not (target / f.name).exists():
                 target.mkdir(parents=True, exist_ok=True)
                 shutil.move(str(f), target / f.name)
                 moved += 1

@@ -125,6 +125,17 @@ final class DataIntegrityTests: XCTestCase {
         XCTAssertTrue(missing.isEmpty, "Missing audio: \(missing.prefix(20))")
     }
 
+    func testEveryExampleSentenceHasARecording() throws {
+        var missing: [String] = []
+        for item in try loadLibrary().items {
+            for (index, meaning) in item.meanings.enumerated() where !meaning.exampleJapanese.isEmpty {
+                let name = PronunciationVoice.free.audioName(for: String(format: "%@_%02d", item.id, index + 1))
+                if AssetLocator.shared.url(for: name, kind: .audio) == nil { missing.append(name) }
+            }
+        }
+        XCTAssertTrue(missing.isEmpty, "Missing example audio: \(missing.prefix(20))")
+    }
+
     func testEveryArtworkFileExists() throws {
         var missing: [String] = []
         for item in try loadLibrary().items {

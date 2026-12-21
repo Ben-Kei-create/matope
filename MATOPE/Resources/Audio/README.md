@@ -8,6 +8,10 @@ barney/00001_barney.m4a         ← opens with any purchase
 carla/00001_carla.m4a           ← opens with any purchase
 ```
 
+Example sentences are in `examples/`, named `<id>_<meaning number>_<voice>.m4a`
+(e.g. `00003_02_trencherd.m4a` = ゴロゴロ, second meaning). Only Trencherd reads
+the examples for now; other voices fall back to it, then to the system voice.
+
 The file name is `<audio or id>_<voice>.m4a`. The voice is part of the name
 because Xcode copies resources into the app flat, so three files called
 `00001.m4a` would clash.

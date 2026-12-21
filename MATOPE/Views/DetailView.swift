@@ -198,7 +198,7 @@ private struct MeaningBlock: View {
                     }
                     Spacer(minLength: 0)
                     Button {
-                        model.speakExample(meaning.exampleJapanese)
+                        model.speakExample(of: item, meaningIndex: index)
                     } label: {
                         Image(systemName: "speaker.wave.2")
                             .font(.system(size: 15, weight: .light))
