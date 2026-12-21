@@ -60,7 +60,10 @@ final class AppModel {
     var unlockFocusID: String?
     @ObservationIgnored private var adsPrepared = false
 
-    init(source: ContentSource = BundleContentSource(), store: UserLibraryStore = UserLibraryStore()) {
+    /// `store` defaults to nil and is created inside the initialiser: a default argument
+    /// would be evaluated outside the main actor, where UserLibraryStore can't be built.
+    init(source: ContentSource = BundleContentSource(), store: UserLibraryStore? = nil) {
+        let store = store ?? UserLibraryStore()
         var error: String?
         let library: ContentLibrary
         do {
