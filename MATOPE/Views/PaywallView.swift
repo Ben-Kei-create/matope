@@ -175,7 +175,12 @@ struct PaywallView: View {
     private var freeWays: some View {
         let rewarded = model.monetization.rewarded
         let daily = model.monetization.freeWords.dailyUnlocks
-        let current = model.videoTarget
+        let videoNote: String
+        if let current = model.videoTarget {
+            videoNote = "Optional. \(current.japanese) opens first. Unlocked words stay open."
+        } else {
+            videoNote = "Optional. Unlocked words stay open."
+        }
         return VStack(alignment: .leading, spacing: 14) {
             Rectangle().fill(Paper.rule).frame(height: 1)
             Text("OR UNLOCK SLOWLY")
@@ -213,8 +218,7 @@ struct PaywallView: View {
                 .buttonStyle(.plain)
                 .disabled(!model.rewardedAds.isReady || model.rewardedAds.isShowing)
                 .opacity(model.rewardedAds.isReady ? 1 : 0.5)
-                Text(current.map { "Optional. \($0.japanese) opens first. Unlocked words stay open." }
-                     ?? "Optional. Unlocked words stay open.")
+                Text(videoNote)
                     .font(MatopeFont.mono(10))
                     .foregroundStyle(Paper.muted)
                     .fixedSize(horizontal: false, vertical: true)
