@@ -1,0 +1,3481 @@
+{
+  "pack": "kango",
+  "packId": "kango",
+  "title": "Kango",
+  "titleJa": "漢語",
+  "status": "bank",
+  "note": "Specialist pack. Not in the app yet. Sources are in sources.json; needsCheck marks words the owner should confirm.",
+  "items": [
+    {
+      "id": "20001",
+      "japanese": "轟々",
+      "romaji": "GOU GOU",
+      "categoryIds": [
+        "sounds",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Thundering roar",
+          "description": "A loud sound that roars and echoes all around.",
+          "exampleJapanese": "列車が轟々と鉄橋を渡っていく。",
+          "exampleRomaji": "Ressha ga gōgō to tekkyō o watatte iku.",
+          "exampleEnglish": "The train thunders across the iron bridge."
+        }
+      ],
+      "artwork": "20001_01",
+      "audio": "20001",
+      "backgroundColor": "#221759",
+      "primaryTextColor": "#E8E5F5",
+      "secondaryTextColor": "#ACA6C9",
+      "relatedIds": [
+        "20002",
+        "20003"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#EBBB5C"
+      },
+      "reading": "ごうごう",
+      "phrase": {
+        "ja": "轟々たる響き",
+        "en": "gōgō taru hibiki (a thundering roar)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ],
+      "sameFormAs": "00502",
+      "needsCheck": "本編のごうごう（Roaring）と意味がほぼ同じ。例に挙がった語なので漢字の語として入れた。外すかは本人の判断"
+    },
+    {
+      "id": "20002",
+      "japanese": "囂々",
+      "romaji": "GOU GOU",
+      "categoryIds": [
+        "sounds",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Uproar",
+          "description": "Many voices shouting all at once in a noisy clamor.",
+          "exampleJapanese": "値上げの発表に、非難囂々の声が上がった。",
+          "exampleRomaji": "Neage no happyō ni, hinan gōgō no koe ga agatta.",
+          "exampleEnglish": "The price rise set off a storm of criticism."
+        }
+      ],
+      "artwork": "20002_01",
+      "audio": "20002",
+      "backgroundColor": "#14153E",
+      "primaryTextColor": "#E5E6F5",
+      "secondaryTextColor": "#A6A7C9",
+      "relatedIds": [
+        "20001",
+        "20003"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#EB9E5C"
+      },
+      "reading": "ごうごう",
+      "phrase": {
+        "ja": "喧々囂々・非難囂々",
+        "en": "kenken gōgō, hinan gōgō (an uproar; a storm of criticism)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ],
+      "sameFormAs": "00502"
+    },
+    {
+      "id": "20003",
+      "japanese": "喧々",
+      "romaji": "KEN KEN",
+      "categoryIds": [
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Noisy chatter",
+          "description": "Loud and busy, full of voices.",
+          "exampleJapanese": "休み時間の教室は喧々としている。",
+          "exampleRomaji": "Yasumi jikan no kyōshitsu wa kenken to shite iru.",
+          "exampleEnglish": "The classroom is full of noisy chatter at break time."
+        }
+      ],
+      "artwork": "20003_01",
+      "audio": "20003",
+      "backgroundColor": "#1A1F4C",
+      "primaryTextColor": "#E5E7F5",
+      "secondaryTextColor": "#A6A9C9",
+      "relatedIds": [
+        "20002",
+        "20004"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#EB955C"
+      },
+      "reading": "けんけん",
+      "phrase": {
+        "ja": "喧々囂々",
+        "en": "kenken gōgō (a noisy uproar)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ],
+      "sameFormAs": "00808"
+    },
+    {
+      "id": "20004",
+      "japanese": "朗々",
+      "romaji": "ROU ROU",
+      "categoryIds": [
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Clear and ringing",
+          "description": "A voice that is bright, clear and carries far.",
+          "exampleJapanese": "卒業式で、代表が答辞を朗々と読み上げた。",
+          "exampleRomaji": "Sotsugyōshiki de, daihyō ga tōji o rōrō to yomiageta.",
+          "exampleEnglish": "At graduation, the student speaker read the farewell address in a clear, ringing voice."
+        }
+      ],
+      "artwork": "20004_01",
+      "audio": "20004",
+      "backgroundColor": "#F5C2F2",
+      "primaryTextColor": "#371035",
+      "secondaryTextColor": "#7E447B",
+      "relatedIds": [
+        "20003",
+        "20005"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#76DB24"
+      },
+      "reading": "ろうろう",
+      "phrase": {
+        "ja": "音吐朗々",
+        "en": "onto rōrō (a clear, ringing voice)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20005",
+      "japanese": "蕭々",
+      "romaji": "SHOU SHOU",
+      "categoryIds": [
+        "sounds",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Lonely sighing",
+          "description": "The forlorn sound of wind or rain, or a bleak, desolate scene.",
+          "exampleJapanese": "秋の夜、雨が蕭々と降り続いた。",
+          "exampleRomaji": "Aki no yoru, ame ga shōshō to furitsuzuita.",
+          "exampleEnglish": "On the autumn night, the rain kept falling with a lonely sigh."
+        }
+      ],
+      "artwork": "20005_01",
+      "audio": "20005",
+      "backgroundColor": "#E6D4F2",
+      "primaryTextColor": "#281037",
+      "secondaryTextColor": "#68447E",
+      "relatedIds": [
+        "20004",
+        "20006"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#C6DB24"
+      },
+      "reading": "しょうしょう",
+      "phrase": {
+        "ja": "蕭々たる秋風",
+        "en": "shōshō taru akikaze (a lonely autumn wind)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20006",
+      "japanese": "颯々",
+      "romaji": "SASSATSU",
+      "categoryIds": [
+        "sounds",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Rushing breeze",
+          "description": "The brisk sound of wind sweeping past.",
+          "exampleJapanese": "峠の上では風が颯々と吹いていた。",
+          "exampleRomaji": "Tōge no ue de wa kaze ga sassatsu to fuite ita.",
+          "exampleEnglish": "At the top of the pass, the wind swept by with a rush."
+        }
+      ],
+      "artwork": "20006_01",
+      "audio": "20006",
+      "backgroundColor": "#E9D3F3",
+      "primaryTextColor": "#2C1037",
+      "secondaryTextColor": "#6D447E",
+      "relatedIds": [
+        "20005",
+        "20007"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#B7DB24"
+      },
+      "reading": "さっさつ",
+      "phrase": {
+        "ja": "風が颯々と吹く",
+        "en": "kaze ga sassatsu to fuku (the wind sweeps by)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20007",
+      "japanese": "淙々",
+      "romaji": "SOU SOU",
+      "categoryIds": [
+        "sounds",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Babbling water",
+          "description": "Water flowing on with a pleasant, steady sound.",
+          "exampleJapanese": "谷川が淙々と流れている。",
+          "exampleRomaji": "Tanigawa ga sōsō to nagarete iru.",
+          "exampleEnglish": "The mountain stream babbles along."
+        }
+      ],
+      "artwork": "20007_01",
+      "audio": "20007",
+      "backgroundColor": "#1B1556",
+      "primaryTextColor": "#E6E5F5",
+      "secondaryTextColor": "#A9A6C9",
+      "relatedIds": [
+        "20006",
+        "20008"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#EBAF5C"
+      },
+      "reading": "そうそう",
+      "phrase": {
+        "ja": "淙々たる渓流",
+        "en": "sōsō taru keiryū (a babbling mountain stream)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20008",
+      "japanese": "潺々",
+      "romaji": "SEN SEN",
+      "categoryIds": [
+        "sounds",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Murmuring brook",
+          "description": "A shallow stream trickling lightly with a soft sound.",
+          "exampleJapanese": "庭の小川が潺々と音を立てる。",
+          "exampleRomaji": "Niwa no ogawa ga sensen to oto o tateru.",
+          "exampleEnglish": "The little stream in the garden murmurs softly."
+        }
+      ],
+      "artwork": "20008_01",
+      "audio": "20008",
+      "backgroundColor": "#F2D9F2",
+      "primaryTextColor": "#371037",
+      "secondaryTextColor": "#7D447E",
+      "relatedIds": [
+        "20007",
+        "20009"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#83DB24"
+      },
+      "reading": "せんせん",
+      "phrase": {
+        "ja": "潺々たる小川",
+        "en": "sensen taru ogawa (a murmuring brook)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20009",
+      "japanese": "錚々",
+      "romaji": "SOU SOU",
+      "categoryIds": [
+        "sounds",
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Outstanding",
+          "description": "The very best of a group (first said of metal ringing clear).",
+          "exampleJapanese": "大会には錚々たる選手が集まった。",
+          "exampleRomaji": "Taikai ni wa sōsō taru senshu ga atsumatta.",
+          "exampleEnglish": "An all-star lineup of players gathered for the tournament."
+        }
+      ],
+      "artwork": "20009_01",
+      "audio": "20009",
+      "backgroundColor": "#3D2056",
+      "primaryTextColor": "#EEE5F5",
+      "secondaryTextColor": "#B9A6C9",
+      "relatedIds": [
+        "20008",
+        "20010"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#E4EB5C"
+      },
+      "reading": "そうそう",
+      "phrase": {
+        "ja": "錚々たる顔ぶれ",
+        "en": "sōsō taru kaobure (an all-star lineup)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20010",
+      "japanese": "喋々",
+      "romaji": "CHOU CHOU",
+      "categoryIds": [
+        "sounds",
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Chattering on",
+          "description": "Talking a lot, on and on.",
+          "exampleJapanese": "彼は自分の手柄を喋々と語った。",
+          "exampleRomaji": "Kare wa jibun no tegara o chōchō to katatta.",
+          "exampleEnglish": "He chattered on about his own achievements."
+        }
+      ],
+      "artwork": "20010_01",
+      "audio": "20010",
+      "backgroundColor": "#CCC8F4",
+      "primaryTextColor": "#141037",
+      "secondaryTextColor": "#4A447E",
+      "relatedIds": [
+        "20009",
+        "20011"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#DB9224"
+      },
+      "reading": "ちょうちょう",
+      "phrase": {
+        "ja": "喋々喃々",
+        "en": "chōchō nannan (chattering sweet nothings)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20011",
+      "japanese": "喃々",
+      "romaji": "NAN NAN",
+      "categoryIds": [
+        "sounds",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Murmuring softly",
+          "description": "Talking on in a low, close voice, as lovers do.",
+          "exampleJapanese": "二人はベンチで喃々と話し込んでいた。",
+          "exampleRomaji": "Futari wa benchi de nannan to hanashikonde ita.",
+          "exampleEnglish": "The two sat murmuring softly together on the bench."
+        }
+      ],
+      "artwork": "20011_01",
+      "audio": "20011",
+      "backgroundColor": "#222653",
+      "primaryTextColor": "#E5E6F5",
+      "secondaryTextColor": "#A6A9C9",
+      "relatedIds": [
+        "20010",
+        "20012"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#EB975C"
+      },
+      "reading": "なんなん",
+      "phrase": {
+        "ja": "喋々喃々",
+        "en": "chōchō nannan (lovers whispering)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20012",
+      "japanese": "殷々",
+      "romaji": "IN IN",
+      "categoryIds": [
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Deep rumbling",
+          "description": "A heavy sound, like thunder or a great bell, rolling on.",
+          "exampleJapanese": "遠くで雷鳴が殷々と響いた。",
+          "exampleRomaji": "Tōku de raimei ga in'in to hibiita.",
+          "exampleEnglish": "Thunder rumbled deeply in the distance."
+        }
+      ],
+      "artwork": "20012_01",
+      "audio": "20012",
+      "backgroundColor": "#25143E",
+      "primaryTextColor": "#ECE5F5",
+      "secondaryTextColor": "#B5A6C9",
+      "relatedIds": [
+        "20011",
+        "20013"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#EBDF5C"
+      },
+      "reading": "いんいん",
+      "phrase": {
+        "ja": "雷鳴殷々",
+        "en": "raimei in'in (thunder rumbling)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20013",
+      "japanese": "呵々",
+      "romaji": "KA KA",
+      "categoryIds": [
+        "sounds",
+        "facial-expressions"
+      ],
+      "meanings": [
+        {
+          "translation": "Hearty laughter",
+          "description": "Laughing loudly and openly.",
+          "exampleJapanese": "祖父は孫の冗談に呵々大笑した。",
+          "exampleRomaji": "Sofu wa mago no jōdan ni kaka taishō shita.",
+          "exampleEnglish": "Grandpa roared with laughter at his grandchild's joke."
+        }
+      ],
+      "artwork": "20013_01",
+      "audio": "20013",
+      "backgroundColor": "#DAD0F6",
+      "primaryTextColor": "#1B1037",
+      "secondaryTextColor": "#53447E",
+      "relatedIds": [
+        "20012",
+        "20014"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "rounded",
+        "layout": "overlap",
+        "accentColor": "#DBB024"
+      },
+      "reading": "かか",
+      "phrase": {
+        "ja": "呵々大笑",
+        "en": "kaka taishō (a roar of laughter)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20014",
+      "japanese": "啾々",
+      "romaji": "SHUU SHUU",
+      "categoryIds": [
+        "sounds",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Faint, sad cries",
+          "description": "A thin, sad sound of weeping, or the small cries of insects and birds.",
+          "exampleJapanese": "夜の野原に、虫の声が啾々と聞こえる。",
+          "exampleRomaji": "Yoru no nohara ni, mushi no koe ga shūshū to kikoeru.",
+          "exampleEnglish": "In the night field, the faint, sad cries of insects can be heard."
+        }
+      ],
+      "artwork": "20014_01",
+      "audio": "20014",
+      "backgroundColor": "#1D1339",
+      "primaryTextColor": "#E9E5F5",
+      "secondaryTextColor": "#AFA6C9",
+      "relatedIds": [
+        "20013",
+        "20015"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#EBC75C"
+      },
+      "reading": "しゅうしゅう",
+      "phrase": {
+        "ja": "鬼哭啾々",
+        "en": "kikoku shūshū (eerie, ghostly wailing)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20015",
+      "japanese": "轔々",
+      "romaji": "RIN RIN",
+      "categoryIds": [
+        "sounds",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Rumbling wheels",
+          "description": "The rumble and creak of wheels shaking the ground.",
+          "exampleJapanese": "荷車が石畳を轔々と進んでいく。",
+          "exampleRomaji": "Niguruma ga ishidatami o rinrin to susunde iku.",
+          "exampleEnglish": "The cart rumbles along over the cobblestones."
+        }
+      ],
+      "artwork": "20015_01",
+      "audio": "20015",
+      "backgroundColor": "#EEDAF6",
+      "primaryTextColor": "#2C1037",
+      "secondaryTextColor": "#6D447E",
+      "relatedIds": [
+        "20014",
+        "20016"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#B4DB24"
+      },
+      "reading": "りんりん",
+      "phrase": {
+        "ja": "車馬轔々",
+        "en": "shaba rinrin (carts and horses rumbling by)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ],
+      "sameFormAs": "00103"
+    },
+    {
+      "id": "20016",
+      "japanese": "喨々",
+      "romaji": "RYOU RYOU",
+      "categoryIds": [
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Ringing clear",
+          "description": "A sound that rings out bright and clear.",
+          "exampleJapanese": "朝の空にラッパの音が喨々と響いた。",
+          "exampleRomaji": "Asa no sora ni rappa no oto ga ryōryō to hibiita.",
+          "exampleEnglish": "A bugle rang out clear across the morning sky."
+        }
+      ],
+      "artwork": "20016_01",
+      "audio": "20016",
+      "backgroundColor": "#F0BDF5",
+      "primaryTextColor": "#341037",
+      "secondaryTextColor": "#79447E",
+      "relatedIds": [
+        "20015",
+        "20014"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#8FDB24"
+      },
+      "reading": "りょうりょう",
+      "phrase": {
+        "ja": "喨々たるトランペット",
+        "en": "ryōryō taru toranpetto (a trumpet ringing clear)"
+      },
+      "sources": [
+        "DJS"
+      ]
+    },
+    {
+      "id": "20017",
+      "japanese": "滾々",
+      "romaji": "KON KON",
+      "categoryIds": [
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Welling up endlessly",
+          "description": "Water gushing up or flowing out without ever running dry.",
+          "exampleJapanese": "岩の間から清水が滾々と湧き出ている。",
+          "exampleRomaji": "Iwa no aida kara shimizu ga konkon to wakidete iru.",
+          "exampleEnglish": "Clear water wells up endlessly from between the rocks."
+        }
+      ],
+      "artwork": "20017_01",
+      "audio": "20017",
+      "backgroundColor": "#DAF6D5",
+      "primaryTextColor": "#163710",
+      "secondaryTextColor": "#4D7E44",
+      "relatedIds": [
+        "20018",
+        "20019"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#6424DB"
+      },
+      "reading": "こんこん",
+      "phrase": {
+        "ja": "滾々と湧く泉",
+        "en": "konkon to waku izumi (a spring welling up without end)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ],
+      "sameFormAs": "00481"
+    },
+    {
+      "id": "20018",
+      "japanese": "滔々",
+      "romaji": "TOU TOU",
+      "categoryIds": [
+        "nature",
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Flowing mightily",
+          "description": "A great amount of water flowing on and on.",
+          "exampleJapanese": "大河が滔々と海へ流れていく。",
+          "exampleRomaji": "Taiga ga tōtō to umi e nagarete iku.",
+          "exampleEnglish": "The great river flows mightily on to the sea."
+        },
+        {
+          "translation": "Fluent, nonstop",
+          "description": "Speaking smoothly without a pause.",
+          "exampleJapanese": "彼女は自分の考えを滔々と述べた。",
+          "exampleRomaji": "Kanojo wa jibun no kangae o tōtō to nobeta.",
+          "exampleEnglish": "She laid out her ideas fluently, without a pause."
+        }
+      ],
+      "artwork": "20018_01",
+      "audio": "20018",
+      "backgroundColor": "#1B3B28",
+      "primaryTextColor": "#E5F5EB",
+      "secondaryTextColor": "#A6C9B3",
+      "relatedIds": [
+        "20017",
+        "20019"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#DA5CEB"
+      },
+      "reading": "とうとう",
+      "phrase": {
+        "ja": "滔々と流れる・滔々と述べる",
+        "en": "tōtō to nagareru, tōtō to noberu (to flow mightily; to speak fluently)"
+      },
+      "sources": [
+        "DJS"
+      ]
+    },
+    {
+      "id": "20019",
+      "japanese": "洋々",
+      "romaji": "YOU YOU",
+      "categoryIds": [
+        "nature",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Vast and hopeful",
+          "description": "Wide like the open sea, or full of promise for the future.",
+          "exampleJapanese": "卒業生の前途は洋々としている。",
+          "exampleRomaji": "Sotsugyōsei no zento wa yōyō to shite iru.",
+          "exampleEnglish": "The graduates have a bright future ahead of them."
+        }
+      ],
+      "artwork": "20019_01",
+      "audio": "20019",
+      "backgroundColor": "#234D24",
+      "primaryTextColor": "#E5F5E6",
+      "secondaryTextColor": "#A6C9A7",
+      "relatedIds": [
+        "20018",
+        "20020"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#A85CEB"
+      },
+      "reading": "ようよう",
+      "phrase": {
+        "ja": "前途洋々",
+        "en": "zento yōyō (a bright future ahead)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20020",
+      "japanese": "漫々",
+      "romaji": "MAN MAN",
+      "categoryIds": [
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Boundless expanse",
+          "description": "Water stretching out wide, as far as the eye can see.",
+          "exampleJapanese": "船の外には漫々たる海が広がっていた。",
+          "exampleRomaji": "Fune no soto ni wa manman taru umi ga hirogatte ita.",
+          "exampleEnglish": "Outside the ship, the boundless sea stretched away."
+        }
+      ],
+      "artwork": "20020_01",
+      "audio": "20020",
+      "backgroundColor": "#BCF0BD",
+      "primaryTextColor": "#103711",
+      "secondaryTextColor": "#447E45",
+      "relatedIds": [
+        "20019",
+        "20021"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "rounded",
+        "layout": "left",
+        "accentColor": "#8324DB"
+      },
+      "reading": "まんまん",
+      "phrase": {
+        "ja": "漫々たる大海",
+        "en": "manman taru taikai (the boundless ocean)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20021",
+      "japanese": "浩々",
+      "romaji": "KOU KOU",
+      "categoryIds": [
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Vast and wide",
+          "description": "Water spreading wide, or a space that seems to have no end.",
+          "exampleJapanese": "浩々たる湖面に月が映る。",
+          "exampleRomaji": "Kōkō taru komen ni tsuki ga utsuru.",
+          "exampleEnglish": "The moon is reflected on the wide, wide lake."
+        }
+      ],
+      "artwork": "20021_01",
+      "audio": "20021",
+      "backgroundColor": "#DCF4E1",
+      "primaryTextColor": "#103719",
+      "secondaryTextColor": "#447E50",
+      "relatedIds": [
+        "20020",
+        "20022"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "overlap",
+        "accentColor": "#A724DB"
+      },
+      "reading": "こうこう",
+      "phrase": {
+        "ja": "浩々たる湖",
+        "en": "kōkō taru mizuumi (a vast lake)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20022",
+      "japanese": "渺々",
+      "romaji": "BYOU BYOU",
+      "categoryIds": [
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Endlessly far",
+          "description": "So wide and far away that there seems to be no end.",
+          "exampleJapanese": "甲板から、渺々たる海原を眺めた。",
+          "exampleRomaji": "Kanpan kara, byōbyō taru unabara o nagameta.",
+          "exampleEnglish": "From the deck, I gazed out over the endless ocean."
+        }
+      ],
+      "artwork": "20022_01",
+      "audio": "20022",
+      "backgroundColor": "#DDF6DA",
+      "primaryTextColor": "#153710",
+      "secondaryTextColor": "#4B7E44",
+      "relatedIds": [
+        "20021",
+        "20023"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "left",
+        "accentColor": "#6A24DB"
+      },
+      "reading": "びょうびょう",
+      "phrase": {
+        "ja": "渺々たる大海原",
+        "en": "byōbyō taru ōunabara (an endless ocean)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20023",
+      "japanese": "茫々",
+      "romaji": "BOU BOU",
+      "categoryIds": [
+        "nature",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Vast and hazy",
+          "description": "Spreading so wide it fades into a haze.",
+          "exampleJapanese": "目の前に茫々たる砂漠が広がっていた。",
+          "exampleRomaji": "Me no mae ni bōbō taru sabaku ga hirogatte ita.",
+          "exampleEnglish": "A vast, hazy desert stretched before us."
+        },
+        {
+          "translation": "Hazy memory",
+          "description": "Blurred and hard to make out, like a faded memory.",
+          "exampleJapanese": "子どもの頃の記憶は茫々としている。",
+          "exampleRomaji": "Kodomo no koro no kioku wa bōbō to shite iru.",
+          "exampleEnglish": "My childhood memories are hazy."
+        }
+      ],
+      "artwork": "20023_01",
+      "audio": "20023",
+      "backgroundColor": "#DDF3E9",
+      "primaryTextColor": "#103725",
+      "secondaryTextColor": "#447E63",
+      "relatedIds": [
+        "20022",
+        "20024"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "overlap",
+        "accentColor": "#DB24D5"
+      },
+      "reading": "ぼうぼう",
+      "phrase": {
+        "ja": "茫々たる砂漠",
+        "en": "bōbō taru sabaku (a vast desert)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ],
+      "sameFormAs": "00779"
+    },
+    {
+      "id": "20024",
+      "japanese": "漠々",
+      "romaji": "BAKU BAKU",
+      "categoryIds": [
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Vast and empty",
+          "description": "Wide and open without end, or vague and hard to pin down.",
+          "exampleJapanese": "漠々たる荒野を一人で歩いた。",
+          "exampleRomaji": "Bakubaku taru kōya o hitori de aruita.",
+          "exampleEnglish": "I walked alone across the vast, empty wilderness."
+        }
+      ],
+      "artwork": "20024_01",
+      "audio": "20024",
+      "backgroundColor": "#CDF4D8",
+      "primaryTextColor": "#10371B",
+      "secondaryTextColor": "#447E54",
+      "relatedIds": [
+        "20023",
+        "20025"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#B424DB"
+      },
+      "reading": "ばくばく",
+      "phrase": {
+        "ja": "空々漠々",
+        "en": "kūkū bakubaku (vast and empty)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ],
+      "sameFormAs": "00795"
+    },
+    {
+      "id": "20025",
+      "japanese": "霏々",
+      "romaji": "HI HI",
+      "categoryIds": [
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Falling thick and steady",
+          "description": "Snow or rain coming down without stopping.",
+          "exampleJapanese": "窓の外では雪が霏々として降っている。",
+          "exampleRomaji": "Mado no soto de wa yuki ga hihi to shite futte iru.",
+          "exampleEnglish": "Outside the window, snow is falling thick and steady."
+        }
+      ],
+      "artwork": "20025_01",
+      "audio": "20025",
+      "backgroundColor": "#244819",
+      "primaryTextColor": "#E9F5E5",
+      "secondaryTextColor": "#AEC9A6",
+      "relatedIds": [
+        "20024",
+        "20026"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#825CEB"
+      },
+      "reading": "ひひ",
+      "phrase": {
+        "ja": "霏々として降る雪",
+        "en": "hihi to shite furu yuki (snow falling thick and steady)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20026",
+      "japanese": "皚々",
+      "romaji": "GAI GAI",
+      "categoryIds": [
+        "nature",
+        "light"
+      ],
+      "meanings": [
+        {
+          "translation": "Snow-white",
+          "description": "Everything pure white with snow or frost.",
+          "exampleJapanese": "一夜明けると、山は皚々たる雪に覆われていた。",
+          "exampleRomaji": "Ichiya akeru to, yama wa gaigai taru yuki ni ōwarete ita.",
+          "exampleEnglish": "By morning, the mountains were covered in dazzling white snow."
+        }
+      ],
+      "artwork": "20026_01",
+      "audio": "20026",
+      "backgroundColor": "#1B3914",
+      "primaryTextColor": "#E8F5E5",
+      "secondaryTextColor": "#ADC9A6",
+      "relatedIds": [
+        "20025",
+        "20027"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "overlap",
+        "accentColor": "#875CEB"
+      },
+      "reading": "がいがい",
+      "phrase": {
+        "ja": "皚々たる雪",
+        "en": "gaigai taru yuki (dazzling white snow)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20027",
+      "japanese": "峨々",
+      "romaji": "GA GA",
+      "categoryIds": [
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Towering and craggy",
+          "description": "Mountains or rocks rising steep and rugged.",
+          "exampleJapanese": "峨々たる岩山が目の前にそびえていた。",
+          "exampleRomaji": "Gaga taru iwayama ga me no mae ni sobiete ita.",
+          "exampleEnglish": "Craggy rock mountains towered in front of us."
+        }
+      ],
+      "artwork": "20027_01",
+      "audio": "20027",
+      "backgroundColor": "#225714",
+      "primaryTextColor": "#E8F5E5",
+      "secondaryTextColor": "#ADC9A6",
+      "relatedIds": [
+        "20026",
+        "20028"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "left",
+        "accentColor": "#875CEB"
+      },
+      "reading": "がが",
+      "phrase": {
+        "ja": "峨々たる山々",
+        "en": "gaga taru yamayama (towering, craggy mountains)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20028",
+      "japanese": "蒼々",
+      "romaji": "SOU SOU",
+      "categoryIds": [
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Deep blue, lush green",
+          "description": "Deep blue like the sky, or plants growing thick and green.",
+          "exampleJapanese": "頭上には蒼々たる空が広がっていた。",
+          "exampleRomaji": "Zujō ni wa sōsō taru sora ga hirogatte ita.",
+          "exampleEnglish": "The deep blue sky spread out overhead."
+        }
+      ],
+      "artwork": "20028_01",
+      "audio": "20028",
+      "backgroundColor": "#1D5835",
+      "primaryTextColor": "#E5F5EC",
+      "secondaryTextColor": "#A6C9B4",
+      "relatedIds": [
+        "20027",
+        "20029"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#DC5CEB"
+      },
+      "reading": "そうそう",
+      "phrase": {
+        "ja": "蒼々たる大空",
+        "en": "sōsō taru ōzora (the deep blue sky)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20029",
+      "japanese": "濛々",
+      "romaji": "MOU MOU",
+      "categoryIds": [
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Billowing thick",
+          "description": "Smoke, steam or dust filling the air so thickly you can't see.",
+          "exampleJapanese": "トラックが濛々と土煙を上げて走り去った。",
+          "exampleRomaji": "Torakku ga mōmō to tsuchikemuri o agete hashirisatta.",
+          "exampleEnglish": "The truck sped off in a thick cloud of dust."
+        }
+      ],
+      "artwork": "20029_01",
+      "audio": "20029",
+      "backgroundColor": "#CCF5D4",
+      "primaryTextColor": "#103717",
+      "secondaryTextColor": "#447E4E",
+      "relatedIds": [
+        "20028",
+        "20027"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "left",
+        "accentColor": "#A124DB"
+      },
+      "reading": "もうもう",
+      "phrase": {
+        "ja": "濛々たる土煙",
+        "en": "mōmō taru tsuchikemuri (a thick cloud of dust)"
+      },
+      "sources": [
+        "DJS"
+      ]
+    },
+    {
+      "id": "20030",
+      "japanese": "爛々",
+      "romaji": "RAN RAN",
+      "categoryIds": [
+        "light",
+        "facial-expressions"
+      ],
+      "meanings": [
+        {
+          "translation": "Blazing eyes",
+          "description": "Shining brightly, above all eyes glowing with intensity.",
+          "exampleJapanese": "獲物を見つけた猫の目が爛々と光った。",
+          "exampleRomaji": "Emono o mitsuketa neko no me ga ranran to hikatta.",
+          "exampleEnglish": "The cat's eyes blazed when it spotted its prey."
+        }
+      ],
+      "artwork": "20030_01",
+      "audio": "20030",
+      "backgroundColor": "#385B1A",
+      "primaryTextColor": "#EDF5E5",
+      "secondaryTextColor": "#B6C9A6",
+      "relatedIds": [
+        "20031",
+        "20032"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "rounded",
+        "layout": "overlap",
+        "accentColor": "#605CEB"
+      },
+      "reading": "らんらん",
+      "phrase": {
+        "ja": "目が爛々と光る",
+        "en": "me ga ranran to hikaru (eyes blazing)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20031",
+      "japanese": "炯々",
+      "romaji": "KEI KEI",
+      "categoryIds": [
+        "light",
+        "facial-expressions"
+      ],
+      "meanings": [
+        {
+          "translation": "Piercing gaze",
+          "description": "Eyes shining sharp and keen.",
+          "exampleJapanese": "老いた職人の目は炯々としていた。",
+          "exampleRomaji": "Oita shokunin no me wa keikei to shite ita.",
+          "exampleEnglish": "The old craftsman's eyes were sharp and piercing."
+        }
+      ],
+      "artwork": "20031_01",
+      "audio": "20031",
+      "backgroundColor": "#503D16",
+      "primaryTextColor": "#F5F0E5",
+      "secondaryTextColor": "#C9BEA6",
+      "relatedIds": [
+        "20030",
+        "20032"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#5CD3EB"
+      },
+      "reading": "けいけい",
+      "phrase": {
+        "ja": "眼光炯々",
+        "en": "gankō keikei (piercing eyes)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20032",
+      "japanese": "煌々",
+      "romaji": "KOU KOU",
+      "categoryIds": [
+        "light"
+      ],
+      "meanings": [
+        {
+          "translation": "Brilliantly lit",
+          "description": "Light shining bright and strong.",
+          "exampleJapanese": "夜遅くまで、工場の明かりが煌々とついていた。",
+          "exampleRomaji": "Yoru osoku made, kōjō no akari ga kōkō to tsuite ita.",
+          "exampleEnglish": "The factory lights blazed brightly late into the night."
+        }
+      ],
+      "artwork": "20032_01",
+      "audio": "20032",
+      "backgroundColor": "#553316",
+      "primaryTextColor": "#F5EDE5",
+      "secondaryTextColor": "#C9B6A6",
+      "relatedIds": [
+        "20031",
+        "20033"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#5CEBE6"
+      },
+      "reading": "こうこう",
+      "phrase": {
+        "ja": "煌々と輝く",
+        "en": "kōkō to kagayaku (to shine brilliantly)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20033",
+      "japanese": "皓々",
+      "romaji": "KOU KOU",
+      "categoryIds": [
+        "light",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Shining white",
+          "description": "A pure, clear white light, as of the moon.",
+          "exampleJapanese": "皓々たる月が雪の野を照らしていた。",
+          "exampleRomaji": "Kōkō taru tsuki ga yuki no no o terashite ita.",
+          "exampleEnglish": "The bright white moon lit the snowy field."
+        }
+      ],
+      "artwork": "20033_01",
+      "audio": "20033",
+      "backgroundColor": "#455819",
+      "primaryTextColor": "#F0F5E5",
+      "secondaryTextColor": "#BFC9A6",
+      "relatedIds": [
+        "20032",
+        "20034"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#5C78EB"
+      },
+      "reading": "こうこう",
+      "phrase": {
+        "ja": "皓々たる月",
+        "en": "kōkō taru tsuki (the bright white moon)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20034",
+      "japanese": "燦々",
+      "romaji": "SAN SAN",
+      "categoryIds": [
+        "light",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Brilliant sunshine",
+          "description": "Bright light, like the sun, pouring down.",
+          "exampleJapanese": "南の島に陽が燦々と降りそそぐ。",
+          "exampleRomaji": "Minami no shima ni hi ga sansan to furisosogu.",
+          "exampleEnglish": "Sunshine pours down brilliantly on the southern island."
+        }
+      ],
+      "artwork": "20034_01",
+      "audio": "20034",
+      "backgroundColor": "#422414",
+      "primaryTextColor": "#F5EAE5",
+      "secondaryTextColor": "#C9B2A6",
+      "relatedIds": [
+        "20033",
+        "20035"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "left",
+        "accentColor": "#5CEBD3"
+      },
+      "reading": "さんさん",
+      "phrase": {
+        "ja": "燦々と降りそそぐ陽",
+        "en": "sansan to furisosogu hi (sunlight pouring down)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20035",
+      "japanese": "灼々",
+      "romaji": "SHAKU SHAKU",
+      "categoryIds": [
+        "light"
+      ],
+      "meanings": [
+        {
+          "translation": "Radiant",
+          "description": "Shining bright and glowing, like flowers in full bloom.",
+          "exampleJapanese": "灼々たる桃の花が庭を彩った。",
+          "exampleRomaji": "Shakushaku taru momo no hana ga niwa o irodotta.",
+          "exampleEnglish": "Radiant peach blossoms brightened the garden."
+        }
+      ],
+      "artwork": "20035_01",
+      "audio": "20035",
+      "backgroundColor": "#E3EDBF",
+      "primaryTextColor": "#2F3710",
+      "secondaryTextColor": "#717E44",
+      "relatedIds": [
+        "20034",
+        "20036"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#2458DB"
+      },
+      "reading": "しゃくしゃく",
+      "phrase": {
+        "ja": "灼々たる笑顔",
+        "en": "shakushaku taru egao (a radiant smile)"
+      },
+      "sources": [
+        "DJS"
+      ],
+      "sameFormAs": "00925"
+    },
+    {
+      "id": "20036",
+      "japanese": "赫々",
+      "romaji": "KAKKAKU",
+      "categoryIds": [
+        "light",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Glorious",
+          "description": "Glowing bright red, or achievements that are splendid and famous.",
+          "exampleJapanese": "彼女は研究で赫々たる成果を挙げた。",
+          "exampleRomaji": "Kanojo wa kenkyū de kakkaku taru seika o ageta.",
+          "exampleEnglish": "She achieved glorious results in her research."
+        }
+      ],
+      "artwork": "20036_01",
+      "audio": "20036",
+      "backgroundColor": "#E8F7CA",
+      "primaryTextColor": "#2A3710",
+      "secondaryTextColor": "#6B7E44",
+      "relatedIds": [
+        "20035",
+        "20037"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "left",
+        "accentColor": "#2442DB"
+      },
+      "reading": "かっかく",
+      "phrase": {
+        "ja": "赫々たる成果",
+        "en": "kakkaku taru seika (glorious results)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20037",
+      "japanese": "炎々",
+      "romaji": "EN EN",
+      "categoryIds": [
+        "light",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Blazing",
+          "description": "Fire burning fiercely with high flames.",
+          "exampleJapanese": "キャンプファイヤーが炎々と燃え上がった。",
+          "exampleRomaji": "Kyanpufaiyā ga en'en to moeagatta.",
+          "exampleEnglish": "The campfire blazed up high."
+        }
+      ],
+      "artwork": "20037_01",
+      "audio": "20037",
+      "backgroundColor": "#44481E",
+      "primaryTextColor": "#F4F5E5",
+      "secondaryTextColor": "#C6C9A6",
+      "relatedIds": [
+        "20036",
+        "20035"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "overlap",
+        "accentColor": "#5C95EB"
+      },
+      "reading": "えんえん",
+      "phrase": {
+        "ja": "炎々と燃えさかる",
+        "en": "en'en to moesakaru (to blaze fiercely)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ],
+      "sameFormAs": "01960"
+    },
+    {
+      "id": "20038",
+      "japanese": "烈々",
+      "romaji": "RETSU RETSU",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Fierce and fiery",
+          "description": "Intense and full of burning force.",
+          "exampleJapanese": "決勝戦で、選手たちは烈々たる気迫を見せた。",
+          "exampleRomaji": "Kesshōsen de, senshutachi wa retsuretsu taru kihaku o miseta.",
+          "exampleEnglish": "In the final, the players showed fierce, fiery spirit."
+        }
+      ],
+      "artwork": "20038_01",
+      "audio": "20038",
+      "backgroundColor": "#532245",
+      "primaryTextColor": "#F5E5F0",
+      "secondaryTextColor": "#C9A6BF",
+      "relatedIds": [
+        "20040",
+        "20041"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#78EB5C"
+      },
+      "reading": "れつれつ",
+      "phrase": {
+        "ja": "気迫烈々",
+        "en": "kihaku retsuretsu (burning with fighting spirit)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20039",
+      "japanese": "隆々",
+      "romaji": "RYUU RYUU",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Bulging, thriving",
+          "description": "Muscles swelling powerfully, or something growing strong and flourishing.",
+          "exampleJapanese": "兄は筋骨隆々の体になった。",
+          "exampleRomaji": "Ani wa kinkotsu ryūryū no karada ni natta.",
+          "exampleEnglish": "My big brother has become bulging with muscle."
+        }
+      ],
+      "artwork": "20039_01",
+      "audio": "20039",
+      "backgroundColor": "#41151D",
+      "primaryTextColor": "#F5E5E8",
+      "secondaryTextColor": "#C9A6AC",
+      "relatedIds": [
+        "20051"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#5CEB89"
+      },
+      "reading": "りゅうりゅう",
+      "phrase": {
+        "ja": "筋骨隆々",
+        "en": "kinkotsu ryūryū (bulging with muscle)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20040",
+      "japanese": "堂々",
+      "romaji": "DOU DOU",
+      "categoryIds": [
+        "emotions",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Dignified and bold",
+          "description": "Grand and imposing, acting openly with nothing to hide.",
+          "exampleJapanese": "彼女は大勢の前で堂々とスピーチした。",
+          "exampleRomaji": "Kanojo wa ōzei no mae de dōdō to supīchi shita.",
+          "exampleEnglish": "She gave her speech boldly in front of a big crowd."
+        }
+      ],
+      "artwork": "20040_01",
+      "audio": "20040",
+      "backgroundColor": "#3E1E26",
+      "primaryTextColor": "#F5E5E9",
+      "secondaryTextColor": "#C9A6AF",
+      "relatedIds": [
+        "20041",
+        "20038"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "overlap",
+        "accentColor": "#5CEB7F"
+      },
+      "reading": "どうどう",
+      "phrase": {
+        "ja": "威風堂々・正々堂々",
+        "en": "ifū dōdō, seisei dōdō (majestic; fair and square)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ],
+      "sameFormAs": "00777"
+    },
+    {
+      "id": "20041",
+      "japanese": "悠々",
+      "romaji": "YUU YUU",
+      "categoryIds": [
+        "emotions",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Calm and unhurried",
+          "description": "Relaxed and at ease, with plenty of room or time.",
+          "exampleJapanese": "鯨が海を悠々と泳いでいる。",
+          "exampleRomaji": "Kujira ga umi o yūyū to oyoide iru.",
+          "exampleEnglish": "A whale swims calmly through the sea."
+        }
+      ],
+      "artwork": "20041_01",
+      "audio": "20041",
+      "backgroundColor": "#411520",
+      "primaryTextColor": "#F5E5E9",
+      "secondaryTextColor": "#C9A6AF",
+      "relatedIds": [
+        "20040",
+        "20042"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "left",
+        "accentColor": "#5CEB7F"
+      },
+      "reading": "ゆうゆう",
+      "phrase": {
+        "ja": "悠々自適",
+        "en": "yūyū jiteki (living a free and easy life)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20042",
+      "japanese": "淡々",
+      "romaji": "TAN TAN",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Calm and plain",
+          "description": "Light in color or taste, or calm and matter-of-fact without strong feelings.",
+          "exampleJapanese": "彼は苦労話を淡々と語った。",
+          "exampleRomaji": "Kare wa kurōbanashi o tantan to katatta.",
+          "exampleEnglish": "He told the story of his hardships calmly, without fuss."
+        }
+      ],
+      "artwork": "20042_01",
+      "audio": "20042",
+      "backgroundColor": "#F5DAD6",
+      "primaryTextColor": "#371510",
+      "secondaryTextColor": "#7E4B44",
+      "relatedIds": [
+        "20041",
+        "20040"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#24DB95"
+      },
+      "reading": "たんたん",
+      "phrase": {
+        "ja": "淡々と語る",
+        "en": "tantan to kataru (to speak calmly, matter-of-factly)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ],
+      "sameFormAs": "01412",
+      "needsCheck": "本編のたんたん（Matter-of-factly）と意味が重なる。例に挙がった語なので入れた。外すかは本人の判断"
+    },
+    {
+      "id": "20043",
+      "japanese": "坦々",
+      "romaji": "TAN TAN",
+      "categoryIds": [
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Flat and uneventful",
+          "description": "A road that is flat and even, or days that pass without change.",
+          "exampleJapanese": "祖母は田舎で坦々とした日々を送っている。",
+          "exampleRomaji": "Sobo wa inaka de tantan to shita hibi o okutte iru.",
+          "exampleEnglish": "Grandma lives a quiet, uneventful life in the countryside."
+        }
+      ],
+      "artwork": "20043_01",
+      "audio": "20043",
+      "backgroundColor": "#132534",
+      "primaryTextColor": "#E5EEF5",
+      "secondaryTextColor": "#A6B9C9",
+      "relatedIds": [
+        "20046",
+        "20048"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#EB5C60"
+      },
+      "reading": "たんたん",
+      "phrase": {
+        "ja": "坦々とした道",
+        "en": "tantan to shita michi (a flat, even road)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ],
+      "sameFormAs": "01412"
+    },
+    {
+      "id": "20044",
+      "japanese": "眈々",
+      "romaji": "TAN TAN",
+      "categoryIds": [
+        "facial-expressions",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Eyeing a chance",
+          "description": "Watching sharply and waiting for a chance to strike.",
+          "exampleJapanese": "二位のチームが首位を虎視眈々と狙っている。",
+          "exampleRomaji": "Ni-i no chīmu ga shui o koshi tantan to neratte iru.",
+          "exampleEnglish": "The second-place team is watching closely for a chance to take first."
+        }
+      ],
+      "artwork": "20044_01",
+      "audio": "20044",
+      "backgroundColor": "#DBEEC9",
+      "primaryTextColor": "#233710",
+      "secondaryTextColor": "#607E44",
+      "relatedIds": [
+        "20059"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "overlap",
+        "accentColor": "#2724DB"
+      },
+      "reading": "たんたん",
+      "phrase": {
+        "ja": "虎視眈々",
+        "en": "koshi tantan (watching like a tiger for a chance)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ],
+      "sameFormAs": "01412"
+    },
+    {
+      "id": "20045",
+      "japanese": "粛々",
+      "romaji": "SHUKU SHUKU",
+      "categoryIds": [
+        "movement",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Quietly and solemnly",
+          "description": "Hushed and serious, going ahead calmly without fuss.",
+          "exampleJapanese": "式は粛々と進められた。",
+          "exampleRomaji": "Shiki wa shukushuku to susumerareta.",
+          "exampleEnglish": "The ceremony went ahead quietly and solemnly."
+        }
+      ],
+      "artwork": "20045_01",
+      "audio": "20045",
+      "backgroundColor": "#145252",
+      "primaryTextColor": "#E5F5F5",
+      "secondaryTextColor": "#A6C9C9",
+      "relatedIds": [
+        "20061",
+        "20079"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#EB5CA3"
+      },
+      "reading": "しゅくしゅく",
+      "phrase": {
+        "ja": "粛々と進める",
+        "en": "shukushuku to susumeru (to proceed quietly and solemnly)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20046",
+      "japanese": "延々",
+      "romaji": "EN EN",
+      "categoryIds": [
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "On and on",
+          "description": "Going on for a very long time without end.",
+          "exampleJapanese": "会議は延々五時間も続いた。",
+          "exampleRomaji": "Kaigi wa en'en gojikan mo tsuzuita.",
+          "exampleEnglish": "The meeting went on and on for five hours."
+        }
+      ],
+      "artwork": "20046_01",
+      "audio": "20046",
+      "backgroundColor": "#144052",
+      "primaryTextColor": "#E5F1F5",
+      "secondaryTextColor": "#A6BFC9",
+      "relatedIds": [
+        "20048",
+        "20043"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#EB5C7B"
+      },
+      "reading": "えんえん",
+      "phrase": {
+        "ja": "延々と続く",
+        "en": "en'en to tsuzuku (to go on and on)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ],
+      "sameFormAs": "01960"
+    },
+    {
+      "id": "20047",
+      "japanese": "綿々",
+      "romaji": "MEN MEN",
+      "categoryIds": [
+        "emotions",
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Unbroken",
+          "description": "Going on for a long time without ever stopping.",
+          "exampleJapanese": "手紙には故郷への思いが綿々とつづられていた。",
+          "exampleRomaji": "Tegami ni wa furusato e no omoi ga menmen to tsuzurarete ita.",
+          "exampleEnglish": "The letter went on and on about longing for home."
+        }
+      ],
+      "artwork": "20047_01",
+      "audio": "20047",
+      "backgroundColor": "#F2BAC2",
+      "primaryTextColor": "#371015",
+      "secondaryTextColor": "#7E444C",
+      "relatedIds": [
+        "20049",
+        "20042"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#24DB67"
+      },
+      "reading": "めんめん",
+      "phrase": {
+        "ja": "綿々とつづる",
+        "en": "menmen to tsuzuru (to write on and on)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20048",
+      "japanese": "縷々",
+      "romaji": "RU RU",
+      "categoryIds": [
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "In fine detail",
+          "description": "Going on long and thin without a break, or explaining point by point.",
+          "exampleJapanese": "店員が商品の特長を縷々説明してくれた。",
+          "exampleRomaji": "Ten'in ga shōhin no tokuchō o ruru setsumei shite kureta.",
+          "exampleEnglish": "The clerk explained the product's features in great detail."
+        }
+      ],
+      "artwork": "20048_01",
+      "audio": "20048",
+      "backgroundColor": "#CED3F2",
+      "primaryTextColor": "#101537",
+      "secondaryTextColor": "#444C7E",
+      "relatedIds": [
+        "20046",
+        "20050"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#DB6724"
+      },
+      "reading": "るる",
+      "phrase": {
+        "ja": "縷々説明する",
+        "en": "ruru setsumei suru (to explain in great detail)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20049",
+      "japanese": "切々",
+      "romaji": "SETSU SETSU",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Heartfelt",
+          "description": "Deeply moving and sincere, touching the heart.",
+          "exampleJapanese": "彼女は切々と思いを訴えた。",
+          "exampleRomaji": "Kanojo wa setsusetsu to omoi o uttaeta.",
+          "exampleEnglish": "She poured out her feelings from the heart."
+        }
+      ],
+      "artwork": "20049_01",
+      "audio": "20049",
+      "backgroundColor": "#F1BCF5",
+      "primaryTextColor": "#351037",
+      "secondaryTextColor": "#7A447E",
+      "relatedIds": [
+        "20047",
+        "20052"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#8CDB24"
+      },
+      "reading": "せつせつ",
+      "phrase": {
+        "ja": "切々と訴える",
+        "en": "setsusetsu to uttaeru (to plead from the heart)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20050",
+      "japanese": "懇々",
+      "romaji": "KON KON",
+      "categoryIds": [
+        "daily-life",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Patiently and kindly",
+          "description": "Explaining or advising again and again, with sincere care.",
+          "exampleJapanese": "先生は生徒に懇々と言い聞かせた。",
+          "exampleRomaji": "Sensei wa seito ni konkon to iikikaseta.",
+          "exampleEnglish": "The teacher patiently and kindly talked the student through it."
+        }
+      ],
+      "artwork": "20050_01",
+      "audio": "20050",
+      "backgroundColor": "#C2DCEB",
+      "primaryTextColor": "#102937",
+      "secondaryTextColor": "#44697E",
+      "relatedIds": [
+        "20048",
+        "20046"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "left",
+        "accentColor": "#DB243C"
+      },
+      "reading": "こんこん",
+      "phrase": {
+        "ja": "懇々と諭す",
+        "en": "konkon to satosu (to counsel patiently and kindly)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ],
+      "sameFormAs": "00481"
+    },
+    {
+      "id": "20051",
+      "japanese": "昏々",
+      "romaji": "KON KON",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Sound asleep",
+          "description": "Sleeping deeply, as if unconscious.",
+          "exampleJapanese": "熱が下がるまで、弟は昏々と眠り続けた。",
+          "exampleRomaji": "Netsu ga sagaru made, otōto wa konkon to nemuri tsuzuketa.",
+          "exampleEnglish": "My little brother slept soundly until his fever went down."
+        }
+      ],
+      "artwork": "20051_01",
+      "audio": "20051",
+      "backgroundColor": "#381B0F",
+      "primaryTextColor": "#F5EAE5",
+      "secondaryTextColor": "#C9B0A6",
+      "relatedIds": [
+        "20039"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#5CEBCC"
+      },
+      "reading": "こんこん",
+      "phrase": {
+        "ja": "昏々と眠る",
+        "en": "konkon to nemuru (to sleep deeply)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ],
+      "sameFormAs": "00481"
+    },
+    {
+      "id": "20052",
+      "japanese": "藹々",
+      "romaji": "AI AI",
+      "categoryIds": [
+        "emotions",
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Warm and friendly",
+          "description": "A peaceful, harmonious mood among people (first said of plants growing thick).",
+          "exampleJapanese": "チームは和気藹々とした雰囲気だ。",
+          "exampleRomaji": "Chīmu wa waki aiai to shita fun'iki da.",
+          "exampleEnglish": "The team has a warm, friendly atmosphere."
+        }
+      ],
+      "artwork": "20052_01",
+      "audio": "20052",
+      "backgroundColor": "#F2BBC2",
+      "primaryTextColor": "#371015",
+      "secondaryTextColor": "#7E444C",
+      "relatedIds": [
+        "20053",
+        "20054"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "left",
+        "accentColor": "#24DB67"
+      },
+      "reading": "あいあい",
+      "phrase": {
+        "ja": "和気藹々",
+        "en": "waki aiai (a warm, friendly mood)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20053",
+      "japanese": "嬉々",
+      "romaji": "KI KI",
+      "categoryIds": [
+        "emotions",
+        "facial-expressions"
+      ],
+      "meanings": [
+        {
+          "translation": "Gleeful",
+          "description": "Happy and enjoying oneself.",
+          "exampleJapanese": "子どもたちは嬉々として雪遊びをした。",
+          "exampleRomaji": "Kodomotachi wa kiki to shite yukiasobi o shita.",
+          "exampleEnglish": "The children played in the snow gleefully."
+        }
+      ],
+      "artwork": "20053_01",
+      "audio": "20053",
+      "backgroundColor": "#EECDF4",
+      "primaryTextColor": "#311037",
+      "secondaryTextColor": "#75447E",
+      "relatedIds": [
+        "20052",
+        "20054"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "overlap",
+        "accentColor": "#9BDB24"
+      },
+      "reading": "きき",
+      "phrase": {
+        "ja": "嬉々として",
+        "en": "kiki to shite (gleefully)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20054",
+      "japanese": "揚々",
+      "romaji": "YOU YOU",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Triumphant",
+          "description": "Proud and pleased with oneself.",
+          "exampleJapanese": "優勝したチームは意気揚々と帰ってきた。",
+          "exampleRomaji": "Yūshō shita chīmu wa iki yōyō to kaette kita.",
+          "exampleEnglish": "The winning team came home in triumph."
+        }
+      ],
+      "artwork": "20054_01",
+      "audio": "20054",
+      "backgroundColor": "#EAC3C3",
+      "primaryTextColor": "#371110",
+      "secondaryTextColor": "#7E4544",
+      "relatedIds": [
+        "20053",
+        "20055"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#24DB83"
+      },
+      "reading": "ようよう",
+      "phrase": {
+        "ja": "意気揚々",
+        "en": "iki yōyō (in high spirits, triumphant)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20055",
+      "japanese": "満々",
+      "romaji": "MAN MAN",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Brimming",
+          "description": "Filled right up to the top.",
+          "exampleJapanese": "弟は自信満々でテストに向かった。",
+          "exampleRomaji": "Otōto wa jishin manman de tesuto ni mukatta.",
+          "exampleEnglish": "My little brother went to the test brimming with confidence."
+        }
+      ],
+      "artwork": "20055_01",
+      "audio": "20055",
+      "backgroundColor": "#EEBEE3",
+      "primaryTextColor": "#37102E",
+      "secondaryTextColor": "#7E4470",
+      "relatedIds": [
+        "20054",
+        "20056"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "left",
+        "accentColor": "#55DB24"
+      },
+      "reading": "まんまん",
+      "phrase": {
+        "ja": "自信満々",
+        "en": "jishin manman (brimming with confidence)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20056",
+      "japanese": "津々",
+      "romaji": "SHIN SHIN",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Welling up",
+          "description": "Overflowing, springing up one after another, said above all of curiosity.",
+          "exampleJapanese": "子どもたちは手品に興味津々だ。",
+          "exampleRomaji": "Kodomotachi wa tejina ni kyōmi shinshin da.",
+          "exampleEnglish": "The children are bursting with curiosity about the magic trick."
+        }
+      ],
+      "artwork": "20056_01",
+      "audio": "20056",
+      "backgroundColor": "#39173A",
+      "primaryTextColor": "#F5E5F5",
+      "secondaryTextColor": "#C8A6C9",
+      "relatedIds": [
+        "20055",
+        "20057"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "overlap",
+        "accentColor": "#A8EB5C"
+      },
+      "reading": "しんしん",
+      "phrase": {
+        "ja": "興味津々",
+        "en": "kyōmi shinshin (bursting with curiosity)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ],
+      "sameFormAs": "00091"
+    },
+    {
+      "id": "20057",
+      "japanese": "綽々",
+      "romaji": "SHAKU SHAKU",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Calm and composed",
+          "description": "Relaxed, with plenty of room to spare.",
+          "exampleJapanese": "彼は余裕綽々で試験を終えた。",
+          "exampleRomaji": "Kare wa yoyū shakushaku de shiken o oeta.",
+          "exampleEnglish": "He finished the exam calmly, with time to spare."
+        }
+      ],
+      "artwork": "20057_01",
+      "audio": "20057",
+      "backgroundColor": "#EAC7D2",
+      "primaryTextColor": "#37101C",
+      "secondaryTextColor": "#7E4455",
+      "relatedIds": [
+        "20056",
+        "20058"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "left",
+        "accentColor": "#24DB48"
+      },
+      "reading": "しゃくしゃく",
+      "phrase": {
+        "ja": "余裕綽々",
+        "en": "yoyū shakushaku (calm, with plenty to spare)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ],
+      "sameFormAs": "00925"
+    },
+    {
+      "id": "20058",
+      "japanese": "飄々",
+      "romaji": "HYOU HYOU",
+      "categoryIds": [
+        "emotions",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Breezy and carefree",
+          "description": "Light and free, not tied down by worldly things, like something drifting in the wind.",
+          "exampleJapanese": "祖父は何を言われても飄々としている。",
+          "exampleRomaji": "Sofu wa nani o iwarete mo hyōhyō to shite iru.",
+          "exampleEnglish": "Whatever people say, Grandpa stays breezy and carefree."
+        }
+      ],
+      "artwork": "20058_01",
+      "audio": "20058",
+      "backgroundColor": "#4E132C",
+      "primaryTextColor": "#F5E5EC",
+      "secondaryTextColor": "#C9A6B5",
+      "relatedIds": [
+        "20057",
+        "20056"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "overlap",
+        "accentColor": "#5CEB68"
+      },
+      "reading": "ひょうひょう",
+      "phrase": {
+        "ja": "飄々とした人",
+        "en": "hyōhyō to shita hito (a breezy, free-spirited person)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20059",
+      "japanese": "楚々",
+      "romaji": "SO SO",
+      "categoryIds": [
+        "facial-expressions",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Graceful and pure",
+          "description": "Neat, modest and lovely, like a small white flower.",
+          "exampleJapanese": "野に楚々とした白い花が咲いていた。",
+          "exampleRomaji": "No ni soso to shita shiroi hana ga saite ita.",
+          "exampleEnglish": "A graceful little white flower bloomed in the field."
+        }
+      ],
+      "artwork": "20059_01",
+      "audio": "20059",
+      "backgroundColor": "#3A3412",
+      "primaryTextColor": "#F5F3E5",
+      "secondaryTextColor": "#C9C4A6",
+      "relatedIds": [
+        "20044"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#5CBBEB"
+      },
+      "reading": "そそ",
+      "phrase": {
+        "ja": "楚々とした人",
+        "en": "soso to shita hito (a graceful, modest person)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20060",
+      "japanese": "嫋々",
+      "romaji": "JOU JOU",
+      "categoryIds": [
+        "sounds",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Lingering, trailing",
+          "description": "A sound that is thin and long, fading slowly away.",
+          "exampleJapanese": "笛の音が嫋々と夜空に消えていった。",
+          "exampleRomaji": "Fue no ne ga jōjō to yozora ni kiete itta.",
+          "exampleEnglish": "The flute's note trailed off slowly into the night sky."
+        }
+      ],
+      "artwork": "20060_01",
+      "audio": "20060",
+      "backgroundColor": "#E3C3E9",
+      "primaryTextColor": "#311037",
+      "secondaryTextColor": "#75447E",
+      "relatedIds": [
+        "20078",
+        "20016"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#9BDB24"
+      },
+      "reading": "じょうじょう",
+      "phrase": {
+        "ja": "余韻嫋々",
+        "en": "yoin jōjō (a lingering echo)"
+      },
+      "sources": [
+        "DJS"
+      ]
+    },
+    {
+      "id": "20061",
+      "japanese": "翩々",
+      "romaji": "HEN PEN",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Fluttering lightly",
+          "description": "Light things fluttering and flapping in the air.",
+          "exampleJapanese": "校庭に旗が翩々とひるがえっている。",
+          "exampleRomaji": "Kōtei ni hata ga henpen to hirugaette iru.",
+          "exampleEnglish": "Flags are fluttering lightly over the schoolyard."
+        }
+      ],
+      "artwork": "20061_01",
+      "audio": "20061",
+      "backgroundColor": "#1C373B",
+      "primaryTextColor": "#E5F3F5",
+      "secondaryTextColor": "#A6C5C9",
+      "relatedIds": [
+        "20045",
+        "20079"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#EB5C92"
+      },
+      "reading": "へんぺん",
+      "phrase": {
+        "ja": "翩々とひるがえる",
+        "en": "henpen to hirugaeru (to flutter lightly)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20062",
+      "japanese": "紛々",
+      "romaji": "FUN PUN",
+      "categoryIds": [
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "All over the place",
+          "description": "Mixed up and scattered, with many ideas flying around.",
+          "exampleJapanese": "事件の原因については諸説紛々だ。",
+          "exampleRomaji": "Jiken no gen'in ni tsuite wa shosetsu funpun da.",
+          "exampleEnglish": "Theories about the cause of the incident are all over the place."
+        }
+      ],
+      "artwork": "20062_01",
+      "audio": "20062",
+      "backgroundColor": "#D1D7F5",
+      "primaryTextColor": "#101637",
+      "secondaryTextColor": "#444D7E",
+      "relatedIds": [
+        "20050",
+        "20074"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#DB6424"
+      },
+      "reading": "ふんぷん",
+      "phrase": {
+        "ja": "諸説紛々",
+        "en": "shosetsu funpun (opinions all over the place)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20063",
+      "japanese": "芬々",
+      "romaji": "FUN PUN",
+      "categoryIds": [
+        "food",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Strongly scented",
+          "description": "A strong smell drifting about (once only of good scents, now of bad ones too).",
+          "exampleJapanese": "部屋に花の香りが芬々と漂っている。",
+          "exampleRomaji": "Heya ni hana no kaori ga funpun to tadayotte iru.",
+          "exampleEnglish": "The strong scent of flowers fills the room."
+        }
+      ],
+      "artwork": "20063_01",
+      "audio": "20063",
+      "backgroundColor": "#F5D5D1",
+      "primaryTextColor": "#371510",
+      "secondaryTextColor": "#7E4B44",
+      "relatedIds": [],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#24DB95"
+      },
+      "reading": "ふんぷん",
+      "phrase": {
+        "ja": "芬々たる香り",
+        "en": "funpun taru kaori (a strong fragrance)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20064",
+      "japanese": "冥々",
+      "romaji": "MEI MEI",
+      "categoryIds": [
+        "light",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Dark and unseen",
+          "description": "Dark and dim, where nothing can be seen clearly ahead.",
+          "exampleJapanese": "冥々たる闇の中を手探りで進んだ。",
+          "exampleRomaji": "Meimei taru yami no naka o tesaguri de susunda.",
+          "exampleEnglish": "I felt my way forward through the deep darkness."
+        }
+      ],
+      "artwork": "20064_01",
+      "audio": "20064",
+      "backgroundColor": "#462B1B",
+      "primaryTextColor": "#F5EBE5",
+      "secondaryTextColor": "#C9B3A6",
+      "relatedIds": [
+        "20037",
+        "20036"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#5CEBDA"
+      },
+      "reading": "めいめい",
+      "phrase": {
+        "ja": "冥々たる闇",
+        "en": "meimei taru yami (deep darkness)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20065",
+      "japanese": "沈々",
+      "romaji": "CHIN CHIN",
+      "categoryIds": [
+        "nature",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Deep and silent",
+          "description": "Utterly hushed, as on a late, still night.",
+          "exampleJapanese": "夜は沈々と更けていった。",
+          "exampleRomaji": "Yoru wa chinchin to fukete itta.",
+          "exampleEnglish": "The night grew deep and silent."
+        }
+      ],
+      "artwork": "20065_01",
+      "audio": "20065",
+      "backgroundColor": "#C4EEC9",
+      "primaryTextColor": "#103715",
+      "secondaryTextColor": "#447E4B",
+      "relatedIds": [
+        "20066",
+        "20067"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "left",
+        "accentColor": "#9524DB"
+      },
+      "reading": "ちんちん",
+      "phrase": {
+        "ja": "夜は沈々と更ける",
+        "en": "yoru wa chinchin to fukeru (the night grows deep and still)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20066",
+      "japanese": "寥々",
+      "romaji": "RYOU RYOU",
+      "categoryIds": [
+        "nature",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Sparse and lonely",
+          "description": "Empty and lonely, or very few in number.",
+          "exampleJapanese": "雨の日の観客席は寥々としていた。",
+          "exampleRomaji": "Ame no hi no kankyakuseki wa ryōryō to shite ita.",
+          "exampleEnglish": "On the rainy day, the stands were nearly empty."
+        }
+      ],
+      "artwork": "20066_01",
+      "audio": "20066",
+      "backgroundColor": "#DBF5EF",
+      "primaryTextColor": "#10372E",
+      "secondaryTextColor": "#447E70",
+      "relatedIds": [
+        "20065",
+        "20067"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#DB24AA"
+      },
+      "reading": "りょうりょう",
+      "phrase": {
+        "ja": "寥々たる荒野",
+        "en": "ryōryō taru kōya (a lonely, empty wilderness)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20067",
+      "japanese": "寂々",
+      "romaji": "SEKI SEKI",
+      "categoryIds": [
+        "nature",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Hushed and lonely",
+          "description": "Quiet and still, with no one around.",
+          "exampleJapanese": "冬の山は寂々として、鳥の声もない。",
+          "exampleRomaji": "Fuyu no yama wa sekiseki to shite, tori no koe mo nai.",
+          "exampleEnglish": "The winter mountain is hushed and lonely, without even a birdsong."
+        }
+      ],
+      "artwork": "20067_01",
+      "audio": "20067",
+      "backgroundColor": "#C8F4C3",
+      "primaryTextColor": "#143710",
+      "secondaryTextColor": "#4A7E44",
+      "relatedIds": [
+        "20066",
+        "20065"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#6D24DB"
+      },
+      "reading": "せきせき",
+      "phrase": {
+        "ja": "寂々たる深山",
+        "en": "sekiseki taru shinzan (deep, lonely mountains)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20068",
+      "japanese": "鬱々",
+      "romaji": "UTSU UTSU",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Brooding",
+          "description": "Weighed down by worry, unable to feel cheerful.",
+          "exampleJapanese": "雨続きで、鬱々とした日を過ごしている。",
+          "exampleRomaji": "Amatsuzuki de, utsuutsu to shita hi o sugoshite iru.",
+          "exampleEnglish": "With all this rain, I've been spending gloomy, brooding days."
+        }
+      ],
+      "artwork": "20068_01",
+      "audio": "20068",
+      "backgroundColor": "#E9C3CF",
+      "primaryTextColor": "#37101D",
+      "secondaryTextColor": "#7E4456",
+      "relatedIds": [
+        "20069",
+        "20070"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "left",
+        "accentColor": "#24DB45"
+      },
+      "reading": "うつうつ",
+      "phrase": {
+        "ja": "鬱々として楽しまず",
+        "en": "utsuutsu to shite tanoshimazu (brooding, unable to enjoy anything)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20069",
+      "japanese": "悶々",
+      "romaji": "MON MON",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Tormented",
+          "description": "Agonizing over something, unable to let it go.",
+          "exampleJapanese": "返事が来ず、一晩中悶々とした。",
+          "exampleRomaji": "Henji ga kozu, hitobanjū monmon to shita.",
+          "exampleEnglish": "No reply came, and I agonized over it all night."
+        }
+      ],
+      "artwork": "20069_01",
+      "audio": "20069",
+      "backgroundColor": "#3D1537",
+      "primaryTextColor": "#F5E5F3",
+      "secondaryTextColor": "#C9A6C5",
+      "relatedIds": [
+        "20068",
+        "20070"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#90EB5C"
+      },
+      "reading": "もんもん",
+      "phrase": {
+        "ja": "悶々として眠れない",
+        "en": "monmon to shite nemurenai (lying awake in torment)"
+      },
+      "sources": [
+        "DJS"
+      ]
+    },
+    {
+      "id": "20070",
+      "japanese": "怏々",
+      "romaji": "OU OU",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Discontented",
+          "description": "Dissatisfied and gloomy, unable to cheer up.",
+          "exampleJapanese": "補欠になった兄は怏々として楽しまなかった。",
+          "exampleRomaji": "Hoketsu ni natta ani wa ōō to shite tanoshimanakatta.",
+          "exampleEnglish": "After being made a reserve, my brother was too discontented to enjoy anything."
+        }
+      ],
+      "artwork": "20070_01",
+      "audio": "20070",
+      "backgroundColor": "#ECCBEB",
+      "primaryTextColor": "#371037",
+      "secondaryTextColor": "#7E447D",
+      "relatedIds": [
+        "20069",
+        "20071"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#7CDB24"
+      },
+      "reading": "おうおう",
+      "phrase": {
+        "ja": "怏々として楽しまず",
+        "en": "ōō to shite tanoshimazu (sulking, unable to enjoy anything)"
+      },
+      "sources": [
+        "DJS"
+      ]
+    },
+    {
+      "id": "20071",
+      "japanese": "恐々",
+      "romaji": "KYOU KYOU",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Fearful and wary",
+          "description": "Afraid and nervous, in awe or worry.",
+          "exampleJapanese": "社員たちは結果を戦々恐々として待った。",
+          "exampleRomaji": "Shaintachi wa kekka o sensen kyōkyō to shite matta.",
+          "exampleEnglish": "The staff waited for the results trembling with fear."
+        }
+      ],
+      "artwork": "20071_01",
+      "audio": "20071",
+      "backgroundColor": "#F2C0E9",
+      "primaryTextColor": "#371031",
+      "secondaryTextColor": "#7E4474",
+      "relatedIds": [
+        "20070",
+        "20072"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "rounded",
+        "layout": "left",
+        "accentColor": "#61DB24"
+      },
+      "reading": "きょうきょう",
+      "phrase": {
+        "ja": "戦々恐々",
+        "en": "sensen kyōkyō (trembling with fear)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20072",
+      "japanese": "汲々",
+      "romaji": "KYUU KYUU",
+      "categoryIds": [
+        "emotions",
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Single-mindedly busy",
+          "description": "So caught up in one thing that there is no room for anything else.",
+          "exampleJapanese": "彼は目先の利益に汲々としている。",
+          "exampleRomaji": "Kare wa mesaki no rieki ni kyūkyū to shite iru.",
+          "exampleEnglish": "He's caught up in nothing but short-term profit."
+        }
+      ],
+      "artwork": "20072_01",
+      "audio": "20072",
+      "backgroundColor": "#EEBFC6",
+      "primaryTextColor": "#371017",
+      "secondaryTextColor": "#7E444E",
+      "relatedIds": [
+        "20071",
+        "20073"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "overlap",
+        "accentColor": "#24DB61"
+      },
+      "reading": "きゅうきゅう",
+      "phrase": {
+        "ja": "保身に汲々とする",
+        "en": "hoshin ni kyūkyū to suru (to be busy only protecting oneself)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ],
+      "sameFormAs": "01045"
+    },
+    {
+      "id": "20073",
+      "japanese": "唯々",
+      "romaji": "I I",
+      "categoryIds": [
+        "emotions",
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Meekly obeying",
+          "description": "Going along with whatever you're told, without a word against it.",
+          "exampleJapanese": "彼は上司の命令に唯々諾々と従った。",
+          "exampleRomaji": "Kare wa jōshi no meirei ni ii dakudaku to shitagatta.",
+          "exampleEnglish": "He meekly followed his boss's orders."
+        }
+      ],
+      "artwork": "20073_01",
+      "audio": "20073",
+      "backgroundColor": "#462034",
+      "primaryTextColor": "#F5E5EE",
+      "secondaryTextColor": "#C9A6B9",
+      "relatedIds": [
+        "20072",
+        "20071"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#60EB5C"
+      },
+      "reading": "いい",
+      "phrase": {
+        "ja": "唯々諾々",
+        "en": "ii dakudaku (meekly doing as told)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20074",
+      "japanese": "営々",
+      "romaji": "EI EI",
+      "categoryIds": [
+        "daily-life",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Tirelessly",
+          "description": "Working hard without rest over a long time.",
+          "exampleJapanese": "祖父母は営々と畑を守ってきた。",
+          "exampleRomaji": "Sofubo wa eiei to hatake o mamotte kita.",
+          "exampleEnglish": "My grandparents have tirelessly kept the farm going."
+        }
+      ],
+      "artwork": "20074_01",
+      "audio": "20074",
+      "backgroundColor": "#BECBEE",
+      "primaryTextColor": "#101B37",
+      "secondaryTextColor": "#44537E",
+      "relatedIds": [
+        "20075",
+        "20076"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#DB4F24"
+      },
+      "reading": "えいえい",
+      "phrase": {
+        "ja": "営々と働く",
+        "en": "eiei to hataraku (to work tirelessly)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20075",
+      "japanese": "孜々",
+      "romaji": "SHI SHI",
+      "categoryIds": [
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Diligently",
+          "description": "Working hard and steadily, never giving up.",
+          "exampleJapanese": "彼女は孜々として研究を続けた。",
+          "exampleRomaji": "Kanojo wa shishi to shite kenkyū o tsuzuketa.",
+          "exampleEnglish": "She diligently kept on with her research."
+        }
+      ],
+      "artwork": "20075_01",
+      "audio": "20075",
+      "backgroundColor": "#D3E8F3",
+      "primaryTextColor": "#102A37",
+      "secondaryTextColor": "#446A7E",
+      "relatedIds": [
+        "20074",
+        "20076"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#DB243F"
+      },
+      "reading": "しし",
+      "phrase": {
+        "ja": "孜々として",
+        "en": "shishi to shite (diligently)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20076",
+      "japanese": "累々",
+      "romaji": "RUI RUI",
+      "categoryIds": [
+        "daily-life",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Piled up",
+          "description": "Things heaped one on top of another, or lined up in a long row.",
+          "exampleJapanese": "浜辺には流木が累々と積み重なっていた。",
+          "exampleRomaji": "Hamabe ni wa ryūboku ga ruirui to tsumikasanatte ita.",
+          "exampleEnglish": "Driftwood lay piled up all along the beach."
+        }
+      ],
+      "artwork": "20076_01",
+      "audio": "20076",
+      "backgroundColor": "#D5EFF1",
+      "primaryTextColor": "#103437",
+      "secondaryTextColor": "#44797E",
+      "relatedIds": [
+        "20075",
+        "20074"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "left",
+        "accentColor": "#DB2470"
+      },
+      "reading": "るいるい",
+      "phrase": {
+        "ja": "累々と重なる",
+        "en": "ruirui to kasanaru (to lie piled one on another)"
+      },
+      "sources": [
+        "DJS"
+      ]
+    },
+    {
+      "id": "20077",
+      "japanese": "侃々",
+      "romaji": "KAN KAN",
+      "categoryIds": [
+        "emotions",
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Frank and unbending",
+          "description": "Speaking out strongly for what you believe, without backing down.",
+          "exampleJapanese": "会議では侃々諤々の議論が交わされた。",
+          "exampleRomaji": "Kaigi de wa kankan gakugaku no giron ga kawasareta.",
+          "exampleEnglish": "The meeting saw heated, frank debate."
+        }
+      ],
+      "artwork": "20077_01",
+      "audio": "20077",
+      "backgroundColor": "#F3CFC8",
+      "primaryTextColor": "#371610",
+      "secondaryTextColor": "#7E4D44",
+      "relatedIds": [
+        "20073",
+        "20081"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#24DB9B"
+      },
+      "reading": "かんかん",
+      "phrase": {
+        "ja": "侃々諤々",
+        "en": "kankan gakugaku (heated, frank debate)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ],
+      "sameFormAs": "00203"
+    },
+    {
+      "id": "20078",
+      "japanese": "諤々",
+      "romaji": "GAKU GAKU",
+      "categoryIds": [
+        "sounds",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Speaking out plainly",
+          "description": "Saying straight out what you think is right, without holding back.",
+          "exampleJapanese": "若手社員も諤々と意見を述べた。",
+          "exampleRomaji": "Wakate shain mo gakugaku to iken o nobeta.",
+          "exampleEnglish": "Even the young staff spoke their minds plainly."
+        }
+      ],
+      "artwork": "20078_01",
+      "audio": "20078",
+      "backgroundColor": "#58155B",
+      "primaryTextColor": "#F4E5F5",
+      "secondaryTextColor": "#C8A6C9",
+      "relatedIds": [
+        "20060",
+        "20016"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "rounded",
+        "layout": "left",
+        "accentColor": "#AAEB5C"
+      },
+      "reading": "がくがく",
+      "phrase": {
+        "ja": "侃々諤々",
+        "en": "kankan gakugaku (heated, frank debate)"
+      },
+      "sources": [
+        "DJS"
+      ],
+      "sameFormAs": "00260"
+    },
+    {
+      "id": "20079",
+      "japanese": "遅々",
+      "romaji": "CHI CHI",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Slow going",
+          "description": "Progress that is slow and hardly moves forward.",
+          "exampleJapanese": "工事は遅々として進まない。",
+          "exampleRomaji": "Kōji wa chichi to shite susumanai.",
+          "exampleEnglish": "The construction work is barely moving forward."
+        }
+      ],
+      "artwork": "20079_01",
+      "audio": "20079",
+      "backgroundColor": "#DEE5F2",
+      "primaryTextColor": "#101E37",
+      "secondaryTextColor": "#44587E",
+      "relatedIds": [
+        "20083",
+        "20061"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#DB3F24"
+      },
+      "reading": "ちち",
+      "phrase": {
+        "ja": "遅々として進まない",
+        "en": "chichi to shite susumanai (making little progress)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20080",
+      "japanese": "刻々",
+      "romaji": "KOKKOKU",
+      "categoryIds": [
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Moment by moment",
+          "description": "Steadily changing or coming closer as time passes.",
+          "exampleJapanese": "出発の時間が刻々と近づいてくる。",
+          "exampleRomaji": "Shuppatsu no jikan ga kokkoku to chikazuite kuru.",
+          "exampleEnglish": "The departure time is drawing closer moment by moment."
+        }
+      ],
+      "artwork": "20080_01",
+      "audio": "20080",
+      "backgroundColor": "#12133A",
+      "primaryTextColor": "#E5E5F5",
+      "secondaryTextColor": "#A6A6C9",
+      "relatedIds": [
+        "20082",
+        "20076"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#EBA15C"
+      },
+      "reading": "こっこく",
+      "phrase": {
+        "ja": "時々刻々",
+        "en": "jiji kokkoku (moment by moment)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20081",
+      "japanese": "恋々",
+      "romaji": "REN REN",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Clinging",
+          "description": "Unable to let go of someone or something, full of longing or regret.",
+          "exampleJapanese": "彼はいつまでも昔の地位に恋々としている。",
+          "exampleRomaji": "Kare wa itsu made mo mukashi no chii ni renren to shite iru.",
+          "exampleEnglish": "He still clings to his old position."
+        }
+      ],
+      "artwork": "20081_01",
+      "audio": "20081",
+      "backgroundColor": "#370F38",
+      "primaryTextColor": "#F5E5F5",
+      "secondaryTextColor": "#C8A6C9",
+      "relatedIds": [
+        "20077",
+        "20073"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#A8EB5C"
+      },
+      "reading": "れんれん",
+      "phrase": {
+        "ja": "地位に恋々とする",
+        "en": "chii ni renren to suru (to cling to one's position)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    },
+    {
+      "id": "20082",
+      "japanese": "嘖々",
+      "romaji": "SAKU SAKU",
+      "categoryIds": [
+        "daily-life",
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Widely praised",
+          "description": "Many people talking about something with high praise (used only for a good reputation).",
+          "exampleJapanese": "新しいパン屋の評判は嘖々たるものだ。",
+          "exampleRomaji": "Atarashii pan'ya no hyōban wa sakusaku taru mono da.",
+          "exampleEnglish": "The new bakery is praised by everyone."
+        }
+      ],
+      "artwork": "20082_01",
+      "audio": "20082",
+      "backgroundColor": "#18383A",
+      "primaryTextColor": "#E5F4F5",
+      "secondaryTextColor": "#A6C7C9",
+      "relatedIds": [
+        "20080",
+        "20076"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#EB5C9A"
+      },
+      "reading": "さくさく",
+      "phrase": {
+        "ja": "好評嘖々",
+        "en": "kōhyō sakusaku (praised by everyone)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ],
+      "sameFormAs": "00014"
+    },
+    {
+      "id": "20083",
+      "japanese": "怱々",
+      "romaji": "SOU SOU",
+      "categoryIds": [
+        "movement",
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Hurried",
+          "description": "Busy and rushed, with no time to spare.",
+          "exampleJapanese": "朝食もとらず、怱々と家を出た。",
+          "exampleRomaji": "Chōshoku mo torazu, sōsō to ie o deta.",
+          "exampleEnglish": "Skipping breakfast, I hurried out of the house."
+        }
+      ],
+      "artwork": "20083_01",
+      "audio": "20083",
+      "backgroundColor": "#C7F0E6",
+      "primaryTextColor": "#10372E",
+      "secondaryTextColor": "#447E6F",
+      "relatedIds": [
+        "20079",
+        "20061"
+      ],
+      "packId": "kango",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#DB24AD"
+      },
+      "reading": "そうそう",
+      "phrase": {
+        "ja": "烏兎怱々",
+        "en": "uto sōsō (time flies)"
+      },
+      "sources": [
+        "DJS",
+        "NKD"
+      ]
+    }
+  ]
+}
