@@ -6,6 +6,8 @@ their own ID range and extra fields (region, sources, needsCheck).
 
 Source: WordBank/packs/<pack>/source/<pack>.txt, one word per line:
   日本語 | ROMAJI | categories | 地域 ~ Region | source keys | meaning | [meaning ...] | art subject | mood | 絵の要約 | [要確認: メモ]
+  kango: the 4th field is よく使う形 ~ Common phrase (or "-"), and 日本語 is written 漢字（よみ）, e.g. 悠々（ゆうゆう）.
+  The reading is kept in "reading" and is what duplicate checks compare.
   A leading "=" on 日本語 (e.g. =グラグラ) marks a word whose form is already in the main
   vocabulary but whose regional meaning differs; it is kept and linked with "sameFormAs".
   meaning = translation ~ description ~ 日本語の例文 ~ example romaji ~ English example
@@ -40,6 +42,19 @@ def hira(s):
     return "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in s)
 
 
+def key(w):
+    """What two words are compared by: the kana reading if there is one, else the word itself."""
+    return hira(w.get("reading") or w["japanese"])
+
+
+def split_reading(jp):
+    """悠々（ゆうゆう） -> ("悠々", "ゆうゆう"); キトキト -> ("キトキト", None)."""
+    if jp.endswith("）") and "（" in jp:
+        word, reading = jp[:-1].split("（", 1)
+        return word.strip(), reading.strip()
+    return jp, None
+
+
 def parse(line, source_keys):
     parts = [p.strip() for p in line.split(" | ")]
     note = None
@@ -49,9 +64,9 @@ def parse(line, source_keys):
         raise SystemExit(f"bad line ({len(parts)} fields): {line}")
     jp, romaji = parts[0], parts[1]
     cats = [c.strip() for c in parts[2].split(",")]
-    region = [x.strip() for x in parts[3].split(" ~ ")]
-    if len(region) != 2:
-        raise SystemExit(f"bad region in {jp}: {parts[3]}")
+    region = None if parts[3] == "-" else [x.strip() for x in parts[3].split(" ~ ")]
+    if region is not None and len(region) != 2:
+        raise SystemExit(f"bad region/phrase in {jp}: {parts[3]}")
     keys = [k.strip() for k in parts[4].split(",")]
     for k in keys:
         if k not in source_keys:
@@ -80,34 +95,40 @@ def main():
 
     valid_cats = {c["id"] for c in json.load(open(CATEGORIES, encoding="utf-8"))["categories"]}
     existing = load_all_words(exclude=out_words)
-    main_ids = {}
-    for w in existing:
-        if w.get("packId") not in PACKS:
-            main_ids.setdefault(hira(w["japanese"]), w["id"])
-    seen = {hira(w["japanese"]) for w in existing}
+    # words a "=" line may point at: main vocabulary first, then other packs
+    form_ids = {}
+    for w in sorted(existing, key=lambda w: w.get("packId") in PACKS):
+        form_ids.setdefault(key(w), w["id"])
+    seen = {key(w) for w in existing}
+    seen_written = {w["japanese"] for w in existing}
     used_bg = {w["backgroundColor"].upper() for w in existing}
 
     lines = [l for l in open(src, encoding="utf-8").read().splitlines() if l.strip() and not l.startswith("#")]
-    pack_seen = set()
+    pack_written, pack_kana = set(), set()
     items, briefs = [], []
     recent_styles, last_layout = [], None
     for n, line in enumerate(lines):
         jp, romaji, cats, region, keys, meanings, subject, mood, summary, note = parse(line, sources)
+        marked = jp.startswith("=")
+        jp, reading = split_reading(jp[1:] if marked else jp)
+        k = hira(reading or jp)
         same_as = None
-        if jp.startswith("="):
-            jp = jp[1:]
-            same_as = main_ids.get(hira(jp))
+        if jp in pack_written or (jp in seen_written and not marked):
+            raise SystemExit(f"duplicate word: {jp}")
+        if marked:
+            same_as = form_ids.get(k)
             if not same_as:
-                raise SystemExit(f"{jp} is marked = but is not in the main vocabulary")
-            if hira(jp) in pack_seen:
-                raise SystemExit(f"duplicate word in packs: {jp}")
-        elif hira(jp) in seen:
-            raise SystemExit(f"duplicate word (already in the app, the bank or a pack): {jp}")
-        pack_seen.add(hira(jp))
+                raise SystemExit(f"{jp} is marked = but no word in the app, the bank or a pack has that form")
+        elif k in seen or (reading is None and k in pack_kana):
+            raise SystemExit(f"duplicate form (already in the app, the bank or a pack; mark with = if the meaning differs): {jp}")
+        pack_written.add(jp)
+        if reading is None:
+            pack_kana.add(k)
         for c in cats:
             if c not in valid_cats:
                 raise SystemExit(f"unknown category {c} in {jp}")
-        seen.add(hira(jp))
+        if reading is None:
+            seen.add(k)  # kana words: another kana spelling of the same sound is a duplicate
         wid = f"{cfg['first_id'] + n:05d}"
         bg, pr, se, ac = palette(jp, cats, used_bg)
         h = fnv(jp + "layout")
@@ -116,9 +137,9 @@ def main():
         if layout == last_layout:
             layout = layouts[(h + 1) % 4]
         last_layout = layout
-        candidates = [k for k, v in STYLES.items() if set(v[2]) & set(cats) and k not in recent_styles]
+        candidates = [k2 for k2, v in STYLES.items() if set(v[2]) & set(cats) and k2 not in recent_styles]
         if not candidates:
-            candidates = [k for k in STYLES if k not in recent_styles]
+            candidates = [k2 for k2 in STYLES if k2 not in recent_styles]
         style = candidates[fnv(jp + "style") % len(candidates)]
         recent_styles = (recent_styles + [style])[-4:]
         sja, medium, _ = STYLES[style]
@@ -128,9 +149,15 @@ def main():
             "backgroundColor": bg, "primaryTextColor": pr, "secondaryTextColor": se,
             "relatedIds": [], "packId": pack,
             "style": {"typeface": typeface(jp, cats), "layout": layout, "accentColor": ac},
-            "region": {"ja": region[0], "en": region[1]},
-            "sources": keys,
         }
+        if reading:
+            item["reading"] = reading
+        if region:
+            if pack == "dialect":
+                item["region"] = {"ja": region[0], "en": region[1]}
+            else:
+                item["phrase"] = {"ja": region[0], "en": region[1]}
+        item["sources"] = keys
         if same_as:
             item["sameFormAs"] = same_as
         if note:
