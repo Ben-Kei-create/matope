@@ -134,5 +134,6 @@ Xcode 16 の「同期フォルダ」方式なので、`MATOPE/` 以下にファ�
 - [ ] 合成音声のイントネーションを実機で確認（必要なら録音した音声に差し替え）
 - [ ] App Store Connect で課金商品を作成し、IDを `monetization.json` に反映
 - [ ] 広告SDKの導入と広告アカウントの設定
-- [ ] `app.json` にお問い合わせメール・プライバシーポリシーURL・App Store ID を記入
+- [x] `app.json` にお問い合わせメール・プライバシーポリシーURL・サイトURLを記入（仮。GiveTeX の `apps/matope/` ページは未公開。公開して開けることを確認してから申請）
+- [ ] `app.json` に App Store ID を記入（App Store Connect で登録後に発行）
 - [ ] アプリアイコンの本番デザイン（今は仮）

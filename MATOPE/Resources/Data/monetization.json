@@ -39,9 +39,9 @@
   ],
   "ads": {
     "enabled": true,
-    "showPlaceholder": true,
+    "showPlaceholder": false,
     "hideForPurchasers": false,
     "bannerUnitID": "REPLACE_WITH_BANNER_AD_UNIT_ID",
-    "requestTrackingAuthorization": true
+    "requestTrackingAuthorization": false
   }
 }

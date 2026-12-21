@@ -4,18 +4,22 @@
 - Appends the volume's words to MATOPE/Resources/Data/onomatopoeia.json
 - Adds the pack and a placeholder product (com.benkeicreate.matope.volN)
   to monetization.json
+- Moves artwork already stored in WordBank/artwork into the app
 - Marks the volume file as released
 
 Usage: python3 WordBank/tools/merge_volume.py 2
 Then create the product in App Store Connect (and MATOPE.storekit for local tests).
 """
 import json
+import shutil
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 APP_WORDS = ROOT / "MATOPE/Resources/Data/onomatopoeia.json"
 MONEY = ROOT / "MATOPE/Resources/Data/monetization.json"
+BANK_ART = ROOT / "WordBank/artwork"
+APP_ART = ROOT / "MATOPE/Resources/Artwork"
 
 
 def main():
@@ -38,6 +42,18 @@ def main():
             "id": pid, "packIds": [pack], "headline": f"Volume {vol}",
             "detail": f"Unlocks the Vol. {vol} words and artworks."})
     json.dump(money, open(MONEY, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+    # Move any artwork already made for these words into the app.
+    names = set()
+    for w in added:
+        names.add(w.get("artwork"))
+        names.update(m.get("artwork") for m in w.get("meanings") or [])
+    moved = 0
+    for f in BANK_ART.glob("*.*"):
+        if f.stem in names and not any(APP_ART.glob(f.stem + ".*")):
+            shutil.move(str(f), APP_ART / f.name)
+            moved += 1
+    print(f"moved {moved} artwork files from WordBank/artwork")
 
     bank["status"] = "released"
     json.dump(bank, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
