@@ -1,7 +1,8 @@
 import AVFoundation
 
-/// Plays the Japanese pronunciation. A recorded file (Resources/Audio/<id>.m4a)
-/// wins when it exists; otherwise the ja-JP system voice reads the word.
+/// Plays the Japanese pronunciation. A recorded file
+/// (Resources/Audio/<voice>/<id>_<voice>.m4a) wins when it exists; otherwise
+/// the ja-JP system voice reads the word.
 ///
 /// The audio session is switched on only while something plays and handed
 /// back afterwards, so music from another app returns to full volume.
@@ -19,6 +20,8 @@ final class PronunciationService: NSObject {
 
     var speed: SpeechSpeed = .natural
     var preferRecordedAudio = true
+    /// Which recorded voice to play. AppModel only sets a paid voice after a purchase.
+    var voice: PronunciationVoice = .free
     /// Play even with the silent switch on (the person tapped to hear it).
     var playsInSilentMode = true
 
@@ -37,8 +40,7 @@ final class PronunciationService: NSObject {
         stop()
 
         if preferRecordedAudio,
-           let name = item.audio ?? Optional(item.id),
-           let url = AssetLocator.shared.url(for: name, kind: .audio),
+           let url = recordedAudioURL(for: item),
            let audioPlayer = try? AVAudioPlayer(contentsOf: url) {
             activateSession()
             player = audioPlayer
@@ -49,6 +51,17 @@ final class PronunciationService: NSObject {
         }
 
         speak(text: item.reading ?? item.japanese, rateFactor: 0.92)
+    }
+
+    /// The chosen voice's file, else the free voice's, else a single unnamed
+    /// recording (`audio` or the word ID). Nil means the system voice reads it.
+    func recordedAudioURL(for item: Onomatopoeia) -> URL? {
+        let base = item.audio ?? item.id
+        let names = [voice.audioName(for: base), PronunciationVoice.free.audioName(for: base), base]
+        for name in names {
+            if let url = AssetLocator.shared.url(for: name, kind: .audio) { return url }
+        }
+        return nil
     }
 
     /// Reads any Japanese text, e.g. an example sentence.
