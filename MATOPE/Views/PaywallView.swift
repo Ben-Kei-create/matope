@@ -236,10 +236,11 @@ struct PaywallView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    /// What a purchase gives, in three short lines.
+    /// What a purchase gives, in a few short lines.
     private var benefits: some View {
         VStack(alignment: .leading, spacing: 12) {
             BenefitRow(symbol: "square.stack.3d.up", text: "Every word in the main collection, each with its own design, meaning, examples and pronunciation, including words added in updates")
+            BenefitRow(symbol: "waveform", text: "Two more voices, Barney and Carla, to read every word")
             if promisesNoAds {
                 BenefitRow(symbol: "eye.slash", text: "No ad bar, anywhere in MATOPE")
             }

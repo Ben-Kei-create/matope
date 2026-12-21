@@ -20,6 +20,9 @@ final class UserLibraryStore {
     private(set) var shuffleSeed: UInt64 = 1
     private(set) var speechSpeed: SpeechSpeed = .natural
     private(set) var preferRecordedAudio = true
+    /// The voice the person picked. Paid voices fall back to the free one
+    /// without a purchase (see `AppModel.activeVoice`).
+    private(set) var voice: PronunciationVoice = .free
     private(set) var hasLearnedGestures = false
     private(set) var pronounceOnTap = true
     private(set) var playsInSilentMode = true
@@ -54,6 +57,7 @@ final class UserLibraryStore {
         static let seed = "matope.shuffleSeed.v1"
         static let speed = "matope.speechSpeed.v1"
         static let recorded = "matope.preferRecordedAudio.v1"
+        static let voice = "matope.voice.v1"
         static let learned = "matope.hasLearnedGestures.v1"
         static let pronounceOnTap = "matope.pronounceOnTap.v1"
         static let silentMode = "matope.playsInSilentMode.v1"
@@ -91,6 +95,7 @@ final class UserLibraryStore {
         shuffleSeed = storedSeed?.uint64Value ?? UInt64.random(in: 1...UInt64.max)
         speechSpeed = defaults.string(forKey: Key.speed).flatMap(SpeechSpeed.init(rawValue:)) ?? .natural
         preferRecordedAudio = defaults.object(forKey: Key.recorded) as? Bool ?? true
+        voice = defaults.string(forKey: Key.voice).flatMap(PronunciationVoice.init(rawValue:)) ?? .free
         hasLearnedGestures = defaults.bool(forKey: Key.learned)
         pronounceOnTap = defaults.object(forKey: Key.pronounceOnTap) as? Bool ?? true
         playsInSilentMode = defaults.object(forKey: Key.silentMode) as? Bool ?? true
@@ -172,6 +177,11 @@ final class UserLibraryStore {
     func setPreferRecordedAudio(_ value: Bool) {
         preferRecordedAudio = value
         defaults.set(value, forKey: Key.recorded)
+    }
+
+    func setVoice(_ value: PronunciationVoice) {
+        voice = value
+        defaults.set(value.rawValue, forKey: Key.voice)
     }
 
     func setPronounceOnTap(_ value: Bool) {

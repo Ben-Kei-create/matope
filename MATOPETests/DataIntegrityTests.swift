@@ -114,6 +114,17 @@ final class DataIntegrityTests: XCTestCase {
     }
 
     /// Fails until every word's artwork is in Resources/Artwork, and lists the missing ones.
+    func testEveryWordHasAudioInEveryVoice() throws {
+        var missing: [String] = []
+        for item in try loadLibrary().items {
+            for voice in PronunciationVoice.allCases {
+                let name = voice.audioName(for: item.audio ?? item.id)
+                if AssetLocator.shared.url(for: name, kind: .audio) == nil { missing.append(name) }
+            }
+        }
+        XCTAssertTrue(missing.isEmpty, "Missing audio: \(missing.prefix(20))")
+    }
+
     func testEveryArtworkFileExists() throws {
         var missing: [String] = []
         for item in try loadLibrary().items {

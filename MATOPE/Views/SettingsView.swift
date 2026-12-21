@@ -21,6 +21,7 @@ struct SettingsView: View {
             Form {
                 viewingSection(store)
                 soundSection(store)
+                voiceSection
                 feelSection(store)
 
                 Section {
@@ -139,8 +140,47 @@ struct SettingsView: View {
         } header: {
             Text("Sound")
         } footer: {
-            Text("Words are read by the Japanese system voice until recorded audio is added. For a better voice, download a Japanese voice in iOS Settings › Accessibility › Spoken Content.")
+            Text("Words without a recording are read by the Japanese system voice. For a better system voice, download a Japanese voice in iOS Settings › Accessibility › Spoken Content.")
         }
+    }
+
+    /// Trencherd is free; Barney and Carla open with any purchase. Picking a
+    /// voice plays the current word in it.
+    private var voiceSection: some View {
+        let active = model.activeVoice
+        let unlocked = model.canChoosePaidVoices
+        return Section {
+            ForEach(PronunciationVoice.allCases) { voice in
+                let available = voice.isFree || unlocked
+                Button {
+                    if available { model.chooseVoice(voice) } else { showPaywall = true }
+                } label: {
+                    HStack {
+                        Text(voice.title)
+                            .foregroundStyle(available ? Color.primary : Color.secondary)
+                        Spacer()
+                        if voice == active {
+                            Image(systemName: "checkmark")
+                                .foregroundStyle(Color.accentColor)
+                        } else if !available {
+                            Image(systemName: "lock.fill")
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .contentShape(Rectangle())
+                }
+                .accessibilityLabel(voice.title)
+                .accessibilityValue(voice == active ? "Selected" : (available ? "" : "Locked"))
+                .accessibilityHint(available ? "Plays the current word in this voice." : "Opens the store.")
+            }
+        } header: {
+            Text("Voice")
+        } footer: {
+            Text(unlocked
+                 ? "Choose who reads each word. You'll hear the current word in the new voice."
+                 : "Barney and Carla come with any purchase.")
+        }
+        .disabled(!model.store.preferRecordedAudio)
     }
 
     private func feelSection(_ store: UserLibraryStore) -> some View {

@@ -57,3 +57,22 @@ enum SpeechSpeed: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String { self == .slow ? "Slow" : "Natural" }
 }
+
+/// The recorded voices. Each word has one file per voice, named
+/// `<id>_<voice>.m4a` (e.g. `00001_barney.m4a`) in Resources/Audio/<voice>/.
+/// The voice is part of the file name because Xcode copies resources into the
+/// app flat, so three files called `00001.m4a` would collide.
+enum PronunciationVoice: String, CaseIterable, Identifiable {
+    case trencherd
+    case barney
+    case carla
+
+    /// Everyone gets this voice; the others come with any purchase.
+    static let free: PronunciationVoice = .trencherd
+
+    var id: String { rawValue }
+    var title: String { rawValue.prefix(1).uppercased() + rawValue.dropFirst() }
+    var isFree: Bool { self == Self.free }
+
+    func audioName(for wordID: String) -> String { "\(wordID)_\(rawValue)" }
+}

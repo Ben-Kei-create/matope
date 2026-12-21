@@ -271,7 +271,26 @@ final class AppModel {
         pronunciation.speed = store.speechSpeed
         pronunciation.preferRecordedAudio = store.preferRecordedAudio
         pronunciation.playsInSilentMode = store.playsInSilentMode
+        pronunciation.voice = activeVoice
         pronunciation.play(item)
+    }
+
+    // MARK: Voice
+
+    /// Barney and Carla come with any purchase; Trencherd is free for everyone.
+    var canChoosePaidVoices: Bool { purchases.hasPurchasedAnything }
+
+    /// The voice that actually plays: the chosen one, or the free voice when
+    /// a paid voice was chosen but no purchase is active (e.g. after a refund).
+    var activeVoice: PronunciationVoice {
+        store.voice.isFree || canChoosePaidVoices ? store.voice : .free
+    }
+
+    /// Switches voice and plays the current word so the person hears it.
+    func chooseVoice(_ voice: PronunciationVoice) {
+        guard voice.isFree || canChoosePaidVoices else { return }
+        store.setVoice(voice)
+        if let item = currentItem { speak(item) }
     }
 
     /// Reads an example sentence aloud.

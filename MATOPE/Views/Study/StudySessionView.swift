@@ -61,7 +61,7 @@ struct StudySessionView: View {
         guard let step, !session.isFinished else { return .paper(paperScheme) }
         switch step.kind {
         case .intro, .meaningChoice, .recall: return .word(step.item)
-        case .reverseChoice, .listening: return .paper(paperScheme)
+        case .reverseChoice, .listening, .checkpoint: return .paper(paperScheme)
         }
     }
 
@@ -161,6 +161,7 @@ private struct StudyStepView: View {
     private var prompt: some View {
         switch step.kind {
         case .intro: introPrompt
+        case .checkpoint: checkpointPrompt
         case .meaningChoice: wordPrompt(label: "WHAT DOES IT MEAN?")
         case .reverseChoice: meaningPrompt
         case .listening: listeningPrompt
@@ -170,7 +171,11 @@ private struct StudyStepView: View {
 
     private var introPrompt: some View {
         VStack(spacing: 16) {
-            label("NEW WORD")
+            if let position = session.introPosition {
+                label("NEW WORD  \(position.number) / \(position.total)")
+            } else {
+                label("NEW WORD")
+            }
             ArtworkView(item: item, maxPixel: ArtworkProvider.Size.thumbnail)
                 .frame(width: 150, height: 150)
                 .accessibilityHidden(true)
@@ -180,6 +185,19 @@ private struct StudyStepView: View {
                 .font(MatopeFont.serif(30, relativeTo: .title))
                 .multilineTextAlignment(.center)
             exampleBlock
+        }
+    }
+
+    private var checkpointPrompt: some View {
+        VStack(spacing: 16) {
+            label("QUICK CHECK")
+            Text(session.newWordCount == 1 ? "One new word met." : "\(session.newWordCount) new words met.")
+                .font(MatopeFont.serif(36, relativeTo: .largeTitle))
+                .multilineTextAlignment(.center)
+            Text("Now \(session.questionCount) questions, in mixed order. Some are words due for review.")
+                .font(MatopeFont.serif(19, italic: true))
+                .foregroundStyle(palette.muted)
+                .multilineTextAlignment(.center)
         }
     }
 
@@ -253,7 +271,21 @@ private struct StudyStepView: View {
     private var answers: some View {
         switch step.kind {
         case .intro:
-            Button("Got It") { session.advance() }
+            HStack(spacing: 10) {
+                if session.canGoBack {
+                    Button {
+                        session.goBack()
+                    } label: {
+                        Image(systemName: "chevron.left")
+                    }
+                    .buttonStyle(StudyButtonStyle(fill: .clear, text: palette.ink, outlined: true, compact: true))
+                    .accessibilityLabel("Previous word")
+                }
+                Button("Next") { session.advance() }
+                    .buttonStyle(StudyButtonStyle(fill: palette.ink, text: palette.background))
+            }
+        case .checkpoint:
+            Button("Start") { session.advance() }
                 .buttonStyle(StudyButtonStyle(fill: palette.ink, text: palette.background))
         case .meaningChoice, .reverseChoice, .listening:
             VStack(spacing: 10) {
