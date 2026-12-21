@@ -5,6 +5,11 @@ struct DetailView: View {
     @Environment(AppModel.self) private var model
     let item: Onomatopoeia
 
+    /// The share sheet opens from here: a second sheet can't come from RootView
+    /// while this one is up.
+    @State private var shareImage: ShareImage?
+    @State private var heartToken = 0
+
     var body: some View {
         let primary = item.primaryText
         let secondary = item.secondaryText
@@ -14,15 +19,24 @@ struct DetailView: View {
                 header(primary: primary, secondary: secondary)
 
                 ForEach(Array(item.meanings.enumerated()), id: \.offset) { index, meaning in
-                    MeaningBlock(index: index, count: item.meanings.count, meaning: meaning,
+                    MeaningBlock(item: item, index: index, count: item.meanings.count, meaning: meaning,
                                  primary: primary, secondary: secondary)
                 }
 
                 if !item.categoryIds.isEmpty {
                     VStack(alignment: .leading, spacing: 10) {
                         SectionLabel(text: "Category", color: secondary)
-                        FlowChips(labels: item.categoryIds.map { model.library.category(id: $0)?.name ?? $0 },
-                                  color: primary)
+                        FlowLayout(spacing: 8, lineSpacing: 8) {
+                            ForEach(item.categoryIds, id: \.self) { id in
+                                Button {
+                                    model.dismissDetail(then: .gallery(categoryID: id))
+                                } label: {
+                                    CategoryChip(label: model.library.category(id: id)?.name ?? id, color: primary)
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityHint("Shows every word in this category")
+                            }
+                        }
                     }
                 }
 
@@ -52,12 +66,24 @@ struct DetailView: View {
         .presentationDragIndicator(.visible)
         .presentationBackground(item.background)
         .presentationCornerRadius(28)
+        .sheet(item: $shareImage) { share in
+            ActivityView(items: share.activityItems)
+                .presentationDetents([.medium, .large])
+                .ignoresSafeArea()
+        }
     }
 
     private func header(primary: Color, secondary: Color) -> some View {
         HStack(alignment: .center, spacing: 20) {
             ArtworkView(item: item, maxPixel: ArtworkProvider.Size.thumbnail)
                 .frame(width: 104, height: 104)
+                .overlay { HeartPop(token: heartToken, color: primary).scaleEffect(0.6) }
+                .contentShape(Rectangle())
+                .onTapGesture(count: 2) {
+                    model.favoriteByDoubleTap(item)
+                    heartToken += 1
+                }
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 8) {
                 Text(item.japanese)
                     .font(MatopeFont.display(item.typeface, size: 40))
@@ -81,6 +107,26 @@ struct DetailView: View {
                         Image(systemName: model.store.isFavorite(item.id) ? "heart.fill" : "heart")
                     }
                     .accessibilityLabel(model.store.isFavorite(item.id) ? "Remove from Favorites" : "Add to Favorites")
+                    Menu {
+                        ForEach(ShareFormat.allCases) { format in
+                            Button {
+                                shareImage = model.makeShareImage(item, format: format)
+                            } label: {
+                                Label("Share \(format.title)", systemImage: "square.and.arrow.up")
+                            }
+                        }
+                        Divider()
+                        ForEach(ShareFormat.allCases) { format in
+                            Button {
+                                model.save(item, format: format)
+                            } label: {
+                                Label("Save \(format.title)", systemImage: "square.and.arrow.down")
+                            }
+                        }
+                    } label: {
+                        Image(systemName: "square.and.arrow.up")
+                    }
+                    .accessibilityLabel("Share or save the artwork")
                 }
                 .foregroundStyle(primary)
                 .padding(.top, 4)
@@ -90,10 +136,9 @@ struct DetailView: View {
 
     private func openRelated(_ other: Onomatopoeia) {
         guard model.isUnlocked(other) else {
-            model.detailItem = nil
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
-                model.isPaywallPresented = true
-            }
+            // The store opens once this sheet has finished closing.
+            model.unlockFocusID = other.id
+            model.dismissDetail(then: .paywall)
             return
         }
         model.jump(to: other.id)
@@ -102,15 +147,28 @@ struct DetailView: View {
 }
 
 private struct MeaningBlock: View {
+    @Environment(AppModel.self) private var model
+    let item: Onomatopoeia
     let index: Int
     let count: Int
     let meaning: Meaning
     let primary: Color
     let secondary: Color
 
+    /// This meaning's own artwork, when it has one that differs from the header's.
+    private var ownArtwork: String? {
+        guard let name = meaning.artwork, name != item.primaryArtworkName else { return nil }
+        return name
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionLabel(text: count > 1 ? String(format: "Meaning %02d", index + 1) : "Meaning", color: secondary)
+            if let ownArtwork {
+                ArtworkView(item: item, artworkName: ownArtwork, maxPixel: ArtworkProvider.Size.thumbnail)
+                    .frame(width: 132, height: 132)
+                    .accessibilityHidden(true)
+            }
             Text(meaning.translation)
                 .font(MatopeFont.serif(36, relativeTo: .largeTitle))
                 .foregroundStyle(primary)
@@ -121,13 +179,35 @@ private struct MeaningBlock: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             if !meaning.exampleJapanese.isEmpty {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(meaning.exampleJapanese)
-                        .font(MatopeFont.japaneseText(18))
-                        .foregroundStyle(primary)
-                    Text(meaning.exampleEnglish)
-                        .font(MatopeFont.serif(18, italic: true))
-                        .foregroundStyle(secondary)
+                HStack(alignment: .top, spacing: 12) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(meaning.exampleJapanese)
+                            .font(MatopeFont.japaneseText(18))
+                            .foregroundStyle(primary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if !meaning.exampleRomaji.isEmpty {
+                            Text(meaning.exampleRomaji)
+                                .font(MatopeFont.mono(11))
+                                .foregroundStyle(secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        Text(meaning.exampleEnglish)
+                            .font(MatopeFont.serif(18, italic: true))
+                            .foregroundStyle(secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Spacer(minLength: 0)
+                    Button {
+                        model.speakExample(meaning.exampleJapanese)
+                    } label: {
+                        Image(systemName: "speaker.wave.2")
+                            .font(.system(size: 15, weight: .light))
+                            .foregroundStyle(primary)
+                            .frame(width: 36, height: 36)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Listen to the example")
                 }
                 .padding(.leading, 14)
                 .overlay(alignment: .leading) {
@@ -151,21 +231,77 @@ struct SectionLabel: View {
     }
 }
 
-private struct FlowChips: View {
-    let labels: [String]
+private struct CategoryChip: View {
+    let label: String
     let color: Color
 
     var body: some View {
-        HStack(spacing: 8) {
-            ForEach(labels, id: \.self) { label in
-                Text(label)
-                    .font(MatopeFont.mono(11))
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .overlay(Capsule().stroke(color.opacity(0.5), lineWidth: 1))
-                    .foregroundStyle(color)
-            }
+        HStack(spacing: 5) {
+            Text(label)
+            Image(systemName: "arrow.up.right")
+                .font(.system(size: 8, weight: .semibold))
+                .opacity(0.6)
         }
+        .font(MatopeFont.mono(11))
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+        .overlay(Capsule().stroke(color.opacity(0.5), lineWidth: 1))
+        .foregroundStyle(color)
+        .contentShape(Capsule())
+    }
+}
+
+/// Lays children out in rows and wraps to the next line when a row is full,
+/// so long category names and large Dynamic Type never run off the edge.
+struct FlowLayout: Layout {
+    var spacing: CGFloat = 8
+    var lineSpacing: CGFloat = 8
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let rows = arrange(width: proposal.width ?? .infinity, subviews: subviews)
+        let width = rows.map(\.width).max() ?? 0
+        let height = rows.map(\.height).reduce(0, +) + lineSpacing * CGFloat(max(rows.count - 1, 0))
+        return CGSize(width: width, height: height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let rows = arrange(width: bounds.width, subviews: subviews)
+        var y = bounds.minY
+        for row in rows {
+            var x = bounds.minX
+            for index in row.indices {
+                let size = subviews[index].sizeThatFits(ProposedViewSize(width: bounds.width, height: nil))
+                subviews[index].place(at: CGPoint(x: x, y: y), anchor: .topLeading,
+                                      proposal: ProposedViewSize(width: min(size.width, bounds.width), height: size.height))
+                x += min(size.width, bounds.width) + spacing
+            }
+            y += row.height + lineSpacing
+        }
+    }
+
+    private struct Row {
+        var indices: [Int] = []
+        var width: CGFloat = 0
+        var height: CGFloat = 0
+    }
+
+    private func arrange(width maxWidth: CGFloat, subviews: Subviews) -> [Row] {
+        var rows: [Row] = []
+        var row = Row()
+        for index in subviews.indices {
+            let measured = subviews[index].sizeThatFits(ProposedViewSize(width: maxWidth, height: nil))
+            let itemWidth = min(measured.width, maxWidth)
+            let needed = row.indices.isEmpty ? itemWidth : row.width + spacing + itemWidth
+            if !row.indices.isEmpty && needed > maxWidth {
+                rows.append(row)
+                row = Row()
+            }
+            row.width = row.indices.isEmpty ? itemWidth : row.width + spacing + itemWidth
+            row.height = max(row.height, measured.height)
+            row.indices.append(index)
+        }
+        if !row.indices.isEmpty { rows.append(row) }
+        return rows
     }
 }
 

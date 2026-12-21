@@ -13,7 +13,7 @@
 |---|---|---|
 | アカウント・自前サーバー | なし。通信するのは Google の広告SDKと Apple の StoreKit だけ | `URLSession` などの自前通信なし |
 | 端末内の保存 | お気に入り、見た語、最後に見た語、表示順、読み上げ速度、各種設定、起動回数、初回起動日、評価ダイアログを出した版、リワード視聴回数、無料解放の日数 | `Services/UserLibraryStore.swift`（UserDefaults） |
-| 広告 | AdMob のバナー（画面下、購入者には出さない）とリワード動画（押したときだけ、見終わると10語解放） | `monetization.json` の `banner` / `rewarded`、`Views/Components/AdBannerBar.swift`、`Services/RewardedAdService.swift` |
+| 広告 | AdMob のバナー（画面下、購入者には出さない）とリワード動画（押したときだけ、見終わると2語解放） | `monetization.json` の `banner` / `rewarded`、`Views/Components/AdBannerBar.swift`、`Services/RewardedAdService.swift` |
 | 広告SDK | Google Mobile Ads 13.x、User Messaging Platform 3.x（SPM） | `project.pbxproj` |
 | AdMob ID | アプリID `ca-app-pub-4859622277330192~4416226764`、バナー `…/3161332338`、リワード `…/4310762473`。どちらも `useTestAds: false`（Release は本番広告） | ビルド設定 `ADMOB_APP_ID`、`monetization.json` |
 | 起動時の順番 | UMP（法律で必要な地域だけ）→ ATT（1回）→ SDK開始 → 読み込み | `RewardedAdService.prepare` |
@@ -131,7 +131,7 @@ ASC の文字数の上限：表示名 30文字、説明 45文字（どちらも�
 > MATOPE is a viewing app for Japanese onomatopoeia (sound and mimetic words) with original artwork and pronunciation.
 >
 > - No account or sign-in is required.
-> - Words 1–100 are free. Words 101–200 can be unlocked free over time (3 per day), by watching an optional reward video (10 words per video, only when the user taps "Watch a Video"), or with the "100 More Words" in-app purchase.
+> - Words 1–100 are free. Words 101–200 can be unlocked free over time (1 per day), by watching an optional reward video (2 words per video, only when the user taps "Watch a short video"), or with the "100 More Words" in-app purchase.
 > - A banner ad is shown at the bottom of the viewer. It is removed for anyone who has made a purchase.
 > - Ads are served by Google AdMob. Google's consent message (UMP) appears where required by law, followed by the App Tracking Transparency prompt. Ad privacy settings are in Settings > Privacy.
 > - Restore Purchases is available on the purchase screen and in Settings.

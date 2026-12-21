@@ -29,7 +29,7 @@ struct CollectionView: View {
                     .foregroundStyle(Paper.ink)
 
                     if works.isEmpty {
-                        Text("Press and hold any artwork, then choose “Add to Favorites”. It will hang here.")
+                        Text("Double-tap any artwork to keep it, or press and hold it and choose “Add to Favorites”. It will hang here.")
                             .font(MatopeFont.serif(20, italic: true))
                             .foregroundStyle(Paper.muted)
                             .padding(.top, 20)

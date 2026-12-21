@@ -84,7 +84,7 @@ final class RewardedAdService: NSObject {
     func presentPrivacyOptions() async {
         #if canImport(UserMessagingPlatform)
         do {
-            try await ConsentForm.presentPrivacyOptionsForm(from: nil)
+            try await ConsentForm.presentPrivacyOptionsForm(from: UIApplication.topViewController())
         } catch {
             // Nothing to do: the form couldn't open right now.
         }
@@ -116,7 +116,7 @@ final class RewardedAdService: NSObject {
         #if canImport(UserMessagingPlatform)
         do {
             try await ConsentInformation.shared.requestConsentInfoUpdate(with: RequestParameters())
-            try await ConsentForm.loadAndPresentIfRequired(from: nil)
+            try await ConsentForm.loadAndPresentIfRequired(from: UIApplication.topViewController())
         } catch {
             // Keep going: canRequestAds below still reflects any earlier choice.
         }

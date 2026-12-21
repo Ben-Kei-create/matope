@@ -31,13 +31,15 @@ struct PaywallView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 26) {
                     header
-                    if model.lockedCount > 0 { freeWays }
+                    if !previewItems.isEmpty { previewStrip }
                     benefits
 
                     if purchases.isLoadingProducts {
                         ProgressView().frame(maxWidth: .infinity).padding(.vertical, 20)
                     } else if purchases.products.isEmpty {
                         storeUnavailable
+                    } else if oneTimeProducts.isEmpty && subscriptionProducts.isEmpty {
+                        nothingOffered
                     } else {
                         productList(oneTimeProducts)
                         if !subscriptionProducts.isEmpty {
@@ -51,6 +53,9 @@ struct PaywallView: View {
                             }
                         }
                     }
+
+                    // Free ways come after the purchase cards, so the cards are seen first.
+                    if model.lockedCount > 0 { freeWays }
 
                     if let message = purchases.errorMessage {
                         Label(message, systemImage: "exclamationmark.circle")
@@ -78,23 +83,77 @@ struct PaywallView: View {
         }
         .paperScreen()
         .manageSubscriptionsSheet(isPresented: $showsManageSubscriptions)
+        .onDisappear { model.unlockFocusID = nil }
         .task {
+            model.ensureAdsPrepared()
             if purchases.products.isEmpty { await purchases.loadProducts() }
         }
     }
 
+    /// Shows the ad promise only to people who still see the ad bar.
+    private var promisesNoAds: Bool {
+        model.purchaseRemovesAds && !model.purchases.hasPurchasedAnything
+    }
+
     private var header: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("More words.\nMore worlds.")
+            Text(promisesNoAds ? "More words.\nNo interruptions." : "More words.\nMore worlds.")
                 .font(MatopeFont.serif(44, relativeTo: .largeTitle))
                 .accessibilityAddTraits(.isHeader)
-            Text(model.lockedCount > 0
-                 ? "\(model.lockedCount) more artworks are waiting in this edition."
-                 : "Everything in this edition is unlocked. Thank you.")
+            Text(subtitle)
                 .font(MatopeFont.serif(19, italic: true))
                 .foregroundStyle(Paper.muted)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .foregroundStyle(Paper.ink)
+    }
+
+    private var subtitle: String {
+        let locked = model.lockedCount
+        guard locked > 0 else { return "Every word in MATOPE is open. Thank you." }
+        let words = locked == 1 ? "1 more word is waiting" : "\(locked) more words are waiting"
+        return promisesNoAds ? "\(words), and any purchase takes the ad bar away." : "\(words), each with its own design."
+    }
+
+    /// A few locked words whose artwork is finished (never a placeholder).
+    private var previewItems: [Onomatopoeia] {
+        let provider = ArtworkProvider.shared
+        return Array(model.library.items.lazy
+            .filter { !model.isUnlocked($0) && provider.hasArtwork(named: $0.primaryArtworkName) }
+            .prefix(6))
+    }
+
+    private var previewStrip: some View {
+        let items = previewItems
+        return VStack(alignment: .leading, spacing: 10) {
+            Text("WAITING FOR YOU")
+                .font(MatopeFont.monoFixed(10, bold: true))
+                .tracking(3)
+                .foregroundStyle(Paper.muted)
+            ScrollView(.horizontal) {
+                HStack(spacing: 10) {
+                    ForEach(items) { item in
+                        VStack(spacing: 6) {
+                            ZStack {
+                                item.background
+                                ArtworkView(item: item, maxPixel: ArtworkProvider.Size.thumbnail)
+                                    .padding(8)
+                            }
+                            .frame(width: 72, height: 72)
+                            .clipShape(RoundedRectangle(cornerRadius: 3))
+                            Text(item.japanese)
+                                .font(MatopeFont.display(item.typeface, size: 12))
+                                .foregroundStyle(Paper.ink)
+                                .lineLimit(1)
+                                .frame(width: 72)
+                        }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("\(item.japanese), \(item.romaji)")
+                    }
+                }
+            }
+            .scrollIndicators(.hidden)
+        }
     }
 
     private func productList(_ products: [Product]) -> some View {
@@ -116,16 +175,18 @@ struct PaywallView: View {
     private var freeWays: some View {
         let rewarded = model.monetization.rewarded
         let daily = model.monetization.freeWords.dailyUnlocks
+        let current = model.videoTarget
         return VStack(alignment: .leading, spacing: 14) {
-            Text("FREE")
+            Rectangle().fill(Paper.rule).frame(height: 1)
+            Text("OR UNLOCK SLOWLY")
                 .font(MatopeFont.monoFixed(10, bold: true))
                 .tracking(3)
                 .foregroundStyle(Paper.muted)
                 .accessibilityAddTraits(.isHeader)
             if daily > 0 {
                 BenefitRow(symbol: "sunrise",
-                           text: daily == 1 ? "A new word opens every day, on its own."
-                                            : "\(daily) new words open every day, on their own.")
+                           text: daily == 1 ? "1 new word opens on its own every day."
+                                            : "\(daily) new words open on their own every day.")
             }
             if model.canWatchRewardedVideo {
                 Button {
@@ -134,7 +195,8 @@ struct PaywallView: View {
                     HStack(spacing: 10) {
                         Image(systemName: "play.rectangle")
                             .accessibilityHidden(true)
-                        Text("Watch a short video, keep \(rewarded.wordsPerVideo) words")
+                        Text(rewarded.wordsPerVideo == 1 ? "Watch a short video · Open 1 word"
+                                                         : "Watch a short video · Open \(rewarded.wordsPerVideo) words")
                             .fixedSize(horizontal: false, vertical: true)
                         Spacer(minLength: 0)
                         if model.rewardedAds.isLoading && !model.rewardedAds.isReady {
@@ -151,9 +213,11 @@ struct PaywallView: View {
                 .buttonStyle(.plain)
                 .disabled(!model.rewardedAds.isReady || model.rewardedAds.isShowing)
                 .opacity(model.rewardedAds.isReady ? 1 : 0.5)
-                Text("Only when you choose. Words opened this way stay open.")
+                Text(current.map { "Optional. \($0.japanese) opens first. Unlocked words stay open." }
+                     ?? "Optional. Unlocked words stay open.")
                     .font(MatopeFont.mono(10))
                     .foregroundStyle(Paper.muted)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -162,13 +226,29 @@ struct PaywallView: View {
     /// What a purchase gives, in three short lines.
     private var benefits: some View {
         VStack(alignment: .leading, spacing: 12) {
-            BenefitRow(symbol: "square.stack.3d.up", text: "Every locked word, with its own design, meaning and examples")
-            BenefitRow(symbol: "speaker.wave.2", text: "Pronunciation for each word")
-            BenefitRow(symbol: "infinity", text: "Yours to keep: pay once, no account")
+            BenefitRow(symbol: "square.stack.3d.up", text: "Every word in a pack, with its own design, meaning, examples and pronunciation")
+            if promisesNoAds {
+                BenefitRow(symbol: "eye.slash", text: "No ad bar, anywhere in MATOPE")
+            }
+            if subscriptionProducts.isEmpty {
+                BenefitRow(symbol: "infinity", text: "Pay once, keep forever. No account, no subscription.")
+            } else {
+                BenefitRow(symbol: "infinity", text: "Packs are yours to keep. MATOPE Plus can be cancelled anytime.")
+            }
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(RoundedRectangle(cornerRadius: 6).stroke(Paper.rule, lineWidth: 1))
+    }
+
+    /// The store answered, but nothing it sells unlocks words in this version.
+    private var nothingOffered: some View {
+        Text(model.lockedCount > 0
+             ? "No packs are on sale for these words right now. They still open for free, a little every day."
+             : "There is nothing more to buy right now. New words arrive with updates.")
+            .font(MatopeFont.serif(18, italic: true))
+            .foregroundStyle(Paper.muted)
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     private var storeUnavailable: some View {

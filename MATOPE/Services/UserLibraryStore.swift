@@ -34,6 +34,11 @@ final class UserLibraryStore {
     private(set) var rewardedVideoCount = 0
     /// The latest day (counted from the first launch) whose free words were announced.
     private(set) var announcedFreeDay = 0
+    /// Locked words the person opened with a video, in order. They take the
+    /// free allowance before the next words in curated order do.
+    private(set) var priorityUnlockIDs: [String] = []
+    /// The full launch animation has played once; later launches get a short one.
+    private(set) var hasSeenFullIntro = false
 
     private let defaults: UserDefaults
 
@@ -57,6 +62,8 @@ final class UserLibraryStore {
         static let reviewVersion = "matope.lastReviewPromptVersion.v1"
         static let rewardedVideos = "matope.rewardedVideos.v1"
         static let announcedFreeDay = "matope.announcedFreeDay.v1"
+        static let priorityUnlocks = "matope.priorityUnlocks.v1"
+        static let fullIntro = "matope.hasSeenFullIntro.v1"
     }
 
     /// Read before the model exists, so the start screen can be skipped without a flash.
@@ -94,6 +101,8 @@ final class UserLibraryStore {
         lastReviewPromptVersion = defaults.string(forKey: Key.reviewVersion)
         rewardedVideoCount = defaults.integer(forKey: Key.rewardedVideos)
         announcedFreeDay = defaults.integer(forKey: Key.announcedFreeDay)
+        priorityUnlockIDs = defaults.stringArray(forKey: Key.priorityUnlocks) ?? []
+        hasSeenFullIntro = defaults.bool(forKey: Key.fullIntro)
     }
 
     // MARK: Favourites
@@ -219,6 +228,18 @@ final class UserLibraryStore {
     func recordRewardedVideo() {
         rewardedVideoCount += 1
         defaults.set(rewardedVideoCount, forKey: Key.rewardedVideos)
+    }
+
+    func addPriorityUnlock(_ id: String) {
+        guard !priorityUnlockIDs.contains(id) else { return }
+        priorityUnlockIDs.append(id)
+        defaults.set(priorityUnlockIDs, forKey: Key.priorityUnlocks)
+    }
+
+    func markFullIntroSeen() {
+        guard !hasSeenFullIntro else { return }
+        hasSeenFullIntro = true
+        defaults.set(true, forKey: Key.fullIntro)
     }
 
     func markFreeDayAnnounced(_ day: Int) {

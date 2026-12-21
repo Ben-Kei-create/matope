@@ -13,6 +13,10 @@ struct ArtworkPageView: View {
     @State private var playCount = 0
     @State private var glimpseToken = 0
     @State private var showGlimpse = false
+    /// When the artwork or word was last tapped, to notice a double-tap without
+    /// holding back the single tap (which plays the sound straight away).
+    @State private var lastTap: Date?
+    @State private var heartToken = 0
 
     var body: some View {
         let locked = !model.isUnlocked(item)
@@ -37,6 +41,9 @@ struct ArtworkPageView: View {
                     .padding(.bottom, max(bottomInset - 22, 8))
                     .transition(.opacity)
             }
+        }
+        .overlay {
+            HeartPop(token: heartToken, color: item.primaryText)
         }
         .background(item.background)
         .matopeHaptic(.impact(flexibility: .soft, intensity: 0.6), trigger: playCount)
@@ -312,8 +319,18 @@ struct ArtworkPageView: View {
 
     private func tapped(locked: Bool) {
         if locked {
+            model.ensureAdsPrepared()
             model.isPaywallPresented = true
         } else {
+            let now = Date()
+            if let last = lastTap, now.timeIntervalSince(last) < 0.35 {
+                // Second tap of a double-tap: keep the word (the first tap already played it).
+                lastTap = nil
+                model.favoriteByDoubleTap(item)
+                heartToken += 1
+                return
+            }
+            lastTap = now
             playCount += 1
             if model.store.pronounceOnTap { model.speak(item) }
             glimpseToken += 1
@@ -325,6 +342,31 @@ struct ArtworkPageView: View {
                 withAnimation(.easeInOut(duration: 0.6)) { showGlimpse = false }
             }
         }
+    }
+}
+
+/// A heart that rises and fades after a double-tap. Draws nothing at rest.
+struct HeartPop: View {
+    let token: Int
+    let color: Color
+    @State private var shown = false
+
+    var body: some View {
+        Image(systemName: "heart.fill")
+            .font(.system(size: 64, weight: .light))
+            .foregroundStyle(color)
+            .scaleEffect(shown ? 1 : 0.6)
+            .opacity(shown ? 0.85 : 0)
+            .offset(y: shown ? -8 : 8)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+            .onChange(of: token) { _, _ in
+                withAnimation(.spring(duration: 0.3, bounce: 0.5)) { shown = true }
+                Task { @MainActor in
+                    try? await Task.sleep(nanoseconds: 650_000_000)
+                    withAnimation(.easeOut(duration: 0.35)) { shown = false }
+                }
+            }
     }
 }
 
