@@ -105,6 +105,8 @@ def main():
     briefs = load(HERE / "briefs.json")["briefs"]
     for f in sorted(glob.glob(str(HERE / "briefs" / "vol*.json"))):
         briefs += load(f)["briefs"]
+    for f in sorted(glob.glob(str(HERE / "packs" / "*" / "briefs.json"))):
+        briefs += load(f)["briefs"]
     by_artwork_word = {}
     for b in briefs:
         by_artwork_word.setdefault(b["wordId"], []).append(b)
@@ -137,6 +139,20 @@ def main():
         check(entries, [w["id"] for w in words], tag, warnings)
         write(entries, HERE / "volumes" / f"{tag}.md", HERE / "volumes" / f"{tag}.json",
               f"MATOPE artwork prompts — word bank {tag}", base)
+        total += len(entries)
+
+    # specialist packs: WordBank/packs/<pack>/<pack>.json -> ArtworkPrompts/packs/<pack>/prompts.md/.json
+    for f in sorted(glob.glob(str(ROOT / "WordBank" / "packs" / "*" / "*.json"))):
+        data = load(f)
+        if not (isinstance(data, dict) and "items" in data):
+            continue
+        pack = Path(f).parent.name
+        entries = entries_for(data["items"])
+        check(entries, [w["id"] for w in data["items"]], pack, warnings)
+        out = HERE / "packs" / pack
+        out.mkdir(parents=True, exist_ok=True)
+        write(entries, out / "prompts.md", out / "prompts.json",
+              f"MATOPE artwork prompts — {data.get('titleJa', pack)} pack", base)
         total += len(entries)
 
     for w in warnings:

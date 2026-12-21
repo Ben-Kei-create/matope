@@ -16,6 +16,10 @@
 | `artwork/alternates/` | アプリ内の語の別案の絵。00101 ガタガタ・00130 ビリビリは新しい絵に差し替え済みで、ここにあるのは前の絵 |
 | `tools/styles.py` | 画風の一覧（60種類） |
 
+## 専門パック
+
+方言・漢語・古語の専門パックは `packs/` にあります（番号 10001〜）。詳しくは [`packs/README.md`](packs/README.md)。
+
 ## 原稿の書き方（`source/volNNN.txt`）
 
 ```
