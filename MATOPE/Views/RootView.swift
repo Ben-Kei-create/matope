@@ -4,6 +4,7 @@ import SwiftUI
 struct RootView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.requestReview) private var requestReview
+    @Environment(\.scenePhase) private var scenePhase
     /// Shown once per launch, over the viewer (can be turned off in Settings).
     @State private var showsStart = UserLibraryStore.storedShowsStartScreen()
 
@@ -24,6 +25,9 @@ struct RootView: View {
         }
         .onChange(of: model.reviewRequest) { _, _ in
             requestReview()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { model.didBecomeActive() }
         }
     }
 
@@ -138,8 +142,8 @@ private struct BottomChrome: View {
                 .transition(.opacity)
                 .accessibilityHidden(true)
             }
-            if model.showsAdBar {
-                AdBannerSlot()
+            if model.showsBanner {
+                AdBannerBar()
                     .background(AdBarBackground(item: model.currentItem).ignoresSafeArea(edges: .bottom))
             }
         }

@@ -37,16 +37,21 @@ struct SettingsView: View {
 
                 purchasesSection
 
-                if AdService.provider != nil {
+                if model.rewardedAds.isAvailable || model.showsBanner {
                     Section {
                         LabeledContent("Ad tracking", value: TrackingConsent.statusTitle)
                         Button("Change in iOS Settings") {
                             if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                         }
+                        if model.rewardedAds.privacyOptionsRequired {
+                            Button("Ad Privacy Choices") {
+                                Task { await model.rewardedAds.presentPrivacyOptions() }
+                            }
+                        }
                     } header: {
                         Text("Privacy")
                     } footer: {
-                        Text("Decides whether ads can be personalised. MATOPE works the same either way.")
+                        Text("These settings decide whether ads in MATOPE can be personalised. MATOPE works the same either way.")
                     }
                 }
 
@@ -153,6 +158,8 @@ struct SettingsView: View {
 
     private var purchasesSection: some View {
         Section {
+            LabeledContent("Words open",
+                           value: "\(model.library.items.count - model.lockedCount) of \(model.library.items.count)")
             Button("More Words") { showPaywall = true }
             Button {
                 restoring = true
@@ -174,7 +181,7 @@ struct SettingsView: View {
             }
             .disabled(restoring)
         } header: {
-            Text("Purchases")
+            Text("Words and Purchases")
         } footer: {
             if let restoreNotice { Text(restoreNotice) }
         }
@@ -229,7 +236,7 @@ struct SettingsView: View {
         } header: {
             Text("Your Data")
         } footer: {
-            Text("Everything stays on this iPhone. There's no account and nothing is uploaded.")
+            Text("Your favorites and history stay on this iPhone, and there's no account. Ads are provided by Google; see the Privacy Policy.")
         }
     }
 }

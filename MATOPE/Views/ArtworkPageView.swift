@@ -15,7 +15,7 @@ struct ArtworkPageView: View {
     @State private var showGlimpse = false
 
     var body: some View {
-        let locked = !model.purchases.isUnlocked(item)
+        let locked = !model.isUnlocked(item)
 
         GeometryReader { geo in
             let width = geo.size.width
@@ -33,7 +33,7 @@ struct ArtworkPageView: View {
             // so the two never overlap.
             if model.store.hasLearnedGestures {
                 SwipeUpHint(color: item.hintColor)
-                    // Sits in the gap just above the ad bar.
+                    // Sits in the gap at the bottom of the page.
                     .padding(.bottom, max(bottomInset - 22, 8))
                     .transition(.opacity)
             }
@@ -190,18 +190,26 @@ struct ArtworkPageView: View {
             romaji
             ZStack(alignment: leading ? .leading : .center) {
                 if locked {
-                    Button {
-                        model.isPaywallPresented = true
-                    } label: {
-                        Text(unlockLabel)
-                            .font(MatopeFont.monoFixed(10, bold: true))
-                            .tracking(2)
-                            .padding(.horizontal, 14)
-                            .padding(.vertical, 7)
-                            .overlay(Capsule().stroke(item.primaryText.opacity(0.6), lineWidth: 1))
-                            .foregroundStyle(item.primaryText)
+                    let offersVideo = model.canWatchRewardedVideo && model.rewardedAds.isReady
+                    HStack(spacing: 10) {
+                        Button {
+                            model.isPaywallPresented = true
+                        } label: {
+                            capsule(offersVideo ? "UNLOCK" : unlockLabel, systemImage: nil)
+                        }
+                        .buttonStyle(.plain)
+                        if offersVideo {
+                            Button {
+                                model.watchRewardedVideo()
+                            } label: {
+                                capsule("FREE · \(model.monetization.rewarded.wordsPerVideo) WORDS",
+                                        systemImage: "play.fill")
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(model.rewardedAds.isShowing)
+                            .accessibilityLabel("Watch a short video to unlock \(model.monetization.rewarded.wordsPerVideo) words for free")
+                        }
                     }
-                    .buttonStyle(.plain)
                 } else {
                     Text(item.primaryTranslation)
                         .font(MatopeFont.serif(19, italic: true))
@@ -220,6 +228,22 @@ struct ArtworkPageView: View {
         }
     }
 
+    private func capsule(_ title: String, systemImage: String?) -> some View {
+        HStack(spacing: 6) {
+            if let systemImage {
+                Image(systemName: systemImage).font(.system(size: 8, weight: .bold))
+            }
+            Text(title)
+                .font(MatopeFont.monoFixed(10, bold: true))
+                .tracking(2)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 7)
+        .overlay(Capsule().stroke(item.primaryText.opacity(0.6), lineWidth: 1))
+        .foregroundStyle(item.primaryText)
+        .contentShape(Capsule())
+    }
+
     private var unlockLabel: String {
         let pack = item.packId.flatMap { model.monetization.pack(id: $0) }?.name ?? "More Words"
         return "UNLOCK \(pack.uppercased())"
@@ -232,6 +256,14 @@ struct ArtworkPageView: View {
                 model.isPaywallPresented = true
             } label: {
                 Label("Unlock More Words", systemImage: "lock.open")
+            }
+            if model.canWatchRewardedVideo {
+                Button {
+                    model.watchRewardedVideo()
+                } label: {
+                    Label("Watch a Video: \(model.monetization.rewarded.wordsPerVideo) Free Words",
+                          systemImage: "play.rectangle")
+                }
             }
         } else {
             let isFavorite = model.store.isFavorite(item.id)
@@ -263,6 +295,11 @@ struct ArtworkPageView: View {
     private func voiceOverActions(locked: Bool) -> some View {
         if locked {
             Button("Unlock More Words") { model.isPaywallPresented = true }
+            if model.canWatchRewardedVideo {
+                Button("Watch a video for \(model.monetization.rewarded.wordsPerVideo) free words") {
+                    model.watchRewardedVideo()
+                }
+            }
         } else {
             Button("Hear pronunciation") { model.speak(item) }
             Button("Show meaning") { model.showDetail() }

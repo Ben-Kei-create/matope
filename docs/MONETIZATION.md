@@ -1,0 +1,58 @@
+# 収益化のしくみと、オーナーがやること（MATOPE）
+
+## アプリの中のしくみ
+
+| 項目 | 内容 | 設定場所 |
+|---|---|---|
+| 無料の語 | 鑑賞順の最初の100語 | `onomatopoeia.json`（`packId` がない語は無料） |
+| 毎日の無料解放 | 初回起動日から1日3語ずつ。アプリを開かなかった日の分も数える（ログインボーナスにしない） | `monetization.json` の `freeWords.dailyUnlocks` |
+| リワード動画 | 自分でボタンを押したときだけ再生。最後まで見ると10語を永久解放 | `rewarded.wordsPerVideo` |
+| 無料で開く順番 | まだ鍵のかかっている語を、鑑賞順の前から | — |
+| 画面下の広告バー | AdMob のアダプティブバナー。語ごとの背景色になじむ帯の中に表示。**何か1つでも購入した人には出さない** | `monetization.json` の `banner`（`enabled` を `false` にすると消える。`hideForPurchasers` で購入者の扱い） |
+| 100語パック | $0.99 予定。`vol2`＝101〜200語目 | `products` |
+| 500語パック | $3.99 予定。201〜700語目。**その語がアプリに入るまで自動で非表示** | `products` |
+| 永久全解放 | $29.99 予定。**今は `enabled: false`**（下の注意を参照） | `products` |
+| MATOPE Plus | 月額 $2.99・年額 $14.99 予定。**今は `subscriptionsEnabled: false`** | `subscriptionsEnabled` |
+
+起動時の順番：スタート画面 → Google の同意メッセージ（EU・英国など法律で必要な地域だけ）→ iOS のトラッキング許可（1回だけ）→ 広告SDKの開始と動画の読み込み。
+
+広告ID：アプリID `ca-app-pub-4859622277330192~4416226764`（ビルド設定 `ADMOB_APP_ID`）、リワード広告ユニット `ca-app-pub-4859622277330192/4310762473`、バナー広告ユニット `ca-app-pub-4859622277330192/3161332338`（どちらも `monetization.json`）を設定済み。
+
+テスト広告：Debug ビルド（Xcode から実機に入れたもの）は常に Google のテスト広告。本番の広告が出るのは Release ビルド（TestFlight・App Store）だけです。Release でもテスト広告にしたいときは `rewarded.useTestAds` と `banner.useTestAds` を `true` に。
+
+### 注意
+- **永久全解放を今オフにしている理由：** 収録が200語の今は、$29.99 の永久全解放と $0.99 の100語パックで開く語が同じ100語になります。語が増えたら `"enabled": true` に変えるだけで出ます。
+- **毎日3語の速さ：** 鍵付きは今100語なので、動画を見なくても34日ほどで全部が無料で開きます。語を足すと（`WordBank/tools/merge_volume.py`）鍵付きが増えます。
+
+## オーナーがやること
+
+### AdMob（Google）
+1. ~~アプリIDとリワード広告ユニットIDをアプリに入れる~~（済み）
+2. リワード広告ユニットの報酬の数と名前は何でもよい（アプリは `monetization.json` の10語を使う）
+3. 「プライバシーとメッセージ」で **欧州の規制（GDPR）向けメッセージ** を作って公開する。プライバシーポリシーのURLが要る。iOS の「IDFA 説明メッセージ」も任意で作れる
+4. 支払い情報（受け取り口座・税務情報）を登録する
+5. App Store に公開したあと、AdMob でアプリを **ストアにリンク** する
+6. 開発者のウェブサイトに **app-ads.txt** を置く（推奨。AdMob の「app-ads.txt」に中身が出る。App Store のマーケティングURLと同じドメインに置く）
+
+IDを変えるときは：
+- アプリID：Xcode → TARGETS「MATOPE」→ Build Settings で `ADMOB_APP_ID` を検索して書き換え（Debug と Release の両方）
+- 広告ユニットID：`MATOPE/Resources/Data/monetization.json` の `rewarded.adUnitID`
+- 本番広告に切り替え：同じファイルの `rewarded.useTestAds` を `false` に
+
+自分の本番広告をタップすると AdMob の規約違反になるので、実機での確認は Debug ビルド（常にテスト広告）で。
+
+### App Store Connect（Apple）
+1. 「契約／税金／口座情報」で有料Appの契約、税務、口座を済ませる
+2. App内課金（非消耗型）を作る。IDは下のとおり（違うIDにしたら `monetization.json` も直す）
+   - `com.benkeicreate.matope.vol2`：100 More Words、$0.99
+   - `com.benkeicreate.matope.words500.vol3to7`：500 More Words、$3.99（201語目以降を入れるときでよい）
+   - `com.benkeicreate.matope.lifetime`：Every Word, Forever、$29.99（オンにするときでよい）
+3. サブスクリプションはオンにするときに：グループ「MATOPE Plus」に `com.benkeicreate.matope.plus.monthly`（$2.99/月）と `com.benkeicreate.matope.plus.yearly`（$14.99/年）。オンにする前に、App Store の説明文に利用規約（EULA）とプライバシーポリシーのリンクを入れる（審査で必須）
+4. 「App のプライバシー」を AdMob に合わせて回答し直す（回答案は `docs/APP_STORE_SUBMISSION.md` の3章）。おおむね、デバイスID・製品の操作・広告データ・診断・おおよその位置情報を「サードパーティ広告」「分析」目的で収集、トラッキングに使用「あり」
+5. 年齢区分の質問で、広告が入ることを反映する
+6. App Store Small Business Program に申し込む（手数料15%）
+7. 審査メモには、バナー広告（購入者には出さない）とリワード動画（押したときだけ）の両方を書く。文面の案は `docs/APP_STORE_SUBMISSION.md` の5章
+
+### Xcode
+1. プロジェクトを開くと Google Mobile Ads と User Messaging Platform のパッケージが自動で取得される（File → Packages → Resolve Package Versions でも可）
+2. ビルドして実機で確認：鍵付きの語の「FREE · 10 WORDS」、課金画面の「Watch a short video」、トラッキング許可の表示、購入と復元（`MATOPE.storekit`）

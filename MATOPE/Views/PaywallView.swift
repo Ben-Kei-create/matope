@@ -1,12 +1,28 @@
 import StoreKit
 import SwiftUI
 
-/// In-app purchase that unlocks more words. One-time purchases only.
+/// More words: free ways first (a day's words, a reward video), then
+/// one-time purchases, then MATOPE Plus when it is switched on.
 struct PaywallView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var notice: String?
     @State private var restoring = false
+    @State private var showsManageSubscriptions = false
+
+    private var oneTimeProducts: [Product] {
+        model.purchases.products.filter { product in
+            guard let entry = model.purchases.config.entry(forProduct: product.id) else { return false }
+            return entry.kind == .oneTime && model.offersSomething(entry)
+        }
+    }
+
+    private var subscriptionProducts: [Product] {
+        model.purchases.products.filter { product in
+            guard let entry = model.purchases.config.entry(forProduct: product.id) else { return false }
+            return entry.kind == .subscription && model.offersSomething(entry)
+        }
+    }
 
     var body: some View {
         let purchases = model.purchases
@@ -15,6 +31,7 @@ struct PaywallView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 26) {
                     header
+                    if model.lockedCount > 0 { freeWays }
                     benefits
 
                     if purchases.isLoadingProducts {
@@ -22,16 +39,15 @@ struct PaywallView: View {
                     } else if purchases.products.isEmpty {
                         storeUnavailable
                     } else {
-                        VStack(spacing: 12) {
-                            ForEach(purchases.products, id: \.id) { product in
-                                ProductRow(product: product,
-                                           entry: purchases.config.entry(forProduct: product.id),
-                                           owned: purchases.purchasedProductIDs.contains(product.id),
-                                           busy: purchases.purchasingProductID == product.id) {
-                                    Task {
-                                        if await model.buy(product) { dismiss() }
-                                    }
-                                }
+                        productList(oneTimeProducts)
+                        if !subscriptionProducts.isEmpty {
+                            VStack(alignment: .leading, spacing: 12) {
+                                Text("MATOPE PLUS")
+                                    .font(MatopeFont.monoFixed(10, bold: true))
+                                    .tracking(3)
+                                    .foregroundStyle(Paper.muted)
+                                    .accessibilityAddTraits(.isHeader)
+                                productList(subscriptionProducts)
                             }
                         }
                     }
@@ -61,6 +77,7 @@ struct PaywallView: View {
             .toolbarBackground(Paper.background, for: .navigationBar)
         }
         .paperScreen()
+        .manageSubscriptionsSheet(isPresented: $showsManageSubscriptions)
         .task {
             if purchases.products.isEmpty { await purchases.loadProducts() }
         }
@@ -80,12 +97,74 @@ struct PaywallView: View {
         .foregroundStyle(Paper.ink)
     }
 
+    private func productList(_ products: [Product]) -> some View {
+        VStack(spacing: 12) {
+            ForEach(products, id: \.id) { product in
+                ProductRow(product: product,
+                           entry: model.purchases.config.entry(forProduct: product.id),
+                           owned: model.purchases.purchasedProductIDs.contains(product.id),
+                           busy: model.purchases.purchasingProductID == product.id) {
+                    Task {
+                        if await model.buy(product) { dismiss() }
+                    }
+                }
+            }
+        }
+    }
+
+    /// Words that open without paying.
+    private var freeWays: some View {
+        let rewarded = model.monetization.rewarded
+        let daily = model.monetization.freeWords.dailyUnlocks
+        return VStack(alignment: .leading, spacing: 14) {
+            Text("FREE")
+                .font(MatopeFont.monoFixed(10, bold: true))
+                .tracking(3)
+                .foregroundStyle(Paper.muted)
+                .accessibilityAddTraits(.isHeader)
+            if daily > 0 {
+                BenefitRow(symbol: "sunrise",
+                           text: daily == 1 ? "A new word opens every day, on its own."
+                                            : "\(daily) new words open every day, on their own.")
+            }
+            if model.canWatchRewardedVideo {
+                Button {
+                    model.watchRewardedVideo()
+                } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: "play.rectangle")
+                            .accessibilityHidden(true)
+                        Text("Watch a short video, keep \(rewarded.wordsPerVideo) words")
+                            .fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 0)
+                        if model.rewardedAds.isLoading && !model.rewardedAds.isReady {
+                            ProgressView().controlSize(.small)
+                        }
+                    }
+                    .font(MatopeFont.mono(12, bold: true))
+                    .padding(.vertical, 12)
+                    .padding(.horizontal, 14)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .foregroundStyle(Paper.ink)
+                    .overlay(RoundedRectangle(cornerRadius: 6).stroke(Paper.ink, lineWidth: 1))
+                }
+                .buttonStyle(.plain)
+                .disabled(!model.rewardedAds.isReady || model.rewardedAds.isShowing)
+                .opacity(model.rewardedAds.isReady ? 1 : 0.5)
+                Text("Only when you choose. Words opened this way stay open.")
+                    .font(MatopeFont.mono(10))
+                    .foregroundStyle(Paper.muted)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
     /// What a purchase gives, in three short lines.
     private var benefits: some View {
         VStack(alignment: .leading, spacing: 12) {
-            BenefitRow(symbol: "square.stack.3d.up", text: "Every locked word, with its own artwork, meaning and examples")
+            BenefitRow(symbol: "square.stack.3d.up", text: "Every locked word, with its own design, meaning and examples")
             BenefitRow(symbol: "speaker.wave.2", text: "Pronunciation for each word")
-            BenefitRow(symbol: "infinity", text: "Yours to keep: pay once, no subscription")
+            BenefitRow(symbol: "infinity", text: "Yours to keep: pay once, no account")
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -131,10 +210,20 @@ struct PaywallView: View {
             .disabled(restoring)
             .foregroundStyle(Paper.ink)
 
-            Text("One-time purchases, charged to your Apple ID. No subscription, no account, nothing renews.")
-                .font(MatopeFont.mono(10))
-                .foregroundStyle(Paper.muted)
-                .fixedSize(horizontal: false, vertical: true)
+            if subscriptionProducts.isEmpty {
+                Text("One-time purchases, charged to your Apple ID. No subscription, no account, nothing renews.")
+                    .font(MatopeFont.mono(10))
+                    .foregroundStyle(Paper.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Text("Word packs are one-time purchases. MATOPE Plus unlocks every word while it is active. It renews automatically at the price shown unless you cancel at least 24 hours before the end of the current period, and your Apple ID is charged within 24 hours before each renewal. You can manage or cancel it in your App Store account settings.")
+                    .font(MatopeFont.mono(10))
+                    .foregroundStyle(Paper.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button("Manage Subscription") { showsManageSubscriptions = true }
+                    .font(MatopeFont.mono(12, bold: true))
+                    .foregroundStyle(Paper.ink)
+            }
 
             LegalLinks(info: model.appInfo)
         }
@@ -184,6 +273,23 @@ private struct ProductRow: View {
     let busy: Bool
     let buy: () -> Void
 
+    private var isSubscription: Bool { product.subscription != nil }
+
+    /// "$0.99", or "$2.99 / month" for MATOPE Plus.
+    private var priceLabel: String {
+        guard let period = product.subscription?.subscriptionPeriod else { return product.displayPrice }
+        let unit: String
+        switch period.unit {
+        case .day: unit = "day"
+        case .week: unit = "week"
+        case .month: unit = "month"
+        case .year: unit = "year"
+        @unknown default: unit = "period"
+        }
+        let length = period.value == 1 ? unit : "\(period.value) \(unit)s"
+        return "\(product.displayPrice) / \(length)"
+    }
+
     var body: some View {
         HStack(alignment: .center, spacing: 16) {
             VStack(alignment: .leading, spacing: 6) {
@@ -210,10 +316,10 @@ private struct ProductRow: View {
                     if busy {
                         ProgressView()
                     } else if owned {
-                        Label("Owned", systemImage: "checkmark")
+                        Label(isSubscription ? "Active" : "Owned", systemImage: "checkmark")
                             .font(MatopeFont.mono(12, bold: true))
                     } else {
-                        Text(product.displayPrice)
+                        Text(priceLabel)
                             .font(MatopeFont.mono(12, bold: true))
                     }
                 }
@@ -226,7 +332,8 @@ private struct ProductRow: View {
             }
             .buttonStyle(.plain)
             .disabled(owned || busy)
-            .accessibilityLabel(owned ? "Owned" : "Buy \(entry?.headline ?? product.displayName) for \(product.displayPrice)")
+            .accessibilityLabel(owned ? (isSubscription ? "Active" : "Owned")
+                                      : "Buy \(entry?.headline ?? product.displayName) for \(priceLabel)")
         }
         .padding(18)
         .background(Paper.card, in: RoundedRectangle(cornerRadius: 6))

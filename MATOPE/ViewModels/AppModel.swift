@@ -17,6 +17,7 @@ final class AppModel {
     let store: UserLibraryStore
     let purchases: PurchaseManager
     let pronunciation = PronunciationService()
+    let rewardedAds = RewardedAdService()
     let loadError: String?
 
     /// Words in viewer order.
@@ -35,6 +36,9 @@ final class AppModel {
     /// Changes when it's a good moment to ask for a rating (RootView shows the system prompt).
     private(set) var reviewRequest = 0
     @ObservationIgnored private var viewsThisSession = 0
+    /// Days since the first launch; refreshed when the app comes to the front.
+    private(set) var freeDay = 0
+    @ObservationIgnored private var earnedCache: (key: EarnedKey, ids: Set<String>)?
 
     init(source: ContentSource = BundleContentSource()) {
         var error: String?
@@ -57,6 +61,8 @@ final class AppModel {
         pronunciation.speed = store.speechSpeed
         pronunciation.preferRecordedAudio = store.preferRecordedAudio
 
+        freeDay = store.freeDayIndex()
+
         let last = store.lastViewedID.flatMap { id in orderedItems.contains { $0.id == id } ? id : nil }
         currentID = last ?? orderedItems.first?.id
     }
@@ -68,7 +74,19 @@ final class AppModel {
 
     /// Called once the start screen has gone.
     func didEnterViewer() {
-        Task { await TrackingConsent.requestIfNeeded(config: monetization) }
+        announceFreeWordsIfNew()
+        Task {
+            await rewardedAds.prepare(config: monetization.rewarded,
+                                      bannerWanted: monetization.banner.effectiveAdUnitID != nil)
+        }
+    }
+
+    /// Called whenever the app comes back to the front (a new day may have started).
+    func didBecomeActive() {
+        let day = store.freeDayIndex()
+        guard day != freeDay else { return }
+        freeDay = day
+        announceFreeWordsIfNew()
     }
 
     var currentItem: Onomatopoeia? {
@@ -164,7 +182,7 @@ final class AppModel {
     func showDetail() {
         guard let item = currentItem else { return }
         store.markGesturesLearned()
-        if purchases.isUnlocked(item) {
+        if isUnlocked(item) {
             detailItem = item
         } else {
             isPaywallPresented = true
@@ -172,7 +190,7 @@ final class AppModel {
     }
 
     func randomItem() -> Onomatopoeia? {
-        orderedItems.filter { purchases.isUnlocked($0) }.randomElement()
+        orderedItems.filter { isUnlocked($0) }.randomElement()
     }
 
     private func prefetchNeighbours(of id: String) {
@@ -229,20 +247,101 @@ final class AppModel {
         }
     }
 
-    // MARK: Ads
+    // MARK: Access
 
-    var showsAdBar: Bool {
-        let ads = monetization.ads
-        guard ads.enabled else { return false }
-        if ads.hideForPurchasers && purchases.hasPurchasedAnything { return false }
-        return AdService.provider != nil || ads.showPlaceholder
-    }
-
-    var adBarHeight: CGFloat {
-        showsAdBar ? (AdService.provider?.bannerHeight ?? 50) : 0
+    /// Open to read: free, bought, or opened for free (a day's words or a video).
+    func isUnlocked(_ item: Onomatopoeia) -> Bool {
+        purchases.isUnlocked(item) || earnedIDs.contains(item.id)
     }
 
     var lockedCount: Int {
-        library.items.filter { !purchases.isUnlocked($0) }.count
+        library.items.filter { !isUnlocked($0) }.count
+    }
+
+    /// A product is offered when it is switched on and unlocks words that are in this version.
+    /// (The 500-word pack, for example, stays hidden until those words ship.)
+    func offersSomething(_ entry: MonetizationConfig.ProductEntry) -> Bool {
+        guard monetization.activeProducts.contains(entry) else { return false }
+        let paidPacks = Set(library.items.compactMap(\.packId).filter { !$0.isEmpty })
+        if entry.unlocksEverything { return !paidPacks.isEmpty }
+        return !paidPacks.isDisjoint(with: entry.packIds)
+    }
+
+    /// Words opened without paying: so many per day since the first launch,
+    /// plus so many per reward video. They are the next locked words in
+    /// curated order, and stay open for good.
+    var freeWordAllowance: Int {
+        let daily = max(monetization.freeWords.dailyUnlocks, 0) * (freeDay + 1)
+        let videos = max(monetization.rewarded.wordsPerVideo, 0) * store.rewardedVideoCount
+        return daily + videos
+    }
+
+    private struct EarnedKey: Equatable {
+        let packs: Set<String>
+        let allowance: Int
+    }
+
+    private var earnedIDs: Set<String> {
+        let key = EarnedKey(packs: purchases.unlockedPackIDs, allowance: freeWordAllowance)
+        if let cache = earnedCache, cache.key == key { return cache.ids }
+        var ids = Set<String>()
+        if key.allowance > 0 {
+            for item in library.items where !purchases.isUnlocked(item) {
+                ids.insert(item.id)
+                if ids.count >= key.allowance { break }
+            }
+        }
+        earnedCache = (key, ids)
+        return ids
+    }
+
+    private func announceFreeWordsIfNew() {
+        let day = freeDay
+        guard day > store.announcedFreeDay else { return }
+        store.markFreeDayAnnounced(day)
+        let daily = monetization.freeWords.dailyUnlocks
+        guard daily > 0, hasLockedContentBeforeToday(daily: daily) else { return }
+        showToast(daily == 1 ? "A new word opened today" : "\(daily) new words opened today")
+    }
+
+    /// True when today's words opened something that was locked yesterday.
+    private func hasLockedContentBeforeToday(daily: Int) -> Bool {
+        let lockedByPurchase = library.items.filter { !purchases.isUnlocked($0) }.count
+        return lockedByPurchase > freeWordAllowance - daily
+    }
+
+    // MARK: Banner
+
+    /// The ad bar shows once Google's SDK has started, unless it is switched off
+    /// in monetization.json or the person has bought anything.
+    var showsBanner: Bool {
+        let banner = monetization.banner
+        guard banner.effectiveAdUnitID != nil, rewardedAds.sdkReady else { return false }
+        if banner.hideForPurchasers && purchases.hasPurchasedAnything { return false }
+        return BannerAdSize.height > 0
+    }
+
+    var adBarHeight: CGFloat { showsBanner ? BannerAdSize.height : 0 }
+
+    // MARK: Reward video
+
+    var canWatchRewardedVideo: Bool {
+        rewardedAds.isAvailable && lockedCount > 0
+    }
+
+    /// Plays a reward video; when watched to the end, the next words open for good.
+    func watchRewardedVideo(completion: ((Bool) -> Void)? = nil) {
+        let words = monetization.rewarded.wordsPerVideo
+        guard rewardedAds.isReady else {
+            showToast("No video right now. Please try again in a moment.")
+            completion?(false)
+            return
+        }
+        rewardedAds.show(onReward: { [weak self] in
+            self?.store.recordRewardedVideo()
+        }, onFinish: { [weak self] earned in
+            if earned { self?.showToast("\(words) words unlocked") }
+            completion?(earned)
+        })
     }
 }

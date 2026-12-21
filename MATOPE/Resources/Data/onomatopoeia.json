@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "dataset": "release-1",
-  "note": "First release: 100 words. Array order is the viewing order (independent of id). Words after the first 60 are in pack vol1 (unlocked by purchase). Replace or extend freely; no Swift changes are needed.",
+  "note": "Array order is the viewing order (independent of id). The first 100 words are free. Words 101+ carry a packId (vol2 = 101–200, vol3 = 201–300, …) and open by purchase, by the daily free words, or by reward videos. Replace or extend freely; no Swift changes are needed.",
   "items": [
     {
       "id": "00001",
@@ -1999,8 +1999,7 @@
         "typeface": "gothic",
         "layout": "low",
         "accentColor": "#E9C46A"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00062",
@@ -2031,8 +2030,7 @@
         "typeface": "mincho",
         "layout": "left",
         "accentColor": "#E07A5F"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00063",
@@ -2068,8 +2066,7 @@
         "typeface": "mincho",
         "layout": "center",
         "accentColor": "#3D9BE9"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00064",
@@ -2100,8 +2097,7 @@
         "typeface": "gothic",
         "layout": "low",
         "accentColor": "#E63946"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00065",
@@ -2131,8 +2127,7 @@
         "typeface": "rounded",
         "layout": "center",
         "accentColor": "#9BC53D"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00066",
@@ -2169,8 +2164,7 @@
         "typeface": "gothic",
         "layout": "overlap",
         "accentColor": "#FFEC85"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00067",
@@ -2200,8 +2194,7 @@
         "typeface": "rounded",
         "layout": "center",
         "accentColor": "#FFB3C1"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00068",
@@ -2232,8 +2225,7 @@
         "typeface": "gothic",
         "layout": "center",
         "accentColor": "#FFFFFF"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00069",
@@ -2264,8 +2256,7 @@
         "typeface": "mincho",
         "layout": "left",
         "accentColor": "#9AD1FF"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00070",
@@ -2296,8 +2287,7 @@
         "typeface": "gothic",
         "layout": "low",
         "accentColor": "#FF7B00"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00071",
@@ -2335,8 +2325,7 @@
         "typeface": "gothic",
         "layout": "overlap",
         "accentColor": "#FF6392"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00072",
@@ -2373,8 +2362,7 @@
         "typeface": "mincho",
         "layout": "low",
         "accentColor": "#B3D4F0"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00073",
@@ -2408,8 +2396,7 @@
         "typeface": "gothic",
         "layout": "center",
         "accentColor": "#4CC9F0"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00074",
@@ -2440,8 +2427,7 @@
         "typeface": "mincho",
         "layout": "left",
         "accentColor": "#C77DFF"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00075",
@@ -2471,8 +2457,7 @@
         "typeface": "gothic",
         "layout": "overlap",
         "accentColor": "#FF2E2E"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00076",
@@ -2503,8 +2488,7 @@
         "typeface": "rounded",
         "layout": "low",
         "accentColor": "#FFE8A3"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00077",
@@ -2535,8 +2519,7 @@
         "typeface": "gothic",
         "layout": "center",
         "accentColor": "#FF5A36"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00078",
@@ -2572,8 +2555,7 @@
         "typeface": "gothic",
         "layout": "center",
         "accentColor": "#FF5A5F"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00079",
@@ -2603,8 +2585,7 @@
         "typeface": "gothic",
         "layout": "left",
         "accentColor": "#00B894"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00080",
@@ -2634,8 +2615,7 @@
         "typeface": "mincho",
         "layout": "low",
         "accentColor": "#B5E48C"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00081",
@@ -2666,8 +2646,7 @@
         "typeface": "rounded",
         "layout": "center",
         "accentColor": "#FFE066"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00082",
@@ -2697,8 +2676,7 @@
         "typeface": "mincho",
         "layout": "low",
         "accentColor": "#FFD23F"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00083",
@@ -2728,8 +2706,7 @@
         "typeface": "mincho",
         "layout": "low",
         "accentColor": "#D1495B"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00084",
@@ -2766,8 +2743,7 @@
         "typeface": "gothic",
         "layout": "center",
         "accentColor": "#E63946"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00085",
@@ -2804,8 +2780,7 @@
         "typeface": "mincho",
         "layout": "left",
         "accentColor": "#3A86FF"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00086",
@@ -2841,8 +2816,7 @@
         "typeface": "rounded",
         "layout": "overlap",
         "accentColor": "#F6AE2D"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00087",
@@ -2879,7 +2853,6 @@
         "layout": "center",
         "accentColor": "#FEE715"
       },
-      "packId": "vol1",
       "reading": "ぴかっ"
     },
     {
@@ -2917,8 +2890,7 @@
         "typeface": "rounded",
         "layout": "left",
         "accentColor": "#84A59D"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00089",
@@ -2954,8 +2926,7 @@
         "typeface": "gothic",
         "layout": "center",
         "accentColor": "#FF6B6B"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00090",
@@ -2992,8 +2963,7 @@
         "typeface": "gothic",
         "layout": "overlap",
         "accentColor": "#FF4D00"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00091",
@@ -3029,8 +2999,7 @@
         "typeface": "mincho",
         "layout": "center",
         "accentColor": "#BFD7FF"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00092",
@@ -3060,8 +3029,7 @@
         "typeface": "gothic",
         "layout": "center",
         "accentColor": "#FF3864"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00093",
@@ -3098,8 +3066,7 @@
         "typeface": "gothic",
         "layout": "left",
         "accentColor": "#FFD166"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00094",
@@ -3130,8 +3097,7 @@
         "typeface": "rounded",
         "layout": "low",
         "accentColor": "#2BB3A3"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00095",
@@ -3168,8 +3134,7 @@
         "typeface": "rounded",
         "layout": "overlap",
         "accentColor": "#E76F51"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00096",
@@ -3207,8 +3172,7 @@
         "typeface": "gothic",
         "layout": "center",
         "accentColor": "#F4D35E"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00097",
@@ -3238,8 +3202,7 @@
         "typeface": "mincho",
         "layout": "left",
         "accentColor": "#FFD36E"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00098",
@@ -3275,8 +3238,7 @@
         "typeface": "rounded",
         "layout": "center",
         "accentColor": "#FFFFFF"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00099",
@@ -3312,8 +3274,7 @@
         "typeface": "gothic",
         "layout": "overlap",
         "accentColor": "#C1121F"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00100",
@@ -3343,8 +3304,7 @@
         "typeface": "mincho",
         "layout": "left",
         "accentColor": "#FFD6A5"
-      },
-      "packId": "vol1"
+      }
     },
     {
       "id": "00101",

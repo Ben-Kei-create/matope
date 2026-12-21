@@ -2,8 +2,8 @@
 """Moves a word bank volume into the app (for a release).
 
 - Appends the volume's words to MATOPE/Resources/Data/onomatopoeia.json
-- Adds the pack and a placeholder product (com.benkeicreate.matope.volN)
-  to monetization.json
+- Adds the pack and a placeholder 100-word pack product
+  (com.benkeicreate.matope.volN, $0.99 planned) to monetization.json
 - Moves artwork already stored in WordBank/artwork into the app
 - Marks the volume file as released
 
@@ -34,14 +34,23 @@ def main():
 
     money = json.load(open(MONEY, encoding="utf-8"))
     pack = f"vol{vol}"
+    first, last = (vol - 1) * 100 + 1, vol * 100
     if not any(p["id"] == pack for p in money["packs"]):
-        money["packs"].append({"id": pack, "name": f"Vol. {vol}"})
+        money["packs"].append({"id": pack, "name": f"Words {first}–{last}"})
+    # Every volume can be bought as a 100-word pack. Bundles (several packs,
+    # "*") and subscriptions stay after the single packs.
     pid = f"com.benkeicreate.matope.vol{vol}"
+    in_bundle = any(pack in p["packIds"] for p in money["products"] if len(p["packIds"]) > 1)
     if not any(p["id"] == pid for p in money["products"]):
-        money["products"].insert(len(money["products"]) - 1, {
-            "id": pid, "packIds": [pack], "headline": f"Volume {vol}",
-            "detail": f"Unlocks the Vol. {vol} words and artworks."})
+        at = next((i for i, p in enumerate(money["products"])
+                   if len(p["packIds"]) > 1 or "*" in p["packIds"] or p.get("kind") == "subscription"),
+                  len(money["products"]))
+        money["products"].insert(at, {
+            "id": pid, "kind": "oneTime", "packIds": [pack], "headline": "100 More Words",
+            "detail": f"Words {first} to {last}, each with its own artwork."})
     json.dump(money, open(MONEY, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    if in_bundle:
+        print(f"note: {pack} is also part of a bundle product (e.g. the 500-word pack)")
 
     # Move any artwork already made for these words into the app.
     names = set()

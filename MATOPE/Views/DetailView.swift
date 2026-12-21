@@ -89,7 +89,7 @@ struct DetailView: View {
     }
 
     private func openRelated(_ other: Onomatopoeia) {
-        guard model.purchases.isUnlocked(other) else {
+        guard model.isUnlocked(other) else {
             model.detailItem = nil
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
                 model.isPaywallPresented = true

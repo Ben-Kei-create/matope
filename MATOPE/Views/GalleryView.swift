@@ -42,7 +42,7 @@ struct GalleryView: View {
                                 } label: {
                                     GalleryTile(item: item,
                                                 compact: gallery.columns == 3,
-                                                locked: !model.purchases.isUnlocked(item),
+                                                locked: !model.isUnlocked(item),
                                                 favorite: model.store.isFavorite(item.id),
                                                 seen: model.store.viewedIDs.contains(item.id))
                                 }
@@ -165,7 +165,7 @@ struct GalleryView: View {
     }
 
     private func select(_ item: Onomatopoeia) {
-        if model.purchases.isUnlocked(item) {
+        if model.isUnlocked(item) {
             model.open(item)
         } else {
             showPaywall = true
