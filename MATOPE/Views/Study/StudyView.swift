@@ -14,8 +14,8 @@ struct StudyView: View {
         let study = model.study
         let due = model.studyDueItems().count
         let fresh = model.studyNewItems.count
-        let reviews = min(due, study.sessionSize)
-        let newPlanned = min(study.newPerSession, max(study.sessionSize - due, 0), fresh)
+        let reviews = min(due, study.reviewsPerSession)
+        let newPlanned = min(study.newPerSession, fresh)
         let planned = reviews + newPlanned
 
         NavigationStack {
@@ -107,7 +107,7 @@ struct StudyView: View {
                 Button {
                     session = StudySession(model: model)
                 } label: {
-                    Text("Begin  ·  \(planned) \(planned == 1 ? "card" : "cards")")
+                    Text("Begin  ·  \(planned) \(planned == 1 ? "question" : "questions")")
                 }
                 .buttonStyle(StudyButtonStyle(fill: Paper.ink, text: Paper.background))
 
@@ -143,10 +143,12 @@ struct StudyView: View {
     }
 
     private func planDescription(reviews: Int, newPlanned: Int) -> String {
+        let words = newPlanned == 1 ? "1 new word" : "\(newPlanned) new words"
+        let total = reviews + newPlanned
         switch (reviews, newPlanned) {
-        case (0, _): return newPlanned == 1 ? "One new word, shown and then tested." : "\(newPlanned) new words, each shown and then tested."
-        case (_, 0): return reviews == 1 ? "One word to review." : "\(reviews) words to review."
-        default: return "\(reviews) to review and \(newPlanned) new."
+        case (_, 0): return reviews == 1 ? "One word to review." : "\(reviews) words to review, in mixed order."
+        case (0, _): return "Meet \(words) first, then \(total) questions in mixed order."
+        default: return "Meet \(words) first, then \(total) questions mixed with \(reviews) to review."
         }
     }
 
@@ -171,17 +173,17 @@ struct StudyView: View {
                 }
                 .pickerStyle(.segmented)
             }
-            option("CARDS PER SESSION") {
-                Picker("Cards per session", selection: Binding(get: { study.sessionSize },
-                                                               set: { study.setSessionSize($0) })) {
-                    ForEach(StudyStore.sessionSizes, id: \.self) { Text("\($0)").tag($0) }
-                }
-                .pickerStyle(.segmented)
-            }
             option("NEW WORDS PER SESSION") {
                 Picker("New words per session", selection: Binding(get: { study.newPerSession },
                                                                    set: { study.setNewPerSession($0) })) {
-                    ForEach(StudyStore.newOptions, id: \.self) { Text($0 == 0 ? "None" : "\($0)").tag($0) }
+                    ForEach(StudyStore.newOptions, id: \.self) { Text("\($0)").tag($0) }
+                }
+                .pickerStyle(.segmented)
+            }
+            option("REVIEWS PER SESSION, AT MOST") {
+                Picker("Reviews per session", selection: Binding(get: { study.reviewsPerSession },
+                                                                 set: { study.setReviewsPerSession($0) })) {
+                    ForEach(StudyStore.reviewOptions, id: \.self) { Text("\($0)").tag($0) }
                 }
                 .pickerStyle(.segmented)
             }
@@ -234,7 +236,7 @@ struct StudyView: View {
                 .font(MatopeFont.mono(9, bold: true))
                 .tracking(2)
                 .foregroundStyle(Paper.muted)
-            Text("A new word is shown first, then tested. Each word you know comes back after a longer gap: minutes, then a day, then days and weeks. A word you miss comes back sooner, and again later in the same session.")
+            Text("First you meet the session's new words, one card at a time. Then they come back as questions, mixed with words due for review, in a different order and in different forms. A word you miss comes back at the end. Each word you know returns after a longer gap: minutes, then a day, then days and weeks.")
                 .font(MatopeFont.serif(17))
                 .foregroundStyle(Paper.ink.opacity(0.85))
         }

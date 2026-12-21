@@ -22,23 +22,23 @@ enum StudyScope: String, CaseIterable, Identifiable {
 final class StudyStore {
     private(set) var cards: [String: StudyCard] = [:]
     private(set) var scope: StudyScope = .all
-    /// Cards per session (reviews first, then new words).
-    private(set) var sessionSize = 15
-    /// New words introduced per session, at most.
-    private(set) var newPerSession = 5
+    /// New words met at the start of a session (10 or more), then asked in the check.
+    private(set) var newPerSession = 10
+    /// Due reviews mixed into the check, at most.
+    private(set) var reviewsPerSession = 10
     /// Listening questions (sound → word). Off when the person can't use sound.
     private(set) var listeningEnabled = true
 
-    static let sessionSizes = [10, 15, 25]
-    static let newOptions = [0, 3, 5, 10]
+    static let newOptions = [10, 15, 20]
+    static let reviewOptions = [10, 20, 30]
 
     private let defaults: UserDefaults
 
     private enum Key {
         static let cards = "matope.study.cards.v1"
         static let scope = "matope.study.scope.v1"
-        static let size = "matope.study.sessionSize.v1"
-        static let new = "matope.study.newPerSession.v1"
+        static let reviews = "matope.study.reviewsPerSession.v2"
+        static let new = "matope.study.newPerSession.v2"
         static let listening = "matope.study.listening.v1"
     }
 
@@ -49,8 +49,10 @@ final class StudyStore {
             cards = decoded
         }
         scope = defaults.string(forKey: Key.scope).flatMap(StudyScope.init(rawValue:)) ?? .all
-        if let size = defaults.object(forKey: Key.size) as? Int { sessionSize = size }
-        if let new = defaults.object(forKey: Key.new) as? Int { newPerSession = new }
+        if let reviews = defaults.object(forKey: Key.reviews) as? Int,
+           Self.reviewOptions.contains(reviews) { reviewsPerSession = reviews }
+        if let new = defaults.object(forKey: Key.new) as? Int,
+           Self.newOptions.contains(new) { newPerSession = new }
         listeningEnabled = defaults.object(forKey: Key.listening) as? Bool ?? true
     }
 
@@ -77,14 +79,14 @@ final class StudyStore {
         defaults.set(value.rawValue, forKey: Key.scope)
     }
 
-    func setSessionSize(_ value: Int) {
-        sessionSize = value
-        defaults.set(value, forKey: Key.size)
+    func setReviewsPerSession(_ value: Int) {
+        reviewsPerSession = value
+        defaults.set(value, forKey: Key.reviews)
     }
 
     func setNewPerSession(_ value: Int) {
-        newPerSession = value
-        defaults.set(value, forKey: Key.new)
+        newPerSession = max(value, Self.newOptions.first ?? 10)
+        defaults.set(newPerSession, forKey: Key.new)
     }
 
     func setListeningEnabled(_ value: Bool) {
