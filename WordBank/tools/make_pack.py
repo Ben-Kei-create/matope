@@ -6,6 +6,8 @@ their own ID range and extra fields (region, sources, needsCheck).
 
 Source: WordBank/packs/<pack>/source/<pack>.txt, one word per line:
   日本語 | ROMAJI | categories | 地域 ~ Region | source keys | meaning | [meaning ...] | art subject | mood | 絵の要約 | [要確認: メモ]
+  A leading "=" on 日本語 (e.g. =グラグラ) marks a word whose form is already in the main
+  vocabulary but whose regional meaning differs; it is kept and linked with "sameFormAs".
   meaning = translation ~ description ~ 日本語の例文 ~ example romaji ~ English example
 Source keys refer to WordBank/packs/<pack>/sources.json.
 
@@ -78,16 +80,30 @@ def main():
 
     valid_cats = {c["id"] for c in json.load(open(CATEGORIES, encoding="utf-8"))["categories"]}
     existing = load_all_words(exclude=out_words)
+    main_ids = {}
+    for w in existing:
+        if w.get("packId") not in PACKS:
+            main_ids.setdefault(hira(w["japanese"]), w["id"])
     seen = {hira(w["japanese"]) for w in existing}
     used_bg = {w["backgroundColor"].upper() for w in existing}
 
     lines = [l for l in open(src, encoding="utf-8").read().splitlines() if l.strip() and not l.startswith("#")]
+    pack_seen = set()
     items, briefs = [], []
     recent_styles, last_layout = [], None
     for n, line in enumerate(lines):
         jp, romaji, cats, region, keys, meanings, subject, mood, summary, note = parse(line, sources)
-        if hira(jp) in seen:
+        same_as = None
+        if jp.startswith("="):
+            jp = jp[1:]
+            same_as = main_ids.get(hira(jp))
+            if not same_as:
+                raise SystemExit(f"{jp} is marked = but is not in the main vocabulary")
+            if hira(jp) in pack_seen:
+                raise SystemExit(f"duplicate word in packs: {jp}")
+        elif hira(jp) in seen:
             raise SystemExit(f"duplicate word (already in the app, the bank or a pack): {jp}")
+        pack_seen.add(hira(jp))
         for c in cats:
             if c not in valid_cats:
                 raise SystemExit(f"unknown category {c} in {jp}")
@@ -115,6 +131,8 @@ def main():
             "region": {"ja": region[0], "en": region[1]},
             "sources": keys,
         }
+        if same_as:
+            item["sameFormAs"] = same_as
         if note:
             item["needsCheck"] = note
         items.append(item)
