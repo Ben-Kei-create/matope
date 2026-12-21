@@ -11,7 +11,7 @@ struct StudySummaryView: View {
     var body: some View {
         let missed = session.missedIDs.compactMap { model.library.item(id: $0) }
         let moreToDo = !session.isPractice
-            && (!model.studyDueItems().isEmpty || (model.study.newPerSession > 0 && !model.studyNewItems.isEmpty))
+            && (!model.studyDueItems().isEmpty || !model.studyNewItems.isEmpty)
 
         VStack(spacing: 0) {
             ScrollView {

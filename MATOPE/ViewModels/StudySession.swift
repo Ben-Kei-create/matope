@@ -1,16 +1,23 @@
 import Foundation
 import Observation
 
-/// One study session: a short run of exercises, reviews first, then new words.
-/// The shape follows the big learning apps — a new word is shown before it is
-/// tested (Memrise, Drops), recognition comes before recall (Quizlet Learn),
-/// a missed word comes back later in the same session (Duolingo, Quizlet),
-/// and graduated words are rated Again / Hard / Good / Easy (Anki).
+/// One study session, in two parts, as in Quizlet Learn and Memrise:
+///
+/// 1. **Meet:** every new word of the session (10 or more) is shown on its own
+///    card — artwork, word, meaning, sound — one after another.
+/// 2. **Check:** those new words and the reviews that are due come back as
+///    questions in mixed order and mixed forms (meaning, word, listening, recall).
+///    Because all the new words are seen first, each one is asked only after the
+///    others, so it has to be remembered, not just recognised from a second ago.
+///
+/// A word missed in the check comes back at the end (at most twice).
+/// Settled words are rated Again / Hard / Good / Easy, as in Anki.
 @MainActor
 @Observable
 final class StudySession: Identifiable {
     enum Kind: Equatable {
         case intro            // a new word, shown before it is tested
+        case checkpoint       // between the two parts: "now, a quick check"
         case meaningChoice    // see the word → pick its English meaning
         case reverseChoice    // read the English → pick the word
         case listening        // hear the word → pick the word
@@ -44,6 +51,8 @@ final class StudySession: Identifiable {
     private(set) var firstAnswers: [String: Bool] = [:]
     private(set) var missedIDs: [String] = []
     private(set) var newWordCount = 0
+    /// Questions in the check part when the session starts (before any retries).
+    private(set) var questionCount = 0
     @ObservationIgnored private var retries: [String: Int] = [:]
 
     @ObservationIgnored private weak var model: AppModel?
@@ -59,7 +68,7 @@ final class StudySession: Identifiable {
 
     var current: Step? { steps.indices.contains(index) ? steps[index] : nil }
 
-    /// 0...1 for the bar at the top. It grows back a little when a missed word is added.
+    /// 0...1 for the bar at the top. It moves back a little when a missed word is added.
     var progress: Double {
         guard !steps.isEmpty else { return 1 }
         let done = Double(index) + (feedback != nil ? 1 : 0)
@@ -74,14 +83,27 @@ final class StudySession: Identifiable {
         return Double(right) / Double(firstAnswers.count)
     }
 
+    /// "3 / 10" while meeting new words.
+    var introPosition: (number: Int, total: Int)? {
+        guard current?.kind == .intro else { return nil }
+        let before = steps[..<index].filter { $0.kind == .intro }.count
+        return (before + 1, newWordCount)
+    }
+
+    /// Back is allowed while meeting new words (to look at the previous card again).
+    var canGoBack: Bool {
+        guard current?.kind == .intro, index > 0 else { return false }
+        return steps[index - 1].kind == .intro
+    }
+
     // MARK: Answering
 
     func choose(_ option: Onomatopoeia) {
-        guard let step = current, feedback == nil, step.kind != .intro, step.kind != .recall else { return }
+        guard let step = current, feedback == nil, step.isQuestion, step.kind != .recall else { return }
         let right = option.id == step.item.id
         feedback = right ? .correct : .wrong(chosenID: option.id)
         record(step, rating: right ? .good : .again)
-        if !right { requeue(step.item, as: easierKind(than: step.kind)) }
+        if !right { requeueAtEnd(step.item, as: step.kind) }
     }
 
     func reveal() {
@@ -92,11 +114,11 @@ final class StudySession: Identifiable {
     func rate(_ rating: StudyRating) {
         guard let step = current, step.kind == .recall, isRevealed else { return }
         record(step, rating: rating)
-        if rating == .again { requeue(step.item, as: .meaningChoice) }
+        if rating == .again { requeueAtEnd(step.item, as: .meaningChoice) }
         advance()
     }
 
-    /// Moves on from an intro card or from the answer banner.
+    /// Moves on from an intro card, the checkpoint or the answer banner.
     func advance() {
         feedback = nil
         isRevealed = false
@@ -106,6 +128,11 @@ final class StudySession: Identifiable {
             index = steps.count
             isFinished = true
         }
+    }
+
+    func goBack() {
+        guard canGoBack else { return }
+        index -= 1
     }
 
     func end() {
@@ -121,84 +148,70 @@ final class StudySession: Identifiable {
     /// The next review still to come, for the summary.
     var nextDue: Date? { model?.studyNextDue() }
 
-    // MARK: Private
-
-    private func record(_ step: Step, rating: StudyRating) {
-        if !step.isRetry, firstAnswers[step.item.id] == nil {
-            firstAnswers[step.item.id] = rating != .again
-        }
-        if rating == .again, !missedIDs.contains(step.item.id) {
-            missedIDs.append(step.item.id)
-        }
-        guard !isPractice else { return }
-        model?.study.record(step.item.id, rating: rating)
-    }
-
-    /// A missed word comes back a few cards later, at most twice per session.
-    private func requeue(_ item: Onomatopoeia, as kind: Kind) {
-        let count = retries[item.id, default: 0]
-        guard count < 2, let model else { return }
-        retries[item.id] = count + 1
-        let step = makeStep(item, kind: kind, model: model, retry: true)
-        let position = min(steps.count, index + 4)
-        steps.insert(step, at: position)
-    }
-
-    private func easierKind(than kind: Kind) -> Kind {
-        switch kind {
-        case .listening: return listening ? .listening : .meaningChoice
-        case .reverseChoice: return .reverseChoice
-        default: return .meaningChoice
-        }
-    }
+    // MARK: Building
 
     private func buildSession(_ model: AppModel) -> [Step] {
-        let size = model.study.sessionSize
-        let due = Array(model.studyDueItems().prefix(size))
-        let room = max(size - due.count, 0)
-        let fresh = Array(model.studyNewItems.prefix(min(model.study.newPerSession, room)))
+        let study = model.study
+        let fresh = Array(model.studyNewItems.prefix(study.newPerSession))
+        let due = Array(model.studyDueItems().prefix(study.reviewsPerSession))
         newWordCount = fresh.count
 
-        var reviewSteps = due.map { item in
-            makeStep(item, kind: kind(for: model.study.card(item.id)), model: model, retry: false)
+        var result = fresh.map { makeStep($0, kind: .intro, model: model, retry: false) }
+
+        let order = Self.arrangeQuestions(new: fresh, reviews: due, lastShownID: fresh.last?.id)
+        let newIDs = Set(fresh.map(\.id))
+        let questions = order.map { item in
+            makeStep(item, kind: newIDs.contains(item.id) ? newWordKind() : kind(for: study.card(item.id)),
+                     model: model, retry: false)
         }
-        // New words go in evenly between the reviews: shown, then tested straight after.
-        guard !fresh.isEmpty else { return reviewSteps }
-        var result: [Step] = []
-        let gap = max(reviewSteps.count / (fresh.count + 1), 0)
-        for item in fresh {
-            result.append(contentsOf: reviewSteps.prefix(gap))
-            reviewSteps.removeFirst(min(gap, reviewSteps.count))
-            result.append(makeStep(item, kind: .intro, model: model, retry: false))
-            result.append(makeStep(item, kind: .meaningChoice, model: model, retry: false))
+        questionCount = questions.count
+
+        if !fresh.isEmpty, let first = fresh.first, !questions.isEmpty {
+            result.append(Step(item: first, kind: .checkpoint, options: [], isRetry: false))
         }
-        result.append(contentsOf: reviewSteps)
+        result.append(contentsOf: questions)
         return result
+    }
+
+    /// Mixed order for the check: new words and reviews shuffled together, the word
+    /// shown last never first, and the same word never twice in a row.
+    static func arrangeQuestions(new: [Onomatopoeia], reviews: [Onomatopoeia], lastShownID: String?) -> [Onomatopoeia] {
+        var order = (new + reviews).shuffled()
+        if order.count > 1, let last = lastShownID, order.first?.id == last {
+            order.swapAt(0, Int.random(in: 1..<order.count))
+        }
+        return order
     }
 
     /// Extra practice when nothing is due: words already studied, weakest first.
     private func buildPractice(_ model: AppModel) -> [Step] {
         let studied = model.studyPool.compactMap { item in model.study.card(item.id).map { (item, $0) } }
+        let size = model.study.reviewsPerSession
         let weakest = studied
             .sorted { ($0.1.ease, $0.1.intervalDays) < ($1.1.ease, $1.1.intervalDays) }
-            .prefix(model.study.sessionSize * 2)
+            .prefix(size * 2)
             .shuffled()
-            .prefix(model.study.sessionSize)
-        return weakest.map { entry in
-            let item = entry.0
-            let kinds: [Kind] = listening ? [.meaningChoice, .reverseChoice, .listening] : [.meaningChoice, .reverseChoice]
-            return makeStep(item, kind: kinds.randomElement() ?? .meaningChoice, model: model, retry: false)
+            .prefix(size)
+        let steps = weakest.map { entry in
+            makeStep(entry.0, kind: newWordKind(), model: model, retry: false)
         }
+        questionCount = steps.count
+        return steps
+    }
+
+    /// A new word's question: recognition in one of three forms.
+    private func newWordKind() -> Kind {
+        var kinds: [Kind] = [.meaningChoice, .meaningChoice, .reverseChoice]
+        if listening { kinds.append(.listening) }
+        return kinds.randomElement() ?? .meaningChoice
     }
 
     /// Recognition while a word is young, recall once it has settled.
     private func kind(for card: StudyCard?) -> Kind {
-        guard let card else { return .meaningChoice }
-        var young: [Kind] = [.meaningChoice, .reverseChoice]
-        if listening { young.append(.listening) }
+        guard let card else { return newWordKind() }
         switch card.phase {
         case .learning, .relearning:
-            return young.randomElement() ?? .meaningChoice
+            return newWordKind()
         case .review:
             if card.intervalDays >= 7 { return .recall }
             var mixed: [Kind] = [.recall, .recall, .reverseChoice]
@@ -212,9 +225,53 @@ final class StudySession: Identifiable {
         switch kind {
         case .meaningChoice, .reverseChoice, .listening:
             options = (model.studyDistractors(for: item) + [item]).shuffled()
-        case .intro, .recall:
+        case .intro, .checkpoint, .recall:
             options = []
         }
         return Step(item: item, kind: kind, options: options, isRetry: retry)
+    }
+
+    // MARK: Answers
+
+    private func record(_ step: Step, rating: StudyRating) {
+        if !step.isRetry, firstAnswers[step.item.id] == nil {
+            firstAnswers[step.item.id] = rating != .again
+        }
+        if rating == .again, !missedIDs.contains(step.item.id) {
+            missedIDs.append(step.item.id)
+        }
+        guard !isPractice else { return }
+        model?.study.record(step.item.id, rating: rating)
+    }
+
+    /// A missed word comes back at the end of the session, at most twice,
+    /// in a different form when there is one.
+    private func requeueAtEnd(_ item: Onomatopoeia, as kind: Kind) {
+        let count = retries[item.id, default: 0]
+        guard count < 2, let model else { return }
+        retries[item.id] = count + 1
+        let next: Kind
+        switch kind {
+        case .meaningChoice: next = .reverseChoice
+        case .listening: next = listening ? .listening : .meaningChoice
+        default: next = .meaningChoice
+        }
+        let step = makeStep(item, kind: next, model: model, retry: true)
+        // Not straight after the same word, unless nothing else is left.
+        if steps.last?.item.id == item.id, steps.count - 1 > index {
+            steps.insert(step, at: steps.count - 1)
+        } else {
+            steps.append(step)
+        }
+    }
+}
+
+extension StudySession.Step {
+    /// Steps that are answered (and recorded).
+    var isQuestion: Bool {
+        switch kind {
+        case .meaningChoice, .reverseChoice, .listening, .recall: return true
+        case .intro, .checkpoint: return false
+        }
     }
 }

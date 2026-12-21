@@ -1,0 +1,83 @@
+import XCTest
+@testable import MATOPE
+
+@MainActor
+final class StudyTests: XCTestCase {
+    private func word(_ id: String) throws -> Onomatopoeia {
+        let json: [String: Any] = ["id": id, "japanese": "テスト\(id)", "romaji": "TESUTO",
+                                   "meanings": [["translation": "Test \(id)"]]]
+        let data = try JSONSerialization.data(withJSONObject: json)
+        return try JSONDecoder().decode(Onomatopoeia.self, from: data)
+    }
+
+    // MARK: Scheduler
+
+    func testNewWordGoesThroughLearningStepsThenGraduatesToOneDay() {
+        let now = Date()
+        let first = StudyScheduler.next(nil, rating: .good, now: now)
+        XCTAssertEqual(first.phase, .learning)
+        XCTAssertEqual(first.due.timeIntervalSince(now), 600, accuracy: 1)
+
+        let second = StudyScheduler.next(first, rating: .good, now: now)
+        XCTAssertEqual(second.phase, .review)
+        XCTAssertEqual(second.intervalDays, 1)
+        XCTAssertTrue(second.isLearned)
+    }
+
+    func testEasyGraduatesStraightToFourDays() {
+        let card = StudyScheduler.next(nil, rating: .easy)
+        XCTAssertEqual(card.phase, .review)
+        XCTAssertEqual(card.intervalDays, 4)
+    }
+
+    func testForgettingAReviewedWordSendsItToRelearningAndLowersEase() {
+        var card = StudyScheduler.next(nil, rating: .easy)
+        card = StudyScheduler.next(card, rating: .good)
+        let interval = card.intervalDays
+        let forgotten = StudyScheduler.next(card, rating: .again)
+        XCTAssertEqual(forgotten.phase, .relearning)
+        XCTAssertEqual(forgotten.lapses, 1)
+        XCTAssertLessThan(forgotten.ease, card.ease)
+        XCTAssertLessThan(forgotten.intervalDays, interval)
+    }
+
+    func testGoodAlwaysGivesALongerGapThanHard() {
+        var card = StudyScheduler.next(nil, rating: .easy)
+        card = StudyScheduler.next(card, rating: .good)
+        let preview = StudyScheduler.preview(card)
+        XCTAssertLessThan(preview[.again] ?? 0, preview[.hard] ?? 0)
+        XCTAssertLessThan(preview[.hard] ?? 0, preview[.good] ?? 0)
+        XCTAssertLessThan(preview[.good] ?? 0, preview[.easy] ?? 0)
+    }
+
+    func testShortLabels() {
+        XCTAssertEqual(StudyScheduler.shortLabel(30), "<1m")
+        XCTAssertEqual(StudyScheduler.shortLabel(600), "10m")
+        XCTAssertEqual(StudyScheduler.shortLabel(86_400), "1d")
+    }
+
+    // MARK: Session order
+
+    func testEveryWordIsAskedOnceAndTheLastShownWordIsNeverFirst() throws {
+        let new = try (1...10).map { try word(String(format: "%05d", $0)) }
+        let reviews = try (11...16).map { try word(String(format: "%05d", $0)) }
+        for _ in 0..<200 {
+            let order = StudySession.arrangeQuestions(new: new, reviews: reviews, lastShownID: new.last?.id)
+            XCTAssertEqual(order.count, 16)
+            XCTAssertEqual(Set(order.map(\.id)).count, 16)
+            XCTAssertNotEqual(order.first?.id, new.last?.id)
+        }
+    }
+
+    func testStudyStoreNeverOffersFewerThanTenNewWords() throws {
+        let suite = "matope.tests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = StudyStore(defaults: defaults)
+        XCTAssertEqual(store.newPerSession, 10)
+        store.setNewPerSession(3)
+        XCTAssertEqual(store.newPerSession, 10)
+        store.setNewPerSession(20)
+        XCTAssertEqual(StudyStore(defaults: defaults).newPerSession, 20)
+    }
+}
