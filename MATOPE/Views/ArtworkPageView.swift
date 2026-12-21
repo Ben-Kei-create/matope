@@ -252,8 +252,7 @@ struct ArtworkPageView: View {
     }
 
     private var unlockLabel: String {
-        let pack = item.packId.flatMap { model.monetization.pack(id: $0) }?.name ?? "More Words"
-        return "UNLOCK \(pack.uppercased())"
+        "UNLOCK ALL WORDS"
     }
 
     @ViewBuilder

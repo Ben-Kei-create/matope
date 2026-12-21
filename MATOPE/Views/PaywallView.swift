@@ -55,7 +55,10 @@ struct PaywallView: View {
                     }
 
                     // Free ways come after the purchase cards, so the cards are seen first.
-                    if model.lockedCount > 0 { freeWays }
+                    if model.lockedCount > 0,
+                       model.monetization.freeWords.dailyUnlocks > 0 || model.rewardedAds.isAvailable {
+                        freeWays
+                    }
 
                     if let message = purchases.errorMessage {
                         Label(message, systemImage: "exclamationmark.circle")
@@ -112,7 +115,8 @@ struct PaywallView: View {
         let locked = model.lockedCount
         guard locked > 0 else { return "Every word in MATOPE is open. Thank you." }
         let words = locked == 1 ? "1 more word is waiting" : "\(locked) more words are waiting"
-        return promisesNoAds ? "\(words), and any purchase takes the ad bar away." : "\(words), each with its own design."
+        return promisesNoAds ? "\(words). One purchase opens them all and takes the ad bar away."
+                             : "\(words). One purchase opens them all."
     }
 
     /// A few locked words whose artwork is finished (never a placeholder).
@@ -175,11 +179,14 @@ struct PaywallView: View {
     private var freeWays: some View {
         let rewarded = model.monetization.rewarded
         let daily = model.monetization.freeWords.dailyUnlocks
-        let videoNote: String
+        var videoNote: String
         if let current = model.videoTarget {
             videoNote = "Optional. \(current.japanese) opens first. Unlocked words stay open."
         } else {
             videoNote = "Optional. Unlocked words stay open."
+        }
+        if rewarded.maxVideosPerDay > 0 {
+            videoNote += rewarded.maxVideosPerDay == 1 ? " One video a day." : " Up to \(rewarded.maxVideosPerDay) a day."
         }
         return VStack(alignment: .leading, spacing: 14) {
             Rectangle().fill(Paper.rule).frame(height: 1)
@@ -222,6 +229,8 @@ struct PaywallView: View {
                     .font(MatopeFont.mono(10))
                     .foregroundStyle(Paper.muted)
                     .fixedSize(horizontal: false, vertical: true)
+            } else if let limit = model.dailyVideoLimitMessage {
+                BenefitRow(symbol: "moon", text: limit)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -230,7 +239,7 @@ struct PaywallView: View {
     /// What a purchase gives, in three short lines.
     private var benefits: some View {
         VStack(alignment: .leading, spacing: 12) {
-            BenefitRow(symbol: "square.stack.3d.up", text: "Every word in a pack, with its own design, meaning, examples and pronunciation")
+            BenefitRow(symbol: "square.stack.3d.up", text: "Every word in the main collection, each with its own design, meaning, examples and pronunciation, including words added in updates")
             if promisesNoAds {
                 BenefitRow(symbol: "eye.slash", text: "No ad bar, anywhere in MATOPE")
             }
@@ -248,7 +257,7 @@ struct PaywallView: View {
     /// The store answered, but nothing it sells unlocks words in this version.
     private var nothingOffered: some View {
         Text(model.lockedCount > 0
-             ? "No packs are on sale for these words right now. They still open for free, a little every day."
+             ? "Nothing is on sale right now. Words still open for free with a short video."
              : "There is nothing more to buy right now. New words arrive with updates.")
             .font(MatopeFont.serif(18, italic: true))
             .foregroundStyle(Paper.muted)

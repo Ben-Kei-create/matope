@@ -23,7 +23,7 @@
 | お問い合わせ | メールアプリを開くだけ。件名・本文に版・機種・iOS版を自動で入れる | `Models/AppInfo.swift` の `contactMail` |
 | 課金 | StoreKit 2、非消耗型。購入の確認は端末内 | `Services/PurchaseManager.swift` |
 | 収録語 | 200語（1〜100語目は無料、101〜200語目は `vol2`） | `onomatopoeia.json` |
-| この版で表示される課金商品 | **100語パックだけ**。500語パックは201語目以降が入るまで自動で非表示、永久全解放は `enabled: false`、Plus は `subscriptionsEnabled: false` | `monetization.json`、`AppModel.offersSomething` |
+| この版で表示される課金商品 | **「全部開く」の買い切り（`com.benkeicreate.matope.lifetime`）だけ**。本編の鍵付きの語すべて＋広告なし。100語・500語パックは `enabled: false`、Plus は `subscriptionsEnabled: false` | `monetization.json`、`AppModel.offersSomething` |
 | プライバシーマニフェスト | アプリ本体は「トラッキングなし・収集なし・UserDefaults（CA92.1）」。広告の分は Google SDK 側のマニフェストが受け持つ | `MATOPE/PrivacyInfo.xcprivacy` |
 
 ### 申請前に直したほうがよい点（2026-12-20 修正済み）
@@ -80,41 +80,31 @@ Google の案内（[App Store data disclosure](https://developers.google.com/adm
 
 ASC の文字数の上限：表示名 30文字、説明 45文字（どちらも各言語ごと）。審査用のスクリーンショット（課金画面）と審査メモも商品ごとに要ります。
 
-### 4-1. 100語パック（この版で申請するもの）
+### 4-1. 全部開く（この版で申請するもの、売り物はこれ1つ）
 
-- 製品ID：`com.benkeicreate.matope.vol2`
+- 製品ID：`com.benkeicreate.matope.lifetime`
 - 種類：非消耗型
-- 参照名（ASC内だけ）：`100 More Words (vol2)`
-- 価格：$0.99 予定（日本は ¥160 あたりの価格帯）
+- 参照名（ASC内だけ）：`All Words + No Ads (lifetime)`
+- 価格：未定（専門パックがそろってから決める）
 
 | 言語 | 表示名 | 説明 |
 |---|---|---|
-| 英語（米国） | 100 More Words | Words 101–200, each with its own design. |
-| 日本語 | 100語パック | 101〜200語目を解放。一語ずつ違うデザイン。 |
+| 英語（米国） | All Words · No Ads | Every word, including future ones. No ads. |
+| 日本語 | すべての語＋広告なし | 今後増える語も含めてすべて解放。広告も消えます。 |
 
-文字数（表示名 / 説明）：英語 14 / 40、日本語 6 / 24。上限内です。
+文字数（表示名 / 説明）：英語 18 / 42、日本語 10 / 24。上限内です。
 
 審査メモ（商品ごと）：
-> Unlocks words 101–200 permanently. These words can also be unlocked for free over time (3 per day) or by watching optional reward videos. Tap the lock on any word from 101 onward, or Settings > More Words, to see the purchase screen. Restore Purchases is on the same screen and in Settings.
+> Unlocks every word in the main collection permanently, including words added in later updates, and removes the banner ad. Locked words can also be opened for free by watching optional reward videos (2 words per video, up to 5 videos a day). Tap the lock on any word from 101 onward, or Settings > All Words, to see the purchase screen. Restore Purchases is on the same screen and in Settings.
 
-### 4-2. 500語パック（201語目以降を入れる版で）
+### 4-2. 作らないもの
 
-- 製品ID：`com.benkeicreate.matope.words500.vol3to7`
-- 種類：非消耗型
-- 参照名：`500 More Words (vol3-7)`
-- 価格：$3.99 予定
-- **この版では語が入っていないのでアプリに出ません。** 1.0 と一緒に申請すると「アプリ内で見つからない」と言われることがあるので、201〜700語目を入れる版まで ASC で作らない（または作っても審査に出さない）のがおすすめです。
-
-| 言語 | 表示名 | 説明 |
-|---|---|---|
-| 英語（米国） | 500 More Words | Words 201–700, each with its own design. |
-| 日本語 | 500語パック | 201〜700語目を解放。一語ずつ違うデザイン。 |
+100語パック（`com.benkeicreate.matope.vol2`）と500語パック（`com.benkeicreate.matope.words500.vol3to7`）は、2026-12-21 の売り方の変更でアプリに出なくなりました。ASC では作らなくてかまいません。
 
 ### 4-3. あとでオンにするもの（参考）
 
 | 製品ID | 英語 表示名 / 説明 | 日本語 表示名 / 説明 |
 |---|---|---|
-| `com.benkeicreate.matope.lifetime` | Every Word, Forever / Unlock every word, including future updates. | すべての語を永久に / 今後追加される語も含めて、すべて解放。 |
 | `com.benkeicreate.matope.plus.monthly` | MATOPE Plus Monthly / Every word while your subscription is active. | MATOPE Plus 月額 / 購読中はすべての語を見られます。 |
 | `com.benkeicreate.matope.plus.yearly` | MATOPE Plus Yearly / Every word while your subscription is active. | MATOPE Plus 年額 / 購読中はすべての語を見られます。 |
 
@@ -122,7 +112,7 @@ ASC の文字数の上限：表示名 30文字、説明 45文字（どちらも�
 
 ### 4-4. アプリ内の文言との関係
 
-課金画面は `monetization.json` の `headline` / `detail` を優先して表示し、なければ ASC の表示名・説明を使います。`detail` は「Words 101 to 200, each with its own design.」に直してあり、ASC の説明と同じ意味です。
+課金画面は `monetization.json` の `headline` / `detail` を優先して表示し、なければ ASC の表示名・説明を使います。アプリ内は「All Words · No Ads」「Every word in the main collection, including words added in updates. No ad bar. Pay once.」で、ASC の説明と同じ意味です。
 
 ---
 
@@ -131,7 +121,7 @@ ASC の文字数の上限：表示名 30文字、説明 45文字（どちらも�
 > MATOPE is a viewing app for Japanese onomatopoeia (sound and mimetic words) with original artwork and pronunciation.
 >
 > - No account or sign-in is required.
-> - Words 1–100 are free. Words 101–200 can be unlocked free over time (1 per day), by watching an optional reward video (2 words per video, only when the user taps "Watch a short video"), or with the "100 More Words" in-app purchase.
+> - Words 1–100 are free. Locked words can be opened by watching an optional reward video (2 words per video, up to 5 videos a day, only when the user taps "Watch a short video"), or all at once with the "All Words · No Ads" in-app purchase.
 > - A banner ad is shown at the bottom of the viewer. It is removed for anyone who has made a purchase.
 > - Ads are served by Google AdMob. Google's consent message (UMP) appears where required by law, followed by the App Tracking Transparency prompt. Ad privacy settings are in Settings > Privacy.
 > - Restore Purchases is available on the purchase screen and in Settings.

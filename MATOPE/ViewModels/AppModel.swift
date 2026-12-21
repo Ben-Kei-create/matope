@@ -59,6 +59,8 @@ final class AppModel {
     /// (From the viewer, the word on screen is used.)
     var unlockFocusID: String?
     @ObservationIgnored private var adsPrepared = false
+    /// Bumped after each watched video so views re-read the daily count.
+    private var rewardedVideoTick = 0
 
     /// `store` defaults to nil and is created inside the initialiser: a default argument
     /// would be evaluated outside the main actor, where UserLibraryStore can't be built.
@@ -117,6 +119,7 @@ final class AppModel {
 
     /// Called whenever the app comes back to the front (a new day may have started).
     func didBecomeActive() {
+        rewardedVideoTick += 1  // a new day may have reset the video limit
         let day = store.freeDayIndex()
         guard day != freeDay else { return }
         freeDay = day
@@ -437,13 +440,27 @@ final class AppModel {
 
     /// Label for the way into the store, kept visible for anyone who hasn't bought anything.
     var paywallEntryTitle: String {
-        purchaseRemovesAds && !purchases.hasPurchasedAnything ? "More Words & No Ads" : "More Words"
+        purchaseRemovesAds && !purchases.hasPurchasedAnything ? "All Words & No Ads" : "All Words"
     }
 
     // MARK: Reward video
 
     var canWatchRewardedVideo: Bool {
-        rewardedAds.isAvailable && lockedCount > 0
+        rewardedAds.isAvailable && lockedCount > 0 && !reachedDailyVideoLimit
+    }
+
+    /// Today's reward videos are used up (they come back tomorrow).
+    var reachedDailyVideoLimit: Bool {
+        let limit = monetization.rewarded.maxVideosPerDay
+        guard limit > 0 else { return false }
+        _ = rewardedVideoTick
+        return store.videosWatchedToday() >= limit
+    }
+
+    /// Shown where the video button would be once today's videos are used up.
+    var dailyVideoLimitMessage: String? {
+        guard rewardedAds.isAvailable, lockedCount > 0, reachedDailyVideoLimit else { return nil }
+        return "That's today's videos. More tomorrow."
     }
 
     /// The locked word a reward video would open first, if any.
@@ -456,6 +473,11 @@ final class AppModel {
     /// first the locked word on screen (if any), then the next locked words.
     func watchRewardedVideo(completion: ((Bool) -> Void)? = nil) {
         let words = monetization.rewarded.wordsPerVideo
+        guard !reachedDailyVideoLimit else {
+            showToast("That's today's videos. More tomorrow.")
+            completion?(false)
+            return
+        }
         guard rewardedAds.isReady else {
             ensureAdsPrepared()
             showToast("No video right now. Please try again in a moment.")
@@ -467,6 +489,7 @@ final class AppModel {
             guard let self else { return }
             if let chosen, words > 0 { self.store.addPriorityUnlock(chosen.id) }
             self.store.recordRewardedVideo()
+            self.rewardedVideoTick += 1
         }, onFinish: { [weak self] earned in
             guard let self else { return }
             if earned {

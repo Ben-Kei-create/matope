@@ -37,6 +37,10 @@ final class UserLibraryStore {
     /// Locked words the person opened with a video, in order. They take the
     /// free allowance before the next words in curated order do.
     private(set) var priorityUnlockIDs: [String] = []
+    /// Videos watched on `videosDay` (for the daily limit).
+    private(set) var videosOnDay = 0
+    /// The calendar day `videosOnDay` counts, as "yyyy-MM-dd" in the device's time zone.
+    private(set) var videosDay: String?
     /// The full launch animation has played once; later launches get a short one.
     private(set) var hasSeenFullIntro = false
 
@@ -64,6 +68,8 @@ final class UserLibraryStore {
         static let announcedFreeDay = "matope.announcedFreeDay.v1"
         static let priorityUnlocks = "matope.priorityUnlocks.v1"
         static let fullIntro = "matope.hasSeenFullIntro.v1"
+        static let videosOnDay = "matope.videosOnDay.v1"
+        static let videosDay = "matope.videosDay.v1"
     }
 
     /// Read before the model exists, so the start screen can be skipped without a flash.
@@ -103,6 +109,8 @@ final class UserLibraryStore {
         announcedFreeDay = defaults.integer(forKey: Key.announcedFreeDay)
         priorityUnlockIDs = defaults.stringArray(forKey: Key.priorityUnlocks) ?? []
         hasSeenFullIntro = defaults.bool(forKey: Key.fullIntro)
+        videosOnDay = defaults.integer(forKey: Key.videosOnDay)
+        videosDay = defaults.string(forKey: Key.videosDay)
     }
 
     // MARK: Favourites
@@ -225,9 +233,24 @@ final class UserLibraryStore {
         return max(days, announcedFreeDay, 0)
     }
 
-    func recordRewardedVideo() {
+    func recordRewardedVideo(now: Date = Date(), calendar: Calendar = .current) {
         rewardedVideoCount += 1
         defaults.set(rewardedVideoCount, forKey: Key.rewardedVideos)
+        let today = Self.dayKey(now, calendar: calendar)
+        videosOnDay = videosDay == today ? videosOnDay + 1 : 1
+        videosDay = today
+        defaults.set(videosOnDay, forKey: Key.videosOnDay)
+        defaults.set(today, forKey: Key.videosDay)
+    }
+
+    /// Reward videos watched today.
+    func videosWatchedToday(now: Date = Date(), calendar: Calendar = .current) -> Int {
+        videosDay == Self.dayKey(now, calendar: calendar) ? videosOnDay : 0
+    }
+
+    nonisolated static func dayKey(_ date: Date, calendar: Calendar) -> String {
+        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
     }
 
     func addPriorityUnlock(_ id: String) {

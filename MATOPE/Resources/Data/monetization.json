@@ -1,11 +1,12 @@
 {
-  "note": "Product IDs are placeholders: create products with the same IDs in App Store Connect (or change them here). A product only shows in the app when it is enabled and the words it unlocks are in this version. See docs/MONETIZATION.md.",
+  "note": "Product IDs are placeholders: create products with the same IDs in App Store Connect (or change them here). A product only shows in the app when it is enabled and the words it unlocks are in this version. Sales model (2026-12-21): words 1-100 free, reward videos open 2 words each (max 5 a day), one purchase (lifetime) opens every main-edition word and removes ads. When a new main volume is added, add its pack id to the lifetime product's packIds. Specialty packs (dialect, kango, classical) are sold separately and must not be added there. See docs/MONETIZATION.md.",
   "freeWords": {
-    "dailyUnlocks": 1
+    "dailyUnlocks": 0
   },
   "rewarded": {
     "enabled": true,
     "wordsPerVideo": 2,
+    "maxVideosPerDay": 5,
     "useTestAds": false,
     "adUnitID": "ca-app-pub-4859622277330192/4310762473",
     "requestTrackingAuthorization": true
@@ -21,6 +22,7 @@
     {
       "id": "com.benkeicreate.matope.vol2",
       "kind": "oneTime",
+      "enabled": false,
       "packIds": [
         "vol2"
       ],
@@ -31,6 +33,7 @@
     {
       "id": "com.benkeicreate.matope.words500.vol3to7",
       "kind": "oneTime",
+      "enabled": false,
       "packIds": [
         "vol3",
         "vol4",
@@ -44,13 +47,36 @@
     {
       "id": "com.benkeicreate.matope.lifetime",
       "kind": "oneTime",
-      "enabled": false,
+      "enabled": true,
       "packIds": [
-        "*"
+        "vol2",
+        "vol3",
+        "vol4",
+        "vol5",
+        "vol6",
+        "vol7",
+        "vol8",
+        "vol9",
+        "vol10",
+        "vol11",
+        "vol12",
+        "vol13",
+        "vol14",
+        "vol15",
+        "vol16",
+        "vol17",
+        "vol18",
+        "vol19",
+        "vol20",
+        "vol21",
+        "vol22",
+        "vol23",
+        "vol24",
+        "vol25"
       ],
-      "headline": "Every Word, Forever",
-      "detail": "Every word in MATOPE, including words added in future updates. No ads.",
-      "badge": "Best value"
+      "headline": "All Words · No Ads",
+      "detail": "Every word in the main collection, including words added in updates. No ad bar. Pay once.",
+      "badge": "No ads"
     },
     {
       "id": "com.benkeicreate.matope.plus.monthly",

@@ -48,6 +48,18 @@ final class FreeDayTests: XCTestCase {
         XCTAssertEqual(store.freeDayIndex(now: date(3), calendar: calendar), 5)
     }
 
+    func testDailyVideoCountResetsOnANewDay() throws {
+        let (store, cleanUp) = try makeStore()
+        defer { cleanUp() }
+        store.recordRewardedVideo(now: date(2, hour: 9), calendar: calendar)
+        store.recordRewardedVideo(now: date(2, hour: 22), calendar: calendar)
+        XCTAssertEqual(store.videosWatchedToday(now: date(2, hour: 23), calendar: calendar), 2)
+        XCTAssertEqual(store.videosWatchedToday(now: date(3, hour: 0), calendar: calendar), 0)
+        store.recordRewardedVideo(now: date(3, hour: 8), calendar: calendar)
+        XCTAssertEqual(store.videosWatchedToday(now: date(3, hour: 9), calendar: calendar), 1)
+        XCTAssertEqual(store.rewardedVideoCount, 3)
+    }
+
     func testPriorityUnlocksAreKeptInOrderWithoutDuplicates() throws {
         let (store, cleanUp) = try makeStore()
         defer { cleanUp() }

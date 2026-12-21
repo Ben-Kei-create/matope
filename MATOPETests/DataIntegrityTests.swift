@@ -72,6 +72,35 @@ final class DataIntegrityTests: XCTestCase {
         }
     }
 
+    /// Sales model: one purchase opens every main-collection word. It must cover
+    /// every pack the words use, and nothing else is on sale beside it.
+    func testOnePurchaseOpensEveryWord() throws {
+        let library = try loadLibrary()
+        let config = BundleContentSource().loadMonetization()
+        let oneTime = config.activeProducts.filter { $0.kind == .oneTime }
+        XCTAssertEqual(oneTime.map(\.id), ["com.benkeicreate.matope.lifetime"])
+        let main = try XCTUnwrap(oneTime.first)
+        XCTAssertFalse(main.unlocksEverything, "Use the main volumes, not \"*\": specialty packs are sold separately")
+        let usedPacks = Set(library.items.compactMap(\.packId).filter { !$0.isEmpty })
+        XCTAssertTrue(usedPacks.isSubset(of: Set(main.packIds)),
+                      "Add these packs to the lifetime product: \(usedPacks.subtracting(main.packIds).sorted())")
+        XCTAssertTrue(config.banner.hideForPurchasers, "A purchase must take the ad bar away")
+    }
+
+    func testFreeWordsAndVideoLimits() {
+        let config = BundleContentSource().loadMonetization()
+        XCTAssertEqual(config.rewarded.wordsPerVideo, 2)
+        XCTAssertEqual(config.rewarded.maxVideosPerDay, 5)
+        XCTAssertEqual(config.freeWords.dailyUnlocks, 0)
+    }
+
+    func testFirstHundredWordsAreFree() throws {
+        let items = try loadLibrary().items
+        let free = items.filter { ($0.packId ?? "").isEmpty }
+        XCTAssertEqual(free.count, min(100, items.count))
+        XCTAssertTrue(items.prefix(100).allSatisfy { ($0.packId ?? "").isEmpty })
+    }
+
     func testColoursAreValidHex() throws {
         let pattern = try NSRegularExpression(pattern: "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$")
         func isHex(_ value: String) -> Bool {

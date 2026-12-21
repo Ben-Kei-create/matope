@@ -52,7 +52,7 @@ struct MonetizationConfig: Decodable {
         /// The app doesn't have to be opened on a day for its words to count.
         let dailyUnlocks: Int
 
-        static let fallback = FreeWords(dailyUnlocks: 3)
+        static let fallback = FreeWords(dailyUnlocks: 0)
     }
 
     /// The opt-in reward video (Google AdMob). Nothing plays unless the person taps it.
@@ -60,6 +60,8 @@ struct MonetizationConfig: Decodable {
         let enabled: Bool
         /// Words that open for good after one video.
         let wordsPerVideo: Int
+        /// Videos that can be watched per calendar day (0 = no limit).
+        let maxVideosPerDay: Int
         /// true: always use Google's test ads. Set false once adUnitID is your real ID.
         let useTestAds: Bool
         /// Rewarded ad unit ID from AdMob, "ca-app-pub-…/…".
@@ -68,12 +70,14 @@ struct MonetizationConfig: Decodable {
         let requestTrackingAuthorization: Bool
 
         private enum CodingKeys: String, CodingKey {
-            case enabled, wordsPerVideo, useTestAds, adUnitID, requestTrackingAuthorization
+            case enabled, wordsPerVideo, maxVideosPerDay, useTestAds, adUnitID, requestTrackingAuthorization
         }
 
-        init(enabled: Bool, wordsPerVideo: Int, useTestAds: Bool, adUnitID: String, requestTrackingAuthorization: Bool) {
+        init(enabled: Bool, wordsPerVideo: Int, maxVideosPerDay: Int = 5, useTestAds: Bool, adUnitID: String,
+             requestTrackingAuthorization: Bool) {
             self.enabled = enabled
             self.wordsPerVideo = wordsPerVideo
+            self.maxVideosPerDay = maxVideosPerDay
             self.useTestAds = useTestAds
             self.adUnitID = adUnitID
             self.requestTrackingAuthorization = requestTrackingAuthorization
@@ -82,13 +86,14 @@ struct MonetizationConfig: Decodable {
         init(from decoder: Decoder) throws {
             let c = try decoder.container(keyedBy: CodingKeys.self)
             enabled = try c.decodeIfPresent(Bool.self, forKey: .enabled) ?? true
-            wordsPerVideo = try c.decodeIfPresent(Int.self, forKey: .wordsPerVideo) ?? 10
+            wordsPerVideo = try c.decodeIfPresent(Int.self, forKey: .wordsPerVideo) ?? 2
+            maxVideosPerDay = try c.decodeIfPresent(Int.self, forKey: .maxVideosPerDay) ?? 5
             useTestAds = try c.decodeIfPresent(Bool.self, forKey: .useTestAds) ?? true
             adUnitID = try c.decodeIfPresent(String.self, forKey: .adUnitID) ?? ""
             requestTrackingAuthorization = try c.decodeIfPresent(Bool.self, forKey: .requestTrackingAuthorization) ?? true
         }
 
-        static let fallback = Rewarded(enabled: true, wordsPerVideo: 10, useTestAds: true, adUnitID: "",
+        static let fallback = Rewarded(enabled: true, wordsPerVideo: 2, maxVideosPerDay: 5, useTestAds: true, adUnitID: "",
                                        requestTrackingAuthorization: true)
 
         /// Google's public test unit for rewarded ads on iOS.
