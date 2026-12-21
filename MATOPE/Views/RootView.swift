@@ -70,6 +70,9 @@ struct RootView: View {
         .fullScreenCover(isPresented: $model.isCollectionPresented) {
             CollectionView().environment(model)
         }
+        .fullScreenCover(isPresented: $model.isStudyPresented) {
+            StudyView().environment(model)
+        }
     }
 }
 
@@ -93,6 +96,12 @@ private struct TopChrome: View {
                 }
             }
             Spacer()
+            Button {
+                model.isStudyPresented = true
+            } label: {
+                Image(systemName: "rectangle.on.rectangle.angled")
+            }
+            .accessibilityLabel("Study")
             Button {
                 model.isCollectionPresented = true
             } label: {

@@ -18,6 +18,8 @@ final class AppModel {
     let purchases: PurchaseManager
     let pronunciation = PronunciationService()
     let rewardedAds = RewardedAdService()
+    /// Study mode progress (spaced repetition), on the device only.
+    let study = StudyStore()
     let loadError: String?
 
     /// Words in viewer order.
@@ -31,6 +33,7 @@ final class AppModel {
     var isGalleryPresented = false
     var isCollectionPresented = false
     var isPaywallPresented = false
+    var isStudyPresented = false
     var shareImage: ShareImage?
     var toast: String?
     /// Changes when it's a good moment to ask for a rating (RootView shows the system prompt).
@@ -130,6 +133,7 @@ final class AppModel {
     func open(_ item: Onomatopoeia) {
         isGalleryPresented = false
         isCollectionPresented = false
+        isStudyPresented = false
         jump(to: item.id)
     }
 
@@ -155,7 +159,8 @@ final class AppModel {
               store.viewedIDs.count >= 20,
               viewsThisSession >= 8,
               detailItem == nil, shareImage == nil,
-              !isPaywallPresented, !isGalleryPresented, !isCollectionPresented else { return }
+              !isPaywallPresented, !isGalleryPresented, !isCollectionPresented,
+              !isStudyPresented else { return }
         store.markReviewPrompted(version: version)
         reviewRequest += 1
     }
