@@ -63,6 +63,13 @@ struct GalleryView: View {
             .toolbarBackground(Paper.background, for: .navigationBar)
         }
         .paperScreen()
+        .onAppear {
+            // Opened from a category chip on a word's meaning page.
+            if let category = model.galleryCategoryRequest {
+                gallery.selectedCategoryID = category
+                model.galleryCategoryRequest = nil
+            }
+        }
         .sheet(isPresented: $showPaywall) { PaywallView().environment(model) }
         .sheet(isPresented: $showSettings) { SettingsView().environment(model) }
     }
@@ -149,7 +156,7 @@ struct GalleryView: View {
                 Button {
                     showPaywall = true
                 } label: {
-                    Label("More Words", systemImage: "plus.square.on.square")
+                    Label(model.paywallEntryTitle, systemImage: "plus.square.on.square")
                 }
             } label: {
                 Image(systemName: "ellipsis")
@@ -168,6 +175,7 @@ struct GalleryView: View {
         if model.isUnlocked(item) {
             model.open(item)
         } else {
+            model.unlockFocusID = item.id
             showPaywall = true
         }
     }
@@ -222,11 +230,18 @@ struct GalleryTile: View {
                     .tracking(2)
                     .foregroundStyle(Paper.muted)
                     .lineLimit(1)
+                if !item.primaryTranslation.isEmpty {
+                    // Shows why an English search found this word.
+                    Text(item.primaryTranslation)
+                        .font(MatopeFont.serif(compact ? 12 : 14, italic: true))
+                        .foregroundStyle(Paper.muted)
+                        .lineLimit(1)
+                }
             }
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(item.japanese), \(item.romaji)\(locked ? ", locked" : "")\(!seen && !locked ? ", new" : "")")
+        .accessibilityLabel("\(item.japanese), \(item.romaji), \(item.primaryTranslation)\(locked ? ", locked" : "")\(!seen && !locked ? ", new" : "")")
         .accessibilityAddTraits(.isButton)
     }
 }

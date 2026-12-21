@@ -1,0 +1,6537 @@
+{
+  "pack": "dialect",
+  "packId": "dialect",
+  "title": "Dialects",
+  "titleJa": "方言",
+  "status": "bank",
+  "note": "Specialist pack. Not in the app yet. Sources are in sources.json; needsCheck marks words the owner should confirm.",
+  "items": [
+    {
+      "id": "10001",
+      "japanese": "キトキト",
+      "romaji": "KITO KITO",
+      "categoryIds": [
+        "food",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Fresh and lively",
+          "description": "Full of life and freshness, said above all of fish just landed.",
+          "exampleJapanese": "港で買った魚はキトキトだ。",
+          "exampleRomaji": "Minato de katta sakana wa kito kito da.",
+          "exampleEnglish": "The fish I bought at the harbor is super fresh."
+        }
+      ],
+      "artwork": "10001_01",
+      "audio": "10001",
+      "backgroundColor": "#3D391A",
+      "primaryTextColor": "#F5F3E5",
+      "secondaryTextColor": "#C9C5A6",
+      "relatedIds": [
+        "10031",
+        "10032"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#5CB4EB"
+      },
+      "region": {
+        "ja": "石川・富山・宮崎",
+        "en": "Ishikawa, Toyama, Miyazaki"
+      },
+      "sources": [
+        "T2025",
+        "KW1"
+      ]
+    },
+    {
+      "id": "10002",
+      "japanese": "キヤキヤ",
+      "romaji": "KIYA KIYA",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Griping pain",
+          "description": "A sharp, nagging pain in the stomach or chest.",
+          "exampleJapanese": "冷たい物を食べすぎて、おなかがキヤキヤする。",
+          "exampleRomaji": "Tsumetai mono o tabesugite, onaka ga kiya kiya suru.",
+          "exampleEnglish": "I ate too much cold food, and my stomach is griping."
+        }
+      ],
+      "artwork": "10002_01",
+      "audio": "10002",
+      "backgroundColor": "#3F361C",
+      "primaryTextColor": "#F5F1E5",
+      "secondaryTextColor": "#C9C0A6",
+      "relatedIds": [
+        "10005",
+        "10008"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#5CC9EB"
+      },
+      "region": {
+        "ja": "岩手・秋田・静岡・徳島・香川・愛媛",
+        "en": "Iwate, Akita, Shizuoka, Tokushima, Kagawa, Ehime"
+      },
+      "sources": [
+        "T2025",
+        "HY",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10003",
+      "japanese": "グェーグェー",
+      "romaji": "GWEE GWEE",
+      "categoryIds": [
+        "daily-life",
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "Filthy",
+          "description": "Clothes that are badly soiled and grubby.",
+          "exampleJapanese": "泥遊びで、服がグェーグェーになった。",
+          "exampleRomaji": "Doro asobi de, fuku ga gwee gwee ni natta.",
+          "exampleEnglish": "Playing in the mud made my clothes filthy."
+        }
+      ],
+      "artwork": "10003_01",
+      "audio": "10003",
+      "backgroundColor": "#130F38",
+      "primaryTextColor": "#E6E5F5",
+      "secondaryTextColor": "#A9A6C9",
+      "relatedIds": [
+        "10013",
+        "10018"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "left",
+        "accentColor": "#EBAF5C"
+      },
+      "region": {
+        "ja": "沖縄",
+        "en": "Okinawa"
+      },
+      "sources": [
+        "T2025"
+      ]
+    },
+    {
+      "id": "10004",
+      "japanese": "ケソケソ",
+      "romaji": "KESO KESO",
+      "categoryIds": [
+        "emotions",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Restless",
+          "description": "Unable to settle down, fidgeting and glancing around.",
+          "exampleJapanese": "発表の前は、ケソケソして座っていられない。",
+          "exampleRomaji": "Happyō no mae wa, keso keso shite suwatte irarenai.",
+          "exampleEnglish": "Before my presentation, I'm too restless to stay seated."
+        },
+        {
+          "translation": "Unbothered",
+          "description": "Acting calm and as if nothing happened (Tohoku).",
+          "exampleJapanese": "失敗しても、兄はケソケソしている。",
+          "exampleRomaji": "Shippai shite mo, ani wa keso keso shite iru.",
+          "exampleEnglish": "Even when he messes up, my big brother acts like nothing happened."
+        }
+      ],
+      "artwork": "10004_01",
+      "audio": "10004",
+      "backgroundColor": "#F2BAC4",
+      "primaryTextColor": "#371017",
+      "secondaryTextColor": "#7E444E",
+      "relatedIds": [
+        "10007",
+        "10009"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#24DB61"
+      },
+      "region": {
+        "ja": "東北・徳島・福岡・長崎",
+        "en": "Tohoku, Tokushima, Fukuoka, Nagasaki"
+      },
+      "sources": [
+        "T2025",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10005",
+      "japanese": "シカシカ",
+      "romaji": "SHIKA SHIKA",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Lightly stinging",
+          "description": "A mild prickling pain on the skin or in the throat.",
+          "exampleJapanese": "日焼けした肩がシカシカする。",
+          "exampleRomaji": "Hiyake shita kata ga shika shika suru.",
+          "exampleEnglish": "My sunburned shoulders sting a little."
+        }
+      ],
+      "artwork": "10005_01",
+      "audio": "10005",
+      "backgroundColor": "#F4D2D7",
+      "primaryTextColor": "#371016",
+      "secondaryTextColor": "#7E444D",
+      "relatedIds": [
+        "10002",
+        "10008"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#24DB64"
+      },
+      "region": {
+        "ja": "岐阜・静岡・愛知・京都",
+        "en": "Gifu, Shizuoka, Aichi, Kyoto"
+      },
+      "sources": [
+        "T2025"
+      ]
+    },
+    {
+      "id": "10006",
+      "japanese": "ソーソー",
+      "romaji": "SOO SOO",
+      "categoryIds": [
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Flowing",
+          "description": "Liquid running along steadily.",
+          "exampleJapanese": "雨水が溝をソーソー流れていく。",
+          "exampleRomaji": "Amamizu ga mizo o sō sō nagarete iku.",
+          "exampleEnglish": "Rainwater flows steadily along the gutter."
+        }
+      ],
+      "artwork": "10006_01",
+      "audio": "10006",
+      "backgroundColor": "#184715",
+      "primaryTextColor": "#E6F5E5",
+      "secondaryTextColor": "#A8C9A6",
+      "relatedIds": [
+        "10010",
+        "10021"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#9A5CEB"
+      },
+      "region": {
+        "ja": "沖縄",
+        "en": "Okinawa"
+      },
+      "sources": [
+        "T2025"
+      ]
+    },
+    {
+      "id": "10007",
+      "japanese": "ソクソク",
+      "romaji": "SOKU SOKU",
+      "categoryIds": [
+        "emotions",
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Quiet and unhurried",
+          "description": "Calm, slow and peaceful.",
+          "exampleJapanese": "休みの日は家でソクソク過ごした。",
+          "exampleRomaji": "Yasumi no hi wa ie de soku soku sugoshita.",
+          "exampleEnglish": "I spent my day off quietly at home."
+        }
+      ],
+      "artwork": "10007_01",
+      "audio": "10007",
+      "backgroundColor": "#EDC3C0",
+      "primaryTextColor": "#371310",
+      "secondaryTextColor": "#7E4944",
+      "relatedIds": [
+        "10009",
+        "10004"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#24DB8F"
+      },
+      "region": {
+        "ja": "千葉・東京・新潟・富山・岐阜",
+        "en": "Chiba, Tokyo, Niigata, Toyama, Gifu"
+      },
+      "sources": [
+        "T2025"
+      ]
+    },
+    {
+      "id": "10008",
+      "japanese": "ゾンゾン",
+      "romaji": "ZON ZON",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Chilly",
+          "description": "Feeling a chill run through your body.",
+          "exampleJapanese": "熱が出る前に、背中がゾンゾンした。",
+          "exampleRomaji": "Netsu ga deru mae ni, senaka ga zon zon shita.",
+          "exampleEnglish": "Before the fever came, chills ran down my back."
+        }
+      ],
+      "artwork": "10008_01",
+      "audio": "10008",
+      "backgroundColor": "#EDD6C9",
+      "primaryTextColor": "#371E10",
+      "secondaryTextColor": "#7E5844",
+      "relatedIds": [
+        "10005",
+        "10011"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#24DBC0"
+      },
+      "region": {
+        "ja": "愛知・島根・岡山・四国",
+        "en": "Aichi, Shimane, Okayama, Shikoku"
+      },
+      "sources": [
+        "T2025"
+      ]
+    },
+    {
+      "id": "10009",
+      "japanese": "チャガチャガ",
+      "romaji": "CHAGA CHAGA",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Flustered",
+          "description": "Confused and unsettled, not knowing what to do first.",
+          "exampleJapanese": "急なお客さんで、家の中がチャガチャガだ。",
+          "exampleRomaji": "Kyū na okyakusan de, ie no naka ga chaga chaga da.",
+          "exampleEnglish": "A surprise visitor has thrown the house into a flurry."
+        }
+      ],
+      "artwork": "10009_01",
+      "audio": "10009",
+      "backgroundColor": "#F8D2CE",
+      "primaryTextColor": "#371410",
+      "secondaryTextColor": "#7E4A44",
+      "relatedIds": [
+        "10007",
+        "10004"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "left",
+        "accentColor": "#24DB92"
+      },
+      "region": {
+        "ja": "茨城・富山・石川・福井・岐阜",
+        "en": "Ibaraki, Toyama, Ishikawa, Fukui, Gifu"
+      },
+      "sources": [
+        "T2025"
+      ]
+    },
+    {
+      "id": "10010",
+      "japanese": "ドベドベ",
+      "romaji": "DOBE DOBE",
+      "categoryIds": [
+        "nature",
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "Muddy",
+          "description": "Ground that is soft, wet and squelchy.",
+          "exampleJapanese": "雨のあとで、畑の道がドベドベだ。",
+          "exampleRomaji": "Ame no ato de, hatake no michi ga dobe dobe da.",
+          "exampleEnglish": "After the rain, the farm path is all mud."
+        }
+      ],
+      "artwork": "10010_01",
+      "audio": "10010",
+      "backgroundColor": "#CEEEC9",
+      "primaryTextColor": "#153710",
+      "secondaryTextColor": "#4C7E44",
+      "relatedIds": [
+        "10006",
+        "10021"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#6724DB"
+      },
+      "region": {
+        "ja": "石川・福井・長崎・熊本",
+        "en": "Ishikawa, Fukui, Nagasaki, Kumamoto"
+      },
+      "sources": [
+        "T2025"
+      ]
+    },
+    {
+      "id": "10011",
+      "japanese": "ニシニシ",
+      "romaji": "NISHI NISHI",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Aching belly",
+          "description": "A dull, lingering stomachache.",
+          "exampleJapanese": "朝からおなかがニシニシ痛む。",
+          "exampleRomaji": "Asa kara onaka ga nishi nishi itamu.",
+          "exampleEnglish": "My stomach has been aching dully since morning."
+        }
+      ],
+      "artwork": "10011_01",
+      "audio": "10011",
+      "backgroundColor": "#5B311A",
+      "primaryTextColor": "#F5EBE5",
+      "secondaryTextColor": "#C9B2A6",
+      "relatedIds": [
+        "10012",
+        "10008"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#5CEBD5"
+      },
+      "region": {
+        "ja": "香川",
+        "en": "Kagawa"
+      },
+      "sources": [
+        "T2025",
+        "HY"
+      ]
+    },
+    {
+      "id": "10012",
+      "japanese": "ハカハカ",
+      "romaji": "HAKA HAKA",
+      "categoryIds": [
+        "body",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Pounding heart",
+          "description": "The heart beating hard and fast.",
+          "exampleJapanese": "階段をかけ上がって、胸がハカハカする。",
+          "exampleRomaji": "Kaidan o kakeagatte, mune ga haka haka suru.",
+          "exampleEnglish": "I ran up the stairs, and my heart is pounding."
+        }
+      ],
+      "artwork": "10012_01",
+      "audio": "10012",
+      "backgroundColor": "#F1D1CA",
+      "primaryTextColor": "#371710",
+      "secondaryTextColor": "#7E4E44",
+      "relatedIds": [
+        "10011",
+        "10008"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#24DB9E"
+      },
+      "region": {
+        "ja": "東北",
+        "en": "Tohoku"
+      },
+      "sources": [
+        "T2025",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10013",
+      "japanese": "ハスハス",
+      "romaji": "HASU HASU",
+      "categoryIds": [
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Just barely",
+          "description": "Only just reaching, with nothing to spare.",
+          "exampleJapanese": "終電にハスハスで間に合った。",
+          "exampleRomaji": "Shūden ni hasu hasu de maniatta.",
+          "exampleEnglish": "I just barely made the last train."
+        }
+      ],
+      "artwork": "10013_01",
+      "audio": "10013",
+      "backgroundColor": "#17444F",
+      "primaryTextColor": "#E5F2F5",
+      "secondaryTextColor": "#A6C2C9",
+      "relatedIds": [
+        "10018",
+        "10019"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#EB5C87"
+      },
+      "region": {
+        "ja": "静岡・徳島・福岡・長崎（ハツハツ：愛知・山口・愛媛・高知）",
+        "en": "Shizuoka, Tokushima, Fukuoka, Nagasaki (as hatsu hatsu: Aichi, Yamaguchi, Ehime, Kochi)"
+      },
+      "sources": [
+        "T2025"
+      ]
+    },
+    {
+      "id": "10014",
+      "japanese": "ホタホタ",
+      "romaji": "HOTA HOTA",
+      "categoryIds": [
+        "facial-expressions",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Beaming",
+          "description": "Smiling happily all over your face.",
+          "exampleJapanese": "孫が来て、祖母はホタホタしている。",
+          "exampleRomaji": "Mago ga kite, sobo wa hota hota shite iru.",
+          "exampleEnglish": "Grandma is beaming because her grandchild came."
+        }
+      ],
+      "artwork": "10014_01",
+      "audio": "10014",
+      "backgroundColor": "#3F2017",
+      "primaryTextColor": "#F5E9E5",
+      "secondaryTextColor": "#C9ADA6",
+      "relatedIds": [
+        "10124"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#5CEBC2"
+      },
+      "region": {
+        "ja": "富山・福井・静岡・岡山・高知",
+        "en": "Toyama, Fukui, Shizuoka, Okayama, Kochi"
+      },
+      "sources": [
+        "T2025"
+      ]
+    },
+    {
+      "id": "10015",
+      "japanese": "ワニワニ",
+      "romaji": "WANI WANI",
+      "categoryIds": [
+        "emotions",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Getting carried away",
+          "description": "Fooling around and getting too excited.",
+          "exampleJapanese": "子どもたちがワニワニして、先生に注意された。",
+          "exampleRomaji": "Kodomotachi ga wani wani shite, sensei ni chūi sareta.",
+          "exampleEnglish": "The kids got carried away and were told off by the teacher."
+        }
+      ],
+      "artwork": "10015_01",
+      "audio": "10015",
+      "backgroundColor": "#381516",
+      "primaryTextColor": "#F5E5E6",
+      "secondaryTextColor": "#C9A6A7",
+      "relatedIds": [
+        "10020",
+        "10009"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#5CEB9E"
+      },
+      "region": {
+        "ja": "山梨",
+        "en": "Yamanashi"
+      },
+      "sources": [
+        "T2025"
+      ]
+    },
+    {
+      "id": "10016",
+      "japanese": "ポリカリ",
+      "romaji": "PORI KARI",
+      "categoryIds": [
+        "sounds",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Pecking at grain",
+          "description": "The crunchy sound of a bird eating seeds.",
+          "exampleJapanese": "スズメが米つぶをポリカリ食べている。",
+          "exampleRomaji": "Suzume ga kometsubu o pori kari tabete iru.",
+          "exampleEnglish": "A sparrow is crunching on grains of rice."
+        }
+      ],
+      "artwork": "10016_01",
+      "audio": "10016",
+      "backgroundColor": "#2D1736",
+      "primaryTextColor": "#F1E5F5",
+      "secondaryTextColor": "#BFA6C9",
+      "relatedIds": [
+        "10061",
+        "10068"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#CCEB5C"
+      },
+      "region": {
+        "ja": "岩手",
+        "en": "Iwate"
+      },
+      "sources": [
+        "T2025"
+      ]
+    },
+    {
+      "id": "10017",
+      "japanese": "デジコジ",
+      "romaji": "DEJI KOJI",
+      "categoryIds": [
+        "texture",
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Uneven",
+          "description": "Of different lengths, not lined up neatly.",
+          "exampleJapanese": "自分で切った前髪がデジコジになった。",
+          "exampleRomaji": "Jibun de kitta maegami ga deji koji ni natta.",
+          "exampleEnglish": "I cut my own bangs, and they came out uneven."
+        }
+      ],
+      "artwork": "10017_01",
+      "audio": "10017",
+      "backgroundColor": "#44121C",
+      "primaryTextColor": "#F5E5E8",
+      "secondaryTextColor": "#C9A6AD",
+      "relatedIds": [
+        "10049",
+        "10064"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#5CEB87"
+      },
+      "region": {
+        "ja": "中部",
+        "en": "Chubu"
+      },
+      "sources": [
+        "T2025"
+      ]
+    },
+    {
+      "id": "10018",
+      "japanese": "ズッパリ",
+      "romaji": "ZUPPARI",
+      "categoryIds": [
+        "daily-life",
+        "food"
+      ],
+      "meanings": [
+        {
+          "translation": "Plenty",
+          "description": "More than enough of something.",
+          "exampleJapanese": "畑でトマトがズッパリとれた。",
+          "exampleRomaji": "Hatake de tomato ga zuppari toreta.",
+          "exampleEnglish": "We picked plenty of tomatoes from the field."
+        }
+      ],
+      "artwork": "10018_01",
+      "audio": "10018",
+      "backgroundColor": "#C8EAEE",
+      "primaryTextColor": "#103337",
+      "secondaryTextColor": "#44777E",
+      "relatedIds": [
+        "10019",
+        "10022"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#DB246A"
+      },
+      "region": {
+        "ja": "北海道・東北",
+        "en": "Hokkaido, Tohoku"
+      },
+      "sources": [
+        "T2025",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10019",
+      "japanese": "ズンバイ",
+      "romaji": "ZUNBAI",
+      "categoryIds": [
+        "daily-life",
+        "food"
+      ],
+      "meanings": [
+        {
+          "translation": "Loads",
+          "description": "A big, generous amount.",
+          "exampleJapanese": "祭りの屋台に人がズンバイ集まった。",
+          "exampleRomaji": "Matsuri no yatai ni hito ga zunbai atsumatta.",
+          "exampleEnglish": "Loads of people gathered at the festival stalls."
+        }
+      ],
+      "artwork": "10019_01",
+      "audio": "10019",
+      "backgroundColor": "#172B3A",
+      "primaryTextColor": "#E5EEF5",
+      "secondaryTextColor": "#A6B9C9",
+      "relatedIds": [
+        "10018",
+        "10022"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "overlap",
+        "accentColor": "#EB5C63"
+      },
+      "region": {
+        "ja": "宮崎・鹿児島・沖縄",
+        "en": "Miyazaki, Kagoshima, Okinawa"
+      },
+      "sources": [
+        "T2025"
+      ]
+    },
+    {
+      "id": "10020",
+      "japanese": "ムッタリ",
+      "romaji": "MUTTARI",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Single-minded",
+          "description": "Working hard without looking away.",
+          "exampleJapanese": "祖父はムッタリ畑を耕している。",
+          "exampleRomaji": "Sofu wa muttari hatake o tagayashite iru.",
+          "exampleEnglish": "Grandpa is single-mindedly tilling the field."
+        },
+        {
+          "translation": "Muddled",
+          "description": "Confused and in a muddle.",
+          "exampleJapanese": "説明が多すぎて、頭がムッタリした。",
+          "exampleRomaji": "Setsumei ga ōsugite, atama ga muttari shita.",
+          "exampleEnglish": "There was so much explaining that my head got muddled."
+        }
+      ],
+      "artwork": "10020_01",
+      "audio": "10020",
+      "backgroundColor": "#441322",
+      "primaryTextColor": "#F5E5EA",
+      "secondaryTextColor": "#C9A6B1",
+      "relatedIds": [
+        "10015",
+        "10029"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#5CEB76"
+      },
+      "region": {
+        "ja": "北海道・東北（混乱したさま：石川・福井）",
+        "en": "Hokkaido, Tohoku (the \"muddled\" sense: Ishikawa, Fukui)"
+      },
+      "sources": [
+        "T2025",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10021",
+      "japanese": "ゾップイ",
+      "romaji": "ZOPPUI",
+      "categoryIds": [
+        "nature",
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Soaked through",
+          "description": "Completely drenched.",
+          "exampleJapanese": "夕立でゾップイぬれた。",
+          "exampleRomaji": "Yūdachi de zoppui nureta.",
+          "exampleEnglish": "I got soaked through in the evening shower."
+        }
+      ],
+      "artwork": "10021_01",
+      "audio": "10021",
+      "backgroundColor": "#DBF2D9",
+      "primaryTextColor": "#133710",
+      "secondaryTextColor": "#487E44",
+      "relatedIds": [
+        "10024",
+        "10010"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "left",
+        "accentColor": "#7324DB"
+      },
+      "region": {
+        "ja": "宮崎・鹿児島",
+        "en": "Miyazaki, Kagoshima"
+      },
+      "sources": [
+        "T2025"
+      ]
+    },
+    {
+      "id": "10022",
+      "japanese": "ガッツイ",
+      "romaji": "GATTSUI",
+      "categoryIds": [
+        "daily-life",
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "A perfect fit",
+          "description": "Fitting snugly, exactly right.",
+          "exampleJapanese": "ふたがガッツイ閉まった。",
+          "exampleRomaji": "Futa ga gattsui shimatta.",
+          "exampleEnglish": "The lid closed with a perfect fit."
+        }
+      ],
+      "artwork": "10022_01",
+      "audio": "10022",
+      "backgroundColor": "#181F4E",
+      "primaryTextColor": "#E5E7F5",
+      "secondaryTextColor": "#A6AAC9",
+      "relatedIds": [
+        "10019",
+        "10018"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#EB925C"
+      },
+      "region": {
+        "ja": "宮崎・鹿児島（ガットゥイとも）",
+        "en": "Miyazaki, Kagoshima"
+      },
+      "sources": [
+        "T2025"
+      ]
+    },
+    {
+      "id": "10023",
+      "japanese": "グイラ",
+      "romaji": "GUIRA",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "All of a sudden",
+          "description": "Something happening without warning.",
+          "exampleJapanese": "グイラ雨が降り出した。",
+          "exampleRomaji": "Guira ame ga furidashita.",
+          "exampleEnglish": "It suddenly started to rain."
+        }
+      ],
+      "artwork": "10023_01",
+      "audio": "10023",
+      "backgroundColor": "#CDDDF3",
+      "primaryTextColor": "#102037",
+      "secondaryTextColor": "#445C7E",
+      "relatedIds": [
+        "10025",
+        "10027"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#DB3324"
+      },
+      "region": {
+        "ja": "東北・栃木・群馬・埼玉（ゴイラ・ボイラとも）",
+        "en": "Tohoku, Tochigi, Gunma, Saitama"
+      },
+      "sources": [
+        "T2025"
+      ]
+    },
+    {
+      "id": "10024",
+      "japanese": "トンボラ",
+      "romaji": "TONBORA",
+      "categoryIds": [
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Sparse",
+          "description": "Thinly scattered, with gaps in between.",
+          "exampleJapanese": "客席はトンボラだった。",
+          "exampleRomaji": "Kyakuseki wa tonbora datta.",
+          "exampleEnglish": "The audience seats were sparsely filled."
+        }
+      ],
+      "artwork": "10024_01",
+      "audio": "10024",
+      "backgroundColor": "#BEF3B9",
+      "primaryTextColor": "#133710",
+      "secondaryTextColor": "#497E44",
+      "relatedIds": [
+        "10021",
+        "10010"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "left",
+        "accentColor": "#7024DB"
+      },
+      "region": {
+        "ja": "大分",
+        "en": "Oita"
+      },
+      "sources": [
+        "T2025"
+      ]
+    },
+    {
+      "id": "10025",
+      "japanese": "ヒョカッ",
+      "romaji": "HYOKATTO",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "A sudden move",
+          "description": "Moving suddenly, out of nowhere.",
+          "exampleJapanese": "草むらから猫がヒョカッと出てきた。",
+          "exampleRomaji": "Kusamura kara neko ga hyokatto dete kita.",
+          "exampleEnglish": "A cat suddenly popped out of the grass."
+        }
+      ],
+      "artwork": "10025_01",
+      "audio": "10025",
+      "backgroundColor": "#C0F2E0",
+      "primaryTextColor": "#10372A",
+      "secondaryTextColor": "#447E6A",
+      "relatedIds": [
+        "10023",
+        "10027"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#DB24C0"
+      },
+      "region": {
+        "ja": "佐賀",
+        "en": "Saga"
+      },
+      "sources": [
+        "T2025"
+      ]
+    },
+    {
+      "id": "10026",
+      "japanese": "バフッ",
+      "romaji": "BAFUTTO",
+      "categoryIds": [
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Roughly",
+          "description": "Summing things up in a rough, general way.",
+          "exampleJapanese": "話をバフッとまとめると、明日は休みだ。",
+          "exampleRomaji": "Hanashi o bafutto matomeru to, ashita wa yasumi da.",
+          "exampleEnglish": "To sum it up roughly, tomorrow is a day off."
+        }
+      ],
+      "artwork": "10026_01",
+      "audio": "10026",
+      "backgroundColor": "#CAE5F7",
+      "primaryTextColor": "#102837",
+      "secondaryTextColor": "#44677E",
+      "relatedIds": [
+        "10022",
+        "10019"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#DB2436"
+      },
+      "region": {
+        "ja": "岩手",
+        "en": "Iwate"
+      },
+      "sources": [
+        "T2025"
+      ]
+    },
+    {
+      "id": "10027",
+      "japanese": "ソコッ",
+      "romaji": "SOKOTTO",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Quietly, on the sly",
+          "description": "Doing something softly so no one notices.",
+          "exampleJapanese": "寝ている弟の部屋にソコッと入った。",
+          "exampleRomaji": "Nete iru otōto no heya ni sokotto haitta.",
+          "exampleEnglish": "I slipped quietly into my sleeping brother's room."
+        }
+      ],
+      "artwork": "10027_01",
+      "audio": "10027",
+      "backgroundColor": "#B9D2F3",
+      "primaryTextColor": "#102137",
+      "secondaryTextColor": "#445D7E",
+      "relatedIds": [
+        "10028",
+        "10025"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#DB3024"
+      },
+      "region": {
+        "ja": "北海道・東北",
+        "en": "Hokkaido, Tohoku"
+      },
+      "sources": [
+        "T2025",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10028",
+      "japanese": "コソン",
+      "romaji": "KOSON",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Sneakily",
+          "description": "Doing something in secret.",
+          "exampleJapanese": "冷蔵庫のプリンをコソンと食べた。",
+          "exampleRomaji": "Reizōko no purin o koson to tabeta.",
+          "exampleEnglish": "I sneakily ate the pudding from the fridge."
+        }
+      ],
+      "artwork": "10028_01",
+      "audio": "10028",
+      "backgroundColor": "#C3EFE3",
+      "primaryTextColor": "#10372D",
+      "secondaryTextColor": "#447E6E",
+      "relatedIds": [
+        "10027",
+        "10025"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "left",
+        "accentColor": "#DB24B0"
+      },
+      "region": {
+        "ja": "愛知",
+        "en": "Aichi"
+      },
+      "sources": [
+        "T2025"
+      ]
+    },
+    {
+      "id": "10029",
+      "japanese": "トホン",
+      "romaji": "TOHON",
+      "categoryIds": [
+        "emotions",
+        "facial-expressions"
+      ],
+      "meanings": [
+        {
+          "translation": "Dazed",
+          "description": "Stunned and blank, not knowing what to think.",
+          "exampleJapanese": "結果を聞いて、トホンとしてしまった。",
+          "exampleRomaji": "Kekka o kiite, tohon to shite shimatta.",
+          "exampleEnglish": "When I heard the result, I was left dazed."
+        }
+      ],
+      "artwork": "10029_01",
+      "audio": "10029",
+      "backgroundColor": "#551B44",
+      "primaryTextColor": "#F5E5F0",
+      "secondaryTextColor": "#C9A6BF",
+      "relatedIds": [
+        "10030",
+        "10020"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "overlap",
+        "accentColor": "#78EB5C"
+      },
+      "region": {
+        "ja": "東北",
+        "en": "Tohoku"
+      },
+      "sources": [
+        "T2025",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10030",
+      "japanese": "かちゃくちゃ",
+      "romaji": "KACHA KUCHA",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Out of sorts",
+          "description": "Feeling troubled, gloomy or flustered inside.",
+          "exampleJapanese": "失くし物が見つからず、気持ちがかちゃくちゃする。",
+          "exampleRomaji": "Nakushimono ga mitsukarazu, kimochi ga kacha kucha suru.",
+          "exampleEnglish": "I can't find what I lost, and I feel all out of sorts."
+        }
+      ],
+      "artwork": "10030_01",
+      "audio": "10030",
+      "backgroundColor": "#F2D4DF",
+      "primaryTextColor": "#37101E",
+      "secondaryTextColor": "#7E4459",
+      "relatedIds": [
+        "10029",
+        "10020"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#24DB3C"
+      },
+      "region": {
+        "ja": "青森・宮城など東北（カッチャクチャとも）",
+        "en": "Tohoku, e.g. Aomori, Miyagi"
+      },
+      "sources": [
+        "MN",
+        "KB",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10031",
+      "japanese": "ピチランピチラン",
+      "romaji": "PICHIRAN PICHIRAN",
+      "categoryIds": [
+        "food",
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Popping in the mouth",
+          "description": "Hard little seeds bouncing and popping as you chew.",
+          "exampleJapanese": "麻の実が口の中でピチランピチランはねる。",
+          "exampleRomaji": "Asa no mi ga kuchi no naka de pichiran pichiran haneru.",
+          "exampleEnglish": "Hemp seeds pop and bounce around in my mouth."
+        }
+      ],
+      "artwork": "10031_01",
+      "audio": "10031",
+      "backgroundColor": "#F1D0D5",
+      "primaryTextColor": "#371017",
+      "secondaryTextColor": "#7E444E",
+      "relatedIds": [
+        "10032",
+        "10001"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#24DB61"
+      },
+      "region": {
+        "ja": "山形（櫛引）",
+        "en": "Yamagata (Kushibiki)"
+      },
+      "sources": [
+        "KB"
+      ],
+      "needsCheck": "出典に意味の説明はなく、方言談話の場面からの推定"
+    },
+    {
+      "id": "10032",
+      "japanese": "しゃびしゃび",
+      "romaji": "SHABI SHABI",
+      "categoryIds": [
+        "food",
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "Watery",
+          "description": "Runny and thin, with too much water.",
+          "exampleJapanese": "水を入れすぎて、カレーがしゃびしゃびになった。",
+          "exampleRomaji": "Mizu o iresugite, karē ga shabi shabi ni natta.",
+          "exampleEnglish": "I added too much water, and the curry turned watery."
+        }
+      ],
+      "artwork": "10032_01",
+      "audio": "10032",
+      "backgroundColor": "#443218",
+      "primaryTextColor": "#F5EFE5",
+      "secondaryTextColor": "#C9BBA6",
+      "relatedIds": [
+        "10031",
+        "10001"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#5CDCEB"
+      },
+      "region": {
+        "ja": "岐阜・愛知など",
+        "en": "Gifu, Aichi and nearby"
+      },
+      "sources": [
+        "KB"
+      ]
+    },
+    {
+      "id": "10033",
+      "japanese": "あふらあふら",
+      "romaji": "AFURA AFURA",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Woozy and breathless",
+          "description": "Weak, faint and short of breath, as from heat or hunger.",
+          "exampleJapanese": "暑さで、あふらあふらしてきた。",
+          "exampleRomaji": "Atsusa de, afura afura shite kita.",
+          "exampleEnglish": "The heat is making me woozy and breathless."
+        }
+      ],
+      "artwork": "10033_01",
+      "audio": "10033",
+      "backgroundColor": "#F5DFD1",
+      "primaryTextColor": "#371F10",
+      "secondaryTextColor": "#7E5A44",
+      "relatedIds": [
+        "10034",
+        "10035"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#24DBC6"
+      },
+      "region": {
+        "ja": "岩手・宮城",
+        "en": "Iwate, Miyagi"
+      },
+      "sources": [
+        "KB",
+        "MN",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10034",
+      "japanese": "いかいか",
+      "romaji": "IKA IKA",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Stabbing pain",
+          "description": "A sharp pain, as if pricked by a needle.",
+          "exampleJapanese": "傷口がいかいか痛む。",
+          "exampleRomaji": "Kizuguchi ga ika ika itamu.",
+          "exampleEnglish": "The cut hurts with a stabbing pain."
+        }
+      ],
+      "artwork": "10034_01",
+      "audio": "10034",
+      "backgroundColor": "#F6E8C6",
+      "primaryTextColor": "#372C10",
+      "secondaryTextColor": "#7E6D44",
+      "relatedIds": [
+        "10033",
+        "10035"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#24B7DB"
+      },
+      "region": {
+        "ja": "岩手・宮城",
+        "en": "Iwate, Miyagi"
+      },
+      "sources": [
+        "KB",
+        "MN",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10035",
+      "japanese": "かがかが",
+      "romaji": "KAGA KAGA",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Weak and fluttery",
+          "description": "Feeling weak, with a fluttering heartbeat.",
+          "exampleJapanese": "熱が下がったばかりで、体がかがかがする。",
+          "exampleRomaji": "Netsu ga sagatta bakari de, karada ga kaga kaga suru.",
+          "exampleEnglish": "My fever just went down, and I still feel weak and fluttery."
+        }
+      ],
+      "artwork": "10035_01",
+      "audio": "10035",
+      "backgroundColor": "#F7E7CA",
+      "primaryTextColor": "#372A10",
+      "secondaryTextColor": "#7E6A44",
+      "relatedIds": [
+        "10034",
+        "10036"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#24C0DB"
+      },
+      "region": {
+        "ja": "岩手・宮城",
+        "en": "Iwate, Miyagi"
+      },
+      "sources": [
+        "KB",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10036",
+      "japanese": "かやかや",
+      "romaji": "KAYA KAYA",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Hollow chest",
+          "description": "A weak, sinking feeling in the chest or upper stomach.",
+          "exampleJapanese": "心配で胸がかやかやする。",
+          "exampleRomaji": "Shinpai de mune ga kaya kaya suru.",
+          "exampleEnglish": "Worry gives me a hollow, sinking feeling in my chest."
+        },
+        {
+          "translation": "Scratchy throat",
+          "description": "An uncomfortable feeling in the throat.",
+          "exampleJapanese": "空気が乾いて、のどがかやかやする。",
+          "exampleRomaji": "Kūki ga kawaite, nodo ga kaya kaya suru.",
+          "exampleEnglish": "The dry air makes my throat feel scratchy."
+        }
+      ],
+      "artwork": "10036_01",
+      "audio": "10036",
+      "backgroundColor": "#F2BBC1",
+      "primaryTextColor": "#371015",
+      "secondaryTextColor": "#7E444B",
+      "relatedIds": [
+        "10035",
+        "10037"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#24DB6A"
+      },
+      "region": {
+        "ja": "岩手（のどの不快：静岡）",
+        "en": "Iwate (the throat sense: Shizuoka)"
+      },
+      "sources": [
+        "KB",
+        "HY",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10037",
+      "japanese": "ざらから",
+      "romaji": "ZARA KARA",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Shivery",
+          "description": "Chills running through the body, as when catching a cold.",
+          "exampleJapanese": "風邪をひいたのか、体がざらからする。",
+          "exampleRomaji": "Kaze o hiita no ka, karada ga zara kara suru.",
+          "exampleEnglish": "Maybe I caught a cold; I'm all shivery."
+        }
+      ],
+      "artwork": "10037_01",
+      "audio": "10037",
+      "backgroundColor": "#ECCBD6",
+      "primaryTextColor": "#37101D",
+      "secondaryTextColor": "#7E4457",
+      "relatedIds": [
+        "10036",
+        "10038"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#24DB42"
+      },
+      "region": {
+        "ja": "岩手・宮城",
+        "en": "Iwate, Miyagi"
+      },
+      "sources": [
+        "KB",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10038",
+      "japanese": "ずぐずぐ",
+      "romaji": "ZUGU ZUGU",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Throbbing",
+          "description": "A deep, stabbing, throbbing pain.",
+          "exampleJapanese": "虫歯がずぐずぐ痛む。",
+          "exampleRomaji": "Mushiba ga zugu zugu itamu.",
+          "exampleEnglish": "My bad tooth throbs with pain."
+        }
+      ],
+      "artwork": "10038_01",
+      "audio": "10038",
+      "backgroundColor": "#F0D7BC",
+      "primaryTextColor": "#372410",
+      "secondaryTextColor": "#7E6244",
+      "relatedIds": [
+        "10037",
+        "10039"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#24D8DB"
+      },
+      "region": {
+        "ja": "岩手",
+        "en": "Iwate"
+      },
+      "sources": [
+        "KB",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10039",
+      "japanese": "ぱやぱや",
+      "romaji": "PAYA PAYA",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Thin and wispy",
+          "description": "Hair growing in sparse and fluffy.",
+          "exampleJapanese": "赤ちゃんの髪がぱやぱや生えてきた。",
+          "exampleRomaji": "Akachan no kami ga paya paya haete kita.",
+          "exampleEnglish": "The baby's hair is coming in thin and wispy."
+        },
+        {
+          "translation": "Foggy-headed",
+          "description": "The head feeling hazy and dull.",
+          "exampleJapanese": "寝不足で、頭がぱやぱやする。",
+          "exampleRomaji": "Nebusoku de, atama ga paya paya suru.",
+          "exampleEnglish": "Lack of sleep leaves my head foggy."
+        }
+      ],
+      "artwork": "10039_01",
+      "audio": "10039",
+      "backgroundColor": "#EECED9",
+      "primaryTextColor": "#37101E",
+      "secondaryTextColor": "#7E4458",
+      "relatedIds": [
+        "10038",
+        "10040"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#24DB3F"
+      },
+      "region": {
+        "ja": "青森・岩手・宮城",
+        "en": "Aomori, Iwate, Miyagi"
+      },
+      "sources": [
+        "KB",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10040",
+      "japanese": "まぐまぐ",
+      "romaji": "MAGU MAGU",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Dizzy",
+          "description": "Feeling dizzy, as if everything goes dark.",
+          "exampleJapanese": "急に立ち上がったら、目の前がまぐまぐした。",
+          "exampleRomaji": "Kyū ni tachiagattara, me no mae ga magu magu shita.",
+          "exampleEnglish": "When I stood up suddenly, everything went dark and dizzy."
+        }
+      ],
+      "artwork": "10040_01",
+      "audio": "10040",
+      "backgroundColor": "#3D2114",
+      "primaryTextColor": "#F5EAE5",
+      "secondaryTextColor": "#C9B0A6",
+      "relatedIds": [
+        "10039",
+        "10041"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#5CEBCE"
+      },
+      "region": {
+        "ja": "岩手・宮城（マクマク：東日本）",
+        "en": "Iwate, Miyagi (as maku maku: eastern Japan)"
+      },
+      "sources": [
+        "KB",
+        "HY",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10041",
+      "japanese": "もんもり",
+      "romaji": "MONMORI",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Swollen and hot",
+          "description": "Puffed up, heavy and feverish.",
+          "exampleJapanese": "虫に刺されたところが、もんもり腫れた。",
+          "exampleRomaji": "Mushi ni sasareta tokoro ga, monmori hareta.",
+          "exampleEnglish": "The bug bite swelled up hot and puffy."
+        }
+      ],
+      "artwork": "10041_01",
+      "audio": "10041",
+      "backgroundColor": "#F0D9CB",
+      "primaryTextColor": "#371E10",
+      "secondaryTextColor": "#7E5944",
+      "relatedIds": [
+        "10040",
+        "10042"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#24DBC3"
+      },
+      "region": {
+        "ja": "青森・岩手",
+        "en": "Aomori, Iwate"
+      },
+      "sources": [
+        "KB",
+        "MN",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10042",
+      "japanese": "えがえが",
+      "romaji": "EGA EGA",
+      "categoryIds": [
+        "body",
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "Prickly",
+          "description": "A scratchy, prickling feeling on the skin.",
+          "exampleJapanese": "新しいセーターが首にえがえがする。",
+          "exampleRomaji": "Atarashii sētā ga kubi ni ega ega suru.",
+          "exampleEnglish": "The new sweater feels prickly on my neck."
+        }
+      ],
+      "artwork": "10042_01",
+      "audio": "10042",
+      "backgroundColor": "#F4C8DC",
+      "primaryTextColor": "#371022",
+      "secondaryTextColor": "#7E445F",
+      "relatedIds": [
+        "10041",
+        "10043"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#24DB2A"
+      },
+      "region": {
+        "ja": "青森・岩手・宮城",
+        "en": "Aomori, Iwate, Miyagi"
+      },
+      "sources": [
+        "MN",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10043",
+      "japanese": "うらうら",
+      "romaji": "URA URA",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Lightheaded",
+          "description": "Slightly dizzy and unsteady.",
+          "exampleJapanese": "長湯をして、頭がうらうらする。",
+          "exampleRomaji": "Nagayu o shite, atama ga ura ura suru.",
+          "exampleEnglish": "I stayed in the bath too long, and my head feels light."
+        }
+      ],
+      "artwork": "10043_01",
+      "audio": "10043",
+      "backgroundColor": "#F7D3CF",
+      "primaryTextColor": "#371510",
+      "secondaryTextColor": "#7E4B44",
+      "relatedIds": [
+        "10042",
+        "10044"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#24DB95"
+      },
+      "region": {
+        "ja": "宮城など東日本",
+        "en": "Miyagi and other parts of eastern Japan"
+      },
+      "sources": [
+        "MN",
+        "HY",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10044",
+      "japanese": "ハチハチ",
+      "romaji": "HACHI HACHI",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Pounding headache",
+          "description": "A head that throbs and aches.",
+          "exampleJapanese": "風邪で頭がハチハチする。",
+          "exampleRomaji": "Kaze de atama ga hachi hachi suru.",
+          "exampleEnglish": "My cold gives me a pounding headache."
+        }
+      ],
+      "artwork": "10044_01",
+      "audio": "10044",
+      "backgroundColor": "#F5D4C1",
+      "primaryTextColor": "#371E10",
+      "secondaryTextColor": "#7E5944",
+      "relatedIds": [
+        "10043",
+        "10042"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#24DBC3"
+      },
+      "region": {
+        "ja": "中国・四国",
+        "en": "Chugoku, Shikoku"
+      },
+      "sources": [
+        "HY"
+      ],
+      "needsCheck": "出典は痛みの調査（2013年）を紹介した記事。辞典では確かめていない"
+    },
+    {
+      "id": "10045",
+      "japanese": "エキエキ",
+      "romaji": "EKI EKI",
+      "categoryIds": [
+        "nature",
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Muggy",
+          "description": "Stiflingly hot and humid.",
+          "exampleJapanese": "夏の夜はエキエキして眠れない。",
+          "exampleRomaji": "Natsu no yoru wa eki eki shite nemurenai.",
+          "exampleEnglish": "Summer nights are so muggy I can't sleep."
+        }
+      ],
+      "artwork": "10045_01",
+      "audio": "10045",
+      "backgroundColor": "#124914",
+      "primaryTextColor": "#E5F5E6",
+      "secondaryTextColor": "#A6C9A7",
+      "relatedIds": [
+        "10051",
+        "10052"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#A85CEB"
+      },
+      "region": {
+        "ja": "秋田・山形",
+        "en": "Akita, Yamagata"
+      },
+      "sources": [
+        "HY"
+      ],
+      "needsCheck": "出典は痛みの調査（2013年）を紹介した記事。辞典では確かめていない"
+    },
+    {
+      "id": "10046",
+      "japanese": "ゾミゾミ",
+      "romaji": "ZOMI ZOMI",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Shivers",
+          "description": "Chills creeping over the skin.",
+          "exampleJapanese": "怖い話を聞いて、背中がゾミゾミした。",
+          "exampleRomaji": "Kowai hanashi o kiite, senaka ga zomi zomi shita.",
+          "exampleEnglish": "Hearing a scary story sent shivers down my back."
+        }
+      ],
+      "artwork": "10046_01",
+      "audio": "10046",
+      "backgroundColor": "#F3EBD2",
+      "primaryTextColor": "#372D10",
+      "secondaryTextColor": "#7E6E44",
+      "relatedIds": [
+        "10047",
+        "10044"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#24B0DB"
+      },
+      "region": {
+        "ja": "岐阜",
+        "en": "Gifu"
+      },
+      "sources": [
+        "HY"
+      ],
+      "needsCheck": "出典は痛みの調査（2013年）を紹介した記事。辞典では確かめていない"
+    },
+    {
+      "id": "10047",
+      "japanese": "タクタク",
+      "romaji": "TAKU TAKU",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Tired legs",
+          "description": "Legs that feel weary, heavy and dull.",
+          "exampleJapanese": "一日歩いて、足がタクタクだ。",
+          "exampleRomaji": "Ichinichi aruite, ashi ga taku taku da.",
+          "exampleEnglish": "After walking all day, my legs are worn out."
+        },
+        {
+          "translation": "Shivering and worn out",
+          "description": "Trembling with chills and tiredness (Tohoku).",
+          "exampleJapanese": "熱が上がって、体がタクタクする。",
+          "exampleRomaji": "Netsu ga agatte, karada ga taku taku suru.",
+          "exampleEnglish": "My fever is rising, and I'm shivering and worn out."
+        }
+      ],
+      "artwork": "10047_01",
+      "audio": "10047",
+      "backgroundColor": "#F1DADA",
+      "primaryTextColor": "#371010",
+      "secondaryTextColor": "#7E4444",
+      "relatedIds": [
+        "10046",
+        "10048"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#24DB80"
+      },
+      "region": {
+        "ja": "島根（悪寒・疲れ：東北）",
+        "en": "Shimane (the chills sense: Tohoku)"
+      },
+      "sources": [
+        "HY",
+        "Y2012"
+      ],
+      "needsCheck": "「足のだるさ（島根）」は痛みの調査（2013年）を紹介した記事だけが出典。東北の「悪寒・震え・疲れ」は用例集で確認"
+    },
+    {
+      "id": "10048",
+      "japanese": "ぜらぜら",
+      "romaji": "ZERA ZERA",
+      "categoryIds": [
+        "body",
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Rattly throat",
+          "description": "Phlegm rattling and catching in the throat.",
+          "exampleJapanese": "風邪で、のどがぜらぜらする。",
+          "exampleRomaji": "Kaze de, nodo ga zera zera suru.",
+          "exampleEnglish": "My cold makes my throat rattle with phlegm."
+        }
+      ],
+      "artwork": "10048_01",
+      "audio": "10048",
+      "backgroundColor": "#F2BAD5",
+      "primaryTextColor": "#371023",
+      "secondaryTextColor": "#7E4460",
+      "relatedIds": [
+        "10047",
+        "10046"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#24DB27"
+      },
+      "region": {
+        "ja": "青森・岩手など東北（せらせらとも）",
+        "en": "Tohoku, e.g. Aomori, Iwate"
+      },
+      "sources": [
+        "NK",
+        "HY",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10049",
+      "japanese": "トッキントキン",
+      "romaji": "TOKKIN TOKIN",
+      "categoryIds": [
+        "texture",
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Super sharp",
+          "description": "Sharpened to a fine point.",
+          "exampleJapanese": "鉛筆をトッキントキンにけずった。",
+          "exampleRomaji": "Enpitsu o tokkin tokin ni kezutta.",
+          "exampleEnglish": "I sharpened my pencil to a super-sharp point."
+        }
+      ],
+      "artwork": "10049_01",
+      "audio": "10049",
+      "backgroundColor": "#F1E9CB",
+      "primaryTextColor": "#372F10",
+      "secondaryTextColor": "#7E7244",
+      "relatedIds": [
+        "10064",
+        "10070"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "overlap",
+        "accentColor": "#24A4DB"
+      },
+      "region": {
+        "ja": "愛知（名古屋）など東海",
+        "en": "Tokai, e.g. Nagoya"
+      },
+      "sources": [
+        "KW1"
+      ]
+    },
+    {
+      "id": "10050",
+      "japanese": "ちんちこちん",
+      "romaji": "CHINCHIKOCHIN",
+      "categoryIds": [
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Piping hot",
+          "description": "Extremely hot, like a kettle just off the boil.",
+          "exampleJapanese": "やかんがちんちこちんだから、さわらないで。",
+          "exampleRomaji": "Yakan ga chinchikochin da kara, sawaranaide.",
+          "exampleEnglish": "The kettle is piping hot, so don't touch it."
+        }
+      ],
+      "artwork": "10050_01",
+      "audio": "10050",
+      "backgroundColor": "#C6EEF1",
+      "primaryTextColor": "#103537",
+      "secondaryTextColor": "#447A7E",
+      "relatedIds": [
+        "10054",
+        "10059"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#DB2473"
+      },
+      "region": {
+        "ja": "愛知（名古屋）（あっちんちんとも）",
+        "en": "Aichi (Nagoya)"
+      },
+      "sources": [
+        "KW1"
+      ]
+    },
+    {
+      "id": "10051",
+      "japanese": "ボダボダ",
+      "romaji": "BODA BODA",
+      "categoryIds": [
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Big wet snowflakes",
+          "description": "Heavy, wet snow falling in large flakes.",
+          "exampleJapanese": "朝から雪がボダボダ降っている。",
+          "exampleRomaji": "Asa kara yuki ga boda boda futte iru.",
+          "exampleEnglish": "Big wet flakes of snow have been falling since morning."
+        }
+      ],
+      "artwork": "10051_01",
+      "audio": "10051",
+      "backgroundColor": "#CEEDE0",
+      "primaryTextColor": "#103727",
+      "secondaryTextColor": "#447E66",
+      "relatedIds": [
+        "10052",
+        "10053"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#DB24CC"
+      },
+      "region": {
+        "ja": "山形（寒河江）",
+        "en": "Yamagata (Sagae)"
+      },
+      "sources": [
+        "KW1"
+      ]
+    },
+    {
+      "id": "10052",
+      "japanese": "ゴダゴダ",
+      "romaji": "GODA GODA",
+      "categoryIds": [
+        "nature",
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "Muddy slush",
+          "description": "A puddle of mud and slush.",
+          "exampleJapanese": "雪どけで、道がゴダゴダだ。",
+          "exampleRomaji": "Yukidoke de, michi ga goda goda da.",
+          "exampleEnglish": "With the snow melting, the road is all slush and mud."
+        }
+      ],
+      "artwork": "10052_01",
+      "audio": "10052",
+      "backgroundColor": "#174029",
+      "primaryTextColor": "#E5F5EC",
+      "secondaryTextColor": "#A6C9B6",
+      "relatedIds": [
+        "10051",
+        "10053"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#E45CEB"
+      },
+      "region": {
+        "ja": "山形（寒河江）",
+        "en": "Yamagata (Sagae)"
+      },
+      "sources": [
+        "KW1"
+      ]
+    },
+    {
+      "id": "10053",
+      "japanese": "ビッジャリ",
+      "romaji": "BIJJARI",
+      "categoryIds": [
+        "nature",
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Right in, soaking",
+          "description": "Stepping or sinking right into something wet.",
+          "exampleJapanese": "水たまりにビッジャリはまった。",
+          "exampleRomaji": "Mizutamari ni bijjari hamatta.",
+          "exampleEnglish": "I stepped right into a puddle and got soaked."
+        }
+      ],
+      "artwork": "10053_01",
+      "audio": "10053",
+      "backgroundColor": "#285016",
+      "primaryTextColor": "#EAF5E5",
+      "secondaryTextColor": "#B1C9A6",
+      "relatedIds": [
+        "10052",
+        "10051"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "left",
+        "accentColor": "#765CEB"
+      },
+      "region": {
+        "ja": "山形（寒河江）",
+        "en": "Yamagata (Sagae)"
+      },
+      "sources": [
+        "KW1"
+      ],
+      "needsCheck": "出典に意味の説明はなく、例の文の流れからの推定"
+    },
+    {
+      "id": "10054",
+      "japanese": "ヤチャクチャ",
+      "romaji": "YACHA KUCHA",
+      "categoryIds": [
+        "daily-life",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "A total mess",
+          "description": "Messed up and all out of order.",
+          "exampleJapanese": "転んで、荷物がヤチャクチャになった。",
+          "exampleRomaji": "Koronde, nimotsu ga yacha kucha ni natta.",
+          "exampleEnglish": "I fell, and my things ended up a total mess."
+        }
+      ],
+      "artwork": "10054_01",
+      "audio": "10054",
+      "backgroundColor": "#161F4B",
+      "primaryTextColor": "#E5E8F5",
+      "secondaryTextColor": "#A6ACC9",
+      "relatedIds": [
+        "10050",
+        "10059"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#EB8B5C"
+      },
+      "region": {
+        "ja": "東北（山形など）",
+        "en": "Tohoku, e.g. Yamagata"
+      },
+      "sources": [
+        "KW1",
+        "KW2"
+      ]
+    },
+    {
+      "id": "10055",
+      "japanese": "ギロガロ",
+      "romaji": "GIRO GARO",
+      "categoryIds": [
+        "movement",
+        "facial-expressions"
+      ],
+      "meanings": [
+        {
+          "translation": "Looking all around",
+          "description": "Glancing this way and that.",
+          "exampleJapanese": "初めての町で、ギロガロ見回した。",
+          "exampleRomaji": "Hajimete no machi de, giro garo mimawashita.",
+          "exampleEnglish": "In a town I'd never been to, I looked all around."
+        }
+      ],
+      "artwork": "10055_01",
+      "audio": "10055",
+      "backgroundColor": "#224949",
+      "primaryTextColor": "#E5F5F5",
+      "secondaryTextColor": "#A6C9C9",
+      "relatedIds": [
+        "10057",
+        "10058"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "left",
+        "accentColor": "#EB5CA3"
+      },
+      "region": {
+        "ja": "青森（五戸）",
+        "en": "Aomori (Gonohe)"
+      },
+      "sources": [
+        "KW2",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10056",
+      "japanese": "グダガダ",
+      "romaji": "GUDA GADA",
+      "categoryIds": [
+        "emotions",
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Badly behaved",
+          "description": "Acting rudely or sloppily.",
+          "exampleJapanese": "食事中にグダガダしないの。",
+          "exampleRomaji": "Shokuji-chū ni guda gada shinai no.",
+          "exampleEnglish": "Don't behave so badly at the table."
+        }
+      ],
+      "artwork": "10056_01",
+      "audio": "10056",
+      "backgroundColor": "#36122D",
+      "primaryTextColor": "#F5E5F1",
+      "secondaryTextColor": "#C9A6C1",
+      "relatedIds": [
+        "10062",
+        "10067"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#7FEB5C"
+      },
+      "region": {
+        "ja": "青森（五戸）",
+        "en": "Aomori (Gonohe)"
+      },
+      "sources": [
+        "KW2"
+      ]
+    },
+    {
+      "id": "10057",
+      "japanese": "グンナガンナ",
+      "romaji": "GUNNA GANNA",
+      "categoryIds": [
+        "movement",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Winding",
+          "description": "Twisting and curving this way and that.",
+          "exampleJapanese": "グンナガンナした山道を登った。",
+          "exampleRomaji": "Gunna ganna shita yamamichi o nobotta.",
+          "exampleEnglish": "We climbed a winding mountain road."
+        },
+        {
+          "translation": "Soft and floppy",
+          "description": "Bending softly this way and that (Tohoku).",
+          "exampleJapanese": "ゆでた青菜がグンナガンナしている。",
+          "exampleRomaji": "Yudeta aona ga gunna ganna shite iru.",
+          "exampleEnglish": "The boiled greens are soft and floppy."
+        }
+      ],
+      "artwork": "10057_01",
+      "audio": "10057",
+      "backgroundColor": "#213E50",
+      "primaryTextColor": "#E5EFF5",
+      "secondaryTextColor": "#A6BCC9",
+      "relatedIds": [
+        "10058",
+        "10055"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#EB5C6C"
+      },
+      "region": {
+        "ja": "青森（五戸）",
+        "en": "Aomori (Gonohe)"
+      },
+      "sources": [
+        "KW2",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10058",
+      "japanese": "チタクタ",
+      "romaji": "CHITA KUTA",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Bustling about",
+          "description": "Hurrying around busily.",
+          "exampleJapanese": "母は朝からチタクタ動き回っている。",
+          "exampleRomaji": "Haha wa asa kara chita kuta ugokimawatte iru.",
+          "exampleEnglish": "Mom has been bustling about since morning."
+        }
+      ],
+      "artwork": "10058_01",
+      "audio": "10058",
+      "backgroundColor": "#C6DCEC",
+      "primaryTextColor": "#102737",
+      "secondaryTextColor": "#44667E",
+      "relatedIds": [
+        "10057",
+        "10060"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#DB2433"
+      },
+      "region": {
+        "ja": "岩手（平泉）",
+        "en": "Iwate (Hiraizumi)"
+      },
+      "sources": [
+        "KW2"
+      ]
+    },
+    {
+      "id": "10059",
+      "japanese": "バサラクサラ",
+      "romaji": "BASARA KUSARA",
+      "categoryIds": [
+        "daily-life",
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "Unkempt",
+          "description": "Messy and careless in appearance.",
+          "exampleJapanese": "寝起きの髪がバサラクサラだ。",
+          "exampleRomaji": "Neoki no kami ga basara kusara da.",
+          "exampleEnglish": "My hair is all over the place when I wake up."
+        }
+      ],
+      "artwork": "10059_01",
+      "audio": "10059",
+      "backgroundColor": "#BCDDF5",
+      "primaryTextColor": "#102737",
+      "secondaryTextColor": "#44667E",
+      "relatedIds": [
+        "10063",
+        "10054"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "left",
+        "accentColor": "#DB2433"
+      },
+      "region": {
+        "ja": "岩手（平泉）",
+        "en": "Iwate (Hiraizumi)"
+      },
+      "sources": [
+        "KW2"
+      ]
+    },
+    {
+      "id": "10060",
+      "japanese": "ヤッサモッサ",
+      "romaji": "YASSA MOSSA",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Briskly",
+          "description": "Getting things done quickly, making good progress.",
+          "exampleJapanese": "引っ越しの準備がヤッサモッサ進んだ。",
+          "exampleRomaji": "Hikkoshi no junbi ga yassa mossa susunda.",
+          "exampleEnglish": "The moving preparations went along briskly."
+        }
+      ],
+      "artwork": "10060_01",
+      "audio": "10060",
+      "backgroundColor": "#DAE5F6",
+      "primaryTextColor": "#102037",
+      "secondaryTextColor": "#445B7E",
+      "relatedIds": [
+        "10058",
+        "10057"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#DB3624"
+      },
+      "region": {
+        "ja": "長崎（壱岐）",
+        "en": "Nagasaki (Iki)"
+      },
+      "sources": [
+        "KW2"
+      ]
+    },
+    {
+      "id": "10061",
+      "japanese": "ピリンパラン",
+      "romaji": "PIRIN PARAN",
+      "categoryIds": [
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Chattering",
+          "description": "Talking away nonstop.",
+          "exampleJapanese": "友だちとピリンパラン話した。",
+          "exampleRomaji": "Tomodachi to pirin paran hanashita.",
+          "exampleEnglish": "I chattered away with my friends."
+        }
+      ],
+      "artwork": "10061_01",
+      "audio": "10061",
+      "backgroundColor": "#DEBFED",
+      "primaryTextColor": "#2A1037",
+      "secondaryTextColor": "#6B447E",
+      "relatedIds": [
+        "10068",
+        "10078"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#BDDB24"
+      },
+      "region": {
+        "ja": "沖縄（首里）",
+        "en": "Okinawa (Shuri)"
+      },
+      "sources": [
+        "KW2"
+      ]
+    },
+    {
+      "id": "10062",
+      "japanese": "ドガチャガ",
+      "romaji": "DOGA CHAGA",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "A squabble",
+          "description": "A noisy argument or fuss.",
+          "exampleJapanese": "おやつの取り合いで、兄弟がドガチャガになった。",
+          "exampleRomaji": "Oyatsu no toriai de, kyōdai ga doga chaga ni natta.",
+          "exampleEnglish": "The brothers squabbled over the snacks."
+        }
+      ],
+      "artwork": "10062_01",
+      "audio": "10062",
+      "backgroundColor": "#411F2B",
+      "primaryTextColor": "#F5E5EB",
+      "secondaryTextColor": "#C9A6B2",
+      "relatedIds": [
+        "10067",
+        "10056"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "overlap",
+        "accentColor": "#5CEB71"
+      },
+      "region": {
+        "ja": "滋賀",
+        "en": "Shiga"
+      },
+      "sources": [
+        "KW2"
+      ]
+    },
+    {
+      "id": "10063",
+      "japanese": "ワヤクチャ",
+      "romaji": "WAYA KUCHA",
+      "categoryIds": [
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Chaos",
+          "description": "Everything in a jumble and ruined.",
+          "exampleJapanese": "子どもが遊んで、部屋がワヤクチャだ。",
+          "exampleRomaji": "Kodomo ga asonde, heya ga waya kucha da.",
+          "exampleEnglish": "The kids played, and the room is in chaos."
+        }
+      ],
+      "artwork": "10063_01",
+      "audio": "10063",
+      "backgroundColor": "#242C4C",
+      "primaryTextColor": "#E5E8F5",
+      "secondaryTextColor": "#A6ACC9",
+      "relatedIds": [
+        "10065",
+        "10059"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#EB895C"
+      },
+      "region": {
+        "ja": "滋賀",
+        "en": "Shiga"
+      },
+      "sources": [
+        "KW2"
+      ]
+    },
+    {
+      "id": "10064",
+      "japanese": "デコデコ",
+      "romaji": "DEKO DEKO",
+      "categoryIds": [
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "Bumpy",
+          "description": "Full of bumps and dips, not smooth.",
+          "exampleJapanese": "この道はデコデコで歩きにくい。",
+          "exampleRomaji": "Kono michi wa deko deko de arukinikui.",
+          "exampleEnglish": "This road is so bumpy it's hard to walk on."
+        }
+      ],
+      "artwork": "10064_01",
+      "audio": "10064",
+      "backgroundColor": "#F4D0C7",
+      "primaryTextColor": "#371810",
+      "secondaryTextColor": "#7E4F44",
+      "relatedIds": [
+        "10070",
+        "10049"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#24DBA4"
+      },
+      "region": {
+        "ja": "山形（寒河江）",
+        "en": "Yamagata (Sagae)"
+      },
+      "sources": [
+        "KW2"
+      ]
+    },
+    {
+      "id": "10065",
+      "japanese": "ガシャモシャ",
+      "romaji": "GASHA MOSHA",
+      "categoryIds": [
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Cluttered",
+          "description": "Untidy and disorganized.",
+          "exampleJapanese": "机の上がガシャモシャで、鍵が見つからない。",
+          "exampleRomaji": "Tsukue no ue ga gasha mosha de, kagi ga mitsukaranai.",
+          "exampleEnglish": "My desk is so cluttered I can't find my keys."
+        }
+      ],
+      "artwork": "10065_01",
+      "audio": "10065",
+      "backgroundColor": "#1D4459",
+      "primaryTextColor": "#E5F0F5",
+      "secondaryTextColor": "#A6BDC9",
+      "relatedIds": [
+        "10063",
+        "10059"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "left",
+        "accentColor": "#EB5C71"
+      },
+      "region": {
+        "ja": "山形（寒河江）",
+        "en": "Yamagata (Sagae)"
+      },
+      "sources": [
+        "KW2"
+      ]
+    },
+    {
+      "id": "10066",
+      "japanese": "モサラクサラ",
+      "romaji": "MOSARA KUSARA",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Sluggish",
+          "description": "Moving slowly and heavily.",
+          "exampleJapanese": "弟がモサラクサラ起きてきた。",
+          "exampleRomaji": "Otōto ga mosara kusara okite kita.",
+          "exampleEnglish": "My little brother got out of bed sluggishly."
+        }
+      ],
+      "artwork": "10066_01",
+      "audio": "10066",
+      "backgroundColor": "#151E32",
+      "primaryTextColor": "#E5EAF5",
+      "secondaryTextColor": "#A6B1C9",
+      "relatedIds": [
+        "10069",
+        "10071"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#EB765C"
+      },
+      "region": {
+        "ja": "山形（寒河江）",
+        "en": "Yamagata (Sagae)"
+      },
+      "sources": [
+        "KW2"
+      ]
+    },
+    {
+      "id": "10067",
+      "japanese": "エカホカ",
+      "romaji": "EKA HOKA",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Prickly",
+          "description": "Sharp-tongued and touchy.",
+          "exampleJapanese": "疲れていると、ついエカホカした言い方になる。",
+          "exampleRomaji": "Tsukarete iru to, tsui eka hoka shita iikata ni naru.",
+          "exampleEnglish": "When I'm tired, I end up talking in a prickly way."
+        }
+      ],
+      "artwork": "10067_01",
+      "audio": "10067",
+      "backgroundColor": "#5A1B34",
+      "primaryTextColor": "#F5E5EC",
+      "secondaryTextColor": "#C9A6B4",
+      "relatedIds": [
+        "10062",
+        "10072"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#5CEB6A"
+      },
+      "region": {
+        "ja": "岩手（盛岡）",
+        "en": "Iwate (Morioka)"
+      },
+      "sources": [
+        "KW2"
+      ]
+    },
+    {
+      "id": "10068",
+      "japanese": "テタパタ",
+      "romaji": "TETA PATA",
+      "categoryIds": [
+        "sounds",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Pitter-patter of bare feet",
+          "description": "The sound of a child running barefoot.",
+          "exampleJapanese": "子どもが廊下をテタパタ走ってきた。",
+          "exampleRomaji": "Kodomo ga rōka o teta pata hashitte kita.",
+          "exampleEnglish": "A child came pitter-pattering barefoot down the hall."
+        }
+      ],
+      "artwork": "10068_01",
+      "audio": "10068",
+      "backgroundColor": "#19133F",
+      "primaryTextColor": "#E7E5F5",
+      "secondaryTextColor": "#ABA6C9",
+      "relatedIds": [
+        "10061",
+        "10078"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "left",
+        "accentColor": "#EBB65C"
+      },
+      "region": {
+        "ja": "岩手（盛岡）",
+        "en": "Iwate (Morioka)"
+      },
+      "sources": [
+        "KW2"
+      ]
+    },
+    {
+      "id": "10069",
+      "japanese": "ヒラカラ",
+      "romaji": "HIRA KARA",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Promptly",
+          "description": "Quickly, without dawdling.",
+          "exampleJapanese": "宿題をヒラカラ片づけた。",
+          "exampleRomaji": "Shukudai o hira kara katazuketa.",
+          "exampleEnglish": "I finished my homework promptly."
+        }
+      ],
+      "artwork": "10069_01",
+      "audio": "10069",
+      "backgroundColor": "#1B2E46",
+      "primaryTextColor": "#E5ECF5",
+      "secondaryTextColor": "#A6B5C9",
+      "relatedIds": [
+        "10071",
+        "10066"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#EB655C"
+      },
+      "region": {
+        "ja": "岩手（盛岡）",
+        "en": "Iwate (Morioka)"
+      },
+      "sources": [
+        "KW2"
+      ]
+    },
+    {
+      "id": "10070",
+      "japanese": "ピタカタ",
+      "romaji": "PITA KATA",
+      "categoryIds": [
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "Sticky",
+          "description": "Clinging to your hands or feet.",
+          "exampleJapanese": "あめが溶けて、手がピタカタする。",
+          "exampleRomaji": "Ame ga tokete, te ga pita kata suru.",
+          "exampleEnglish": "The candy melted, and my hands are sticky."
+        }
+      ],
+      "artwork": "10070_01",
+      "audio": "10070",
+      "backgroundColor": "#F2E4DE",
+      "primaryTextColor": "#371B10",
+      "secondaryTextColor": "#7E5444",
+      "relatedIds": [
+        "10064",
+        "10049"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#24DBB4"
+      },
+      "region": {
+        "ja": "山形（寒河江）",
+        "en": "Yamagata (Sagae)"
+      },
+      "sources": [
+        "KW2"
+      ]
+    },
+    {
+      "id": "10071",
+      "japanese": "ワサクサ",
+      "romaji": "WASA KUSA",
+      "categoryIds": [
+        "movement",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Swarming out",
+          "description": "Crowding out together in a bunch.",
+          "exampleJapanese": "石をどけたら、虫がワサクサ出てきた。",
+          "exampleRomaji": "Ishi o doketara, mushi ga wasa kusa dete kita.",
+          "exampleEnglish": "When I moved the stone, bugs came swarming out."
+        },
+        {
+          "translation": "Fidgety",
+          "description": "Restless and unable to settle (Tohoku).",
+          "exampleJapanese": "結果が気になって、ワサクサする。",
+          "exampleRomaji": "Kekka ga ki ni natte, wasa kusa suru.",
+          "exampleEnglish": "I'm so curious about the result that I can't sit still."
+        }
+      ],
+      "artwork": "10071_01",
+      "audio": "10071",
+      "backgroundColor": "#152D42",
+      "primaryTextColor": "#E5EEF5",
+      "secondaryTextColor": "#A6B9C9",
+      "relatedIds": [
+        "10069",
+        "10074"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#EB5C60"
+      },
+      "region": {
+        "ja": "山形（寒河江）",
+        "en": "Yamagata (Sagae)"
+      },
+      "sources": [
+        "KW2",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10072",
+      "japanese": "スネラクネラ",
+      "romaji": "SUNERA KUNERA",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Grumbling on and on",
+          "description": "Dawdling and complaining endlessly.",
+          "exampleJapanese": "いつまでもスネラクネラ言わないの。",
+          "exampleRomaji": "Itsu made mo sunera kunera iwanai no.",
+          "exampleEnglish": "Stop grumbling on and on."
+        }
+      ],
+      "artwork": "10072_01",
+      "audio": "10072",
+      "backgroundColor": "#431E40",
+      "primaryTextColor": "#F5E5F4",
+      "secondaryTextColor": "#C9A6C7",
+      "relatedIds": [
+        "10073",
+        "10076"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "left",
+        "accentColor": "#9AEB5C"
+      },
+      "region": {
+        "ja": "山形（寒河江）",
+        "en": "Yamagata (Sagae)"
+      },
+      "sources": [
+        "KW2"
+      ]
+    },
+    {
+      "id": "10073",
+      "japanese": "ネツラクツラ",
+      "romaji": "NETSURA KUTSURA",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Wishy-washy",
+          "description": "Indecisive, never giving a clear answer.",
+          "exampleJapanese": "ネツラクツラしていないで、早く決めて。",
+          "exampleRomaji": "Netsura kutsura shite inaide, hayaku kimete.",
+          "exampleEnglish": "Stop being wishy-washy and decide."
+        }
+      ],
+      "artwork": "10073_01",
+      "audio": "10073",
+      "backgroundColor": "#55161C",
+      "primaryTextColor": "#F5E5E7",
+      "secondaryTextColor": "#C9A6A9",
+      "relatedIds": [
+        "10072",
+        "10076"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#5CEB95"
+      },
+      "region": {
+        "ja": "山形（寒河江）",
+        "en": "Yamagata (Sagae)"
+      },
+      "sources": [
+        "KW2",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10074",
+      "japanese": "モタラカタラ",
+      "romaji": "MOTARA KATARA",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Dawdling",
+          "description": "Slow and lazy, taking your time.",
+          "exampleJapanese": "モタラカタラしていないで、早く準備しなさい。",
+          "exampleRomaji": "Motara katara shite inaide, hayaku junbi shinasai.",
+          "exampleEnglish": "Stop dawdling and get ready."
+        }
+      ],
+      "artwork": "10074_01",
+      "audio": "10074",
+      "backgroundColor": "#144D52",
+      "primaryTextColor": "#E5F4F5",
+      "secondaryTextColor": "#A6C6C9",
+      "relatedIds": [
+        "10071",
+        "10077"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#EB5C97"
+      },
+      "region": {
+        "ja": "山形（寒河江）",
+        "en": "Yamagata (Sagae)"
+      },
+      "sources": [
+        "KW2"
+      ]
+    },
+    {
+      "id": "10075",
+      "japanese": "ヤサモサ",
+      "romaji": "YASA MOSA",
+      "categoryIds": [
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Messy",
+          "description": "Disorderly and untidy.",
+          "exampleJapanese": "引き出しの中がヤサモサだ。",
+          "exampleRomaji": "Hikidashi no naka ga yasa mosa da.",
+          "exampleEnglish": "The inside of the drawer is a mess."
+        }
+      ],
+      "artwork": "10075_01",
+      "audio": "10075",
+      "backgroundColor": "#101B37",
+      "primaryTextColor": "#E5E9F5",
+      "secondaryTextColor": "#A6AFC9",
+      "relatedIds": [
+        "10065",
+        "10063"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#EB7D5C"
+      },
+      "region": {
+        "ja": "山形（寒河江）",
+        "en": "Yamagata (Sagae)"
+      },
+      "sources": [
+        "KW2"
+      ]
+    },
+    {
+      "id": "10076",
+      "japanese": "グズラモズラ",
+      "romaji": "GUZURA MOZURA",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Grumbling",
+          "description": "Complaining in a sulky, mumbling way.",
+          "exampleJapanese": "弟は宿題がいやで、グズラモズラ言っている。",
+          "exampleRomaji": "Otōto wa shukudai ga iya de, guzura mozura itte iru.",
+          "exampleEnglish": "My little brother hates his homework and keeps grumbling."
+        }
+      ],
+      "artwork": "10076_01",
+      "audio": "10076",
+      "backgroundColor": "#3B1F1C",
+      "primaryTextColor": "#F5E6E5",
+      "secondaryTextColor": "#C9A9A6",
+      "relatedIds": [
+        "10073",
+        "10072"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "overlap",
+        "accentColor": "#5CEBAF"
+      },
+      "region": {
+        "ja": "山形（寒河江）",
+        "en": "Yamagata (Sagae)"
+      },
+      "sources": [
+        "KW2"
+      ]
+    },
+    {
+      "id": "10077",
+      "japanese": "エカマカ",
+      "romaji": "EKA MAKA",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Tottering",
+          "description": "Walking unsteadily; also speaking haltingly.",
+          "exampleJapanese": "赤ちゃんがエカマカ歩き始めた。",
+          "exampleRomaji": "Akachan ga eka maka arukihajimeta.",
+          "exampleEnglish": "The baby has started tottering about."
+        }
+      ],
+      "artwork": "10077_01",
+      "audio": "10077",
+      "backgroundColor": "#16213C",
+      "primaryTextColor": "#E5EAF5",
+      "secondaryTextColor": "#A6B0C9",
+      "relatedIds": [
+        "10074",
+        "10071"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#EB785C"
+      },
+      "region": {
+        "ja": "岩手・山形（飽海）",
+        "en": "Iwate, Yamagata (Akumi)"
+      },
+      "sources": [
+        "KW2",
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10078",
+      "japanese": "ジャンガゴンガ",
+      "romaji": "JANGA GONGA",
+      "categoryIds": [
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Jangling bells",
+          "description": "The clanging of bells on a horse's harness.",
+          "exampleJapanese": "馬の首の鈴がジャンガゴンガ鳴る。",
+          "exampleRomaji": "Uma no kubi no suzu ga janga gonga naru.",
+          "exampleEnglish": "The bells on the horse's neck jangle and clang."
+        }
+      ],
+      "artwork": "10078_01",
+      "audio": "10078",
+      "backgroundColor": "#55165A",
+      "primaryTextColor": "#F4E5F5",
+      "secondaryTextColor": "#C7A6C9",
+      "relatedIds": [
+        "10080",
+        "10068"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#ADEB5C"
+      },
+      "region": {
+        "ja": "岩手（遠野）",
+        "en": "Iwate (Tono)"
+      },
+      "sources": [
+        "KW2"
+      ]
+    },
+    {
+      "id": "10079",
+      "japanese": "エップカップ",
+      "romaji": "EPPU KAPPU",
+      "categoryIds": [
+        "nature",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Floundering in water",
+          "description": "Struggling and going under in deep water.",
+          "exampleJapanese": "深みにはまって、エップカップした。",
+          "exampleRomaji": "Fukami ni hamatte, eppu kappu shita.",
+          "exampleEnglish": "I slipped into deep water and floundered."
+        }
+      ],
+      "artwork": "10079_01",
+      "audio": "10079",
+      "backgroundColor": "#21542F",
+      "primaryTextColor": "#E5F5EA",
+      "secondaryTextColor": "#A6C9B0",
+      "relatedIds": [
+        "10053",
+        "10052"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "left",
+        "accentColor": "#CC5CEB"
+      },
+      "region": {
+        "ja": "岩手（花巻）",
+        "en": "Iwate (Hanamaki)"
+      },
+      "sources": [
+        "KW2"
+      ]
+    },
+    {
+      "id": "10080",
+      "japanese": "ガギモギ",
+      "romaji": "GAGI MOGI",
+      "categoryIds": [
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Chopping wood",
+          "description": "The sound of cutting and hacking at wood.",
+          "exampleJapanese": "裏山から、ガギモギと木を切る音がする。",
+          "exampleRomaji": "Urayama kara, gagi mogi to ki o kiru oto ga suru.",
+          "exampleEnglish": "I hear wood being chopped on the hill out back."
+        }
+      ],
+      "artwork": "10080_01",
+      "audio": "10080",
+      "backgroundColor": "#4B1353",
+      "primaryTextColor": "#F3E5F5",
+      "secondaryTextColor": "#C5A6C9",
+      "relatedIds": [
+        "10078",
+        "10068"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#B4EB5C"
+      },
+      "region": {
+        "ja": "山形（最上）",
+        "en": "Yamagata (Mogami)"
+      },
+      "sources": [
+        "KW2"
+      ]
+    },
+    {
+      "id": "10081",
+      "japanese": "あっぺらぽん",
+      "romaji": "APPERAPON",
+      "categoryIds": [
+        "emotions",
+        "facial-expressions"
+      ],
+      "meanings": [
+        {
+          "translation": "Dumbfounded",
+          "description": "Standing there blank and open-mouthed, too stunned to react.",
+          "exampleJapanese": "急に名前を呼ばれて、あっぺらぽんとしてしまった。",
+          "exampleRomaji": "Kyū ni namae o yobarete, apperapon to shite shimatta.",
+          "exampleEnglish": "When my name was suddenly called, I just stood there dumbfounded."
+        }
+      ],
+      "artwork": "10081_01",
+      "audio": "10081",
+      "backgroundColor": "#3F1D21",
+      "primaryTextColor": "#F5E5E7",
+      "secondaryTextColor": "#C9A6AB",
+      "relatedIds": [
+        "10076",
+        "10087"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "left",
+        "accentColor": "#5CEB90"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10082",
+      "japanese": "あぷらかぷら",
+      "romaji": "APURA KAPURA",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Gasping for breath",
+          "description": "Struggling to breathe, short of air.",
+          "exampleJapanese": "坂道を走って、あぷらかぷらになった。",
+          "exampleRomaji": "Sakamichi o hashitte, apura kapura ni natta.",
+          "exampleEnglish": "Running up the slope left me gasping for breath."
+        }
+      ],
+      "artwork": "10082_01",
+      "audio": "10082",
+      "backgroundColor": "#EFBDC9",
+      "primaryTextColor": "#371019",
+      "secondaryTextColor": "#7E4451",
+      "relatedIds": [
+        "10083",
+        "10084"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#24DB55"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10083",
+      "japanese": "かくらかくら",
+      "romaji": "KAKURA KAKURA",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Limp and weak",
+          "description": "No strength left in the body, the knees giving way.",
+          "exampleJapanese": "熱のあとで、ひざがかくらかくらする。",
+          "exampleRomaji": "Netsu no ato de, hiza ga kakura kakura suru.",
+          "exampleEnglish": "After the fever, my knees feel weak and wobbly."
+        }
+      ],
+      "artwork": "10083_01",
+      "audio": "10083",
+      "backgroundColor": "#4A3212",
+      "primaryTextColor": "#F5EEE5",
+      "secondaryTextColor": "#C9BAA6",
+      "relatedIds": [
+        "10082",
+        "10084"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#5CE1EB"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10084",
+      "japanese": "かだかだ",
+      "romaji": "KADA KADA",
+      "categoryIds": [
+        "body",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Hale and hearty",
+          "description": "In good health and strong-willed.",
+          "exampleJapanese": "祖母は九十歳でも、かだかだしている。",
+          "exampleRomaji": "Sobo wa kyūjussai demo, kada kada shite iru.",
+          "exampleEnglish": "Grandma is ninety and still hale and hearty."
+        }
+      ],
+      "artwork": "10084_01",
+      "audio": "10084",
+      "backgroundColor": "#F4C2CE",
+      "primaryTextColor": "#371019",
+      "secondaryTextColor": "#7E4451",
+      "relatedIds": [
+        "10083",
+        "10085"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#24DB55"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10085",
+      "japanese": "きくらしゃくら",
+      "romaji": "KIKURA SHAKURA",
+      "categoryIds": [
+        "body",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Creaky joints",
+          "description": "Joints that feel stiff and catch as you move.",
+          "exampleJapanese": "朝は腰がきくらしゃくらする。",
+          "exampleRomaji": "Asa wa koshi ga kikura shakura suru.",
+          "exampleEnglish": "In the morning my lower back feels stiff and creaky."
+        }
+      ],
+      "artwork": "10085_01",
+      "audio": "10085",
+      "backgroundColor": "#4E132D",
+      "primaryTextColor": "#F5E5EC",
+      "secondaryTextColor": "#C9A6B6",
+      "relatedIds": [
+        "10084",
+        "10086"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#5CEB63"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10086",
+      "japanese": "きこぱた",
+      "romaji": "KIKO PATA",
+      "categoryIds": [
+        "body",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Spry",
+          "description": "Moving about briskly and nimbly.",
+          "exampleJapanese": "祖父は畑でもきこぱた動く。",
+          "exampleRomaji": "Sofu wa hatake demo kiko pata ugoku.",
+          "exampleEnglish": "Grandpa moves about spryly even in the fields."
+        }
+      ],
+      "artwork": "10086_01",
+      "audio": "10086",
+      "backgroundColor": "#591C1C",
+      "primaryTextColor": "#F5E5E5",
+      "secondaryTextColor": "#C9A6A6",
+      "relatedIds": [
+        "10085",
+        "10084"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#5CEBA3"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10087",
+      "japanese": "ぎすがす",
+      "romaji": "GISU GASU",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Cramped and stiff",
+          "description": "Feeling ill at ease, as if squeezed in.",
+          "exampleJapanese": "知らない人ばかりで、ぎすがすした。",
+          "exampleRomaji": "Shiranai hito bakari de, gisu gasu shita.",
+          "exampleEnglish": "Surrounded by strangers, I felt stiff and ill at ease."
+        }
+      ],
+      "artwork": "10087_01",
+      "audio": "10087",
+      "backgroundColor": "#F7D9D9",
+      "primaryTextColor": "#371010",
+      "secondaryTextColor": "#7E4444",
+      "relatedIds": [
+        "10092",
+        "10081"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "left",
+        "accentColor": "#24DB80"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10088",
+      "japanese": "きたかた",
+      "romaji": "KITA KATA",
+      "categoryIds": [
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Flatly, clearly",
+          "description": "Saying or doing something decisively, with no wavering.",
+          "exampleJapanese": "頼まれたが、きたかたと断った。",
+          "exampleRomaji": "Tanomareta ga, kita kata to kotowatta.",
+          "exampleEnglish": "I was asked, but I turned it down flatly."
+        }
+      ],
+      "artwork": "10088_01",
+      "audio": "10088",
+      "backgroundColor": "#DDDEF4",
+      "primaryTextColor": "#101237",
+      "secondaryTextColor": "#44477E",
+      "relatedIds": [
+        "10098",
+        "10075"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#DB7624"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10089",
+      "japanese": "ぎりがり",
+      "romaji": "GIRI GARI",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Splitting headache",
+          "description": "A sharp, piercing pain in the head.",
+          "exampleJapanese": "かぜで頭がぎりがり痛む。",
+          "exampleRomaji": "Kaze de atama ga giri gari itamu.",
+          "exampleEnglish": "My cold gives me a sharp, splitting headache."
+        }
+      ],
+      "artwork": "10089_01",
+      "audio": "10089",
+      "backgroundColor": "#F9F1D7",
+      "primaryTextColor": "#372E10",
+      "secondaryTextColor": "#7E7044",
+      "relatedIds": [
+        "10090",
+        "10086"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#24AADB"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10090",
+      "japanese": "ぐすかす",
+      "romaji": "GUSU KASU",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Stuffed-up nose",
+          "description": "A blocked, sniffly nose.",
+          "exampleJapanese": "花粉で鼻がぐすかすする。",
+          "exampleRomaji": "Kafun de hana ga gusu kasu suru.",
+          "exampleEnglish": "Pollen has my nose all stuffed up."
+        }
+      ],
+      "artwork": "10090_01",
+      "audio": "10090",
+      "backgroundColor": "#52242B",
+      "primaryTextColor": "#F5E5E8",
+      "secondaryTextColor": "#C9A6AB",
+      "relatedIds": [
+        "10089",
+        "10093"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#5CEB8E"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10091",
+      "japanese": "ぐながな",
+      "romaji": "GUNA GANA",
+      "categoryIds": [
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "Floppy and soft",
+          "description": "Soft and bendy, flopping this way and that.",
+          "exampleJapanese": "ゆですぎて、うどんがぐながなになった。",
+          "exampleRomaji": "Yudesugite, udon ga guna gana ni natta.",
+          "exampleEnglish": "I overboiled the udon, and it went all floppy."
+        }
+      ],
+      "artwork": "10091_01",
+      "audio": "10091",
+      "backgroundColor": "#F2EDC0",
+      "primaryTextColor": "#373310",
+      "secondaryTextColor": "#7E7844",
+      "relatedIds": [
+        "10107",
+        "10070"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#2492DB"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10092",
+      "japanese": "くやくや",
+      "romaji": "KUYA KUYA",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Fretting",
+          "description": "Worrying over and over about something.",
+          "exampleJapanese": "試験の結果をくやくや気にしている。",
+          "exampleRomaji": "Shiken no kekka o kuya kuya ki ni shite iru.",
+          "exampleEnglish": "I keep fretting over my test results."
+        }
+      ],
+      "artwork": "10092_01",
+      "audio": "10092",
+      "backgroundColor": "#F6D0F6",
+      "primaryTextColor": "#371037",
+      "secondaryTextColor": "#7E447E",
+      "relatedIds": [
+        "10087",
+        "10102"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#80DB24"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10093",
+      "japanese": "こたこた",
+      "romaji": "KOTA KOTA",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Slurred and listless",
+          "description": "Speaking unclearly, feeling sluggish and tired.",
+          "exampleJapanese": "寝起きで、しゃべり方がこたこたしている。",
+          "exampleRomaji": "Neoki de, shaberikata ga kota kota shite iru.",
+          "exampleEnglish": "Just out of bed, my speech is slurred and sleepy."
+        }
+      ],
+      "artwork": "10093_01",
+      "audio": "10093",
+      "backgroundColor": "#F4EADC",
+      "primaryTextColor": "#372610",
+      "secondaryTextColor": "#7E6544",
+      "relatedIds": [
+        "10095",
+        "10090"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#24CFDB"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10094",
+      "japanese": "こんみり",
+      "romaji": "KONMIRI",
+      "categoryIds": [
+        "food"
+      ],
+      "meanings": [
+        {
+          "translation": "Rich and thick",
+          "description": "Dense and full of flavor.",
+          "exampleJapanese": "牛乳をこんみり煮つめた。",
+          "exampleRomaji": "Gyūnyū o konmiri nitsumeta.",
+          "exampleEnglish": "I simmered the milk down until it was rich and thick."
+        }
+      ],
+      "artwork": "10094_01",
+      "audio": "10094",
+      "backgroundColor": "#4B1211",
+      "primaryTextColor": "#F5E6E5",
+      "secondaryTextColor": "#C9A7A6",
+      "relatedIds": [
+        "10032",
+        "10031"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#5CEBA8"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10095",
+      "japanese": "ごもくそ",
+      "romaji": "GOMOKUSO",
+      "categoryIds": [
+        "body",
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Mumbling",
+          "description": "Speaking unclearly, words getting muffled.",
+          "exampleJapanese": "口に食べ物を入れたまま、ごもくそしゃべる。",
+          "exampleRomaji": "Kuchi ni tabemono o ireta mama, gomokuso shaberu.",
+          "exampleEnglish": "He mumbles with his mouth full of food."
+        }
+      ],
+      "artwork": "10095_01",
+      "audio": "10095",
+      "backgroundColor": "#F4E4C8",
+      "primaryTextColor": "#372910",
+      "secondaryTextColor": "#7E6944",
+      "relatedIds": [
+        "10093",
+        "10097"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#24C3DB"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10096",
+      "japanese": "ごやごや",
+      "romaji": "GOYA GOYA",
+      "categoryIds": [
+        "movement",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Thronging",
+          "description": "A crowd gathering and swarming together.",
+          "exampleJapanese": "えさをまくと、鯉がごやごや集まった。",
+          "exampleRomaji": "Esa o maku to, koi ga goya goya atsumatta.",
+          "exampleEnglish": "When I scattered food, the carp came thronging."
+        }
+      ],
+      "artwork": "10096_01",
+      "audio": "10096",
+      "backgroundColor": "#C5E7F6",
+      "primaryTextColor": "#102B37",
+      "secondaryTextColor": "#446C7E",
+      "relatedIds": [
+        "10113",
+        "10077"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#DB2445"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10097",
+      "japanese": "ざっきり",
+      "romaji": "ZAKKIRI",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "A sudden shiver",
+          "description": "A chill that makes you shudder.",
+          "exampleJapanese": "冷たい風に、背中がざっきりした。",
+          "exampleRomaji": "Tsumetai kaze ni, senaka ga zakkiri shita.",
+          "exampleEnglish": "The cold wind sent a shiver down my back."
+        }
+      ],
+      "artwork": "10097_01",
+      "audio": "10097",
+      "backgroundColor": "#5A1630",
+      "primaryTextColor": "#F5E5EB",
+      "secondaryTextColor": "#C9A6B3",
+      "relatedIds": [
+        "10095",
+        "10100"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#5CEB6C"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10098",
+      "japanese": "さっぱかっぱ",
+      "romaji": "SAPPA KAPPA",
+      "categoryIds": [
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "All of it",
+          "description": "Every last bit, completely.",
+          "exampleJapanese": "弁当をさっぱかっぱ食べた。",
+          "exampleRomaji": "Bentō o sappa kappa tabeta.",
+          "exampleEnglish": "I ate every last bit of my lunch."
+        }
+      ],
+      "artwork": "10098_01",
+      "audio": "10098",
+      "backgroundColor": "#1B3C3A",
+      "primaryTextColor": "#E5F5F4",
+      "secondaryTextColor": "#A6C9C8",
+      "relatedIds": [
+        "10088",
+        "10112"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#EB5CAA"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10099",
+      "japanese": "ざんぶこんぶ",
+      "romaji": "ZANBU KONBU",
+      "categoryIds": [
+        "sounds",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Sloshing",
+          "description": "The sound of water splashing and sloshing about.",
+          "exampleJapanese": "子どもたちが川をざんぶこんぶ渡った。",
+          "exampleRomaji": "Kodomotachi ga kawa o zanbu konbu watatta.",
+          "exampleEnglish": "The kids went sloshing across the river."
+        }
+      ],
+      "artwork": "10099_01",
+      "audio": "10099",
+      "backgroundColor": "#CFCEF3",
+      "primaryTextColor": "#111037",
+      "secondaryTextColor": "#45447E",
+      "relatedIds": [
+        "10080",
+        "10078"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#DB8324"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10100",
+      "japanese": "じかじか",
+      "romaji": "JIKA JIKA",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Prickling pain",
+          "description": "A stinging, needling pain.",
+          "exampleJapanese": "とげが刺さったところがじかじかする。",
+          "exampleRomaji": "Toge ga sasatta tokoro ga jika jika suru.",
+          "exampleEnglish": "The spot where the splinter went in stings and prickles."
+        }
+      ],
+      "artwork": "10100_01",
+      "audio": "10100",
+      "backgroundColor": "#F7EED9",
+      "primaryTextColor": "#372C10",
+      "secondaryTextColor": "#7E6D44",
+      "relatedIds": [
+        "10101",
+        "10097"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#24B7DB"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10101",
+      "japanese": "ずどずど",
+      "romaji": "ZUDO ZUDO",
+      "categoryIds": [
+        "body",
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "Soggy",
+          "description": "Wet through and unpleasant.",
+          "exampleJapanese": "雨で靴下がずどずどだ。",
+          "exampleRomaji": "Ame de kutsushita ga zudo zudo da.",
+          "exampleEnglish": "The rain has left my socks soggy."
+        }
+      ],
+      "artwork": "10101_01",
+      "audio": "10101",
+      "backgroundColor": "#F3CED6",
+      "primaryTextColor": "#371019",
+      "secondaryTextColor": "#7E4450",
+      "relatedIds": [
+        "10100",
+        "10104"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#24DB58"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10102",
+      "japanese": "ずへらずへら",
+      "romaji": "ZUHERA ZUHERA",
+      "categoryIds": [
+        "emotions",
+        "facial-expressions"
+      ],
+      "meanings": [
+        {
+          "translation": "Unbothered",
+          "description": "Acting as if nothing is wrong, without a care.",
+          "exampleJapanese": "しかられても、弟はずへらずへらしている。",
+          "exampleRomaji": "Shikararete mo, otōto wa zuhera zuhera shite iru.",
+          "exampleEnglish": "Even after being scolded, my little brother acts like nothing happened."
+        }
+      ],
+      "artwork": "10102_01",
+      "audio": "10102",
+      "backgroundColor": "#F0C3C2",
+      "primaryTextColor": "#371110",
+      "secondaryTextColor": "#7E4644",
+      "relatedIds": [
+        "10103",
+        "10092"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#24DB86"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10103",
+      "japanese": "すわすわ",
+      "romaji": "SUWA SUWA",
+      "categoryIds": [
+        "emotions",
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Refreshing",
+          "description": "Feeling cool, light and refreshed.",
+          "exampleJapanese": "窓を開けたら、風がすわすわして気持ちいい。",
+          "exampleRomaji": "Mado o aketara, kaze ga suwa suwa shite kimochi ii.",
+          "exampleEnglish": "When I opened the window, the breeze felt cool and refreshing."
+        }
+      ],
+      "artwork": "10103_01",
+      "audio": "10103",
+      "backgroundColor": "#571E3E",
+      "primaryTextColor": "#F5E5EE",
+      "secondaryTextColor": "#C9A6B9",
+      "relatedIds": [
+        "10102",
+        "10092"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#63EB5C"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10104",
+      "japanese": "へかへか",
+      "romaji": "HEKA HEKA",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Out of breath",
+          "description": "Panting, with a racing heart, often from hunger or effort.",
+          "exampleJapanese": "走ってきて、へかへかしている。",
+          "exampleRomaji": "Hashitte kite, heka heka shite iru.",
+          "exampleEnglish": "I ran here, and I'm out of breath."
+        }
+      ],
+      "artwork": "10104_01",
+      "audio": "10104",
+      "backgroundColor": "#F1D5D9",
+      "primaryTextColor": "#371016",
+      "secondaryTextColor": "#7E444D",
+      "relatedIds": [
+        "10105",
+        "10106"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#24DB64"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10105",
+      "japanese": "ぜせぜせ",
+      "romaji": "ZESE ZESE",
+      "categoryIds": [
+        "body",
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Wheezy",
+          "description": "A wheezing, scratchy sound when breathing.",
+          "exampleJapanese": "ほこりを吸って、のどがぜせぜせする。",
+          "exampleRomaji": "Hokori o sutte, nodo ga zese zese suru.",
+          "exampleEnglish": "Breathing in dust has my throat wheezing."
+        }
+      ],
+      "artwork": "10105_01",
+      "audio": "10105",
+      "backgroundColor": "#F6DAD5",
+      "primaryTextColor": "#371610",
+      "secondaryTextColor": "#7E4D44",
+      "relatedIds": [
+        "10104",
+        "10106"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#24DB9B"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10106",
+      "japanese": "そけそけ",
+      "romaji": "SOKE SOKE",
+      "categoryIds": [
+        "body",
+        "facial-expressions"
+      ],
+      "meanings": [
+        {
+          "translation": "Haggard",
+          "description": "Looking pale, thin and worn out.",
+          "exampleJapanese": "夜勤続きで、顔がそけそけしている。",
+          "exampleRomaji": "Yakin tsuzuki de, kao ga soke soke shite iru.",
+          "exampleEnglish": "After a run of night shifts, my face looks haggard."
+        }
+      ],
+      "artwork": "10106_01",
+      "audio": "10106",
+      "backgroundColor": "#F9E6D7",
+      "primaryTextColor": "#372210",
+      "secondaryTextColor": "#7E5E44",
+      "relatedIds": [
+        "10105",
+        "10104"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#24DBD2"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10107",
+      "japanese": "だおだお",
+      "romaji": "DAO DAO",
+      "categoryIds": [
+        "texture",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Bending and swaying",
+          "description": "Something long bending under its own weight.",
+          "exampleJapanese": "実がなって、枝がだおだおしなる。",
+          "exampleRomaji": "Mi ga natte, eda ga dao dao shinaru.",
+          "exampleEnglish": "Weighed down with fruit, the branches bend and sway."
+        }
+      ],
+      "artwork": "10107_01",
+      "audio": "10107",
+      "backgroundColor": "#F2BFBA",
+      "primaryTextColor": "#371310",
+      "secondaryTextColor": "#7E4944",
+      "relatedIds": [
+        "10091",
+        "10128"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#24DB8F"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10108",
+      "japanese": "だがだが",
+      "romaji": "DAGA DAGA",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Heart racing",
+          "description": "The heart beating hard and fast.",
+          "exampleJapanese": "発表の番が来て、胸がだがだがした。",
+          "exampleRomaji": "Happyō no ban ga kite, mune ga daga daga shita.",
+          "exampleEnglish": "When my turn to present came, my heart raced."
+        }
+      ],
+      "artwork": "10108_01",
+      "audio": "10108",
+      "backgroundColor": "#F0C0BC",
+      "primaryTextColor": "#371310",
+      "secondaryTextColor": "#7E4844",
+      "relatedIds": [
+        "10109",
+        "10106"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#24DB8C"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10109",
+      "japanese": "たやたや",
+      "romaji": "TAYA TAYA",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Drained",
+          "description": "Feeling weak and powerless.",
+          "exampleJapanese": "暑さで、体がたやたやする。",
+          "exampleRomaji": "Atsusa de, karada ga taya taya suru.",
+          "exampleEnglish": "The heat leaves my body feeling drained."
+        }
+      ],
+      "artwork": "10109_01",
+      "audio": "10109",
+      "backgroundColor": "#ECC1D7",
+      "primaryTextColor": "#371024",
+      "secondaryTextColor": "#7E4462",
+      "relatedIds": [
+        "10108",
+        "10110"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#27DB24"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10110",
+      "japanese": "つかほが",
+      "romaji": "TSUKA HOGA",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Weak-kneed",
+          "description": "Strength draining from the body.",
+          "exampleJapanese": "長い階段で、足がつかほがしてきた。",
+          "exampleRomaji": "Nagai kaidan de, ashi ga tsuka hoga shite kita.",
+          "exampleEnglish": "On the long staircase, my legs started to give out."
+        }
+      ],
+      "artwork": "10110_01",
+      "audio": "10110",
+      "backgroundColor": "#591D37",
+      "primaryTextColor": "#F5E5EC",
+      "secondaryTextColor": "#C9A6B5",
+      "relatedIds": [
+        "10109",
+        "10111"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#5CEB65"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10111",
+      "japanese": "づらから",
+      "romaji": "ZURA KARA",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Shooting pain",
+          "description": "A sharp pain that keeps stabbing.",
+          "exampleJapanese": "腰がづらから痛む。",
+          "exampleRomaji": "Koshi ga zura kara itamu.",
+          "exampleEnglish": "My lower back has a shooting pain."
+        }
+      ],
+      "artwork": "10111_01",
+      "audio": "10111",
+      "backgroundColor": "#342D13",
+      "primaryTextColor": "#F5F1E5",
+      "secondaryTextColor": "#C9C1A6",
+      "relatedIds": [
+        "10110",
+        "10109"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#5CC5EB"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10112",
+      "japanese": "つりたり",
+      "romaji": "TSURI TARI",
+      "categoryIds": [
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Little by little",
+          "description": "Slowly, a bit at a time.",
+          "exampleJapanese": "貯金をつりたり増やしている。",
+          "exampleRomaji": "Chokin o tsuri tari fuyashite iru.",
+          "exampleEnglish": "I'm growing my savings little by little."
+        }
+      ],
+      "artwork": "10112_01",
+      "audio": "10112",
+      "backgroundColor": "#124440",
+      "primaryTextColor": "#E5F5F4",
+      "secondaryTextColor": "#A6C9C6",
+      "relatedIds": [
+        "10114",
+        "10115"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#EB5CAF"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10113",
+      "japanese": "てくらてくら",
+      "romaji": "TEKURA TEKURA",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Plodding",
+          "description": "Walking with heavy, unsteady steps.",
+          "exampleJapanese": "疲れて、家までてくらてくら歩いた。",
+          "exampleRomaji": "Tsukarete, ie made tekura tekura aruita.",
+          "exampleEnglish": "Worn out, I plodded all the way home."
+        }
+      ],
+      "artwork": "10113_01",
+      "audio": "10113",
+      "backgroundColor": "#CADEEC",
+      "primaryTextColor": "#102637",
+      "secondaryTextColor": "#44657E",
+      "relatedIds": [
+        "10117",
+        "10118"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#DB2430"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10114",
+      "japanese": "でらり",
+      "romaji": "DERARI",
+      "categoryIds": [
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Whole, all at once",
+          "description": "Entirely, the whole thing in one go.",
+          "exampleJapanese": "大福を一口ででらり食べた。",
+          "exampleRomaji": "Daifuku o hitokuchi de derari tabeta.",
+          "exampleEnglish": "I ate the whole rice cake in one bite."
+        }
+      ],
+      "artwork": "10114_01",
+      "audio": "10114",
+      "backgroundColor": "#CBE2F6",
+      "primaryTextColor": "#102537",
+      "secondaryTextColor": "#44637E",
+      "relatedIds": [
+        "10115",
+        "10112"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#DB242A"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10115",
+      "japanese": "てんでんこ",
+      "romaji": "TENDENKO",
+      "categoryIds": [
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Each on their own",
+          "description": "Each person separately, scattered their own way.",
+          "exampleJapanese": "帰りはてんでんこに帰った。",
+          "exampleRomaji": "Kaeri wa tendenko ni kaetta.",
+          "exampleEnglish": "On the way back, we each went home on our own."
+        }
+      ],
+      "artwork": "10115_01",
+      "audio": "10115",
+      "backgroundColor": "#C6D1F1",
+      "primaryTextColor": "#101A37",
+      "secondaryTextColor": "#44527E",
+      "relatedIds": [
+        "10114",
+        "10112"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#DB5224"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10116",
+      "japanese": "とかまか",
+      "romaji": "TOKA MAKA",
+      "categoryIds": [
+        "body",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Heart pounding",
+          "description": "A hard, uneven heartbeat, as from nerves.",
+          "exampleJapanese": "面接の前で、胸がとかまかする。",
+          "exampleRomaji": "Mensetsu no mae de, mune ga toka maka suru.",
+          "exampleEnglish": "Before the interview, my heart is pounding."
+        }
+      ],
+      "artwork": "10116_01",
+      "audio": "10116",
+      "backgroundColor": "#40112A",
+      "primaryTextColor": "#F5E5ED",
+      "secondaryTextColor": "#C9A6B8",
+      "relatedIds": [
+        "10119",
+        "10120"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "left",
+        "accentColor": "#5EEB5C"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10117",
+      "japanese": "どがぱが",
+      "romaji": "DOGA PAGA",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Full tilt",
+          "description": "Doing something with great force and energy.",
+          "exampleJapanese": "雪を、どがぱがかき分けて進んだ。",
+          "exampleRomaji": "Yuki o, doga paga kakiwakete susunda.",
+          "exampleEnglish": "I pushed through the snow at full tilt."
+        }
+      ],
+      "artwork": "10117_01",
+      "audio": "10117",
+      "backgroundColor": "#174154",
+      "primaryTextColor": "#E5F0F5",
+      "secondaryTextColor": "#A6BEC9",
+      "relatedIds": [
+        "10118",
+        "10113"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#EB5C76"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10118",
+      "japanese": "ととらまどら",
+      "romaji": "TOTORA MADORA",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Tottering along",
+          "description": "Walking unsteadily, as if about to fall.",
+          "exampleJapanese": "酔った父が、ととらまどら帰ってきた。",
+          "exampleRomaji": "Yotta chichi ga, totora madora kaette kita.",
+          "exampleEnglish": "Dad came home tottering after a few drinks."
+        }
+      ],
+      "artwork": "10118_01",
+      "audio": "10118",
+      "backgroundColor": "#C1DAEB",
+      "primaryTextColor": "#102737",
+      "secondaryTextColor": "#44667E",
+      "relatedIds": [
+        "10117",
+        "10113"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#DB2433"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10119",
+      "japanese": "とやかや",
+      "romaji": "TOYA KAYA",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Queasy and heavy",
+          "description": "An uncomfortable, unsettled feeling in the chest or stomach.",
+          "exampleJapanese": "食べすぎて、おなかがとやかやする。",
+          "exampleRomaji": "Tabesugite, onaka ga toya kaya suru.",
+          "exampleEnglish": "I ate too much, and my stomach feels heavy and queasy."
+        }
+      ],
+      "artwork": "10119_01",
+      "audio": "10119",
+      "backgroundColor": "#F0CECC",
+      "primaryTextColor": "#371210",
+      "secondaryTextColor": "#7E4744",
+      "relatedIds": [
+        "10120",
+        "10116"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "left",
+        "accentColor": "#24DB89"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10120",
+      "japanese": "とよとよ",
+      "romaji": "TOYO TOYO",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Drowsy",
+          "description": "Sleepy, eyelids getting heavy.",
+          "exampleJapanese": "昼ごはんのあとは、とよとよしてくる。",
+          "exampleRomaji": "Hirugohan no ato wa, toyo toyo shite kuru.",
+          "exampleEnglish": "After lunch, I start to feel drowsy."
+        }
+      ],
+      "artwork": "10120_01",
+      "audio": "10120",
+      "backgroundColor": "#F8DBCE",
+      "primaryTextColor": "#371C10",
+      "secondaryTextColor": "#7E5544",
+      "relatedIds": [
+        "10119",
+        "10123"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#24DBB7"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10121",
+      "japanese": "とろっぺつ",
+      "romaji": "TOROPPETSU",
+      "categoryIds": [
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "All the time",
+          "description": "Always, constantly, again and again.",
+          "exampleJapanese": "弟はとろっぺつゲームをしている。",
+          "exampleRomaji": "Otōto wa toroppetsu gēmu o shite iru.",
+          "exampleEnglish": "My little brother is playing games all the time."
+        }
+      ],
+      "artwork": "10121_01",
+      "audio": "10121",
+      "backgroundColor": "#17123F",
+      "primaryTextColor": "#E7E5F5",
+      "secondaryTextColor": "#A9A6C9",
+      "relatedIds": [
+        "10125",
+        "10115"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#EBB25C"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10122",
+      "japanese": "どわどわ",
+      "romaji": "DOWA DOWA",
+      "categoryIds": [
+        "nature",
+        "sounds"
+      ],
+      "meanings": [
+        {
+          "translation": "Gushing",
+          "description": "A large amount flowing out with force.",
+          "exampleJapanese": "雪どけ水が川にどわどわ流れこむ。",
+          "exampleRomaji": "Yukidoke mizu ga kawa ni dowa dowa nagarekomu.",
+          "exampleEnglish": "Snowmelt gushes into the river."
+        }
+      ],
+      "artwork": "10122_01",
+      "audio": "10122",
+      "backgroundColor": "#1D544C",
+      "primaryTextColor": "#E5F5F3",
+      "secondaryTextColor": "#A6C9C5",
+      "relatedIds": [
+        "10127",
+        "10155"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#EB5CB6"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10123",
+      "japanese": "どんがり",
+      "romaji": "DONGARI",
+      "categoryIds": [
+        "body",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Collapsing suddenly",
+          "description": "Falling down all at once, as if struck.",
+          "exampleJapanese": "疲れがたまって、どんがり倒れこんだ。",
+          "exampleRomaji": "Tsukare ga tamatte, dongari taorekonda.",
+          "exampleEnglish": "Worn out, I collapsed in a heap."
+        }
+      ],
+      "artwork": "10123_01",
+      "audio": "10123",
+      "backgroundColor": "#3B1224",
+      "primaryTextColor": "#F5E5EC",
+      "secondaryTextColor": "#C9A6B5",
+      "relatedIds": [
+        "10120",
+        "10119"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#5CEB65"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10124",
+      "japanese": "にこらかこら",
+      "romaji": "NIKORA KAKORA",
+      "categoryIds": [
+        "facial-expressions",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "All smiles",
+          "description": "Smiling happily and warmly.",
+          "exampleJapanese": "おみやげをもらって、母はにこらかこらしている。",
+          "exampleRomaji": "Omiyage o moratte, haha wa nikora kakora shite iru.",
+          "exampleEnglish": "Mom is all smiles after getting a gift."
+        }
+      ],
+      "artwork": "10124_01",
+      "audio": "10124",
+      "backgroundColor": "#F3F6D5",
+      "primaryTextColor": "#343710",
+      "secondaryTextColor": "#797E44",
+      "relatedIds": [
+        "10014"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#2470DB"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10125",
+      "japanese": "のっこのっこ",
+      "romaji": "NOKKO NOKKO",
+      "categoryIds": [
+        "daily-life",
+        "food"
+      ],
+      "meanings": [
+        {
+          "translation": "Heaps",
+          "description": "Lots and lots, piled high.",
+          "exampleJapanese": "りんごをのっこのっこもらった。",
+          "exampleRomaji": "Ringo o nokko nokko moratta.",
+          "exampleEnglish": "I was given heaps of apples."
+        }
+      ],
+      "artwork": "10125_01",
+      "audio": "10125",
+      "backgroundColor": "#D6E4F5",
+      "primaryTextColor": "#102237",
+      "secondaryTextColor": "#445F7E",
+      "relatedIds": [
+        "10121",
+        "10115"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#DB2A24"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10126",
+      "japanese": "のへらのへら",
+      "romaji": "NOHERA NOHERA",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Easygoing",
+          "description": "Calm and unconcerned, taking things easy.",
+          "exampleJapanese": "締め切りが近いのに、兄はのへらのへらしている。",
+          "exampleRomaji": "Shimekiri ga chikai noni, ani wa nohera nohera shite iru.",
+          "exampleEnglish": "The deadline is close, yet my big brother is taking it easy."
+        }
+      ],
+      "artwork": "10126_01",
+      "audio": "10126",
+      "backgroundColor": "#F5C2DC",
+      "primaryTextColor": "#371024",
+      "secondaryTextColor": "#7E4462",
+      "relatedIds": [
+        "10130",
+        "10132"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#27DB24"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10127",
+      "japanese": "のんのり",
+      "romaji": "NONNORI",
+      "categoryIds": [
+        "nature"
+      ],
+      "meanings": [
+        {
+          "translation": "Thickly everywhere",
+          "description": "A great amount, covering everything.",
+          "exampleJapanese": "朝起きたら、雪がのんのり積もっていた。",
+          "exampleRomaji": "Asa okitara, yuki ga nonnori tsumotte ita.",
+          "exampleEnglish": "When I woke up, snow lay thick over everything."
+        }
+      ],
+      "artwork": "10127_01",
+      "audio": "10127",
+      "backgroundColor": "#23483D",
+      "primaryTextColor": "#E5F5F0",
+      "secondaryTextColor": "#A6C9BF",
+      "relatedIds": [
+        "10122",
+        "10155"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#EB5CCE"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10128",
+      "japanese": "ばがばが",
+      "romaji": "BAGA BAGA",
+      "categoryIds": [
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "Dry and stiff",
+          "description": "Dried out hard and rigid.",
+          "exampleJapanese": "干しすぎて、タオルがばがばがになった。",
+          "exampleRomaji": "Hoshisugite, taoru ga baga baga ni natta.",
+          "exampleEnglish": "I left the towel out too long, and it dried stiff."
+        }
+      ],
+      "artwork": "10128_01",
+      "audio": "10128",
+      "backgroundColor": "#F8F6D8",
+      "primaryTextColor": "#373510",
+      "secondaryTextColor": "#7E7A44",
+      "relatedIds": [
+        "10107",
+        "10091"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#248CDB"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10129",
+      "japanese": "ぱんがぱんが",
+      "romaji": "PANGA PANGA",
+      "categoryIds": [
+        "body",
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Reeking",
+          "description": "A strong smell hanging in the air.",
+          "exampleJapanese": "台所がにんにくのにおいでぱんがぱんがする。",
+          "exampleRomaji": "Daidokoro ga ninniku no nioi de panga panga suru.",
+          "exampleEnglish": "The kitchen reeks of garlic."
+        }
+      ],
+      "artwork": "10129_01",
+      "audio": "10129",
+      "backgroundColor": "#4A3D11",
+      "primaryTextColor": "#F5F1E5",
+      "secondaryTextColor": "#C9C1A6",
+      "relatedIds": [
+        "10133",
+        "10134"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#5CC5EB"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10130",
+      "japanese": "はれはれ",
+      "romaji": "HARE HARE",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Relieved and clear",
+          "description": "Feeling refreshed, the worry gone.",
+          "exampleJapanese": "謝ったら、気持ちがはれはれした。",
+          "exampleRomaji": "Ayamattara, kimochi ga hare hare shita.",
+          "exampleEnglish": "After I apologized, I felt clear and relieved."
+        }
+      ],
+      "artwork": "10130_01",
+      "audio": "10130",
+      "backgroundColor": "#F3CDC9",
+      "primaryTextColor": "#371410",
+      "secondaryTextColor": "#7E4A44",
+      "relatedIds": [
+        "10132",
+        "10126"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#24DB92"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10131",
+      "japanese": "びんがびんが",
+      "romaji": "BINGA BINGA",
+      "categoryIds": [
+        "light"
+      ],
+      "meanings": [
+        {
+          "translation": "Gleaming",
+          "description": "Shining brightly and glinting.",
+          "exampleJapanese": "みがいた鍋がびんがびんが光る。",
+          "exampleRomaji": "Migaita nabe ga binga binga hikaru.",
+          "exampleEnglish": "The polished pot gleams."
+        }
+      ],
+      "artwork": "10131_01",
+      "audio": "10131",
+      "backgroundColor": "#F5F3D1",
+      "primaryTextColor": "#373510",
+      "secondaryTextColor": "#7E7B44",
+      "relatedIds": [],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#2489DB"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10132",
+      "japanese": "びくらしゃくら",
+      "romaji": "BIKURA SHAKURA",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Jittery with worry",
+          "description": "Anxious and uneasy, on edge.",
+          "exampleJapanese": "夜道を一人で、びくらしゃくら歩いた。",
+          "exampleRomaji": "Yomichi o hitori de, bikura shakura aruita.",
+          "exampleEnglish": "Alone on the dark road, I walked along on edge."
+        }
+      ],
+      "artwork": "10132_01",
+      "audio": "10132",
+      "backgroundColor": "#F8D5D3",
+      "primaryTextColor": "#371310",
+      "secondaryTextColor": "#7E4844",
+      "relatedIds": [
+        "10130",
+        "10136"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "overlap",
+        "accentColor": "#24DB8C"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10133",
+      "japanese": "ぴりかり",
+      "romaji": "PIRI KARI",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Smarting",
+          "description": "A stinging pain from a scrape or burn.",
+          "exampleJapanese": "すりむいたひざがぴりかりする。",
+          "exampleRomaji": "Surimuita hiza ga piri kari suru.",
+          "exampleEnglish": "My scraped knee smarts."
+        }
+      ],
+      "artwork": "10133_01",
+      "audio": "10133",
+      "backgroundColor": "#381017",
+      "primaryTextColor": "#F5E5E8",
+      "secondaryTextColor": "#C9A6AC",
+      "relatedIds": [
+        "10134",
+        "10135"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#5CEB89"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10134",
+      "japanese": "ぶふぶふ",
+      "romaji": "BUFU BUFU",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Puffy and swollen",
+          "description": "Swollen up and warm.",
+          "exampleJapanese": "寝不足で、まぶたがぶふぶふになった。",
+          "exampleRomaji": "Nebusoku de, mabuta ga bufu bufu ni natta.",
+          "exampleEnglish": "Lack of sleep left my eyelids puffy."
+        }
+      ],
+      "artwork": "10134_01",
+      "audio": "10134",
+      "backgroundColor": "#5A2C1C",
+      "primaryTextColor": "#F5E9E5",
+      "secondaryTextColor": "#C9AFA6",
+      "relatedIds": [
+        "10133",
+        "10135"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#5CEBC9"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10135",
+      "japanese": "へこかこ",
+      "romaji": "HEKO KAKO",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Puffing and panting",
+          "description": "Breathing hard, heart thumping.",
+          "exampleJapanese": "重い荷物を運んで、へこかこした。",
+          "exampleRomaji": "Omoi nimotsu o hakonde, heko kako shita.",
+          "exampleEnglish": "Carrying the heavy load had me puffing and panting."
+        }
+      ],
+      "artwork": "10135_01",
+      "audio": "10135",
+      "backgroundColor": "#514115",
+      "primaryTextColor": "#F5F1E5",
+      "secondaryTextColor": "#C9C0A6",
+      "relatedIds": [
+        "10134",
+        "10133"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#5CC9EB"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10136",
+      "japanese": "べっそり",
+      "romaji": "BESSORI",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Dejected",
+          "description": "Downcast and out of spirits.",
+          "exampleJapanese": "試合に負けて、べっそりしている。",
+          "exampleRomaji": "Shiai ni makete, bessori shite iru.",
+          "exampleEnglish": "We lost the match, and I feel dejected."
+        }
+      ],
+      "artwork": "10136_01",
+      "audio": "10136",
+      "backgroundColor": "#46102A",
+      "primaryTextColor": "#F5E5ED",
+      "secondaryTextColor": "#C9A6B6",
+      "relatedIds": [
+        "10132",
+        "10130"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#5CEB60"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10137",
+      "japanese": "ぼっぽら",
+      "romaji": "BOPPORA",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Swollen up",
+          "description": "Puffed up and bulging.",
+          "exampleJapanese": "蚊に刺されて、腕がぼっぽらはれた。",
+          "exampleRomaji": "Ka ni sasarete, ude ga boppora hareta.",
+          "exampleEnglish": "A mosquito bite made my arm swell up."
+        }
+      ],
+      "artwork": "10137_01",
+      "audio": "10137",
+      "backgroundColor": "#402B17",
+      "primaryTextColor": "#F5EDE5",
+      "secondaryTextColor": "#C9B7A6",
+      "relatedIds": [
+        "10138",
+        "10135"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#5CEBE8"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10138",
+      "japanese": "まやかや",
+      "romaji": "MAYA KAYA",
+      "categoryIds": [
+        "body",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Foggy and unsettled",
+          "description": "Feeling hazy and not quite right.",
+          "exampleJapanese": "寝不足で、一日じゅうまやかやする。",
+          "exampleRomaji": "Nebusoku de, ichinichijū maya kaya suru.",
+          "exampleEnglish": "Short on sleep, I feel foggy all day."
+        }
+      ],
+      "artwork": "10138_01",
+      "audio": "10138",
+      "backgroundColor": "#EFCCCF",
+      "primaryTextColor": "#371013",
+      "secondaryTextColor": "#7E4449",
+      "relatedIds": [
+        "10137",
+        "10140"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "overlap",
+        "accentColor": "#24DB70"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10139",
+      "japanese": "みっちら",
+      "romaji": "MICCHIRA",
+      "categoryIds": [
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Firmly",
+          "description": "With real effort, solidly and thoroughly.",
+          "exampleJapanese": "紙袋の口をみっちら閉じた。",
+          "exampleRomaji": "Kamibukuro no kuchi o micchira tojita.",
+          "exampleEnglish": "I folded the paper bag shut good and firm."
+        }
+      ],
+      "artwork": "10139_01",
+      "audio": "10139",
+      "backgroundColor": "#CEDCF3",
+      "primaryTextColor": "#101E37",
+      "secondaryTextColor": "#44597E",
+      "relatedIds": [
+        "10144",
+        "10125"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#DB3C24"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10140",
+      "japanese": "むくかく",
+      "romaji": "MUKU KAKU",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Nauseous",
+          "description": "Feeling sick to your stomach.",
+          "exampleJapanese": "車に酔って、むくかくする。",
+          "exampleRomaji": "Kuruma ni yotte, muku kaku suru.",
+          "exampleEnglish": "I'm carsick and feel nauseous."
+        }
+      ],
+      "artwork": "10140_01",
+      "audio": "10140",
+      "backgroundColor": "#45112A",
+      "primaryTextColor": "#F5E5ED",
+      "secondaryTextColor": "#C9A6B7",
+      "relatedIds": [
+        "10141",
+        "10138"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#5CEB5E"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10141",
+      "japanese": "めくめく",
+      "romaji": "MEKU MEKU",
+      "categoryIds": [
+        "body",
+        "facial-expressions"
+      ],
+      "meanings": [
+        {
+          "translation": "Blinking",
+          "description": "Eyes blinking again and again.",
+          "exampleJapanese": "まぶしくて、目をめくめくさせた。",
+          "exampleRomaji": "Mabushikute, me o meku meku saseta.",
+          "exampleEnglish": "It was so bright I kept blinking."
+        }
+      ],
+      "artwork": "10141_01",
+      "audio": "10141",
+      "backgroundColor": "#ECDACB",
+      "primaryTextColor": "#372210",
+      "secondaryTextColor": "#7E5F44",
+      "relatedIds": [
+        "10140",
+        "10143"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#24DBD5"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10142",
+      "japanese": "めそくそ",
+      "romaji": "MESO KUSO",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Down in the dumps",
+          "description": "Pessimistic and full of gloom.",
+          "exampleJapanese": "一度失敗しただけで、めそくそしないで。",
+          "exampleRomaji": "Ichido shippai shita dake de, meso kuso shinaide.",
+          "exampleEnglish": "Don't get so down in the dumps over one mistake."
+        }
+      ],
+      "artwork": "10142_01",
+      "audio": "10142",
+      "backgroundColor": "#3B1134",
+      "primaryTextColor": "#F5E5F3",
+      "secondaryTextColor": "#C9A6C3",
+      "relatedIds": [
+        "10145",
+        "10146"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "rounded",
+        "layout": "center",
+        "accentColor": "#8BEB5C"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10143",
+      "japanese": "もちゃかちゃ",
+      "romaji": "MOCHA KACHA",
+      "categoryIds": [
+        "body",
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Out of sorts",
+          "description": "Unwell and gloomy, not feeling right.",
+          "exampleJapanese": "かぜのひきはじめで、体がもちゃかちゃする。",
+          "exampleRomaji": "Kaze no hikihajime de, karada ga mocha kacha suru.",
+          "exampleEnglish": "I'm coming down with a cold and feel out of sorts."
+        }
+      ],
+      "artwork": "10143_01",
+      "audio": "10143",
+      "backgroundColor": "#F0E0C6",
+      "primaryTextColor": "#372810",
+      "secondaryTextColor": "#7E6744",
+      "relatedIds": [
+        "10141",
+        "10140"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#24C9DB"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10144",
+      "japanese": "もつもつ",
+      "romaji": "MOTSU MOTSU",
+      "categoryIds": [
+        "daily-life",
+        "food"
+      ],
+      "meanings": [
+        {
+          "translation": "Plenty and then some",
+          "description": "A big amount, more than enough.",
+          "exampleJapanese": "鍋に具をもつもつ入れた。",
+          "exampleRomaji": "Nabe ni gu o motsu motsu ireta.",
+          "exampleEnglish": "I put plenty of ingredients in the hot pot."
+        }
+      ],
+      "artwork": "10144_01",
+      "audio": "10144",
+      "backgroundColor": "#182D59",
+      "primaryTextColor": "#E5EAF5",
+      "secondaryTextColor": "#A6B2C9",
+      "relatedIds": [
+        "10139",
+        "10125"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#EB735C"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10145",
+      "japanese": "もらもら",
+      "romaji": "MORA MORA",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Hazy-minded",
+          "description": "Dull and unclear in the head, not quite awake.",
+          "exampleJapanese": "朝はまだ頭がもらもらしている。",
+          "exampleRomaji": "Asa wa mada atama ga mora mora shite iru.",
+          "exampleEnglish": "In the morning my head is still hazy."
+        }
+      ],
+      "artwork": "10145_01",
+      "audio": "10145",
+      "backgroundColor": "#F7DDD9",
+      "primaryTextColor": "#371510",
+      "secondaryTextColor": "#7E4C44",
+      "relatedIds": [
+        "10146",
+        "10142"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#24DB98"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10146",
+      "japanese": "やしやし",
+      "romaji": "YASHI YASHI",
+      "categoryIds": [
+        "emotions",
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Wholeheartedly",
+          "description": "Working away with total focus.",
+          "exampleJapanese": "祖母は雪かきをやしやし続けた。",
+          "exampleRomaji": "Sobo wa yukikaki o yashi yashi tsuzuketa.",
+          "exampleEnglish": "Grandma kept on shoveling snow, totally absorbed."
+        }
+      ],
+      "artwork": "10146_01",
+      "audio": "10146",
+      "backgroundColor": "#4A172B",
+      "primaryTextColor": "#F5E5EB",
+      "secondaryTextColor": "#C9A6B3",
+      "relatedIds": [
+        "10145",
+        "10142"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#5CEB6C"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10147",
+      "japanese": "ゆっぷよっぷ",
+      "romaji": "YUPPU YOPPU",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Rocking",
+          "description": "Swaying and rocking back and forth.",
+          "exampleJapanese": "小舟が波にゆっぷよっぷ揺れる。",
+          "exampleRomaji": "Kobune ga nami ni yuppu yoppu yureru.",
+          "exampleEnglish": "The little boat rocks on the waves."
+        }
+      ],
+      "artwork": "10147_01",
+      "audio": "10147",
+      "backgroundColor": "#164638",
+      "primaryTextColor": "#E5F5F1",
+      "secondaryTextColor": "#A6C9BF",
+      "relatedIds": [
+        "10148",
+        "10149"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#EB5CCC"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10148",
+      "japanese": "よからまから",
+      "romaji": "YOKARA MAKARA",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Staggering",
+          "description": "Walking unsteadily, swaying side to side.",
+          "exampleJapanese": "重い荷物を背負って、よからまから歩いた。",
+          "exampleRomaji": "Omoi nimotsu o seotte, yokara makara aruita.",
+          "exampleEnglish": "I staggered along with a heavy pack on my back."
+        }
+      ],
+      "artwork": "10148_01",
+      "audio": "10148",
+      "backgroundColor": "#CFDCED",
+      "primaryTextColor": "#102237",
+      "secondaryTextColor": "#445E7E",
+      "relatedIds": [
+        "10147",
+        "10149"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#DB2D24"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10149",
+      "japanese": "よちゃくちゃ",
+      "romaji": "YOCHA KUCHA",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "Tottering",
+          "description": "Walking with small, unsteady steps.",
+          "exampleJapanese": "雪道を、よちゃくちゃ歩いた。",
+          "exampleRomaji": "Yukimichi o, yocha kucha aruita.",
+          "exampleEnglish": "I tottered along the snowy road."
+        }
+      ],
+      "artwork": "10149_01",
+      "audio": "10149",
+      "backgroundColor": "#C1E9EB",
+      "primaryTextColor": "#103537",
+      "secondaryTextColor": "#447A7E",
+      "relatedIds": [
+        "10148",
+        "10150"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "left",
+        "accentColor": "#DB2473"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10150",
+      "japanese": "わったり",
+      "romaji": "WATTARI",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "In a rush, with force",
+          "description": "All at once and with great energy.",
+          "exampleJapanese": "祭りの合図で、人がわったり集まった。",
+          "exampleRomaji": "Matsuri no aizu de, hito ga wattari atsumatta.",
+          "exampleEnglish": "At the festival signal, people rushed in all at once."
+        }
+      ],
+      "artwork": "10150_01",
+      "audio": "10150",
+      "backgroundColor": "#1E3E4D",
+      "primaryTextColor": "#E5F0F5",
+      "secondaryTextColor": "#A6BEC9",
+      "relatedIds": [
+        "10149",
+        "10148"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "overlap",
+        "accentColor": "#EB5C76"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10151",
+      "japanese": "わだわだ",
+      "romaji": "WADA WADA",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Trembling",
+          "description": "Shaking with cold or fear.",
+          "exampleJapanese": "寒くて、体がわだわだふるえた。",
+          "exampleRomaji": "Samukute, karada ga wada wada furueta.",
+          "exampleEnglish": "It was so cold my whole body trembled."
+        }
+      ],
+      "artwork": "10151_01",
+      "audio": "10151",
+      "backgroundColor": "#F2D7BA",
+      "primaryTextColor": "#372410",
+      "secondaryTextColor": "#7E6244",
+      "relatedIds": [
+        "10152",
+        "10154"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#24D8DB"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10152",
+      "japanese": "わやわや",
+      "romaji": "WAYA WAYA",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Queasy",
+          "description": "Feeling sick and uneasy in the stomach.",
+          "exampleJapanese": "船に乗って、胸がわやわやしてきた。",
+          "exampleRomaji": "Fune ni notte, mune ga waya waya shite kita.",
+          "exampleEnglish": "On the boat, I started to feel queasy."
+        }
+      ],
+      "artwork": "10152_01",
+      "audio": "10152",
+      "backgroundColor": "#ECD3CB",
+      "primaryTextColor": "#371A10",
+      "secondaryTextColor": "#7E5244",
+      "relatedIds": [
+        "10151",
+        "10154"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#24DBAD"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ]
+    },
+    {
+      "id": "10153",
+      "japanese": "グラグラ",
+      "romaji": "GURA GURA",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Seething",
+          "description": "Boiling with anger, completely fed up.",
+          "exampleJapanese": "約束を破られて、グラグラした。",
+          "exampleRomaji": "Yakusoku o yaburarete, gura gura shita.",
+          "exampleEnglish": "He broke his promise, and I was seething."
+        }
+      ],
+      "artwork": "10153_01",
+      "audio": "10153",
+      "backgroundColor": "#E3C4E9",
+      "primaryTextColor": "#311037",
+      "secondaryTextColor": "#75447E",
+      "relatedIds": [
+        "10146",
+        "10160"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#9BDB24"
+      },
+      "region": {
+        "ja": "北九州（福岡・佐賀・大分）",
+        "en": "Northern Kyushu (Fukuoka, Saga, Oita)"
+      },
+      "sources": [
+        "T2025"
+      ],
+      "sameFormAs": "00406"
+    },
+    {
+      "id": "10154",
+      "japanese": "さらさら",
+      "romaji": "SARA SARA",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Chills",
+          "description": "Feeling cold and shivery, with a chill running through you.",
+          "exampleJapanese": "熱が出そうで、背中がさらさらする。",
+          "exampleRomaji": "Netsu ga desō de, senaka ga sara sara suru.",
+          "exampleEnglish": "I think a fever is coming; chills are running down my back."
+        }
+      ],
+      "artwork": "10154_01",
+      "audio": "10154",
+      "backgroundColor": "#F5E3D1",
+      "primaryTextColor": "#372410",
+      "secondaryTextColor": "#7E6144",
+      "relatedIds": [
+        "10152",
+        "10156"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#24DBDB"
+      },
+      "region": {
+        "ja": "岩手・宮城（さらっ・ざらっとも）",
+        "en": "Iwate, Miyagi"
+      },
+      "sources": [
+        "MN",
+        "Y2012",
+        "T2025"
+      ],
+      "sameFormAs": "00021"
+    },
+    {
+      "id": "10155",
+      "japanese": "メソメソ",
+      "romaji": "MESO MESO",
+      "categoryIds": [
+        "nature",
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Dusk",
+          "description": "The time when the sun goes down and it grows dim.",
+          "exampleJapanese": "メソメソまで畑で草とりをした。",
+          "exampleRomaji": "Meso meso made hatake de kusatori o shita.",
+          "exampleEnglish": "I weeded the field until dusk."
+        }
+      ],
+      "artwork": "10155_01",
+      "audio": "10155",
+      "backgroundColor": "#C6F0CA",
+      "primaryTextColor": "#103714",
+      "secondaryTextColor": "#447E4A",
+      "relatedIds": [
+        "10158",
+        "10127"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "low",
+        "accentColor": "#9224DB"
+      },
+      "region": {
+        "ja": "長野・静岡",
+        "en": "Nagano, Shizuoka"
+      },
+      "sources": [
+        "T2025"
+      ],
+      "sameFormAs": "00361"
+    },
+    {
+      "id": "10156",
+      "japanese": "ザクザク",
+      "romaji": "ZAKU ZAKU",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Throbbing",
+          "description": "A wound that throbs with pain.",
+          "exampleJapanese": "けがしたところがザクザクする。",
+          "exampleRomaji": "Kega shita tokoro ga zaku zaku suru.",
+          "exampleEnglish": "The place I hurt is throbbing."
+        }
+      ],
+      "artwork": "10156_01",
+      "audio": "10156",
+      "backgroundColor": "#F4D7E5",
+      "primaryTextColor": "#371022",
+      "secondaryTextColor": "#7E445F",
+      "relatedIds": [
+        "10157",
+        "10154"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "center",
+        "accentColor": "#24DB2A"
+      },
+      "region": {
+        "ja": "香川・徳島",
+        "en": "Kagawa, Tokushima"
+      },
+      "sources": [
+        "T2025"
+      ],
+      "sameFormAs": "00205"
+    },
+    {
+      "id": "10157",
+      "japanese": "ワクワク",
+      "romaji": "WAKU WAKU",
+      "categoryIds": [
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Shivering",
+          "description": "Trembling with chills (Tohoku).",
+          "exampleJapanese": "かぜで、体がワクワクふるえる。",
+          "exampleRomaji": "Kaze de, karada ga waku waku furueru.",
+          "exampleEnglish": "I have a cold, and my body is shivering."
+        },
+        {
+          "translation": "Throbbing headache",
+          "description": "A head that aches (Chugoku, Shikoku).",
+          "exampleJapanese": "寝不足で、頭がワクワクする。",
+          "exampleRomaji": "Nebusoku de, atama ga waku waku suru.",
+          "exampleEnglish": "Lack of sleep gives me a throbbing headache."
+        }
+      ],
+      "artwork": "10157_01",
+      "audio": "10157",
+      "backgroundColor": "#F6ECCA",
+      "primaryTextColor": "#372E10",
+      "secondaryTextColor": "#7E7044",
+      "relatedIds": [
+        "10156",
+        "10154"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#24AADB"
+      },
+      "region": {
+        "ja": "東北（悪寒）、中国・四国（頭痛）",
+        "en": "Tohoku (chills); Chugoku, Shikoku (headache)"
+      },
+      "sources": [
+        "Y2012",
+        "HY"
+      ],
+      "sameFormAs": "00004"
+    },
+    {
+      "id": "10158",
+      "japanese": "ダラダラ",
+      "romaji": "DARA DARA",
+      "categoryIds": [
+        "nature",
+        "body"
+      ],
+      "meanings": [
+        {
+          "translation": "Soaked",
+          "description": "Wet through, even without dripping, as in snow.",
+          "exampleJapanese": "雪の中を歩いて、ズボンがダラダラになった。",
+          "exampleRomaji": "Yuki no naka o aruite, zubon ga dara dara ni natta.",
+          "exampleEnglish": "Walking through the snow left my trousers soaked."
+        }
+      ],
+      "artwork": "10158_01",
+      "audio": "10158",
+      "backgroundColor": "#204C36",
+      "primaryTextColor": "#E5F5ED",
+      "secondaryTextColor": "#A6C9B8",
+      "relatedIds": [
+        "10155",
+        "10127"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#EB5CEB"
+      },
+      "region": {
+        "ja": "山形（寒河江）",
+        "en": "Yamagata (Sagae)"
+      },
+      "sources": [
+        "KW1"
+      ],
+      "sameFormAs": "00086"
+    },
+    {
+      "id": "10159",
+      "japanese": "モタモタ",
+      "romaji": "MOTA MOTA",
+      "categoryIds": [
+        "food",
+        "texture"
+      ],
+      "meanings": [
+        {
+          "translation": "Past its best",
+          "description": "The flat, soft texture of fish that is no longer fresh.",
+          "exampleJapanese": "この刺身は少しモタモタする。",
+          "exampleRomaji": "Kono sashimi wa sukoshi mota mota suru.",
+          "exampleEnglish": "This sashimi feels a little past its best."
+        }
+      ],
+      "artwork": "10159_01",
+      "audio": "10159",
+      "backgroundColor": "#F1DED0",
+      "primaryTextColor": "#372110",
+      "secondaryTextColor": "#7E5D44",
+      "relatedIds": [
+        "10094",
+        "10032"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#24DBCF"
+      },
+      "region": {
+        "ja": "福井（勝山）",
+        "en": "Fukui (Katsuyama)"
+      },
+      "sources": [
+        "KB"
+      ],
+      "sameFormAs": "00442",
+      "needsCheck": "出典に意味の説明はなく、方言談話の場面からの推定"
+    },
+    {
+      "id": "10160",
+      "japanese": "ホーホー",
+      "romaji": "HOO HOO",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Fussing over",
+          "description": "Pampering someone and making a fuss of them.",
+          "exampleJapanese": "祖父母は孫をホーホーしている。",
+          "exampleRomaji": "Sofubo wa mago o hō hō shite iru.",
+          "exampleEnglish": "The grandparents are fussing over their grandchild."
+        }
+      ],
+      "artwork": "10160_01",
+      "audio": "10160",
+      "backgroundColor": "#430F16",
+      "primaryTextColor": "#F5E5E7",
+      "secondaryTextColor": "#C9A6AB",
+      "relatedIds": [
+        "10162",
+        "10153"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#5CEB90"
+      },
+      "region": {
+        "ja": "徳島・高知",
+        "en": "Tokushima, Kochi"
+      },
+      "sources": [
+        "T2025"
+      ],
+      "sameFormAs": "00544"
+    },
+    {
+      "id": "10161",
+      "japanese": "ワラワラ",
+      "romaji": "WARA WARA",
+      "categoryIds": [
+        "movement"
+      ],
+      "meanings": [
+        {
+          "translation": "In a hurry",
+          "description": "Moving quickly, rushing about.",
+          "exampleJapanese": "雨が降りそうで、ワラワラ洗濯物を取りこんだ。",
+          "exampleRomaji": "Ame ga furisō de, wara wara sentakumono o torikonda.",
+          "exampleEnglish": "It looked like rain, so I hurried to bring the washing in."
+        }
+      ],
+      "artwork": "10161_01",
+      "audio": "10161",
+      "backgroundColor": "#BEBCF5",
+      "primaryTextColor": "#111037",
+      "secondaryTextColor": "#46447E",
+      "relatedIds": [
+        "10150",
+        "10149"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#DB8624"
+      },
+      "region": {
+        "ja": "東北・神奈川・山梨・静岡",
+        "en": "Tohoku, Kanagawa, Yamanashi, Shizuoka"
+      },
+      "sources": [
+        "T2025",
+        "Y2012"
+      ],
+      "sameFormAs": "00303"
+    },
+    {
+      "id": "10162",
+      "japanese": "ホッコリ",
+      "romaji": "HOKKORI",
+      "categoryIds": [
+        "emotions"
+      ],
+      "meanings": [
+        {
+          "translation": "Worn out, fed up",
+          "description": "Tired and sick of something; also relieved after a worry ends.",
+          "exampleJapanese": "一日じゅう片づけをして、ホッコリした。",
+          "exampleRomaji": "Ichinichijū katazuke o shite, hokkori shita.",
+          "exampleEnglish": "After cleaning up all day, I was worn out."
+        }
+      ],
+      "artwork": "10162_01",
+      "audio": "10162",
+      "backgroundColor": "#3A1320",
+      "primaryTextColor": "#F5E5EA",
+      "secondaryTextColor": "#C9A6B2",
+      "relatedIds": [
+        "10160",
+        "10153"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "gothic",
+        "layout": "center",
+        "accentColor": "#5CEB73"
+      },
+      "region": {
+        "ja": "福井・滋賀・京都など",
+        "en": "Fukui, Shiga, Kyoto and nearby"
+      },
+      "sources": [
+        "T2025"
+      ],
+      "sameFormAs": "00155"
+    },
+    {
+      "id": "10163",
+      "japanese": "ぱんぱん",
+      "romaji": "PAN PAN",
+      "categoryIds": [
+        "body",
+        "daily-life"
+      ],
+      "meanings": [
+        {
+          "translation": "Strong smell",
+          "description": "A smell that hits you strongly.",
+          "exampleJapanese": "漬け物のにおいが、ぱんぱんする。",
+          "exampleRomaji": "Tsukemono no nioi ga, pan pan suru.",
+          "exampleEnglish": "The pickles give off a strong smell."
+        }
+      ],
+      "artwork": "10163_01",
+      "audio": "10163",
+      "backgroundColor": "#F6D0DA",
+      "primaryTextColor": "#37101B",
+      "secondaryTextColor": "#7E4453",
+      "relatedIds": [
+        "10157",
+        "10156"
+      ],
+      "packId": "dialect",
+      "style": {
+        "typeface": "mincho",
+        "layout": "low",
+        "accentColor": "#24DB4F"
+      },
+      "region": {
+        "ja": "東北（青森・岩手・宮城・福島）",
+        "en": "Tohoku (Aomori, Iwate, Miyagi, Fukushima)"
+      },
+      "sources": [
+        "Y2012"
+      ],
+      "sameFormAs": "00244"
+    }
+  ]
+}

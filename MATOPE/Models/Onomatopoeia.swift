@@ -6,12 +6,14 @@ struct Meaning: Decodable, Hashable {
     var translation: String
     var description: String
     var exampleJapanese: String
+    /// Reading of the example for learners who can't read kanji yet.
+    var exampleRomaji: String
     var exampleEnglish: String
     /// Optional artwork dedicated to this meaning (e.g. "00003_02").
     var artwork: String?
 
     private enum CodingKeys: String, CodingKey {
-        case translation, description, exampleJapanese, exampleEnglish, artwork
+        case translation, description, exampleJapanese, exampleRomaji, exampleEnglish, artwork
     }
 
     init(from decoder: Decoder) throws {
@@ -19,6 +21,7 @@ struct Meaning: Decodable, Hashable {
         translation = try c.decodeIfPresent(String.self, forKey: .translation) ?? ""
         description = try c.decodeIfPresent(String.self, forKey: .description) ?? ""
         exampleJapanese = try c.decodeIfPresent(String.self, forKey: .exampleJapanese) ?? ""
+        exampleRomaji = try c.decodeIfPresent(String.self, forKey: .exampleRomaji) ?? ""
         exampleEnglish = try c.decodeIfPresent(String.self, forKey: .exampleEnglish) ?? ""
         artwork = try c.decodeIfPresent(String.self, forKey: .artwork)
     }

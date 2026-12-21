@@ -53,14 +53,14 @@ struct RootView: View {
         .animation(.spring(duration: 0.35), value: model.toast)
         .matopeHaptic(.impact(weight: .light), trigger: model.store.favoriteIDs.count)
         .preferredColorScheme((item?.isDarkBackground ?? true) ? .dark : .light)
-        .sheet(item: $model.detailItem) { detail in
+        .sheet(item: $model.detailItem, onDismiss: { model.detailDidDismiss() }) { detail in
             DetailView(item: detail).environment(model)
         }
         .sheet(isPresented: $model.isPaywallPresented) {
             PaywallView().environment(model)
         }
         .sheet(item: $model.shareImage) { share in
-            ActivityView(items: [share.image])
+            ActivityView(items: share.activityItems)
                 .presentationDetents([.medium, .large])
                 .ignoresSafeArea()
         }
@@ -69,6 +69,9 @@ struct RootView: View {
         }
         .fullScreenCover(isPresented: $model.isCollectionPresented) {
             CollectionView().environment(model)
+        }
+        .fullScreenCover(isPresented: $model.isStudyPresented) {
+            StudyView().environment(model)
         }
     }
 }
@@ -93,6 +96,12 @@ private struct TopChrome: View {
                 }
             }
             Spacer()
+            Button {
+                model.isStudyPresented = true
+            } label: {
+                Image(systemName: "rectangle.on.rectangle.angled")
+            }
+            .accessibilityLabel("Study")
             Button {
                 model.isCollectionPresented = true
             } label: {
@@ -128,13 +137,16 @@ private struct BottomChrome: View {
     var body: some View {
         VStack(spacing: 10) {
             if !model.store.hasLearnedGestures {
-                VStack(spacing: 6) {
+                VStack(spacing: 4) {
                     Image(systemName: "chevron.up")
                         .font(.system(size: 13, weight: .light))
                         .phaseAnimator([0.0, -6.0]) { content, y in
                             content.offset(y: y)
                         } animation: { _ in .easeInOut(duration: 0.9) }
-                    Text("tap to hear  ·  swipe up for meaning")
+                    Text("swipe up for meaning")
+                        .font(MatopeFont.monoFixed(10))
+                        .tracking(1)
+                    Text("tap to hear  ·  double-tap to keep")
                         .font(MatopeFont.monoFixed(10))
                         .tracking(1)
                 }

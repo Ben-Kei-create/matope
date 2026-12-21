@@ -102,6 +102,19 @@ struct StartView: View {
             showsPrompt = true
             return
         }
+        // After the first launch the intro is short: no colour wash, quicker letters,
+        // and the prompt shows almost at once (about 0.7 s instead of 2.3 s).
+        if model.store.hasSeenFullIntro {
+            palette = target
+            for index in 1...letters.count {
+                withAnimation(.spring(duration: 0.3, bounce: 0.45)) { revealed = index }
+                try? await Task.sleep(nanoseconds: 40_000_000)
+            }
+            withAnimation(.easeOut(duration: 0.4)) { showsTagline = true }
+            try? await Task.sleep(nanoseconds: 250_000_000)
+            withAnimation(.easeOut(duration: 0.4)) { showsPrompt = true }
+            return
+        }
         // 1. A quick wash through a few words' colours.
         let wash = Array(model.orderedItems.filter { $0.id != target?.id }.shuffled().prefix(5))
         for word in wash {
@@ -120,6 +133,7 @@ struct StartView: View {
         withAnimation(.easeOut(duration: 0.6)) { showsTagline = true }
         try? await Task.sleep(nanoseconds: 500_000_000)
         withAnimation(.easeOut(duration: 0.6)) { showsPrompt = true }
+        model.store.markFullIntroSeen()
     }
 
     private func enter() {

@@ -109,6 +109,13 @@ def load_all_words(exclude=None):
         if exclude and Path(f) == exclude:
             continue
         words += [w for w in json.load(open(f, encoding="utf-8"))["items"] if w["id"] not in app_ids]
+    # specialist packs (WordBank/packs/<pack>/<pack>.json), so no word lands in a volume and a pack twice
+    for f in sorted(glob.glob(str(BANK / "packs" / "*" / "*.json"))):
+        if exclude and Path(f) == exclude:
+            continue
+        data = json.load(open(f, encoding="utf-8"))
+        if isinstance(data, dict) and "items" in data:
+            words += data["items"]
     return words
 
 

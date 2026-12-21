@@ -1,11 +1,11 @@
 {
   "note": "Product IDs are placeholders: create products with the same IDs in App Store Connect (or change them here). A product only shows in the app when it is enabled and the words it unlocks are in this version. See docs/MONETIZATION.md.",
   "freeWords": {
-    "dailyUnlocks": 3
+    "dailyUnlocks": 1
   },
   "rewarded": {
     "enabled": true,
-    "wordsPerVideo": 10,
+    "wordsPerVideo": 2,
     "useTestAds": false,
     "adUnitID": "ca-app-pub-4859622277330192/4310762473",
     "requestTrackingAuthorization": true
@@ -24,8 +24,9 @@
       "packIds": [
         "vol2"
       ],
-      "headline": "100 More Words",
-      "detail": "Words 101 to 200, each with its own design."
+      "headline": "Vol. 2 · 100 Words",
+      "detail": "Words 101 to 200, each with its own design. The ad bar goes away too.",
+      "badge": "No ads"
     },
     {
       "id": "com.benkeicreate.matope.words500.vol3to7",
@@ -37,8 +38,8 @@
         "vol6",
         "vol7"
       ],
-      "headline": "500 More Words",
-      "detail": "Words 201 to 700, each with its own design."
+      "headline": "Vol. 3–7 · 500 Words",
+      "detail": "Words 201 to 700, each with its own design. The ad bar goes away too."
     },
     {
       "id": "com.benkeicreate.matope.lifetime",
@@ -48,7 +49,7 @@
         "*"
       ],
       "headline": "Every Word, Forever",
-      "detail": "Unlocks every word in MATOPE, including words added in future updates.",
+      "detail": "Every word in MATOPE, including words added in future updates. No ads.",
       "badge": "Best value"
     },
     {
@@ -58,7 +59,7 @@
         "*"
       ],
       "headline": "MATOPE Plus, Monthly",
-      "detail": "Every word, including new ones, while your subscription is active."
+      "detail": "Every word, including new ones, and no ads while your subscription is active."
     },
     {
       "id": "com.benkeicreate.matope.plus.yearly",
@@ -67,7 +68,7 @@
         "*"
       ],
       "headline": "MATOPE Plus, Yearly",
-      "detail": "Every word, including new ones, while your subscription is active.",
+      "detail": "Every word, including new ones, and no ads while your subscription is active.",
       "badge": "Save 58%"
     }
   ],

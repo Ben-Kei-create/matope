@@ -11,6 +11,13 @@ final class AppModel {
         let token = UUID()
     }
 
+    /// What to open once the meaning sheet has finished closing.
+    /// (Two sheets can't be on screen at once, so the next one waits for the dismissal.)
+    enum AfterDetail: Equatable {
+        case paywall
+        case gallery(categoryID: String?)
+    }
+
     let library: ContentLibrary
     let monetization: MonetizationConfig
     let appInfo: AppInfo
@@ -18,6 +25,8 @@ final class AppModel {
     let purchases: PurchaseManager
     let pronunciation = PronunciationService()
     let rewardedAds = RewardedAdService()
+    /// Study mode progress (spaced repetition), on the device only.
+    let study = StudyStore()
     let loadError: String?
 
     /// Words in viewer order.
@@ -31,16 +40,27 @@ final class AppModel {
     var isGalleryPresented = false
     var isCollectionPresented = false
     var isPaywallPresented = false
+    var isStudyPresented = false
     var shareImage: ShareImage?
     var toast: String?
     /// Changes when it's a good moment to ask for a rating (RootView shows the system prompt).
     private(set) var reviewRequest = 0
     @ObservationIgnored private var viewsThisSession = 0
+    @ObservationIgnored private var pagesThisSession = 0
     /// Days since the first launch; refreshed when the app comes to the front.
     private(set) var freeDay = 0
     @ObservationIgnored private var earnedCache: (key: EarnedKey, ids: Set<String>)?
 
-    init(source: ContentSource = BundleContentSource()) {
+    /// Set by the meaning sheet; run by RootView when the sheet has gone.
+    @ObservationIgnored private var pendingAfterDetail: AfterDetail?
+    /// Category the gallery should open on (from a tapped category chip).
+    var galleryCategoryRequest: String?
+    /// The locked word the store was opened for from the gallery; a video opens it first.
+    /// (From the viewer, the word on screen is used.)
+    var unlockFocusID: String?
+    @ObservationIgnored private var adsPrepared = false
+
+    init(source: ContentSource = BundleContentSource(), store: UserLibraryStore = UserLibraryStore()) {
         var error: String?
         let library: ContentLibrary
         do {
@@ -54,7 +74,7 @@ final class AppModel {
         self.loadError = error
         self.monetization = monetization
         self.appInfo = AppInfo.load()
-        self.store = UserLibraryStore()
+        self.store = store
         self.purchases = PurchaseManager(config: monetization)
 
         applyOrder()
@@ -75,11 +95,22 @@ final class AppModel {
     /// Called once the start screen has gone.
     func didEnterViewer() {
         announceFreeWordsIfNew()
+    }
+
+    /// Starts Google's consent message, the tracking question and the ad SDK.
+    /// Not at launch: only after a few words have been seen, or as soon as the
+    /// person reaches for something ads pay for (a locked word, the store, a video).
+    func ensureAdsPrepared() {
+        guard !adsPrepared else { return }
+        adsPrepared = true
         Task {
             await rewardedAds.prepare(config: monetization.rewarded,
                                       bannerWanted: monetization.banner.effectiveAdUnitID != nil)
         }
     }
+
+    /// Words seen in a session before the consent message may appear.
+    static let wordsBeforeAdConsent = 4
 
     /// Called whenever the app comes back to the front (a new day may have started).
     func didBecomeActive() {
@@ -130,6 +161,7 @@ final class AppModel {
     func open(_ item: Onomatopoeia) {
         isGalleryPresented = false
         isCollectionPresented = false
+        isStudyPresented = false
         jump(to: item.id)
     }
 
@@ -137,8 +169,33 @@ final class AppModel {
         guard let id else { return }
         store.markViewed(id)
         prefetchNeighbours(of: id)
+        pagesThisSession += 1
+        if pagesThisSession >= Self.wordsBeforeAdConsent { ensureAdsPrepared() }
+        // Only words the person can actually read count towards the rating prompt.
+        guard let item = library.item(id: id), isUnlocked(item) else { return }
         viewsThisSession += 1
         considerReviewPrompt()
+    }
+
+    // MARK: Meaning sheet
+
+    /// Closes the meaning sheet, then opens `next` once it has gone.
+    func dismissDetail(then next: AfterDetail) {
+        pendingAfterDetail = next
+        detailItem = nil
+    }
+
+    /// RootView calls this from the sheet's onDismiss.
+    func detailDidDismiss() {
+        guard let next = pendingAfterDetail else { return }
+        pendingAfterDetail = nil
+        switch next {
+        case .paywall:
+            isPaywallPresented = true
+        case .gallery(let categoryID):
+            galleryCategoryRequest = categoryID
+            isGalleryPresented = true
+        }
     }
 
     // MARK: Rating prompt
@@ -155,7 +212,8 @@ final class AppModel {
               store.viewedIDs.count >= 20,
               viewsThisSession >= 8,
               detailItem == nil, shareImage == nil,
-              !isPaywallPresented, !isGalleryPresented, !isCollectionPresented else { return }
+              !isPaywallPresented, !isGalleryPresented, !isCollectionPresented,
+              !isStudyPresented else { return }
         store.markReviewPrompted(version: version)
         reviewRequest += 1
     }
@@ -185,6 +243,7 @@ final class AppModel {
         if isUnlocked(item) {
             detailItem = item
         } else {
+            ensureAdsPrepared()
             isPaywallPresented = true
         }
     }
@@ -209,18 +268,47 @@ final class AppModel {
         pronunciation.play(item)
     }
 
+    /// Reads an example sentence aloud.
+    func speakExample(_ text: String) {
+        pronunciation.speed = store.speechSpeed
+        pronunciation.playsInSilentMode = store.playsInSilentMode
+        pronunciation.speak(text: text)
+    }
+
     func toggleFavorite(_ item: Onomatopoeia) {
         let wasFavorite = store.isFavorite(item.id)
         store.toggleFavorite(item.id)
         showToast(wasFavorite ? "Removed from your collection" : "Added to your collection")
     }
 
-    func share(_ item: Onomatopoeia, format: ShareFormat) {
+    /// Double-tap on an artwork: keeps it (never removes, so a stray double-tap is harmless).
+    func favoriteByDoubleTap(_ item: Onomatopoeia) {
+        store.markGesturesLearned()
+        guard !store.isFavorite(item.id) else { return }
+        store.toggleFavorite(item.id)
+        showToast("Added to your collection")
+    }
+
+    /// The image plus a caption and link, ready for the share sheet.
+    func makeShareImage(_ item: Onomatopoeia, format: ShareFormat) -> ShareImage? {
         guard let image = ShareImageService.render(item, format: format) else {
             showToast("The image couldn't be created")
-            return
+            return nil
         }
-        shareImage = ShareImage(image: image, title: "\(item.japanese) \(item.romaji)")
+        return ShareImage(image: image,
+                          title: shareCaption(for: item),
+                          link: appInfo.appStorePage ?? appInfo.website)
+    }
+
+    /// "ゴロゴロ (goro goro): Thunder rumbling. Found in MATOPE"
+    func shareCaption(for item: Onomatopoeia) -> String {
+        var caption = "\(item.japanese) (\(item.romaji.lowercased()))"
+        if !item.primaryTranslation.isEmpty { caption += ": \(item.primaryTranslation)" }
+        return caption + ". Found in MATOPE"
+    }
+
+    func share(_ item: Onomatopoeia, format: ShareFormat) {
+        if let share = makeShareImage(item, format: format) { shareImage = share }
     }
 
     func save(_ item: Onomatopoeia, format: ShareFormat) {
@@ -279,19 +367,34 @@ final class AppModel {
     private struct EarnedKey: Equatable {
         let packs: Set<String>
         let allowance: Int
+        let priority: [String]
     }
 
+    /// The free allowance goes first to words the person chose with a video
+    /// (the locked word they were looking at), then to the next locked words
+    /// in curated order.
     private var earnedIDs: Set<String> {
-        let key = EarnedKey(packs: purchases.unlockedPackIDs, allowance: freeWordAllowance)
+        let key = EarnedKey(packs: purchases.unlockedPackIDs, allowance: freeWordAllowance,
+                            priority: store.priorityUnlockIDs)
         if let cache = earnedCache, cache.key == key { return cache.ids }
-        var ids = Set<String>()
-        if key.allowance > 0 {
-            for item in library.items where !purchases.isUnlocked(item) {
-                ids.insert(item.id)
-                if ids.count >= key.allowance { break }
-            }
-        }
+        let ids = Self.earnedIDs(items: library.items, allowance: key.allowance, priority: key.priority,
+                                 isPurchased: { [purchases] in purchases.isUnlocked($0) })
         earnedCache = (key, ids)
+        return ids
+    }
+
+    /// Pure version of the rule above, so it can be tested.
+    static func earnedIDs(items: [Onomatopoeia], allowance: Int, priority: [String],
+                          isPurchased: (Onomatopoeia) -> Bool) -> Set<String> {
+        guard allowance > 0 else { return [] }
+        var ids = Set<String>()
+        let byID = Dictionary(items.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        for id in priority where ids.count < allowance {
+            if let item = byID[id], !isPurchased(item) { ids.insert(id) }
+        }
+        for item in items where ids.count < allowance && !isPurchased(item) {
+            ids.insert(item.id)
+        }
         return ids
     }
 
@@ -323,24 +426,55 @@ final class AppModel {
 
     var adBarHeight: CGFloat { showsBanner ? BannerAdSize.height : 0 }
 
+    /// A purchase also takes the ad bar away (when the bar is in use).
+    var purchaseRemovesAds: Bool {
+        let banner = monetization.banner
+        return banner.effectiveAdUnitID != nil && banner.hideForPurchasers
+    }
+
+    /// Label for the way into the store, kept visible for anyone who hasn't bought anything.
+    var paywallEntryTitle: String {
+        purchaseRemovesAds && !purchases.hasPurchasedAnything ? "More Words & No Ads" : "More Words"
+    }
+
     // MARK: Reward video
 
     var canWatchRewardedVideo: Bool {
         rewardedAds.isAvailable && lockedCount > 0
     }
 
-    /// Plays a reward video; when watched to the end, the next words open for good.
+    /// The locked word a reward video would open first, if any.
+    var videoTarget: Onomatopoeia? {
+        let focused = unlockFocusID.flatMap { library.item(id: $0) }
+        return [focused, currentItem].compactMap { $0 }.first { !isUnlocked($0) }
+    }
+
+    /// Plays a reward video; when watched to the end, words open for good:
+    /// first the locked word on screen (if any), then the next locked words.
     func watchRewardedVideo(completion: ((Bool) -> Void)? = nil) {
         let words = monetization.rewarded.wordsPerVideo
         guard rewardedAds.isReady else {
+            ensureAdsPrepared()
             showToast("No video right now. Please try again in a moment.")
             completion?(false)
             return
         }
+        let chosen = videoTarget
         rewardedAds.show(onReward: { [weak self] in
-            self?.store.recordRewardedVideo()
+            guard let self else { return }
+            if let chosen, words > 0 { self.store.addPriorityUnlock(chosen.id) }
+            self.store.recordRewardedVideo()
         }, onFinish: { [weak self] earned in
-            if earned { self?.showToast("\(words) words unlocked") }
+            guard let self else { return }
+            if earned {
+                if let chosen, words > 1 {
+                    self.showToast("\(chosen.japanese) is open, plus \(words - 1) more")
+                } else if let chosen, words == 1 {
+                    self.showToast("\(chosen.japanese) is open")
+                } else {
+                    self.showToast(words == 1 ? "1 word unlocked" : "\(words) words unlocked")
+                }
+            }
             completion?(earned)
         })
     }

@@ -160,7 +160,7 @@ struct SettingsView: View {
         Section {
             LabeledContent("Words open",
                            value: "\(model.library.items.count - model.lockedCount) of \(model.library.items.count)")
-            Button("More Words") { showPaywall = true }
+            Button(model.paywallEntryTitle) { showPaywall = true }
             Button {
                 restoring = true
                 restoreNotice = nil
