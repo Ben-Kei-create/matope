@@ -24,14 +24,17 @@ No range touches the 200 words already in the app (00001–00200).
 | barney | 361 | 643 | 00514–00597, 00739–00794, 00830–00889, 00901–01011, 01019–01029, 01254–01304, 01311–01379, 01400–01504, 01514–01530, 01772–01788, 01974–01984, 01999–02010, 02014–02038, 02077–02090 |
 | carla | 85 | 235 | 00261–00289, 00442–00452, 00498–00583, 00693–00703, 01362–01378, 01484–01497, 01510–01520, 01538–01549, 01601–01611, 01877–01887, 02308–02318, 02417–02427 |
 
-## Example sentences (speech-recognition check of all 2,844 files, 2026-12-21)
+## Example sentences (speech-recognition check of all 2,844 files, 2026-12-22)
 
-- Every file's ID and sentence match the example lists, and no file holds another sentence.
-- 1.0–4.0 s each. About 40% start speaking at the very first sample (no lead-in silence);
-  recognition was no worse for those, so this is probably just tight trimming.
-- 445 files were transcribed poorly, mostly the first word of the sentence. That is
-  likely the recogniser, but worth a listen in case a kanji was misread, e.g.
-  00009_01 お腹が, 00103_01 秋の夜, 00128_01 梅雨は, 00540_01 走る, 00809_01 狼が.
+Second version: every sentence was converted to hiragana before reading (kango pack
+readings fixed with furigana). The first version had kanji misreadings and was replaced.
+
+- Every file's ID matches the example lists; 0.98–3.95 s each.
+- No file holds another sentence.
+- Recognition agreement rose from 0.71 to 0.77 on average; poorly recognised files fell
+  from 445 to 254 (app words: 30 to 12). The old misreadings (お腹が, 秋の夜, 梅雨は,
+  走る, 狼が) are gone. What remains looks like the recogniser guessing kanji from kana,
+  but a quick listen is worth it for 00183_01 どっしり and 00052_01 金魚がスイスイ.
 
 ### Flagged files
 
