@@ -23,6 +23,20 @@ struct DetailView: View {
                                  primary: primary, secondary: secondary)
                 }
 
+                let pairs = model.pairs(for: item)
+                if !pairs.isEmpty {
+                    VStack(alignment: .leading, spacing: 14) {
+                        SectionLabel(text: "Compare  ·  聞き比べ", color: secondary)
+                        ForEach(pairs) { pair in
+                            SoundPairPanel(pair: pair, ink: primary, muted: secondary) { locked in
+                                // The store opens once this sheet has finished closing.
+                                model.unlockFocusID = locked.id
+                                model.dismissDetail(then: .paywall)
+                            }
+                        }
+                    }
+                }
+
                 if !item.categoryIds.isEmpty {
                     VStack(alignment: .leading, spacing: 10) {
                         SectionLabel(text: "Category", color: secondary)
@@ -100,6 +114,15 @@ struct DetailView: View {
                     } label: {
                         Label("Listen", systemImage: "speaker.wave.2")
                             .font(MatopeFont.mono(12, bold: true))
+                    }
+                    if WordHaptics.isSupported && model.store.hapticsEnabled {
+                        Button {
+                            model.feel(item, force: true)
+                        } label: {
+                            Image(systemName: "hand.tap")
+                        }
+                        .accessibilityLabel("Feel")
+                        .accessibilityHint("Plays this word's vibration")
                     }
                     Button {
                         model.toggleFavorite(item)

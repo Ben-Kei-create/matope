@@ -26,6 +26,13 @@ struct RootView: View {
         .onChange(of: model.reviewRequest) { _, _ in
             requestReview()
         }
+        .onOpenURL { url in
+            if showsStart {
+                withAnimation(.easeInOut(duration: 0.55)) { showsStart = false }
+                model.didEnterViewer()
+            }
+            model.handle(url)
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { model.didBecomeActive() }
         }
@@ -73,6 +80,9 @@ struct RootView: View {
         .fullScreenCover(isPresented: $model.isStudyPresented) {
             StudyView().environment(model)
         }
+        .fullScreenCover(isPresented: $model.isSenseMapPresented) {
+            SenseMapView().environment(model)
+        }
     }
 }
 
@@ -96,6 +106,12 @@ private struct TopChrome: View {
                 }
             }
             Spacer()
+            Button {
+                model.isSenseMapPresented = true
+            } label: {
+                Image(systemName: "circle.hexagongrid")
+            }
+            .accessibilityLabel("Sense Map")
             Button {
                 model.isStudyPresented = true
             } label: {

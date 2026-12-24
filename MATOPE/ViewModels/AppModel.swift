@@ -19,6 +19,10 @@ final class AppModel {
     }
 
     let library: ContentLibrary
+    /// Where each word sits on the Sense Map.
+    let senseMap: SenseMap
+    /// Words that differ only by ゛ or ゜ (キラキラ / ギラギラ), for side-by-side listening.
+    let soundPairs: [SoundPair]
     let monetization: MonetizationConfig
     let appInfo: AppInfo
     let store: UserLibraryStore
@@ -27,6 +31,9 @@ final class AppModel {
     let rewardedAds = RewardedAdService()
     /// Study mode progress (spaced repetition), on the device only.
     let study = StudyStore()
+    /// Writes today's words for the widget and the sticker images for Messages.
+    private let sharedExporter = SharedContentExporter()
+    @ObservationIgnored private var sharedRefreshToken = 0
     let loadError: String?
 
     /// Words in viewer order.
@@ -41,6 +48,7 @@ final class AppModel {
     var isCollectionPresented = false
     var isPaywallPresented = false
     var isStudyPresented = false
+    var isSenseMapPresented = false
     var shareImage: ShareImage?
     var toast: String?
     /// Changes when it's a good moment to ask for a rating (RootView shows the system prompt).
@@ -76,6 +84,8 @@ final class AppModel {
         }
         let monetization = source.loadMonetization()
         self.library = library
+        self.senseMap = SenseMap.load()
+        self.soundPairs = SoundPairFinder.pairs(in: library.items)
         self.loadError = error
         self.monetization = monetization
         self.appInfo = AppInfo.load()
@@ -95,6 +105,42 @@ final class AppModel {
     func start() async {
         store.recordLaunch()
         await purchases.start()
+        refreshSharedContent(after: 1.5)
+    }
+
+    /// Updates the widget's words and the sticker drawer a moment from now
+    /// (several changes in a row cause one update).
+    func refreshSharedContent(after delay: TimeInterval = 0.8) {
+        sharedRefreshToken += 1
+        let token = sharedRefreshToken
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
+            guard token == sharedRefreshToken else { return }
+            await sharedExporter.update(model: self)
+        }
+    }
+
+    // MARK: Links
+
+    /// matope://word/00001 (from the widget) opens that word; matope://map opens the Sense Map.
+    func handle(_ url: URL) {
+        guard url.scheme?.lowercased() == "matope" else { return }
+        switch url.host?.lowercased() {
+        case "word":
+            let id = url.pathComponents.first { $0 != "/" } ?? ""
+            guard let item = library.item(id: id) else { return }
+            detailItem = nil
+            isPaywallPresented = false
+            open(item)
+        case "map":
+            detailItem = nil
+            isGalleryPresented = false
+            isCollectionPresented = false
+            isStudyPresented = false
+            isSenseMapPresented = true
+        default:
+            break
+        }
     }
 
     /// Called once the start screen has gone.
@@ -120,6 +166,7 @@ final class AppModel {
     /// Called whenever the app comes back to the front (a new day may have started).
     func didBecomeActive() {
         rewardedVideoTick += 1  // a new day may have reset the video limit
+        refreshSharedContent()
         let day = store.freeDayIndex()
         guard day != freeDay else { return }
         freeDay = day
@@ -168,6 +215,7 @@ final class AppModel {
         isGalleryPresented = false
         isCollectionPresented = false
         isStudyPresented = false
+        isSenseMapPresented = false
         jump(to: item.id)
     }
 
@@ -219,7 +267,7 @@ final class AppModel {
               viewsThisSession >= 8,
               detailItem == nil, shareImage == nil,
               !isPaywallPresented, !isGalleryPresented, !isCollectionPresented,
-              !isStudyPresented else { return }
+              !isStudyPresented, !isSenseMapPresented else { return }
         store.markReviewPrompted(version: version)
         reviewRequest += 1
     }
@@ -230,6 +278,7 @@ final class AppModel {
         let outcome = await purchases.purchase(product)
         if outcome == .purchased {
             showToast("Unlocked. Thank you.")
+            refreshSharedContent()
             return true
         }
         return false
@@ -275,6 +324,46 @@ final class AppModel {
         pronunciation.play(item)
     }
 
+    /// The word's own vibration (Core Haptics). `force` plays it even when
+    /// "Feel each word" is off, for the moment the setting is switched on.
+    func feel(_ item: Onomatopoeia, force: Bool = false) {
+        guard store.hapticsEnabled, force || store.wordHapticsEnabled else { return }
+        WordHaptics.shared.play(item)
+    }
+
+    /// True when a tap should play the word's own vibration rather than the plain tap.
+    var playsWordHaptics: Bool {
+        WordHaptics.isSupported && store.hapticsEnabled && store.wordHapticsEnabled
+    }
+
+    /// The pairs this word belongs to.
+    func pairs(for item: Onomatopoeia) -> [SoundPair] {
+        soundPairs.filter { $0.light.id == item.id || $0.marked.id == item.id }
+    }
+
+    @ObservationIgnored private var compareToken = 0
+
+    /// Plays one word of a pair: its sound and its vibration.
+    func hearAndFeel(_ item: Onomatopoeia) {
+        compareToken += 1
+        speak(item)
+        feel(item)
+    }
+
+    /// Plays the lighter word, then the marked one, so the difference is easy to hear.
+    func playBoth(_ pair: SoundPair) {
+        compareToken += 1
+        let token = compareToken
+        speak(pair.light)
+        feel(pair.light)
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 1_400_000_000)
+            guard token == compareToken else { return }
+            speak(pair.marked)
+            feel(pair.marked)
+        }
+    }
+
     // MARK: Voice
 
     /// Barney and Carla come with any purchase; Trencherd is free for everyone.
@@ -308,6 +397,7 @@ final class AppModel {
         let wasFavorite = store.isFavorite(item.id)
         store.toggleFavorite(item.id)
         showToast(wasFavorite ? "Removed from your collection" : "Added to your collection")
+        refreshSharedContent(after: 2)
     }
 
     /// Double-tap on an artwork: keeps it (never removes, so a stray double-tap is harmless).
@@ -316,6 +406,7 @@ final class AppModel {
         guard !store.isFavorite(item.id) else { return }
         store.toggleFavorite(item.id)
         showToast("Added to your collection")
+        refreshSharedContent(after: 2)
     }
 
     /// The image plus a caption and link, ready for the share sheet.
@@ -513,6 +604,7 @@ final class AppModel {
             if let chosen, words > 0 { self.store.addPriorityUnlock(chosen.id) }
             self.store.recordRewardedVideo()
             self.rewardedVideoTick += 1
+            self.refreshSharedContent()
         }, onFinish: { [weak self] earned in
             guard let self else { return }
             if earned {

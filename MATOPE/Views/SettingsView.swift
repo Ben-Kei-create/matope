@@ -187,12 +187,24 @@ struct SettingsView: View {
         Section {
             Toggle("Haptics", isOn: Binding(get: { store.hapticsEnabled },
                                             set: { store.setHapticsEnabled($0) }))
+            if WordHaptics.isSupported {
+                Toggle("Feel each word", isOn: Binding(get: { store.wordHapticsEnabled },
+                                                       set: { value in
+                                                           store.setWordHapticsEnabled(value)
+                                                           if value, let item = model.currentItem {
+                                                               model.feel(item, force: true)
+                                                           }
+                                                       }))
+                    .disabled(!store.hapticsEnabled)
+            }
             Toggle("Reduce motion", isOn: Binding(get: { store.reduceMotion },
                                                   set: { store.setReduceMotion($0) }))
         } header: {
             Text("Feel")
         } footer: {
-            Text("Reduce motion also turns on by itself when it's on in iOS Settings.")
+            Text(WordHaptics.isSupported
+                 ? "Feel each word: every word has its own vibration, like a heartbeat for ドキドキ. Reduce motion also turns on by itself when it's on in iOS Settings."
+                 : "Reduce motion also turns on by itself when it's on in iOS Settings.")
         }
     }
 

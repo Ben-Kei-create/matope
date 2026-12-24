@@ -46,7 +46,11 @@ struct ArtworkPageView: View {
             HeartPop(token: heartToken, color: item.primaryText)
         }
         .background(item.background)
-        .matopeHaptic(.impact(flexibility: .soft, intensity: 0.6), trigger: playCount)
+        // The plain tap, for phones without Core Haptics or with "Feel each word" off;
+        // otherwise the word's own vibration plays from `tapped`.
+        .sensoryFeedback(.impact(flexibility: .soft, intensity: 0.6), trigger: playCount) { _, _ in
+            model.store.hapticsEnabled && !model.playsWordHaptics
+        }
     }
 
     // MARK: Layouts — chosen per word in JSON (style.layout)
@@ -332,6 +336,7 @@ struct ArtworkPageView: View {
             lastTap = now
             playCount += 1
             if model.store.pronounceOnTap { model.speak(item) }
+            if model.playsWordHaptics { model.feel(item) }
             glimpseToken += 1
             let token = glimpseToken
             withAnimation(.easeOut(duration: 0.35)) { showGlimpse = true }
