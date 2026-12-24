@@ -53,11 +53,31 @@ struct RootView: View {
         .overlay(alignment: .top) { TopChrome().opacity(showsStart ? 0 : 1) }
         .overlay(alignment: .bottom) { BottomChrome().opacity(showsStart ? 0 : 1) }
         .overlay(alignment: .top) {
+            if let message = model.faintNotice {
+                Text(message)
+                    .font(MatopeFont.monoFixed(10))
+                    .tracking(1.5)
+                    .foregroundStyle((item?.secondaryText ?? .white).opacity(0.85))
+                    .padding(.top, 58)
+                    .transition(.opacity.combined(with: .offset(y: -6)))
+                    .allowsHitTesting(false)
+            }
+        }
+        .overlay {
+            if let related = model.relatedItem {
+                RelatedPanel(item: related)
+                    .transition(.opacity)
+                    .zIndex(2)
+            }
+        }
+        .overlay(alignment: .top) {
             if let message = model.toast {
                 ToastView(message: message).padding(.top, 52)
             }
         }
         .animation(.spring(duration: 0.35), value: model.toast)
+        .animation(.easeInOut(duration: 0.4), value: model.faintNotice)
+        .animation(.spring(duration: 0.4, bounce: 0.15), value: model.relatedItem?.id)
         .matopeHaptic(.impact(weight: .light), trigger: model.store.favoriteIDs.count)
         .preferredColorScheme((item?.isDarkBackground ?? true) ? .dark : .light)
         .sheet(item: $model.detailItem, onDismiss: { model.detailDidDismiss() }) { detail in
@@ -159,7 +179,7 @@ private struct BottomChrome: View {
                         .phaseAnimator([0.0, -6.0]) { content, y in
                             content.offset(y: y)
                         } animation: { _ in .easeInOut(duration: 0.9) }
-                    Text("swipe up for meaning")
+                    Text("swipe up for meaning  ·  pull down for related")
                         .font(MatopeFont.monoFixed(10))
                         .tracking(1)
                     Text("tap to hear  ·  double-tap to keep")

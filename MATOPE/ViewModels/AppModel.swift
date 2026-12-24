@@ -49,6 +49,10 @@ final class AppModel {
     var isPaywallPresented = false
     var isStudyPresented = false
     var isSenseMapPresented = false
+    /// The word whose related words are showing (pulled down from the top of the viewer).
+    var relatedItem: Onomatopoeia?
+    /// A faint line at the top of the viewer, e.g. when a word has no related words.
+    private(set) var faintNotice: String?
     var shareImage: ShareImage?
     var toast: String?
     /// Changes when it's a good moment to ask for a rating (RootView shows the system prompt).
@@ -216,6 +220,7 @@ final class AppModel {
         isCollectionPresented = false
         isStudyPresented = false
         isSenseMapPresented = false
+        relatedItem = nil
         jump(to: item.id)
     }
 
@@ -267,7 +272,7 @@ final class AppModel {
               viewsThisSession >= 8,
               detailItem == nil, shareImage == nil,
               !isPaywallPresented, !isGalleryPresented, !isCollectionPresented,
-              !isStudyPresented, !isSenseMapPresented else { return }
+              !isStudyPresented, !isSenseMapPresented, relatedItem == nil else { return }
         store.markReviewPrompted(version: version)
         reviewRequest += 1
     }
@@ -334,6 +339,55 @@ final class AppModel {
     /// True when a tap should play the word's own vibration rather than the plain tap.
     var playsWordHaptics: Bool {
         WordHaptics.isSupported && store.hapticsEnabled && store.wordHapticsEnabled
+    }
+
+    // MARK: Related words
+
+    /// Words linked to this one: its sound pairs first (キラキラ → ギラギラ), then
+    /// the related words from the data. Each word once, never the word itself.
+    func relatedWords(for item: Onomatopoeia) -> [Onomatopoeia] {
+        var seen: Set<String> = [item.id]
+        var words: [Onomatopoeia] = []
+        for pair in pairs(for: item) {
+            let other = pair.other(than: item)
+            if seen.insert(other.id).inserted { words.append(other) }
+        }
+        for id in item.relatedIds {
+            if let other = library.item(id: id), seen.insert(other.id).inserted { words.append(other) }
+        }
+        return words
+    }
+
+    /// Pull down on the viewer: shows the word's related words, or says faintly that it has none.
+    func showRelated() {
+        guard let item = currentItem else { return }
+        store.markGesturesLearned()
+        if relatedWords(for: item).isEmpty {
+            showFaintNotice("No related words for \(item.japanese) yet")
+        } else {
+            relatedItem = item
+        }
+    }
+
+    /// Opens a word from the related panel: the word itself, or the store if it is locked.
+    func openRelated(_ other: Onomatopoeia) {
+        relatedItem = nil
+        if isUnlocked(other) {
+            jump(to: other.id)
+        } else {
+            unlockFocusID = other.id
+            ensureAdsPrepared()
+            isPaywallPresented = true
+        }
+    }
+
+    func showFaintNotice(_ message: String) {
+        faintNotice = message
+        let shown = message
+        Task {
+            try? await Task.sleep(nanoseconds: 1_800_000_000)
+            if faintNotice == shown { faintNotice = nil }
+        }
     }
 
     /// The pairs this word belongs to.
