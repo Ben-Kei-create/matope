@@ -130,7 +130,13 @@ struct DetailView: View {
                         Image(systemName: model.store.isFavorite(item.id) ? "heart.fill" : "heart")
                     }
                     .accessibilityLabel(model.store.isFavorite(item.id) ? "Remove from Favorites" : "Add to Favorites")
-                    Menu {
+                    // One tap shares the square image; hold for the story size or to save.
+                    Button {
+                        shareImage = model.makeShareImage(item, format: .square)
+                    } label: {
+                        Image(systemName: "square.and.arrow.up")
+                    }
+                    .contextMenu {
                         ForEach(ShareFormat.allCases) { format in
                             Button {
                                 shareImage = model.makeShareImage(item, format: format)
@@ -146,10 +152,9 @@ struct DetailView: View {
                                 Label("Save \(format.title)", systemImage: "square.and.arrow.down")
                             }
                         }
-                    } label: {
-                        Image(systemName: "square.and.arrow.up")
                     }
-                    .accessibilityLabel("Share or save the artwork")
+                    .accessibilityLabel("Share the artwork")
+                    .accessibilityHint("Touch and hold for more sizes or to save it")
                 }
                 .foregroundStyle(primary)
                 .padding(.top, 4)

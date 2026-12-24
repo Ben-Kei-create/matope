@@ -42,6 +42,14 @@ struct ArtworkPageView: View {
                     .transition(.opacity)
             }
         }
+        .overlay(alignment: .bottomTrailing) {
+            if !locked {
+                QuickShareButton(item: item)
+                    // Level with the swipe-up hint, in the corner, so the page stays art.
+                    .padding(.trailing, 14)
+                    .padding(.bottom, max(bottomInset - 34, 4))
+            }
+        }
         .overlay {
             HeartPop(token: heartToken, color: item.primaryText)
         }
@@ -350,6 +358,45 @@ struct ArtworkPageView: View {
 }
 
 /// A heart that rises and fades after a double-tap. Draws nothing at rest.
+/// One tap shares the word as an image with its caption and link (square 1:1).
+/// Hold for the story size or to save the image.
+private struct QuickShareButton: View {
+    @Environment(AppModel.self) private var model
+    let item: Onomatopoeia
+
+    var body: some View {
+        Button {
+            model.share(item, format: .square)
+        } label: {
+            Image(systemName: "square.and.arrow.up")
+                .font(.system(size: 15, weight: .light))
+                .foregroundStyle(item.secondaryText)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .contextMenu {
+            ForEach(ShareFormat.allCases) { format in
+                Button {
+                    model.share(item, format: format)
+                } label: {
+                    Label("Share \(format.title)", systemImage: "square.and.arrow.up")
+                }
+            }
+            Divider()
+            ForEach(ShareFormat.allCases) { format in
+                Button {
+                    model.save(item, format: format)
+                } label: {
+                    Label("Save \(format.title)", systemImage: "square.and.arrow.down")
+                }
+            }
+        }
+        .accessibilityLabel("Share \(item.japanese)")
+        .accessibilityHint("Shares the artwork. Touch and hold for more sizes or to save it.")
+    }
+}
+
 struct HeartPop: View {
     let token: Int
     let color: Color
