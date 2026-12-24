@@ -16,6 +16,9 @@
 			</array>
 		</dict>
 	</array>
+	<!-- Only standard HTTPS through Apple and Google frameworks: no export-compliance questions on each upload. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>GADApplicationIdentifier</key>
 	<string>$(ADMOB_APP_ID)</string>
 	<!-- Google's list of SKAdNetwork IDs for AdMob (developers.google.com/admob/ios/quick-start). -->

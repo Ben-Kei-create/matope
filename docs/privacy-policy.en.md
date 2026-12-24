@@ -27,6 +27,8 @@ MATOPE saves the following on your device so the app works the way you left it. 
 
 Deleting the app deletes this information.
 
+The Today's Word widget and the MATOPE stickers in Messages read a small set of files (the day's words and sticker images) that the app keeps in a folder shared only with them on your device. Agreeing to the sticker terms is also remembered on your device. Nothing is collected when you add the widget or send a sticker.
+
 Pronunciation uses the speech voices built into iOS on your device. Images you choose to save go to your photo library only when you tap Save Image and allow access; images you share go only where you send them.
 
 ## 2. Advertising (Google AdMob)

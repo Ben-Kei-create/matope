@@ -3,7 +3,7 @@
 プライバシーポリシー、App Store Connect（ASC）の「Appのプライバシー」回答、App内課金の表示名と説明文、ポリシーを載せる場所の案をまとめたものです。すべて下書きで、公開・申請・設定変更はまだしていません。
 
 - ポリシー本文：`docs/privacy-policy.en.md`（英語・審査用の本命）、`docs/privacy-policy.ja.md`（日本語）
-- 確認した時点のコード：main `1a93bc5`（2026-12-20）
+- 確認した時点のコード：main `1a93bc5`（2026-12-20）。2026-12-25 に新機能（感覚マップ・振動・聞き比べ・ウィジェット・ステッカー）を含めて見直し、7・8章を追加
 
 ---
 
@@ -145,3 +145,74 @@ A にする場合の流れ（本人の作業）：
 5. ASC の「マーケティングURL」を `https://ben-kei-create.github.io/` にすると、app-ads.txt の確認が通る
 
 言っていただければ、ページ用のファイル一式（index.md と app-ads.txt の置き場所）をこちらで用意します。リポジトリ作成と公開はご本人の操作です。
+
+---
+
+## 7. App Store の掲載文（2026-12-25 追加）
+
+文字数の上限：名前 30、サブタイトル 30、プロモーションテキスト 170、キーワード 100（カンマ区切り、空白なし）、説明 4,000。
+
+### 英語（米国）＝主な言語
+
+- **名前：** MATOPE
+- **サブタイトル：** Japanese Sounds as Art（22文字）
+- **プロモーションテキスト：** Feel Japanese beyond words. Tap a word to hear it, feel its vibration, and swipe up for what it means. Words 1–100 are free.（124文字）
+- **キーワード：** `onomatopoeia,japanese,learn japanese,manga,anime,kana,vocabulary,words,art,sounds,language,study`（96文字）
+- **説明：**
+
+> Japanese has a word for how things sound, look and feel: キラキラ for sparkling, ふわふわ for fluffy, ドキドキ for a pounding heart. MATOPE shows each one as a work of art, with its own colors, typeface and illustration.
+>
+> - Tap a word to hear it read aloud, and feel its own vibration: a heartbeat for ドキドキ, soft swells for ふわふわ.
+> - Swipe up for the meaning, nuance and an example sentence with romaji and English.
+> - Pull down for related words, and hear pairs like キラキラ and ギラギラ side by side to learn what the small marks change.
+> - Explore the Sense Map, where every word sits between soft and hard, sound and manner. It lights up as you open more words.
+> - Study mode: look at a set of new words, then answer short questions, with spaced review.
+> - Keep your favorites, share any word as an image, and put today's word on your Home Screen with the widget.
+> - Send words as stickers in Messages.
+>
+> Words 1–100 are free. Open more for free by watching a short video, or unlock every word and remove ads with a single purchase.
+>
+> No account. Your favorites and history stay on your iPhone.
+
+### 日本語（任意。日本のストアにも出すなら）
+
+- **名前：** MATOPE（マトペ）
+- **サブタイトル：** オノマトペを、アートで味わう
+- **プロモーションテキスト：** 語をタップすると音と振動。上にスワイプで意味。最初の100語は無料。
+- **キーワード：** `オノマトペ,擬音語,擬態語,日本語,英語,イラスト,単語,学習,アート,漫画`
+- **説明：** 英語の説明を日本語に置きかえたもので可。アプリの画面は英語なので、説明の最初に「アプリ内の表示は英語です」と一言入れるのがおすすめ。
+
+### スクリーンショット（必須）
+
+- iPhone 6.9インチ（1320×2868 または 1290×2796）を3〜10枚。おすすめの順番：①キラキラの鑑賞画面 ②詳細画面（意味と例文） ③感覚マップ ④聞き比べ ⑤ギャラリー ⑥Studyモード
+- iMessage拡張を入れる場合は、メッセージアプリでステッカーを開いた画面（iMessage用の枠）
+- 撮るときは広告バーが出ないよう、StoreKitのテスト購入を済ませた状態で撮るときれいです
+
+---
+
+## 8. リリースまでの残り（2026-12-25 時点）
+
+コード・データ・文面でこちらができることは終わっています。残りは画像と、本人の操作だけです。
+
+### 画像（残り）
+
+| 何 | どこに | メモ |
+|---|---|---|
+| App Store のスクリーンショット | ASC | 上の7章 |
+| iMessage App Icon（横長、1024×768 を含む一式） | `MATOPEStickers/Assets.xcassets` | iMessage拡張を入れる場合だけ。`docs/NEW_FEATURES.md` 5章 |
+| 語のイラスト | `MATOPE/Resources/Artwork/` | 今の200語はすべてそろっている。次の巻（201語目〜）の絵は `WordBank/artwork/` に作成中のものがある |
+
+### 録り直し（音声）
+
+- 例文を直した5文（`docs/RERECORD_EXAMPLES.txt`）。録れるまでは iPhone の音声が読みます。録ったら `MATOPE/Resources/Audio/examples/<番号>_trencherd.m4a` に置き、`MATOPETests/DataIntegrityTests.swift` の `examplesAwaitingRecording` から消す
+
+### 本人の操作
+
+1. Macで `git pull` → ビルドとテスト（⌘U）
+2. ウィジェット・ステッカーのターゲット追加と App Group（`docs/NEW_FEATURES.md` 3〜5章）
+3. ASC：アプリの作成、掲載文（7章）、スクリーンショット、「Appのプライバシー」（3章）、年齢区分、課金商品 `com.benkeicreate.matope.lifetime` の作成と**値段**（4章）、審査メモ（5章）
+4. ASC でアプリができたら、App Store ID を `MATOPE/Resources/Data/app.json` の `appStoreID` に入れる（評価・共有ボタンが出る）
+5. GiveTeX のプライバシーページ（`https://www.givetex.org/apps/matope/privacy/`）が公開されているかの確認。ここからは開けなかったため未確認。`docs/privacy-policy.*.md` にウィジェットとステッカーの一文を足したので、ページにも同じ一文を
+6. app-ads.txt：ASC のマーケティングURL（`https://www.givetex.org/apps/matope/`）のドメイン直下（`https://www.givetex.org/app-ads.txt`）に AdMob の1行があるか確認
+7. ステッカー規約（`docs/STICKER_TERMS.md`）の文面の確認
+8. Archive → TestFlight → 審査に提出
