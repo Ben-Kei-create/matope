@@ -189,11 +189,11 @@ struct StudyView: View {
             }
             VStack(alignment: .leading, spacing: 6) {
                 Toggle(isOn: Binding(get: { study.listeningEnabled }, set: { study.setListeningEnabled($0) })) {
-                    Text("Sound and listening")
+                    Text("Sound")
                         .font(MatopeFont.serif(19))
                 }
                 .tint(Paper.ink)
-                Text("Plays each word and adds “what do you hear?” questions. Turn off when you can't use sound.")
+                Text("Plays each new word, and some questions play their sentence for you to listen and pick. Turn off when you can't use sound.")
                     .font(MatopeFont.mono(10))
                     .foregroundStyle(Paper.muted)
             }
@@ -236,7 +236,7 @@ struct StudyView: View {
                 .font(MatopeFont.mono(9, bold: true))
                 .tracking(2)
                 .foregroundStyle(Paper.muted)
-            Text("First you meet the session's new words, one card at a time. Then they come back as questions, mixed with words due for review, in a different order and in different forms. A word you miss comes back at the end. Each word you know returns after a longer gap: minutes, then a day, then days and weeks.")
+            Text("First you meet the session's new words, one card at a time. Then each comes back in one of its example sentences with the word left out, mixed with words due for review. Read the English underneath and pick the word that fits from four. Some questions play the sentence first, so you listen for the word. A word you miss comes back at the end. Each word you know returns after a longer gap: minutes, then a day, then days and weeks.")
                 .font(MatopeFont.serif(17))
                 .foregroundStyle(Paper.ink.opacity(0.85))
         }

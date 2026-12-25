@@ -26,7 +26,8 @@ final class StudyStore {
     private(set) var newPerSession = 10
     /// Due reviews mixed into the check, at most.
     private(set) var reviewsPerSession = 10
-    /// Listening questions (sound → word). Off when the person can't use sound.
+    /// Sound in study: each new word, and the example sentence after an answer.
+    /// Off when the person can't use sound.
     private(set) var listeningEnabled = true
 
     static let newOptions = [10, 15, 20]

@@ -80,4 +80,23 @@ final class StudyTests: XCTestCase {
         store.setNewPerSession(20)
         XCTAssertEqual(StudyStore(defaults: defaults).newPerSession, 20)
     }
+
+    // MARK: Fill the gap
+
+    func testClozeCutsTheSentenceAtTheWord() {
+        XCTAssertEqual(StudyCloze.split("星がキラキラ光っている。", around: "キラキラ"), ["星が", "光っている。"])
+    }
+
+    func testRepeatedWordBecomesOneGap() {
+        XCTAssertEqual(StudyCloze.split("子馬がぽっくりぽっくり歩く。", around: "ぽっくり"), ["子馬が", "歩く。"])
+        XCTAssertEqual(StudyCloze.split("ドンとたたいて、またドン。", around: "ドン"), ["", "とたたいて、また", "。"])
+    }
+
+    func testHiraganaAndKatakanaCountAsTheSameWord() {
+        XCTAssertEqual(StudyCloze.split("胸がどきどきする。", around: "ドキドキ"), ["胸が", "する。"])
+    }
+
+    func testNoGapWhenTheWordIsMissing() {
+        XCTAssertNil(StudyCloze.split("雨が降っている。", around: "ザーザー"))
+    }
 }

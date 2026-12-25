@@ -2,40 +2,36 @@
 
 Opened from the stacked-cards button at the top of the viewer.
 
-## What the big apps do, and what MATOPE takes
+## How a session works (rebuilt 2026-12-25 on the owner's word)
 
-| App | Mainstream pattern | In MATOPE |
-| --- | --- | --- |
-| Anki | Spaced repetition; four grades Again / Hard / Good / Easy with the next interval shown under each button; learning steps 1 min → 10 min → 1 day | Same grades and labels on recall cards; SM-2 based scheduler with Anki's default steps (`StudyScheduler.swift`) |
-| Quizlet Learn | Recognition first (multiple choice), recall later; missed terms come back at the end of the round; trickier wrong answers from related terms | Young words get 4-choice questions, settled words (7+ days) get recall cards; wrong answers drawn from the same category first |
-| Duolingo | Progress bar on top, answer banner sliding up from the bottom with the right answer and Continue, listening questions with a "can't listen now" switch | Same layout; "Sound and listening" switch in Study options |
-| Memrise / Drops / Quizlet Learn | New words are presented as a set before they are tested; short sessions | 10+ intro cards first, then the questions in mixed order |
+Owner: 「問題モードって、例文の中に入る言葉を入れる4択だけでいいのでは？」 → one question type only. Then: 「音声つきの問題と、音声がない問題を出すかんじ（duolingoとかもそうじゃない？）」.
 
-Left out on purpose (from the original brief): streaks, XP, leagues, hearts, reminders.
+1. **Meet:** the session's new words, 10 / 15 / 20 (setting, minimum 10), one card each: artwork, word, romaji, meaning, example, sound. "NEW WORD 3 / 10", Back allowed. Words already seen in the viewer come first. Each new word is shown once, before it is asked.
+2. **Fill the gap:** every new word once + due reviews (up to 10 / 20 / 30, setting), shuffled together. The word shown last is never asked first.
+   - One of the word's example sentences, with the word taken out (`＿＿＿`). Several appearances (ぽっくりぽっくり) make one gap, and ひらがな / カタカナ count as the same word.
+   - The English sentence underneath.
+   - Four words to pick from: the answer and three others with different meanings, same category first.
+   - About 2 in 5 questions play the sentence as they appear ("LISTEN AND FILL THE GAP", with a replay button). The rest are read only. Either way the sentence is played once answered, with the word back in place and the romaji shown. With the Sound switch off, all questions are read only and nothing plays.
+3. Right = Good, a miss = Again (scheduler unchanged: SM-2 with Anki's default steps). A missed word comes back at the end, in another of its sentences when it has one (at most twice).
 
-## How a session is built (changed 2026-12-21 after the owner's feedback)
+Removed on 2026-12-25: meaning choice, word-from-English choice, "what do you hear?" (word only), recall cards with Again / Hard / Good / Easy, and the "quick check" screen between the two parts.
 
-Owner: asking a word right after its intro card is pointless ("さっき見たやん"); show a list of words first, then ask; 5 is too few, at least 10.
-
-1. **Meet:** the session's new words, 10 / 15 / 20 (setting, minimum 10), one card each: artwork, word, romaji, meaning, example, sound. "NEW WORD 3 / 10", Back allowed. Words already seen in the viewer come first.
-2. **Checkpoint:** "10 new words met. Now N questions, in mixed order."
-3. **Check:** every new word once + due reviews (up to 10 / 20 / 30, setting), shuffled together. The word shown last is never asked first, so each new word comes at least a few cards after its intro.
-   - New and learning words: meaning choice, word choice (from English) or listening.
-   - Graduated words: recall cards graded Again / Hard / Good / Easy (always from a 7-day interval).
-4. A miss is recorded as Again and the word is added at the end in another form (at most twice).
-
-Question count = new words + reviews due (capped). With the defaults: 10 new words → 10 questions when nothing is due, up to 20 when 10+ reviews are due. About 5–8 minutes.
+Question count = new words + reviews due (capped). With the defaults: 10 new words → 10 questions when nothing is due, up to 20 when 10+ reviews are due.
 
 Only open words take part (free, earned by reward video, or bought). Locked words join by themselves once opened. Scope can be all open words or Your Collection.
 
-"Practice anyway" (when nothing is due) runs choice questions over studied words, weakest first, without changing the schedule.
+"Practice anyway" (when nothing is due) runs the same questions over studied words, weakest first, without changing the schedule.
+
+Every word in the app must have at least one example that contains the word itself (`DataIntegrityTests.testEveryWordCanBeAskedInAnExampleSentence`). All 2,587 examples in the app and WordBank do today (one matches only as ひらがな / カタカナ).
+
+Left out on purpose (from the original brief): streaks, XP, leagues, hearts, reminders.
 
 ## Files
 
 - `Models/StudyScheduler.swift` — ratings, card state, intervals
 - `Services/StudyStore.swift` — progress and options in UserDefaults (`matope.study.*`)
 - `ViewModels/AppModel+Study.swift` — pool, due/new lists, forecast, wrong-answer picking
-- `ViewModels/StudySession.swift` — one session's queue and answers
+- `ViewModels/StudySession.swift` — one session's queue and answers, and `StudyCloze` (cutting the sentence at the word)
 - `Views/Study/` — home, session screens, summary
 
 ## Sources

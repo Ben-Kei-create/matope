@@ -23,6 +23,15 @@ final class DataIntegrityTests: XCTestCase {
         XCTAssertEqual(try rawItems().count, library.items.count, "onomatopoeia.json has duplicate IDs")
     }
 
+    /// Study asks each word in one of its example sentences with the word left out,
+    /// so at least one example must contain the word itself.
+    func testEveryWordCanBeAskedInAnExampleSentence() throws {
+        for item in try loadLibrary().items {
+            XCTAssertFalse(StudyCloze.all(for: item).isEmpty,
+                           "\(item.id) \(item.japanese): no example sentence contains the word")
+        }
+    }
+
     func testIDsAreFiveDigits() throws {
         for item in try loadLibrary().items {
             XCTAssertEqual(item.id.count, 5, item.id)
