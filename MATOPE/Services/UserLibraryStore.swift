@@ -52,6 +52,10 @@ final class UserLibraryStore {
     private(set) var senseMapLitIDs: Set<String> = []
     /// False until the Sense Map has been opened once (the first visit doesn't bloom everything).
     private(set) var hasOpenedSenseMap = false
+    /// The meaning language the person picked; nil = follow the iPhone's languages.
+    private(set) var meaningLanguage: MeaningLanguage?
+    /// The one-time "Meanings in Español · Change" card has been shown.
+    private(set) var hasSeenMeaningLanguageNotice = false
 
     private let defaults: UserDefaults
 
@@ -83,6 +87,8 @@ final class UserLibraryStore {
         static let senseMapOpened = "matope.senseMapOpened.v1"
         static let videosOnDay = "matope.videosOnDay.v1"
         static let videosDay = "matope.videosDay.v1"
+        static let meaningLanguage = "matope.meaningLanguage.v1"
+        static let meaningLanguageNotice = "matope.meaningLanguageNotice.v1"
     }
 
     /// Read before the model exists, so the start screen can be skipped without a flash.
@@ -128,6 +134,8 @@ final class UserLibraryStore {
         hasOpenedSenseMap = defaults.bool(forKey: Key.senseMapOpened)
         videosOnDay = defaults.integer(forKey: Key.videosOnDay)
         videosDay = defaults.string(forKey: Key.videosDay)
+        meaningLanguage = defaults.string(forKey: Key.meaningLanguage).flatMap(MeaningLanguage.init(rawValue:))
+        hasSeenMeaningLanguageNotice = defaults.bool(forKey: Key.meaningLanguageNotice)
     }
 
     // MARK: Favourites
@@ -237,6 +245,16 @@ final class UserLibraryStore {
     func setAppearance(_ value: AppAppearance) {
         appearance = value
         defaults.set(value.rawValue, forKey: Key.appearance)
+    }
+
+    func setMeaningLanguage(_ value: MeaningLanguage) {
+        meaningLanguage = value
+        defaults.set(value.rawValue, forKey: Key.meaningLanguage)
+    }
+
+    func markMeaningLanguageNoticeSeen() {
+        hasSeenMeaningLanguageNotice = true
+        defaults.set(true, forKey: Key.meaningLanguageNotice)
     }
 
     func clearFavorites() {

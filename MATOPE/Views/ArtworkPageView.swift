@@ -435,7 +435,7 @@ private struct LockBadge: View {
             Image(systemName: "lock")
                 .font(.system(size: 20, weight: .light))
             if let pack = item.packId.flatMap({ model.monetization.pack(id: $0) }) {
-                Text(pack.name.uppercased())
+                Text(pack.displayName.uppercased())
                     .font(MatopeFont.monoFixed(10, bold: true))
                     .tracking(2)
             }

@@ -172,6 +172,10 @@ private struct BottomChrome: View {
 
     var body: some View {
         VStack(spacing: 10) {
+            if model.isMeaningLanguageNoticeVisible {
+                MeaningLanguageNotice()
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
             if !model.store.hasLearnedGestures {
                 VStack(spacing: 4) {
                     Image(systemName: "chevron.up")
@@ -196,6 +200,78 @@ private struct BottomChrome: View {
             }
         }
         .animation(.easeOut(duration: 0.4), value: model.store.hasLearnedGestures)
+        .animation(.spring(duration: 0.45, bounce: 0.12), value: model.isMeaningLanguageNoticeVisible)
+    }
+}
+
+/// Shown once, the first time the viewer opens: which language meanings are in,
+/// with a one-tap way to change it. Goes away by itself after a while.
+private struct MeaningLanguageNotice: View {
+    @Environment(AppModel.self) private var model
+    @State private var interacted = false
+
+    var body: some View {
+        HStack(spacing: 14) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Meanings in")
+                    .font(MatopeFont.monoFixed(9))
+                    .tracking(1.5)
+                    .textCase(.uppercase)
+                    .opacity(0.7)
+                Text(model.meaningLanguage.nativeName)
+                    .font(MatopeFont.serif(19, relativeTo: .headline))
+            }
+            Spacer(minLength: 8)
+            Menu {
+                ForEach(MeaningLanguage.allCases) { language in
+                    Button {
+                        model.setMeaningLanguage(language)
+                        close(after: 1.2)
+                    } label: {
+                        if language == model.meaningLanguage {
+                            Label(language.nativeName, systemImage: "checkmark")
+                        } else {
+                            Text(language.nativeName)
+                        }
+                    }
+                }
+            } label: {
+                Text("Change")
+                    .font(MatopeFont.mono(12, bold: true))
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
+                    .background(.white.opacity(0.16), in: Capsule())
+            }
+            .simultaneousGesture(TapGesture().onEnded { interacted = true })
+            Button {
+                model.isMeaningLanguageNoticeVisible = false
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.system(size: 12, weight: .semibold))
+                    .padding(6)
+            }
+            .accessibilityLabel("Close")
+        }
+        .foregroundStyle(.white)
+        .padding(.leading, 18)
+        .padding(.trailing, 10)
+        .padding(.vertical, 12)
+        .background(.black.opacity(0.82), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .padding(.horizontal, 18)
+        .accessibilityElement(children: .contain)
+        .task {
+            // Stays a while; longer if the person is choosing.
+            try? await Task.sleep(nanoseconds: 9_000_000_000)
+            if !interacted { model.isMeaningLanguageNoticeVisible = false }
+        }
+    }
+
+    private func close(after seconds: Double) {
+        interacted = true
+        Task {
+            try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+            model.isMeaningLanguageNoticeVisible = false
+        }
     }
 }
 

@@ -9,12 +9,14 @@
   MATOPE/Resources/Audio/<voice>/ (files are <id>_<voice>.m4a), and example
   sentences from WordBank/audio/examples/ (<id>_<NN>_<voice>.m4a)
 - Marks the volume file as released
+- Rebuilds the translated meanings (i18n.py build)
 
 Usage: python3 WordBank/tools/merge_volume.py 2
 Then create the product in App Store Connect (and MATOPE.storekit for local tests).
 """
 import json
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -52,7 +54,12 @@ def main():
                   len(money["products"]))
         money["products"].insert(at, {
             "id": pid, "kind": "oneTime", "packIds": [pack], "headline": "100 More Words",
-            "detail": f"Words {first} to {last}, each with its own artwork."})
+            "detail": f"Words {first} to {last}, each with its own artwork.",
+            "localized": {
+                "es": {"headline": "100 palabras más",
+                       "detail": f"Las palabras {first} a {last}, cada una con su propia ilustración."},
+                "pt-BR": {"headline": "Mais 100 palavras",
+                          "detail": f"As palavras {first} a {last}, cada uma com sua própria ilustração."}}})
     json.dump(money, open(MONEY, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     if in_bundle:
         print(f"note: {pack} is also part of a bundle product (e.g. the 500-word pack)")
@@ -85,6 +92,9 @@ def main():
     bank["status"] = "released"
     json.dump(bank, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print(f"merged {len(added)} words from vol{vol:03d}; product {pid} added (placeholder)")
+
+    # Spanish / Portuguese meanings for the new words (WordBank/i18n -> meanings.<lang>.json).
+    subprocess.run([sys.executable, str(ROOT / "WordBank/tools/i18n.py"), "build"], check=False)
 
 
 if __name__ == "__main__":

@@ -19,6 +19,7 @@ struct SettingsView: View {
 
         NavigationStack {
             Form {
+                languageSection
                 viewingSection(store)
                 soundSection(store)
                 voiceSection
@@ -103,6 +104,24 @@ struct SettingsView: View {
     }
 
     // MARK: Sections
+
+    /// Meanings, explanations and example translations. The app's own words
+    /// follow the iPhone's language (per-app language in iOS Settings).
+    private var languageSection: some View {
+        Section {
+            Picker("Meanings", selection: Binding(get: { model.meaningLanguage },
+                                                  set: { model.setMeaningLanguage($0) })) {
+                ForEach(MeaningLanguage.allCases) { Text(verbatim: $0.nativeName).tag($0) }
+            }
+            Button("App Language") {
+                if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+            }
+        } header: {
+            Text("Language")
+        } footer: {
+            Text("Meanings, explanations and example translations are shown in this language. The Japanese stays the same. Buttons and labels follow your iPhone's language; App Language opens iOS Settings, where MATOPE can have its own.")
+        }
+    }
 
     private func viewingSection(_ store: UserLibraryStore) -> some View {
         Section {

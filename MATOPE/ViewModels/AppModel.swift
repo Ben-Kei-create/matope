@@ -18,11 +18,18 @@ final class AppModel {
         case gallery(categoryID: String?)
     }
 
-    let library: ContentLibrary
+    /// The words with their meanings in the meaning language.
+    private(set) var library: ContentLibrary
+    /// The words as stored, with English meanings.
+    @ObservationIgnored private let englishLibrary: ContentLibrary
+    /// The language meanings and example translations are shown in.
+    private(set) var meaningLanguage: MeaningLanguage
+    /// Shows the one-time "Meanings in Español · Change" card on the viewer.
+    var isMeaningLanguageNoticeVisible = false
     /// Where each word sits on the Sense Map.
     let senseMap: SenseMap
     /// Words that differ only by ゛ or ゜ (キラキラ / ギラギラ), for side-by-side listening.
-    let soundPairs: [SoundPair]
+    private(set) var soundPairs: [SoundPair]
     let monetization: MonetizationConfig
     let appInfo: AppInfo
     let store: UserLibraryStore
@@ -87,9 +94,13 @@ final class AppModel {
             error = thrown.localizedDescription
         }
         let monetization = source.loadMonetization()
-        self.library = library
+        let language = store.meaningLanguage ?? MeaningLanguage.fromDevice()
+        let shown = MeaningTranslations.load(language).apply(to: library)
+        self.englishLibrary = library
+        self.meaningLanguage = language
+        self.library = shown
         self.senseMap = SenseMap.load()
-        self.soundPairs = SoundPairFinder.pairs(in: library.items)
+        self.soundPairs = SoundPairFinder.pairs(in: shown.items)
         self.loadError = error
         self.monetization = monetization
         self.appInfo = AppInfo.load()
@@ -150,6 +161,26 @@ final class AppModel {
     /// Called once the start screen has gone.
     func didEnterViewer() {
         announceFreeWordsIfNew()
+        if !store.hasSeenMeaningLanguageNotice {
+            store.markMeaningLanguageNoticeSeen()
+            isMeaningLanguageNoticeVisible = true
+        }
+    }
+
+    // MARK: Meaning language
+
+    /// Shows meanings, explanations and example translations in another language.
+    func setMeaningLanguage(_ language: MeaningLanguage) {
+        store.setMeaningLanguage(language)
+        guard language != meaningLanguage else { return }
+        meaningLanguage = language
+        library = MeaningTranslations.load(language).apply(to: englishLibrary)
+        soundPairs = SoundPairFinder.pairs(in: library.items)
+        applyOrder()
+        // Sheets and panels hold copies of words; give them the new text.
+        if let id = detailItem?.id { detailItem = library.item(id: id) }
+        if let id = relatedItem?.id { relatedItem = library.item(id: id) }
+        refreshSharedContent()
     }
 
     /// Starts Google's consent message, the tracking question and the ad SDK.
