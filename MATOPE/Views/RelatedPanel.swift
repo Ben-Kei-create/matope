@@ -100,12 +100,60 @@ struct RelatedPanel: View {
                 .accessibilityLabel("Close")
             }
 
+            RelatedWordsContent(item: item, pairs: pairs, others: others, labelsLoneList: false) {
+                model.openRelated($0)
+            }
+        }
+    }
+
+    private func close() {
+        withAnimation(.easeIn(duration: 0.22)) { shown = false }
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 230_000_000)
+            if model.relatedItem?.id == item.id { model.relatedItem = nil }
+        }
+    }
+}
+
+/// The word's sound pairs (to hear side by side), then its other related words
+/// as small cards. Shown in the pull-down panel and in the meaning sheet;
+/// `onOpen` decides what tapping a word does in each place.
+struct RelatedWordsContent: View {
+    @Environment(AppModel.self) private var model
+    let item: Onomatopoeia
+    let pairs: [SoundPair]
+    let others: [Onomatopoeia]
+    /// Label the list even when there's no sound pair above it (the panel's own
+    /// header already says "Related", the meaning sheet's doesn't).
+    var labelsLoneList = true
+    let onOpen: (Onomatopoeia) -> Void
+
+    /// Builds the lists the same way the panel does: pair partners aren't repeated below.
+    init(item: Onomatopoeia, model: AppModel, onOpen: @escaping (Onomatopoeia) -> Void) {
+        let pairs = model.pairs(for: item)
+        let partnerIDs = Set(pairs.map { $0.other(than: item).id })
+        self.init(item: item, pairs: pairs,
+                  others: model.relatedWords(for: item).filter { !partnerIDs.contains($0.id) },
+                  onOpen: onOpen)
+    }
+
+    init(item: Onomatopoeia, pairs: [SoundPair], others: [Onomatopoeia], labelsLoneList: Bool = true,
+         onOpen: @escaping (Onomatopoeia) -> Void) {
+        self.item = item
+        self.pairs = pairs
+        self.others = others
+        self.labelsLoneList = labelsLoneList
+        self.onOpen = onOpen
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 22) {
             if !pairs.isEmpty {
                 VStack(alignment: .leading, spacing: 12) {
                     SectionLabel(text: String(localized: "Compare  ·  聞き比べ"), color: item.secondaryText)
                     ForEach(pairs) { pair in
                         SoundPairPanel(pair: pair, ink: item.primaryText, muted: item.secondaryText) { locked in
-                            model.openRelated(locked)
+                            onOpen(locked)
                         }
                     }
                 }
@@ -115,11 +163,13 @@ struct RelatedPanel: View {
                 VStack(alignment: .leading, spacing: 12) {
                     if !pairs.isEmpty {
                         SectionLabel(text: String(localized: "Also related"), color: item.secondaryText)
+                    } else if labelsLoneList {
+                        SectionLabel(text: String(localized: "Related  ·  関連する語"), color: item.secondaryText)
                     }
                     ScrollView(.horizontal) {
                         HStack(spacing: 12) {
                             ForEach(others) { other in
-                                Button { model.openRelated(other) } label: {
+                                Button { onOpen(other) } label: {
                                     RelatedWordTile(item: other, locked: !model.isUnlocked(other))
                                 }
                                 .buttonStyle(PressableTileStyle())
@@ -132,14 +182,6 @@ struct RelatedPanel: View {
                     .scrollIndicators(.hidden)
                 }
             }
-        }
-    }
-
-    private func close() {
-        withAnimation(.easeIn(duration: 0.22)) { shown = false }
-        Task { @MainActor in
-            try? await Task.sleep(nanoseconds: 230_000_000)
-            if model.relatedItem?.id == item.id { model.relatedItem = nil }
         }
     }
 }

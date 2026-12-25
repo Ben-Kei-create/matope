@@ -67,10 +67,6 @@ struct StartView: View {
                 Spacer()
 
                 VStack(spacing: 10) {
-                    Text("\(model.library.items.count) WORDS  ·  \(model.library.items.count) ARTWORKS")
-                        .font(MatopeFont.monoFixed(10))
-                        .tracking(3)
-                        .foregroundStyle(soft)
                     Text("TAP TO BEGIN")
                         .font(MatopeFont.monoFixed(11, bold: true))
                         .tracking(5)

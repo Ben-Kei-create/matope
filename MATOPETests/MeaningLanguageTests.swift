@@ -11,7 +11,7 @@ final class MeaningLanguageTests: XCTestCase {
         XCTAssertEqual(MeaningLanguage.fromDevice(["pt-BR"]), .portugueseBrazil)
         XCTAssertEqual(MeaningLanguage.fromDevice(["pt-PT"]), .portugueseBrazil)
         XCTAssertEqual(MeaningLanguage.fromDevice(["ja-JP", "es-US"]), .spanish)
-        XCTAssertEqual(MeaningLanguage.fromDevice(["ja-JP", "fr-FR"]), .english)
+        XCTAssertEqual(MeaningLanguage.fromDevice(["ja-JP", "fr-FR"]), .french)
         XCTAssertEqual(MeaningLanguage.fromDevice(["en-GB", "pt-BR"]), .english)
         XCTAssertEqual(MeaningLanguage.fromDevice(["fr-FR"]), .french)
         XCTAssertEqual(MeaningLanguage.fromDevice(["fr-CA"]), .french)

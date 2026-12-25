@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Opened with an upward swipe: meaning, nuance, example and category.
+/// Opened with an upward swipe: meaning, nuance, example and related words.
 struct DetailView: View {
     @Environment(AppModel.self) private var model
     let item: Onomatopoeia
@@ -23,52 +23,8 @@ struct DetailView: View {
                                  primary: primary, secondary: secondary)
                 }
 
-                let pairs = model.pairs(for: item)
-                if !pairs.isEmpty {
-                    VStack(alignment: .leading, spacing: 14) {
-                        SectionLabel(text: String(localized: "Compare  ·  聞き比べ"), color: secondary)
-                        ForEach(pairs) { pair in
-                            SoundPairPanel(pair: pair, ink: primary, muted: secondary) { locked in
-                                // The store opens once this sheet has finished closing.
-                                model.unlockFocusID = locked.id
-                                model.dismissDetail(then: .paywall)
-                            }
-                        }
-                    }
-                }
-
-                if !item.categoryIds.isEmpty {
-                    VStack(alignment: .leading, spacing: 10) {
-                        SectionLabel(text: String(localized: "Category"), color: secondary)
-                        FlowLayout(spacing: 8, lineSpacing: 8) {
-                            ForEach(item.categoryIds, id: \.self) { id in
-                                Button {
-                                    model.dismissDetail(then: .gallery(categoryID: id))
-                                } label: {
-                                    CategoryChip(label: model.library.category(id: id)?.name ?? id, color: primary)
-                                }
-                                .buttonStyle(.plain)
-                                .accessibilityHint("Shows every word in this category")
-                            }
-                        }
-                    }
-                }
-
-                let related = item.relatedIds.compactMap { model.library.item(id: $0) }
-                if !related.isEmpty {
-                    VStack(alignment: .leading, spacing: 12) {
-                        SectionLabel(text: String(localized: "Related"), color: secondary)
-                        ScrollView(.horizontal) {
-                            HStack(spacing: 12) {
-                                ForEach(related) { other in
-                                    RelatedCard(item: other)
-                                        .onTapGesture { openRelated(other) }
-                                }
-                            }
-                        }
-                        .scrollIndicators(.hidden)
-                    }
-                }
+                // The same sound pairs and related words as the pull-down panel.
+                RelatedWordsContent(item: item, model: model) { openRelated($0) }
             }
             .padding(.horizontal, 28)
             .padding(.top, 34)
@@ -256,97 +212,5 @@ struct SectionLabel: View {
             .font(MatopeFont.mono(10, bold: true))
             .tracking(3)
             .foregroundStyle(color)
-    }
-}
-
-private struct CategoryChip: View {
-    let label: String
-    let color: Color
-
-    var body: some View {
-        HStack(spacing: 5) {
-            Text(label)
-            Image(systemName: "arrow.up.right")
-                .font(.system(size: 8, weight: .semibold))
-                .opacity(0.6)
-        }
-        .font(MatopeFont.mono(11))
-        .padding(.horizontal, 12)
-        .padding(.vertical, 6)
-        .overlay(Capsule().stroke(color.opacity(0.5), lineWidth: 1))
-        .foregroundStyle(color)
-        .contentShape(Capsule())
-    }
-}
-
-/// Lays children out in rows and wraps to the next line when a row is full,
-/// so long category names and large Dynamic Type never run off the edge.
-struct FlowLayout: Layout {
-    var spacing: CGFloat = 8
-    var lineSpacing: CGFloat = 8
-
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let rows = arrange(width: proposal.width ?? .infinity, subviews: subviews)
-        let width = rows.map(\.width).max() ?? 0
-        let height = rows.map(\.height).reduce(0, +) + lineSpacing * CGFloat(max(rows.count - 1, 0))
-        return CGSize(width: width, height: height)
-    }
-
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        let rows = arrange(width: bounds.width, subviews: subviews)
-        var y = bounds.minY
-        for row in rows {
-            var x = bounds.minX
-            for index in row.indices {
-                let size = subviews[index].sizeThatFits(ProposedViewSize(width: bounds.width, height: nil))
-                subviews[index].place(at: CGPoint(x: x, y: y), anchor: .topLeading,
-                                      proposal: ProposedViewSize(width: min(size.width, bounds.width), height: size.height))
-                x += min(size.width, bounds.width) + spacing
-            }
-            y += row.height + lineSpacing
-        }
-    }
-
-    private struct Row {
-        var indices: [Int] = []
-        var width: CGFloat = 0
-        var height: CGFloat = 0
-    }
-
-    private func arrange(width maxWidth: CGFloat, subviews: Subviews) -> [Row] {
-        var rows: [Row] = []
-        var row = Row()
-        for index in subviews.indices {
-            let measured = subviews[index].sizeThatFits(ProposedViewSize(width: maxWidth, height: nil))
-            let itemWidth = min(measured.width, maxWidth)
-            let needed = row.indices.isEmpty ? itemWidth : row.width + spacing + itemWidth
-            if !row.indices.isEmpty && needed > maxWidth {
-                rows.append(row)
-                row = Row()
-            }
-            row.width = row.indices.isEmpty ? itemWidth : row.width + spacing + itemWidth
-            row.height = max(row.height, measured.height)
-            row.indices.append(index)
-        }
-        if !row.indices.isEmpty { rows.append(row) }
-        return rows
-    }
-}
-
-private struct RelatedCard: View {
-    let item: Onomatopoeia
-
-    var body: some View {
-        VStack(spacing: 8) {
-            ArtworkView(item: item, maxPixel: ArtworkProvider.Size.thumbnail)
-                .frame(width: 64, height: 64)
-            Text(item.japanese)
-                .font(MatopeFont.display(item.typeface, size: 15))
-                .foregroundStyle(item.primaryText)
-        }
-        .padding(12)
-        .frame(width: 104)
-        .background(item.background, in: RoundedRectangle(cornerRadius: 14))
-        .overlay(RoundedRectangle(cornerRadius: 14).stroke(item.primaryText.opacity(0.15), lineWidth: 1))
     }
 }
