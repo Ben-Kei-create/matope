@@ -186,7 +186,7 @@ struct ArtworkPageView: View {
             .onTapGesture { tapped(locked: locked) }
             .contextMenu { menu(locked: locked) }
             .accessibilityLabel("\(item.japanese), \(item.romaji)")
-            .accessibilityValue(locked ? "Locked" : item.primaryTranslation)
+            .accessibilityValue(locked ? String(localized: "Locked") : item.primaryTranslation)
             .accessibilityHint(locked ? "Opens the store" : "Plays the pronunciation")
             .accessibilityAddTraits(.isButton)
             .accessibilityActions { voiceOverActions(locked: locked) }
@@ -214,14 +214,14 @@ struct ArtworkPageView: View {
                         Button {
                             model.isPaywallPresented = true
                         } label: {
-                            capsule(offersVideo ? "UNLOCK" : unlockLabel, systemImage: nil)
+                            capsule(offersVideo ? String(localized: "UNLOCK") : unlockLabel, systemImage: nil)
                         }
                         .buttonStyle(.plain)
                         if offersVideo {
                             Button {
                                 model.watchRewardedVideo()
                             } label: {
-                                capsule("FREE · \(model.monetization.rewarded.wordsPerVideo) WORDS",
+                                capsule(String(localized: "FREE · \(model.monetization.rewarded.wordsPerVideo) WORDS"),
                                         systemImage: "play.fill")
                             }
                             .buttonStyle(.plain)
@@ -264,7 +264,7 @@ struct ArtworkPageView: View {
     }
 
     private var unlockLabel: String {
-        "UNLOCK ALL WORDS"
+        String(localized: "UNLOCK ALL WORDS")
     }
 
     @ViewBuilder

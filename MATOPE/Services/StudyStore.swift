@@ -10,8 +10,8 @@ enum StudyScope: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .all: return "All open words"
-        case .collection: return "Your collection"
+        case .all: return String(localized: "All open words")
+        case .collection: return String(localized: "Your collection")
         }
     }
 }

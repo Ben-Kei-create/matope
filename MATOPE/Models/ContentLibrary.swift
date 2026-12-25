@@ -43,9 +43,9 @@ enum DisplayOrder: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .curated: return "Curated"
-        case .byID: return "Catalogue No."
-        case .shuffled: return "Shuffle"
+        case .curated: return String(localized: "Curated")
+        case .byID: return String(localized: "Catalogue No.")
+        case .shuffled: return String(localized: "Shuffle")
         }
     }
 }
@@ -55,7 +55,7 @@ enum SpeechSpeed: String, CaseIterable, Identifiable {
     case natural
 
     var id: String { rawValue }
-    var title: String { self == .slow ? "Slow" : "Natural" }
+    var title: String { self == .slow ? String(localized: "Slow") : String(localized: "Natural") }
 }
 
 /// The recorded voices. Each word has one file per voice, named

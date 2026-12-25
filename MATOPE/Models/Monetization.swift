@@ -47,9 +47,12 @@ struct MonetizationConfig: Decodable {
                 let table = localized.compactMapValues { $0[keyPath: key] }
                 return AppLanguage.pick(table, fallback: english)
             }
-            headline = text(try c.decodeIfPresent(String.self, forKey: .headline), \.headline)
-            detail = text(try c.decodeIfPresent(String.self, forKey: .detail), \.detail)
-            badge = text(try c.decodeIfPresent(String.self, forKey: .badge), \.badge)
+            let englishHeadline = try c.decodeIfPresent(String.self, forKey: .headline)
+            let englishDetail = try c.decodeIfPresent(String.self, forKey: .detail)
+            let englishBadge = try c.decodeIfPresent(String.self, forKey: .badge)
+            headline = text(englishHeadline, \.headline)
+            detail = text(englishDetail, \.detail)
+            badge = text(englishBadge, \.badge)
         }
 
         var unlocksEverything: Bool { packIds.contains("*") }

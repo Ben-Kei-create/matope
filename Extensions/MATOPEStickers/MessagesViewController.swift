@@ -84,13 +84,13 @@ enum StickerTerms {
     }
 
     /// The sticker terms. Kept in step with docs/STICKER_TERMS.md.
-    static let points: [String] = [
-        "MATOPE stickers are for personal messages between you and the people you talk to.",
-        "The artwork and designs belong to MATOPE. Please don't sell them, redistribute them as a set, or use them in ads, products or other commercial work.",
-        "Please don't use the stickers to harass, threaten or mislead anyone.",
-        "Stickers are made from words you've opened in MATOPE, and the ones you keep with ♡ come first. They stay on your device; MATOPE collects nothing when you send one.",
-        "These terms may change. If they do, we'll ask you to agree again before you send another sticker.",
-    ]
+    static var points: [String] { [
+        String(localized: "MATOPE stickers are for personal messages between you and the people you talk to."),
+        String(localized: "The artwork and designs belong to MATOPE. Please don't sell them, redistribute them as a set, or use them in ads, products or other commercial work."),
+        String(localized: "Please don't use the stickers to harass, threaten or mislead anyone."),
+        String(localized: "Stickers are made from words you've opened in MATOPE, and the ones you keep with ♡ come first. They stay on your device; MATOPE collects nothing when you send one."),
+        String(localized: "These terms may change. If they do, we'll ask you to agree again before you send another sticker."),
+    ] }
 }
 
 struct StickerTermsView: View {

@@ -113,10 +113,13 @@ struct PaywallView: View {
 
     private var subtitle: String {
         let locked = model.lockedCount
-        guard locked > 0 else { return "Every word in MATOPE is open. Thank you." }
-        let words = locked == 1 ? "1 more word is waiting" : "\(locked) more words are waiting"
-        return promisesNoAds ? "\(words). One purchase opens them all and takes the ad bar away."
-                             : "\(words). One purchase opens them all."
+        guard locked > 0 else { return String(localized: "Every word in MATOPE is open. Thank you.") }
+        if locked == 1 {
+            return promisesNoAds ? String(localized: "1 more word is waiting. One purchase opens it and takes the ad bar away.")
+                                 : String(localized: "1 more word is waiting. One purchase opens it.")
+        }
+        return promisesNoAds ? String(localized: "\(locked) more words are waiting. One purchase opens them all and takes the ad bar away.")
+                             : String(localized: "\(locked) more words are waiting. One purchase opens them all.")
     }
 
     /// A few locked words whose artwork is finished (never a placeholder).
@@ -181,12 +184,13 @@ struct PaywallView: View {
         let daily = model.monetization.freeWords.dailyUnlocks
         var videoNote: String
         if let current = model.videoTarget {
-            videoNote = "Optional. \(current.japanese) opens first. Unlocked words stay open."
+            videoNote = String(localized: "Optional. \(current.japanese) opens first. Unlocked words stay open.")
         } else {
-            videoNote = "Optional. Unlocked words stay open."
+            videoNote = String(localized: "Optional. Unlocked words stay open.")
         }
         if rewarded.maxVideosPerDay > 0 {
-            videoNote += rewarded.maxVideosPerDay == 1 ? " One video a day." : " Up to \(rewarded.maxVideosPerDay) a day."
+            videoNote += " " + (rewarded.maxVideosPerDay == 1 ? String(localized: "One video a day.")
+                                                              : String(localized: "Up to \(rewarded.maxVideosPerDay) a day."))
         }
         return VStack(alignment: .leading, spacing: 14) {
             Rectangle().fill(Paper.rule).frame(height: 1)
@@ -197,8 +201,8 @@ struct PaywallView: View {
                 .accessibilityAddTraits(.isHeader)
             if daily > 0 {
                 BenefitRow(symbol: "sunrise",
-                           text: daily == 1 ? "1 new word opens on its own every day."
-                                            : "\(daily) new words open on their own every day.")
+                           text: daily == 1 ? String(localized: "1 new word opens on its own every day.")
+                                            : String(localized: "\(daily) new words open on their own every day."))
             }
             if model.canWatchRewardedVideo {
                 Button {
@@ -239,15 +243,15 @@ struct PaywallView: View {
     /// What a purchase gives, in a few short lines.
     private var benefits: some View {
         VStack(alignment: .leading, spacing: 12) {
-            BenefitRow(symbol: "square.stack.3d.up", text: "Every word in the main collection, each with its own design, meaning, examples and pronunciation, including words added in updates")
-            BenefitRow(symbol: "waveform", text: "Two more voices, Barney and Carla, to read every word")
+            BenefitRow(symbol: "square.stack.3d.up", text: String(localized: "Every word in the main collection, each with its own design, meaning, examples and pronunciation, including words added in updates"))
+            BenefitRow(symbol: "waveform", text: String(localized: "Two more voices, Barney and Carla, to read every word"))
             if promisesNoAds {
-                BenefitRow(symbol: "eye.slash", text: "No ad bar, anywhere in MATOPE")
+                BenefitRow(symbol: "eye.slash", text: String(localized: "No ad bar, anywhere in MATOPE"))
             }
             if subscriptionProducts.isEmpty {
-                BenefitRow(symbol: "infinity", text: "Pay once, keep forever. No account, no subscription.")
+                BenefitRow(symbol: "infinity", text: String(localized: "Pay once, keep forever. No account, no subscription."))
             } else {
-                BenefitRow(symbol: "infinity", text: "Packs are yours to keep. MATOPE Plus can be cancelled anytime.")
+                BenefitRow(symbol: "infinity", text: String(localized: "Packs are yours to keep. MATOPE Plus can be cancelled anytime."))
             }
         }
         .padding(18)
@@ -289,8 +293,8 @@ struct PaywallView: View {
                     let outcome = await model.purchases.restore()
                     restoring = false
                     switch outcome {
-                    case .restored: notice = "Purchases restored."
-                    case .nothingToRestore: notice = "No earlier purchases were found for this Apple ID."
+                    case .restored: notice = String(localized: "Purchases restored.")
+                    case .nothingToRestore: notice = String(localized: "No earlier purchases were found for this Apple ID.")
                     case .failed: break
                     }
                 }
@@ -372,15 +376,15 @@ private struct ProductRow: View {
     /// "$0.99", or "$2.99 / month" for MATOPE Plus.
     private var priceLabel: String {
         guard let period = product.subscription?.subscriptionPeriod else { return product.displayPrice }
-        let unit: String
+        let n = period.value
+        let length: String
         switch period.unit {
-        case .day: unit = "day"
-        case .week: unit = "week"
-        case .month: unit = "month"
-        case .year: unit = "year"
-        @unknown default: unit = "period"
+        case .day: length = n == 1 ? String(localized: "day") : String(localized: "\(n) days")
+        case .week: length = n == 1 ? String(localized: "week") : String(localized: "\(n) weeks")
+        case .month: length = n == 1 ? String(localized: "month") : String(localized: "\(n) months")
+        case .year: length = n == 1 ? String(localized: "year") : String(localized: "\(n) years")
+        @unknown default: length = String(localized: "period")
         }
-        let length = period.value == 1 ? unit : "\(period.value) \(unit)s"
         return "\(product.displayPrice) / \(length)"
     }
 

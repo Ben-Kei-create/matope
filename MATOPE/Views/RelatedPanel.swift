@@ -75,7 +75,7 @@ struct RelatedPanel: View {
         VStack(alignment: .leading, spacing: 22) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 4) {
-                    SectionLabel(text: "Related  ·  関連する語", color: item.secondaryText)
+                    SectionLabel(text: String(localized: "Related  ·  関連する語"), color: item.secondaryText)
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
                         Text(item.japanese)
                             .font(MatopeFont.display(item.typeface, size: 26))
@@ -102,7 +102,7 @@ struct RelatedPanel: View {
 
             if !pairs.isEmpty {
                 VStack(alignment: .leading, spacing: 12) {
-                    SectionLabel(text: "Compare  ·  聞き比べ", color: item.secondaryText)
+                    SectionLabel(text: String(localized: "Compare  ·  聞き比べ"), color: item.secondaryText)
                     ForEach(pairs) { pair in
                         SoundPairPanel(pair: pair, ink: item.primaryText, muted: item.secondaryText) { locked in
                             model.openRelated(locked)
@@ -114,7 +114,7 @@ struct RelatedPanel: View {
             if !others.isEmpty {
                 VStack(alignment: .leading, spacing: 12) {
                     if !pairs.isEmpty {
-                        SectionLabel(text: "Also related", color: item.secondaryText)
+                        SectionLabel(text: String(localized: "Also related"), color: item.secondaryText)
                     }
                     ScrollView(.horizontal) {
                         HStack(spacing: 12) {
@@ -159,7 +159,7 @@ private struct RelatedWordTile: View {
                 .foregroundStyle(item.primaryText)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
-            Text(locked ? "LOCKED" : item.primaryTranslation)
+            Text(locked ? String(localized: "LOCKED") : item.primaryTranslation)
                 .font(locked ? MatopeFont.monoFixed(8, bold: true) : MatopeFont.serif(12, italic: true))
                 .tracking(locked ? 2 : 0)
                 .foregroundStyle(item.secondaryText)

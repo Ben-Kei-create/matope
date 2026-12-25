@@ -82,7 +82,7 @@ struct GalleryView: View {
                 .font(MatopeFont.serif(40, relativeTo: .largeTitle))
                 .accessibilityAddTraits(.isHeader)
                 .foregroundStyle(Paper.ink)
-            Text("\(count) WORKS" + (model.library.isSample ? "  ·  SAMPLE SET" : ""))
+            Text(String(localized: "\(count) WORKS") + (model.library.isSample ? String(localized: "  ·  SAMPLE SET") : ""))
                 .font(MatopeFont.mono(10, bold: true))
                 .tracking(3)
                 .foregroundStyle(Paper.muted)
@@ -248,7 +248,7 @@ struct GalleryTile: View {
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(item.japanese), \(item.romaji), \(item.primaryTranslation)\(locked ? ", locked" : "")\(!seen && !locked ? ", new" : "")")
+        .accessibilityLabel(Text(verbatim: "\(item.japanese), \(item.romaji), \(item.primaryTranslation)" + (locked ? String(localized: ", locked") : "") + (!seen && !locked ? String(localized: ", new") : "")))
         .accessibilityAddTraits(.isButton)
     }
 }

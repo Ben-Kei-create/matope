@@ -189,8 +189,8 @@ struct SettingsView: View {
                     .contentShape(Rectangle())
                 }
                 .accessibilityLabel(voice.title)
-                .accessibilityValue(voice == active ? "Selected" : (available ? "" : "Locked"))
-                .accessibilityHint(available ? "Plays the current word in this voice." : "Opens the store.")
+                .accessibilityValue(voice == active ? String(localized: "Selected") : (available ? "" : String(localized: "Locked")))
+                .accessibilityHint(available ? String(localized: "Plays the current word in this voice.") : String(localized: "Opens the store."))
             }
         } header: {
             Text("Voice")
@@ -230,15 +230,15 @@ struct SettingsView: View {
     private var purchasesSection: some View {
         Section {
             LabeledContent("Words open",
-                           value: "\(model.library.items.count - model.lockedCount) of \(model.library.items.count)")
+                           value: String(localized: "\(model.library.items.count - model.lockedCount) of \(model.library.items.count)"))
             Button(model.paywallEntryTitle) { showPaywall = true }
             Button {
                 restoring = true
                 restoreNotice = nil
                 Task {
                     switch await model.purchases.restore() {
-                    case .restored: restoreNotice = "Purchases restored."
-                    case .nothingToRestore: restoreNotice = "No earlier purchases were found for this Apple ID."
+                    case .restored: restoreNotice = String(localized: "Purchases restored.")
+                    case .nothingToRestore: restoreNotice = String(localized: "No earlier purchases were found for this Apple ID.")
                     case .failed: restoreNotice = model.purchases.errorMessage
                     }
                     restoring = false
@@ -298,7 +298,7 @@ struct SettingsView: View {
 
     private func dataSection(_ store: UserLibraryStore) -> some View {
         Section {
-            LabeledContent("Seen", value: "\(store.viewedIDs.count) of \(model.library.items.count)")
+            LabeledContent("Seen", value: String(localized: "\(store.viewedIDs.count) of \(model.library.items.count)"))
             LabeledContent("In your collection", value: "\(store.favorites.count)")
             Button("Reset Seen Words", role: .destructive) { confirmResetSeen = true }
                 .disabled(store.viewedIDs.isEmpty)

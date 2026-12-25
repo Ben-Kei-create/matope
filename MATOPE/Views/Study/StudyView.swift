@@ -107,7 +107,7 @@ struct StudyView: View {
                 Button {
                     session = StudySession(model: model)
                 } label: {
-                    Text("Begin  ·  \(planned) \(planned == 1 ? "question" : "questions")")
+                    Text(planned == 1 ? "Begin  ·  1 question" : "Begin  ·  \(planned) questions")
                 }
                 .buttonStyle(StudyButtonStyle(fill: Paper.ink, text: Paper.background))
 
@@ -143,26 +143,33 @@ struct StudyView: View {
     }
 
     private func planDescription(reviews: Int, newPlanned: Int) -> String {
-        let words = newPlanned == 1 ? "1 new word" : "\(newPlanned) new words"
         let total = reviews + newPlanned
         switch (reviews, newPlanned) {
-        case (_, 0): return reviews == 1 ? "One word to review." : "\(reviews) words to review, in mixed order."
-        case (0, _): return "Meet \(words) first, then \(total) questions in mixed order."
-        default: return "Meet \(words) first, then \(total) questions mixed with \(reviews) to review."
+        case (_, 0):
+            return reviews == 1 ? String(localized: "One word to review.")
+                                : String(localized: "\(reviews) words to review, in mixed order.")
+        case (0, 1):
+            return String(localized: "Meet 1 new word first, then \(total) questions in mixed order.")
+        case (0, _):
+            return String(localized: "Meet \(newPlanned) new words first, then \(total) questions in mixed order.")
+        case (_, 1):
+            return String(localized: "Meet 1 new word first, then \(total) questions mixed with \(reviews) to review.")
+        default:
+            return String(localized: "Meet \(newPlanned) new words first, then \(total) questions mixed with \(reviews) to review.")
         }
     }
 
     private var caughtUpMessage: String {
         if let next = model.studyNextDue() {
-            return "All caught up. The next word comes back \(next.formatted(.relative(presentation: .named)))."
+            return String(localized: "All caught up. The next word comes back \(next.formatted(.relative(presentation: .named))).")
         }
-        return "All caught up."
+        return String(localized: "All caught up.")
     }
 
     private var emptyPoolMessage: String {
         model.study.scope == .collection
-            ? "Your collection is empty. Add words you like, or study all open words."
-            : "No open words yet."
+            ? String(localized: "Your collection is empty. Add words you like, or study all open words.")
+            : String(localized: "No open words yet.")
     }
 
     private func optionsSection(_ study: StudyStore) -> some View {
@@ -200,7 +207,7 @@ struct StudyView: View {
         }
     }
 
-    private func option<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
+    private func option<Content: View>(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 9) {
             Text(title)
                 .font(MatopeFont.mono(9, bold: true))
@@ -236,7 +243,7 @@ struct StudyView: View {
                 .font(MatopeFont.mono(9, bold: true))
                 .tracking(2)
                 .foregroundStyle(Paper.muted)
-            Text("First you meet the session's new words, one card at a time. Then each comes back in one of its example sentences with the word left out, mixed with words due for review. Read the English underneath and pick the word that fits from four. Some questions play the sentence first, so you listen for the word. A word you miss comes back at the end. Each word you know returns after a longer gap: minutes, then a day, then days and weeks.")
+            Text("First you meet the session's new words, one card at a time. Then each comes back in one of its example sentences with the word left out, mixed with words due for review. Read the translation underneath and pick the word that fits from four. Some questions play the sentence first, so you listen for the word. A word you miss comes back at the end. Each word you know returns after a longer gap: minutes, then a day, then days and weeks.")
                 .font(MatopeFont.serif(17))
                 .foregroundStyle(Paper.ink.opacity(0.85))
         }
@@ -246,7 +253,7 @@ struct StudyView: View {
 /// A big number over a small label, as on a museum wall card.
 private struct StatBlock: View {
     let value: Int
-    let label: String
+    let label: LocalizedStringKey
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {

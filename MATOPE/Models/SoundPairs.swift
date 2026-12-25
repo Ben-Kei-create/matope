@@ -24,11 +24,11 @@ struct SoundPair: Hashable, Identifiable {
         var explanation: String {
             switch self {
             case .voiced:
-                return "The ゛ marks make the sound voiced: heavier, bigger, rougher, and often less pleasant."
+                return String(localized: "The ゛ marks make the sound voiced: heavier, bigger, rougher, and often less pleasant.")
             case .popped:
-                return "The ゜ mark turns a soft h into a p: lighter, smaller and springier."
+                return String(localized: "The ゜ mark turns a soft h into a p: lighter, smaller and springier.")
             case .voicedVersusPopped:
-                return "With ゛ it's heavy and dull; with ゜ it's light and crisp."
+                return String(localized: "With ゛ it's heavy and dull; with ゜ it's light and crisp.")
             }
         }
     }

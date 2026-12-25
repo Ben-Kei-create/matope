@@ -75,7 +75,7 @@ struct SoundPairCard: View {
                 .foregroundStyle(item.primaryText)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
-            Text(locked ? "LOCKED" : item.primaryTranslation)
+            Text(locked ? String(localized: "LOCKED") : item.primaryTranslation)
                 .font(locked ? MatopeFont.monoFixed(9, bold: true) : MatopeFont.serif(13, italic: true))
                 .tracking(locked ? 2 : 0)
                 .foregroundStyle(item.secondaryText)

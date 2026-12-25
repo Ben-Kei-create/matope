@@ -26,7 +26,7 @@ struct DetailView: View {
                 let pairs = model.pairs(for: item)
                 if !pairs.isEmpty {
                     VStack(alignment: .leading, spacing: 14) {
-                        SectionLabel(text: "Compare  ·  聞き比べ", color: secondary)
+                        SectionLabel(text: String(localized: "Compare  ·  聞き比べ"), color: secondary)
                         ForEach(pairs) { pair in
                             SoundPairPanel(pair: pair, ink: primary, muted: secondary) { locked in
                                 // The store opens once this sheet has finished closing.
@@ -39,7 +39,7 @@ struct DetailView: View {
 
                 if !item.categoryIds.isEmpty {
                     VStack(alignment: .leading, spacing: 10) {
-                        SectionLabel(text: "Category", color: secondary)
+                        SectionLabel(text: String(localized: "Category"), color: secondary)
                         FlowLayout(spacing: 8, lineSpacing: 8) {
                             ForEach(item.categoryIds, id: \.self) { id in
                                 Button {
@@ -57,7 +57,7 @@ struct DetailView: View {
                 let related = item.relatedIds.compactMap { model.library.item(id: $0) }
                 if !related.isEmpty {
                     VStack(alignment: .leading, spacing: 12) {
-                        SectionLabel(text: "Related", color: secondary)
+                        SectionLabel(text: String(localized: "Related"), color: secondary)
                         ScrollView(.horizontal) {
                             HStack(spacing: 12) {
                                 ForEach(related) { other in
@@ -191,7 +191,7 @@ private struct MeaningBlock: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionLabel(text: count > 1 ? String(format: "Meaning %02d", index + 1) : "Meaning", color: secondary)
+            SectionLabel(text: count > 1 ? String(format: String(localized: "Meaning %02d"), index + 1) : String(localized: "Meaning"), color: secondary)
             if let ownArtwork {
                 ArtworkView(item: item, artworkName: ownArtwork, maxPixel: ArtworkProvider.Size.thumbnail)
                     .frame(width: 132, height: 132)

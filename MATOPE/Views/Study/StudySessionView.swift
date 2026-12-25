@@ -214,7 +214,7 @@ private struct StudyStepView: View {
                     .multilineTextAlignment(.center)
                     .lineSpacing(6)
                     .accessibilityLabel(session.feedback == nil
-                                        ? cloze.pieces.joined(separator: " blank ")
+                                        ? cloze.pieces.joined(separator: String(localized: " blank "))
                                         : cloze.pieces.joined(separator: item.japanese))
                 if session.feedback != nil, !cloze.romaji.isEmpty {
                     Text(cloze.romaji)
@@ -293,7 +293,7 @@ private struct StudyStepView: View {
 
     // MARK: Pieces
 
-    private func label(_ text: String) -> some View {
+    private func label(_ text: LocalizedStringKey) -> some View {
         Text(text)
             .font(MatopeFont.mono(10, bold: true))
             .tracking(3)

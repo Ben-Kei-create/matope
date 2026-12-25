@@ -140,7 +140,7 @@ struct SenseMapView: View {
         .padding(.bottom, 12)
     }
 
-    private func legendItem(filled: Bool, text: String) -> some View {
+    private func legendItem(filled: Bool, text: LocalizedStringKey) -> some View {
         HStack(spacing: 6) {
             Circle()
                 .fill(filled ? Paper.ink : Color.clear)
@@ -234,7 +234,7 @@ struct SenseMapView: View {
         context.fill(bandShape, with: .color(Paper.rule.opacity(0.28)))
 
         let label = MatopeFont.monoFixed(9, bold: true)
-        func draw(_ text: String, at point: CGPoint, anchor: UnitPoint) {
+        func draw(_ text: LocalizedStringKey, at point: CGPoint, anchor: UnitPoint) {
             context.draw(Text(text).font(label).tracking(2).foregroundColor(Paper.muted), at: point, anchor: anchor)
         }
         draw("SOUND · 音", at: CGPoint(x: field.midX, y: field.minY - 14), anchor: .center)
@@ -322,7 +322,7 @@ struct SenseMapView: View {
                     .tracking(2)
                     .foregroundStyle(item.secondaryText)
                     .lineLimit(1)
-                Text(locked ? "LOCKED" : item.primaryTranslation)
+                Text(locked ? String(localized: "LOCKED") : item.primaryTranslation)
                     .font(locked ? MatopeFont.monoFixed(9, bold: true) : MatopeFont.serif(14, italic: true))
                     .tracking(locked ? 2 : 0)
                     .foregroundStyle(item.secondaryText)

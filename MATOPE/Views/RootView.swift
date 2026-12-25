@@ -162,7 +162,7 @@ private struct TopChrome: View {
     private var catalogueNumber: String? {
         guard let id = model.currentID,
               let index = model.orderedItems.firstIndex(where: { $0.id == id }) else { return nil }
-        return String(format: "No. %03d / %03d", index + 1, model.orderedItems.count)
+        return String(format: String(localized: "No. %03d / %03d"), index + 1, model.orderedItems.count)
     }
 }
 
@@ -281,7 +281,7 @@ private struct EmptyLibraryView: View {
     var body: some View {
         VStack(spacing: 12) {
             Text("MATOPE").font(MatopeFont.monoFixed(14, bold: true)).tracking(6)
-            Text(message ?? "No words yet.")
+            Text(message ?? String(localized: "No words yet."))
                 .font(MatopeFont.serif(18, italic: true))
                 .multilineTextAlignment(.center)
         }
