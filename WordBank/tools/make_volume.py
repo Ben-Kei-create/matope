@@ -128,9 +128,14 @@ def parse(line):
     meanings = []
     for m in parts[3:-3]:
         f = [x.strip() for x in m.split(" ~ ")]
-        if len(f) != 4:
+        # 英訳 ~ 説明 ~ 例文 ~ 例文の英訳, or with the example's romaji before the English (5 fields)
+        if len(f) == 4:
+            meanings.append({"translation": f[0], "description": f[1], "exampleJapanese": f[2], "exampleEnglish": f[3]})
+        elif len(f) == 5:
+            meanings.append({"translation": f[0], "description": f[1], "exampleJapanese": f[2],
+                             "exampleRomaji": f[3], "exampleEnglish": f[4]})
+        else:
             raise SystemExit(f"bad meaning in {jp}: {m}")
-        meanings.append({"translation": f[0], "description": f[1], "exampleJapanese": f[2], "exampleEnglish": f[3]})
     return jp, romaji, cats, meanings, subject, mood, summary
 
 
@@ -147,11 +152,26 @@ def main():
     used_bg = {w["backgroundColor"].upper() for w in existing}
     next_id = (vol - 1) * 100 + 1  # vol002 starts at 00101, so IDs never shift on rebuild
 
+    # Keep the example romaji already in the volume file when the Japanese example is unchanged,
+    # so rebuilding from source/*.txt doesn't drop it.
+    old_romaji = {}
+    if out_words.exists():
+        for w in json.load(open(out_words, encoding="utf-8"))["items"]:
+            for m in w["meanings"]:
+                if m.get("exampleRomaji"):
+                    old_romaji[(w["japanese"], m["exampleJapanese"])] = m["exampleRomaji"]
+
     lines = [l for l in open(src, encoding="utf-8").read().splitlines() if l.strip() and not l.startswith("#")]
     items, briefs = [], []
     recent_styles, last_layout = [], None
     for n, line in enumerate(lines):
         jp, romaji, cats, meanings, subject, mood, summary = parse(line)
+        for i, m in enumerate(meanings):
+            if "exampleRomaji" not in m and (jp, m["exampleJapanese"]) in old_romaji:
+                meanings[i] = {"translation": m["translation"], "description": m["description"],
+                               "exampleJapanese": m["exampleJapanese"],
+                               "exampleRomaji": old_romaji[(jp, m["exampleJapanese"])],
+                               "exampleEnglish": m["exampleEnglish"]}
         if jp in seen_jp:
             raise SystemExit(f"duplicate word: {jp}")
         for c in cats:
