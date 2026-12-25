@@ -59,7 +59,11 @@ def main():
                 "es": {"headline": "100 palabras más",
                        "detail": f"Las palabras {first} a {last}, cada una con su propia ilustración."},
                 "pt-BR": {"headline": "Mais 100 palavras",
-                          "detail": f"As palavras {first} a {last}, cada uma com sua própria ilustração."}}})
+                          "detail": f"As palavras {first} a {last}, cada uma com sua própria ilustração."},
+                "zh-Hant": {"headline": "再加 100 個詞",
+                            "detail": f"第 {first} 到 {last} 個詞，各有專屬插畫。"},
+                "fr": {"headline": "100 mots de plus",
+                       "detail": f"Les mots {first} à {last}, chacun avec sa propre illustration."}}})
     json.dump(money, open(MONEY, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     if in_bundle:
         print(f"note: {pack} is also part of a bundle product (e.g. the 500-word pack)")

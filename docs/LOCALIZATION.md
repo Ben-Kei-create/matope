@@ -1,12 +1,12 @@
-# 多言語（スペイン語・ポルトガル語）
+# 多言語（スペイン語・ポルトガル語・繁体字中国語・フランス語）
 
-2026-12-25 から、意味・説明・例文の訳と画面の文字がスペイン語（`es`）とブラジルポルトガル語（`pt-BR`）でも出ます。日本語のオノマトペと日本語の例文・ローマ字はどの言語でも同じです。
+2026-12-25 から、意味・説明・例文の訳と画面の文字がスペイン語（`es`）、ブラジルポルトガル語（`pt-BR`）、繁体字中国語（`zh-Hant`、台湾・香港向け）、フランス語（`fr`）でも出ます。日本語のオノマトペと日本語の例文・ローマ字はどの言語でも同じです。
 
 ## 2つの「言語」
 
 | | 決め方 | 中身 |
 |---|---|---|
-| 意味の言語（`MeaningLanguage`） | 初回はiPhoneの言語から自動（スペイン語→`es`、ポルトガル語なら国を問わず`pt-BR`、それ以外は英語）。初回起動時だけ画面下に「Meanings in Español · Change」が出て1タップで変えられる。設定 › Language › Meanings でいつでも変更 | 語の訳（大きい一言）、説明、例文の訳 |
+| 意味の言語（`MeaningLanguage`） | 初回はiPhoneの言語から自動（スペイン語→`es`、ポルトガル語なら国を問わず`pt-BR`、フランス語→`fr`、繁体字の中国語（台湾・香港・マカオ含む）→`zh-Hant`、簡体字の中国語とそれ以外は英語）。初回起動時だけ画面下に「Meanings in Español · Change」が出て1タップで変えられる。設定 › Language › Meanings でいつでも変更 | 語の訳（大きい一言）、説明、例文の訳 |
 | 画面の言語 | iPhoneの言語（iOSの 設定 › MATOPE › 言語 でアプリだけ変えることも可）。設定画面の「App Language」からそこへ飛べる | ボタン・見出し・案内文、カテゴリ名、課金画面の商品説明 |
 
 ## ファイル
@@ -32,15 +32,15 @@ python3 WordBank/tools/i18n.py build     # meanings.<言語>.json を作り直�
 - 英語の意味や例文を直したら、その語の訳も直して `check` を通してください。
 - 新しい商品を `merge_volume.py` が足すときは、スペイン語・ポルトガル語の見出しも一緒に入ります。
 
-## 言語を足す（繁体字中国語・タイ語など）
+## 言語を足す（タイ語・韓国語など）
 
-1. `python3 WordBank/tools/i18n.py export /tmp/src` で英語の元を書き出し、`WordBank/i18n/<コード>/` に同じ形で訳を置く（コード例：`zh-Hant`、`th`）。パックは `packs/<パック>/i18n/<コード>.json`
+1. `python3 WordBank/tools/i18n.py export /tmp/src` で英語の元を書き出し、`WordBank/i18n/<コード>/` に同じ形で訳を置く（コード例：`th`、`ko`）。パックは `packs/<パック>/i18n/<コード>.json`
 2. `i18n.py` の `LANGUAGES` にコードを足し、`check <コード>` → `build`
 3. `MATOPE/Models/MeaningLanguage.swift` に case を1つ足す（表示名と `fromDevice` の言語コード）
 4. Xcode で String Catalog に言語を足して画面の文字を訳す（プロジェクトの Localizations にも追加）
-5. フォント：今の欧文フォント（Instrument Serif、Space Mono）は中国語・タイ語の文字を持たないので、その言語ではシステムフォントに切り替わる。見た目を整えるなら Noto Sans TC / Noto Sans Thai などを足す
+5. フォント：今の欧文フォント（Instrument Serif、Space Mono）は中国語・タイ語の文字を持たないので、その文字はiOSのシステムフォント（繁体字なら PingFang TC）で表示される。見た目を揃えるなら Noto Serif TC / Noto Sans Thai などを足す
 
 ## App Store Connect（オーナー作業）
 
-- 「App情報」でスペイン語（メキシコ／スペイン）、ポルトガル語（ブラジル）を追加し、名前・サブタイトル・説明・キーワード・スクリーンショットを入れる
+- 「App情報」でスペイン語（メキシコ／スペイン）、ポルトガル語（ブラジル）、中国語（繁体字）、フランス語（フランス／カナダ）を追加し、名前・サブタイトル・説明・キーワード・スクリーンショットを入れる
 - アプリ内課金の各商品にも同じ言語の表示名・説明を足す（アプリ内の見出しは `monetization.json`、App Store の購入シートは App Store Connect の文が出る）

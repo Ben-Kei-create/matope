@@ -31,7 +31,7 @@ APP_WORDS = ROOT / "MATOPE/Resources/Data/onomatopoeia.json"
 APP_DATA = ROOT / "MATOPE/Resources/Data"
 I18N = ROOT / "WordBank/i18n"
 PACKS = ROOT / "WordBank/packs"
-LANGUAGES = ["es", "pt-BR"]
+LANGUAGES = ["es", "pt-BR", "zh-Hant", "fr"]
 PACK_NAMES = ["dialect", "kango"]
 
 

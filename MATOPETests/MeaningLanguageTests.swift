@@ -13,6 +13,13 @@ final class MeaningLanguageTests: XCTestCase {
         XCTAssertEqual(MeaningLanguage.fromDevice(["ja-JP", "es-US"]), .spanish)
         XCTAssertEqual(MeaningLanguage.fromDevice(["ja-JP", "fr-FR"]), .english)
         XCTAssertEqual(MeaningLanguage.fromDevice(["en-GB", "pt-BR"]), .english)
+        XCTAssertEqual(MeaningLanguage.fromDevice(["fr-FR"]), .french)
+        XCTAssertEqual(MeaningLanguage.fromDevice(["fr-CA"]), .french)
+        XCTAssertEqual(MeaningLanguage.fromDevice(["zh-Hant-TW"]), .chineseTraditional)
+        XCTAssertEqual(MeaningLanguage.fromDevice(["zh-Hant-HK"]), .chineseTraditional)
+        XCTAssertEqual(MeaningLanguage.fromDevice(["zh-TW"]), .chineseTraditional)
+        XCTAssertEqual(MeaningLanguage.fromDevice(["zh-Hans-CN"]), .english)
+        XCTAssertEqual(MeaningLanguage.fromDevice(["zh-Hans-CN", "fr-FR"]), .french)
     }
 
     func testEveryWordHasEveryMeaningTranslated() throws {

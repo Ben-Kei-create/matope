@@ -16,7 +16,7 @@
 | `artwork/alternates/` | アプリ内の語の別案の絵。00101 ガタガタ・00130 ビリビリは新しい絵に差し替え済みで、ここにあるのは前の絵。00179 すたすたはアプリの webp を採用、ここの png は別案 |
 | `tools/styles.py` | 画風の一覧（60種類） |
 
-## 訳（スペイン語・ポルトガル語）
+## 訳（スペイン語・ポルトガル語・繁体字中国語・フランス語）
 
 意味・説明・例文の訳は `i18n/<言語>/volNNN.json` にあります。英語を直したら訳も直し、`python3 WordBank/tools/i18n.py check` を通してください。詳しくは [`../docs/LOCALIZATION.md`](../docs/LOCALIZATION.md)。
 

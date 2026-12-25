@@ -14,6 +14,8 @@ enum MeaningLanguage: String, CaseIterable, Identifiable, Sendable {
     case english = "en"
     case spanish = "es"
     case portugueseBrazil = "pt-BR"
+    case chineseTraditional = "zh-Hant"
+    case french = "fr"
 
     var id: String { rawValue }
 
@@ -23,6 +25,8 @@ enum MeaningLanguage: String, CaseIterable, Identifiable, Sendable {
         case .english: return "English"
         case .spanish: return "Español"
         case .portugueseBrazil: return "Português (Brasil)"
+        case .chineseTraditional: return "繁體中文"
+        case .french: return "Français"
         }
     }
 
@@ -33,14 +37,25 @@ enum MeaningLanguage: String, CaseIterable, Identifiable, Sendable {
 
     /// The first of the iPhone's preferred languages that has meanings, or English.
     /// Any Portuguese gets Brazilian Portuguese, the only Portuguese for now.
+    /// Chinese gets Traditional Chinese when it is written in Traditional characters
+    /// (zh-Hant, or Taiwan, Hong Kong, Macau); Simplified Chinese gets English for now.
     static func fromDevice(_ preferred: [String] = Locale.preferredLanguages) -> MeaningLanguage {
         for identifier in preferred {
-            let code = Locale(identifier: identifier).language.languageCode?.identifier
-                ?? String(identifier.prefix(2))
+            let language = Locale(identifier: identifier).language
+            let code = language.languageCode?.identifier ?? String(identifier.prefix(2))
             switch code.lowercased() {
             case "en": return .english
             case "es": return .spanish
             case "pt": return .portugueseBrazil
+            case "fr": return .french
+            case "zh":
+                let parts = identifier.replacingOccurrences(of: "_", with: "-").split(separator: "-").map(String.init)
+                let script = language.script?.identifier ?? parts.first { $0.count == 4 }
+                let region = language.region?.identifier ?? parts.first { $0.count == 2 && $0 == $0.uppercased() }
+                if script == "Hant" || (script == nil && ["TW", "HK", "MO"].contains(region ?? "")) {
+                    return .chineseTraditional
+                }
+                continue
             default: continue
             }
         }
