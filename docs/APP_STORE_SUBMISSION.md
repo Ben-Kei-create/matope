@@ -209,7 +209,7 @@ A にする場合の流れ（本人の作業）：
 ### 次の巻（201語目〜）を入れる前に
 
 - WordBank の語には例文のローマ字（exampleRomaji）がまだない。巻をアプリに入れる前に足す（アプリのテストが求めるため）
-- WordBank で例文を直した36文は録り直しが要る（`docs/RERECORD_EXAMPLES_WORDBANK.txt`）。見直しの記録は `docs/EXAMPLE_REVIEW_2026-12.md`
+- WordBank で例文を直した35文は録り直しが要る（`docs/RERECORD_EXAMPLES_WORDBANK.txt`）。見直しの記録は `docs/EXAMPLE_REVIEW_2026-12.md`
 
 ### 本人の操作
 

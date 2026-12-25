@@ -2,7 +2,7 @@
 
 アプリ内200語と WordBank 2,300語（2,326の意味）を、日本語として自然か、英訳が合っているかの目で見直した記録です。
 
-- 日本語の例文を変えたものは、古い録音を外しました。録り直しの文：アプリ内は `RERECORD_EXAMPLES.txt`（5文）、WordBank は `RERECORD_EXAMPLES_WORDBANK.txt`（36文）。番号は `<語のID>_<意味の番号>`
+- 日本語の例文を変えたものは、古い録音を外しました。録り直しの文：アプリ内は `RERECORD_EXAMPLES.txt`（5文）、WordBank は `RERECORD_EXAMPLES_WORDBANK.txt`（35文）。番号は `<語のID>_<意味の番号>`
 - WordBank の語には、例文のローマ字（exampleRomaji）がまだありません。巻をアプリに入れる前に足す必要があります（アプリ側のテストが例文のローマ字を求めるため）
 
 ## WordBank（69件）
@@ -115,8 +115,7 @@
 | 02233 | じゅるる | 英訳 | My mouth watered at the feast. | My mouth watered at the feast, and I slurped back my drool. |  |
 | 02286 | ずかっ | 例文 | 雪に足がずかっとはまった。 | 扉をずかっと蹴り開けた。 | 雪に足がはまるのは「ずぼっ」で、「ずかっ」は使わない |
 | 02286 | ずかっ | 英訳 | My foot plunged into the snow. | I kicked the door open hard. |  |
-| 02319 | ばこっ | 例文 | バケツをばこっと蹴った。 | ゴミ箱をばこっと蹴った。 | 英訳 kick the bucket は「死ぬ」という慣用句になってしまう |
-| 02319 | ばこっ | 英訳 | I kicked the bucket with a whack. | I kicked the trash can with a hollow whack. |  |
+| 02319 | ばこっ | 英訳 | I kicked the bucket with a whack. | I kicked the pail with a hollow whack. |  |
 | 02441 | こっくり | 例文 | 授業中にこっくりした。 | 授業中にこっくりと居眠りした。 | 「こっくりした」だけでは居眠りの意味が伝わりにくい |
 | 02465 | ぽっくり | 例文 | ぽっくりを履いてぽっくり歩く。 | 子馬がぽっくりぽっくり歩く。 | 例文が名詞「ぽっくり（履物）」と重ねて不自然。「急に」は主に急死の意味なので説明を正確に |
 | 02465 | ぽっくり | 英訳 | I clack along in wooden clogs. | The little pony clip-clops along. |  |
