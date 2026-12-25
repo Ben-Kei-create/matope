@@ -11,10 +11,10 @@ enum StudyRating: Int, Codable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .again: return "Again"
-        case .hard: return "Hard"
-        case .good: return "Good"
-        case .easy: return "Easy"
+        case .again: return String(localized: "Again")
+        case .hard: return String(localized: "Hard")
+        case .good: return String(localized: "Good")
+        case .easy: return String(localized: "Easy")
         }
     }
 }

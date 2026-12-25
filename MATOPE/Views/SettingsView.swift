@@ -19,6 +19,7 @@ struct SettingsView: View {
 
         NavigationStack {
             Form {
+                languageSection
                 viewingSection(store)
                 soundSection(store)
                 voiceSection
@@ -104,6 +105,24 @@ struct SettingsView: View {
 
     // MARK: Sections
 
+    /// Meanings, explanations and example translations. The app's own words
+    /// follow the iPhone's language (per-app language in iOS Settings).
+    private var languageSection: some View {
+        Section {
+            Picker("Meanings", selection: Binding(get: { model.meaningLanguage },
+                                                  set: { model.setMeaningLanguage($0) })) {
+                ForEach(MeaningLanguage.allCases) { Text(verbatim: $0.nativeName).tag($0) }
+            }
+            Button("App Language") {
+                if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+            }
+        } header: {
+            Text("Language")
+        } footer: {
+            Text("Meanings, explanations and example translations are shown in this language. The Japanese stays the same. Buttons and labels follow your iPhone's language; App Language opens iOS Settings, where MATOPE can have its own.")
+        }
+    }
+
     private func viewingSection(_ store: UserLibraryStore) -> some View {
         Section {
             Picker("Order", selection: Binding(get: { store.displayOrder },
@@ -170,8 +189,8 @@ struct SettingsView: View {
                     .contentShape(Rectangle())
                 }
                 .accessibilityLabel(voice.title)
-                .accessibilityValue(voice == active ? "Selected" : (available ? "" : "Locked"))
-                .accessibilityHint(available ? "Plays the current word in this voice." : "Opens the store.")
+                .accessibilityValue(voice == active ? String(localized: "Selected") : (available ? "" : String(localized: "Locked")))
+                .accessibilityHint(available ? String(localized: "Plays the current word in this voice.") : String(localized: "Opens the store."))
             }
         } header: {
             Text("Voice")
@@ -187,27 +206,39 @@ struct SettingsView: View {
         Section {
             Toggle("Haptics", isOn: Binding(get: { store.hapticsEnabled },
                                             set: { store.setHapticsEnabled($0) }))
+            if WordHaptics.isSupported {
+                Toggle("Feel each word", isOn: Binding(get: { store.wordHapticsEnabled },
+                                                       set: { value in
+                                                           store.setWordHapticsEnabled(value)
+                                                           if value, let item = model.currentItem {
+                                                               model.feel(item, force: true)
+                                                           }
+                                                       }))
+                    .disabled(!store.hapticsEnabled)
+            }
             Toggle("Reduce motion", isOn: Binding(get: { store.reduceMotion },
                                                   set: { store.setReduceMotion($0) }))
         } header: {
             Text("Feel")
         } footer: {
-            Text("Reduce motion also turns on by itself when it's on in iOS Settings.")
+            Text(WordHaptics.isSupported
+                 ? "Feel each word: every word has its own vibration, like a heartbeat for ドキドキ. Reduce motion also turns on by itself when it's on in iOS Settings."
+                 : "Reduce motion also turns on by itself when it's on in iOS Settings.")
         }
     }
 
     private var purchasesSection: some View {
         Section {
             LabeledContent("Words open",
-                           value: "\(model.library.items.count - model.lockedCount) of \(model.library.items.count)")
+                           value: String(localized: "\(model.library.items.count - model.lockedCount) of \(model.library.items.count)"))
             Button(model.paywallEntryTitle) { showPaywall = true }
             Button {
                 restoring = true
                 restoreNotice = nil
                 Task {
                     switch await model.purchases.restore() {
-                    case .restored: restoreNotice = "Purchases restored."
-                    case .nothingToRestore: restoreNotice = "No earlier purchases were found for this Apple ID."
+                    case .restored: restoreNotice = String(localized: "Purchases restored.")
+                    case .nothingToRestore: restoreNotice = String(localized: "No earlier purchases were found for this Apple ID.")
                     case .failed: restoreNotice = model.purchases.errorMessage
                     }
                     restoring = false
@@ -267,7 +298,7 @@ struct SettingsView: View {
 
     private func dataSection(_ store: UserLibraryStore) -> some View {
         Section {
-            LabeledContent("Seen", value: "\(store.viewedIDs.count) of \(model.library.items.count)")
+            LabeledContent("Seen", value: String(localized: "\(store.viewedIDs.count) of \(model.library.items.count)"))
             LabeledContent("In your collection", value: "\(store.favorites.count)")
             Button("Reset Seen Words", role: .destructive) { confirmResetSeen = true }
                 .disabled(store.viewedIDs.isEmpty)

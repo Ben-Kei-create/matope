@@ -104,7 +104,7 @@ private struct FramedWork: View {
             .shadow(color: .black.opacity(0.12), radius: 8, y: 4)
 
             VStack(alignment: .leading, spacing: 3) {
-                Text(String(format: "No. %02d", number))
+                Text(String(format: String(localized: "No. %02d"), number))
                     .font(MatopeFont.monoFixed(9, bold: true))
                     .tracking(2)
                     .foregroundStyle(Paper.muted)

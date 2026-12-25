@@ -7,6 +7,7 @@ struct GalleryView: View {
     @State private var gallery = GalleryViewModel()
     @State private var showPaywall = false
     @State private var showSettings = false
+    @State private var showPairs = false
 
     var body: some View {
         let results = gallery.results(from: model.library)
@@ -72,6 +73,7 @@ struct GalleryView: View {
         }
         .sheet(isPresented: $showPaywall) { PaywallView().environment(model) }
         .sheet(isPresented: $showSettings) { SettingsView().environment(model) }
+        .sheet(isPresented: $showPairs) { SoundPairsView().environment(model) }
     }
 
     private func header(count: Int) -> some View {
@@ -80,7 +82,7 @@ struct GalleryView: View {
                 .font(MatopeFont.serif(40, relativeTo: .largeTitle))
                 .accessibilityAddTraits(.isHeader)
                 .foregroundStyle(Paper.ink)
-            Text("\(count) WORKS" + (model.library.isSample ? "  ·  SAMPLE SET" : ""))
+            Text(String(localized: "\(count) WORKS") + (model.library.isSample ? String(localized: "  ·  SAMPLE SET") : ""))
                 .font(MatopeFont.mono(10, bold: true))
                 .tracking(3)
                 .foregroundStyle(Paper.muted)
@@ -152,6 +154,11 @@ struct GalleryView: View {
                     if let item = model.randomItem() { model.open(item) }
                 } label: {
                     Label("Surprise Me", systemImage: "dice")
+                }
+                Button {
+                    showPairs = true
+                } label: {
+                    Label("Sound Pairs", systemImage: "rectangle.split.2x1")
                 }
                 Button {
                     showPaywall = true
@@ -241,7 +248,7 @@ struct GalleryTile: View {
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(item.japanese), \(item.romaji), \(item.primaryTranslation)\(locked ? ", locked" : "")\(!seen && !locked ? ", new" : "")")
+        .accessibilityLabel(Text(verbatim: "\(item.japanese), \(item.romaji), \(item.primaryTranslation)" + (locked ? String(localized: ", locked") : "") + (!seen && !locked ? String(localized: ", new") : "")))
         .accessibilityAddTraits(.isButton)
     }
 }

@@ -81,9 +81,9 @@ struct StudySummaryView: View {
         .background(Paper.background.ignoresSafeArea())
     }
 
-    private func stat(_ value: String, _ label: String) -> some View {
+    private func stat(_ value: String, _ label: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(value)
+            Text(verbatim: value)
                 .font(MatopeFont.serif(44, relativeTo: .largeTitle))
             Text(label)
                 .font(MatopeFont.mono(9, bold: true))

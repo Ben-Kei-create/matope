@@ -9,9 +9,9 @@ final class GalleryViewModel {
         var id: String { rawValue }
         var title: String {
             switch self {
-            case .curated: return "Curated"
-            case .alphabetical: return "A–Z"
-            case .random: return "Random"
+            case .curated: return String(localized: "Curated")
+            case .alphabetical: return String(localized: "A–Z")
+            case .random: return String(localized: "Random")
             }
         }
     }
@@ -32,7 +32,7 @@ final class GalleryViewModel {
         if let category = selectedCategoryID {
             items = items.filter { $0.categoryIds.contains(category) }
         }
-        let needle = query.trimmingCharacters(in: .whitespaces).lowercased()
+        let needle = SearchFolding.fold(query.trimmingCharacters(in: .whitespaces))
         if !needle.isEmpty {
             let tight = needle.replacingOccurrences(of: " ", with: "")
             items = items.filter { $0.searchIndex.contains(needle) || $0.searchIndex.contains(tight) }

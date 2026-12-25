@@ -4,6 +4,21 @@
 <dict>
 	<!-- Merged with the Info.plist that Xcode generates from the build settings. -->
 	<!-- AdMob app ID: set ADMOB_APP_ID in the target's build settings (see docs/MONETIZATION.md). -->
+	<!-- matope://word/00001 and matope://map: the widget opens words with these links. -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.benkeicreate.matope</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>matope</string>
+			</array>
+		</dict>
+	</array>
+	<!-- Only standard HTTPS through Apple and Google frameworks: no export-compliance questions on each upload. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>GADApplicationIdentifier</key>
 	<string>$(ADMOB_APP_ID)</string>
 	<!-- Google's list of SKAdNetwork IDs for AdMob (developers.google.com/admob/ios/quick-start). -->

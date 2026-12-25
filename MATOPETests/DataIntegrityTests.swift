@@ -23,6 +23,15 @@ final class DataIntegrityTests: XCTestCase {
         XCTAssertEqual(try rawItems().count, library.items.count, "onomatopoeia.json has duplicate IDs")
     }
 
+    /// Study asks each word in one of its example sentences with the word left out,
+    /// so at least one example must contain the word itself.
+    func testEveryWordCanBeAskedInAnExampleSentence() throws {
+        for item in try loadLibrary().items {
+            XCTAssertFalse(StudyCloze.all(for: item).isEmpty,
+                           "\(item.id) \(item.japanese): no example sentence contains the word")
+        }
+    }
+
     func testIDsAreFiveDigits() throws {
         for item in try loadLibrary().items {
             XCTAssertEqual(item.id.count, 5, item.id)
@@ -125,11 +134,17 @@ final class DataIntegrityTests: XCTestCase {
         XCTAssertTrue(missing.isEmpty, "Missing audio: \(missing.prefix(20))")
     }
 
+    /// Examples rewritten after recording (docs/RERECORD_EXAMPLES.txt). Until the new
+    /// recordings are in, the system voice reads them. Remove each one once recorded.
+    static let examplesAwaitingRecording: Set<String> = ["00030_02", "00034_02", "00148_01", "00150_01", "00189_01"]
+
     func testEveryExampleSentenceHasARecording() throws {
         var missing: [String] = []
         for item in try loadLibrary().items {
             for (index, meaning) in item.meanings.enumerated() where !meaning.exampleJapanese.isEmpty {
-                let name = PronunciationVoice.free.audioName(for: String(format: "%@_%02d", item.id, index + 1))
+                let base = String(format: "%@_%02d", item.id, index + 1)
+                if Self.examplesAwaitingRecording.contains(base) { continue }
+                let name = PronunciationVoice.free.audioName(for: base)
                 if AssetLocator.shared.url(for: name, kind: .audio) == nil { missing.append(name) }
             }
         }

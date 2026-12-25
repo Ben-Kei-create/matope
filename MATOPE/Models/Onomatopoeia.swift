@@ -8,6 +8,8 @@ struct Meaning: Decodable, Hashable {
     var exampleJapanese: String
     /// Reading of the example for learners who can't read kanji yet.
     var exampleRomaji: String
+    /// Translation of the example in the meaning language (English in the data;
+    /// replaced by Spanish, Portuguese ... when another meaning language is chosen).
     var exampleEnglish: String
     /// Optional artwork dedicated to this meaning (e.g. "00003_02").
     var artwork: String?
@@ -73,7 +75,8 @@ struct Onomatopoeia: Decodable, Hashable, Identifiable {
     /// Optional reading for speech synthesis (defaults to `japanese`).
     let reading: String?
     let categoryIds: [String]
-    let meanings: [Meaning]
+    /// In the meaning language (see `MeaningTranslations.apply`).
+    var meanings: [Meaning]
     /// Main artwork file name without extension, e.g. "00001_01".
     let artwork: String?
     /// Additional artworks for the same word.
@@ -87,6 +90,8 @@ struct Onomatopoeia: Decodable, Hashable, Identifiable {
     /// nil = free. Otherwise the pack that unlocks this word (see monetization.json).
     let packId: String?
     let style: ArtDirection?
+    /// The English meanings, kept searchable when another meaning language is shown.
+    var extraSearchText = ""
 
     private enum CodingKeys: String, CodingKey {
         case id, japanese, romaji, reading, categoryIds, meanings, artwork, artworks, audio
@@ -126,12 +131,35 @@ struct Onomatopoeia: Decodable, Hashable, Identifiable {
     var typeface: JapaneseTypeface { style?.typeface ?? .gothic }
     var layout: PageLayout { style?.layout ?? .center }
 
-    /// Lower-cased text used by gallery search (Japanese, romaji, English).
+    /// Glosses and explanations, in whatever language they are in now.
+    var meaningSearchText: String {
+        meanings.map { "\($0.translation) \($0.description)" }.joined(separator: " ")
+    }
+
+    /// Text used by gallery search (Japanese, romaji, meanings, and the English
+    /// meanings when another language is shown), lower-cased without accents.
     var searchIndex: String {
-        let english = meanings.map { "\($0.translation) \($0.description)" }.joined(separator: " ")
         let romajiTight = romaji.replacingOccurrences(of: " ", with: "")
-        return [japanese, reading ?? "", romaji, romajiTight, english]
-            .joined(separator: " ")
+        let latin = [romaji, romajiTight, meaningSearchText, extraSearchText].joined(separator: " ")
+        return [japanese, reading ?? "", SearchFolding.fold(latin)].joined(separator: " ")
+    }
+}
+
+/// Makes search ignore case and accents ("calido" finds "cálido") without
+/// touching kana: dakuten are marks too, and キラキラ must not find ギラギラ.
+enum SearchFolding {
+    static func fold(_ text: String) -> String {
+        if containsJapanese(text) { return text.lowercased() }
+        return text.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
             .lowercased()
+    }
+
+    static func containsJapanese(_ text: String) -> Bool {
+        text.unicodeScalars.contains { scalar in
+            switch scalar.value {
+            case 0x3040...0x30FF, 0x31F0...0x31FF, 0x3400...0x4DBF, 0x4E00...0x9FFF, 0xFF66...0xFF9F: return true
+            default: return false
+            }
+        }
     }
 }

@@ -12,11 +12,11 @@ enum TrackingConsent {
 
     static var statusTitle: String {
         switch status {
-        case .authorized: return "Allowed"
-        case .denied: return "Not allowed"
-        case .restricted: return "Restricted"
-        case .notDetermined: return "Not asked yet"
-        @unknown default: return "Unknown"
+        case .authorized: return String(localized: "Allowed")
+        case .denied: return String(localized: "Not allowed")
+        case .restricted: return String(localized: "Restricted")
+        case .notDetermined: return String(localized: "Not asked yet")
+        @unknown default: return String(localized: "Unknown")
         }
     }
 

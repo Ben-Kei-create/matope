@@ -23,8 +23,16 @@ struct MonetizationConfig: Decodable {
         /// Small label on the store card, e.g. "Best value".
         let badge: String?
 
+        /// Headline, detail and badge in other app languages:
+        /// `"localized": { "es": { "headline": ..., "detail": ..., "badge": ... } }`.
+        private struct Texts: Decodable {
+            let headline: String?
+            let detail: String?
+            let badge: String?
+        }
+
         private enum CodingKeys: String, CodingKey {
-            case id, packIds, kind, enabled, headline, detail, badge
+            case id, packIds, kind, enabled, headline, detail, badge, localized
         }
 
         init(from decoder: Decoder) throws {
@@ -33,9 +41,18 @@ struct MonetizationConfig: Decodable {
             packIds = try c.decodeIfPresent([String].self, forKey: .packIds) ?? []
             kind = try c.decodeIfPresent(ProductKind.self, forKey: .kind) ?? .oneTime
             enabled = try c.decodeIfPresent(Bool.self, forKey: .enabled) ?? true
-            headline = try c.decodeIfPresent(String.self, forKey: .headline)
-            detail = try c.decodeIfPresent(String.self, forKey: .detail)
-            badge = try c.decodeIfPresent(String.self, forKey: .badge)
+            let localized = try c.decodeIfPresent([String: Texts].self, forKey: .localized) ?? [:]
+            func text(_ english: String?, _ key: KeyPath<Texts, String?>) -> String? {
+                guard let english else { return nil }
+                let table = localized.compactMapValues { $0[keyPath: key] }
+                return AppLanguage.pick(table, fallback: english)
+            }
+            let englishHeadline = try c.decodeIfPresent(String.self, forKey: .headline)
+            let englishDetail = try c.decodeIfPresent(String.self, forKey: .detail)
+            let englishBadge = try c.decodeIfPresent(String.self, forKey: .badge)
+            headline = text(englishHeadline, \.headline)
+            detail = text(englishDetail, \.detail)
+            badge = text(englishBadge, \.badge)
         }
 
         var unlocksEverything: Bool { packIds.contains("*") }
@@ -44,6 +61,14 @@ struct MonetizationConfig: Decodable {
     struct Pack: Decodable, Hashable, Identifiable {
         let id: String
         let name: String
+
+        /// "Words 101–200" in the app's language.
+        var displayName: String {
+            let numbers = name.split(whereSeparator: { !$0.isNumber }).compactMap { Int($0) }
+            guard name.hasPrefix("Words"), numbers.count == 2 else { return name }
+            let first = numbers[0], last = numbers[1]
+            return String(localized: "Words \(first)–\(last)")
+        }
     }
 
     /// Words that open up without paying.

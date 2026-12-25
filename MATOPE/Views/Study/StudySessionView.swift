@@ -60,8 +60,9 @@ struct StudySessionView: View {
     private func makePalette(for step: StudySession.Step?) -> StudyPalette {
         guard let step, !session.isFinished else { return .paper(paperScheme) }
         switch step.kind {
-        case .intro, .meaningChoice, .recall: return .word(step.item)
-        case .reverseChoice, .listening, .checkpoint: return .paper(paperScheme)
+        case .intro: return .word(step.item)
+        // The word's own colours would give the answer away.
+        case .cloze: return .paper(paperScheme)
         }
     }
 
@@ -139,19 +140,26 @@ private struct StudyStepView: View {
             }
         }
         .animation(.spring(duration: 0.35, bounce: 0.15), value: session.feedback)
-        .animation(.easeInOut(duration: 0.3), value: session.isRevealed)
         .sensoryFeedback(trigger: session.feedback) { _, new in
             guard model.store.hapticsEnabled, let new else { return nil }
             return new == .correct ? .success : .error
         }
         .onAppear {
-            if soundOn && (step.kind == .intro || step.kind == .listening) {
+            guard soundOn else { return }
+            if step.kind == .intro {
                 model.speak(item)
+            } else if step.withSound, let cloze = step.cloze {
+                model.speakExample(of: item, meaningIndex: cloze.meaningIndex)
             }
         }
         .onChange(of: session.feedback) { _, new in
-            // Hearing the word with its answer, as the big apps do.
-            if new != nil, soundOn, step.kind != .listening { model.speak(item) }
+            // With the answer, the whole sentence is heard with the word back in it.
+            guard new != nil, soundOn else { return }
+            if let cloze = step.cloze {
+                model.speakExample(of: item, meaningIndex: cloze.meaningIndex)
+            } else {
+                model.speak(item)
+            }
         }
     }
 
@@ -161,11 +169,7 @@ private struct StudyStepView: View {
     private var prompt: some View {
         switch step.kind {
         case .intro: introPrompt
-        case .checkpoint: checkpointPrompt
-        case .meaningChoice: wordPrompt(label: "WHAT DOES IT MEAN?")
-        case .reverseChoice: meaningPrompt
-        case .listening: listeningPrompt
-        case .recall: recallPrompt
+        case .cloze: clozePrompt
         }
     }
 
@@ -188,81 +192,64 @@ private struct StudyStepView: View {
         }
     }
 
-    private var checkpointPrompt: some View {
-        VStack(spacing: 16) {
-            label("QUICK CHECK")
-            Text(session.newWordCount == 1 ? "One new word met." : "\(session.newWordCount) new words met.")
-                .font(MatopeFont.serif(36, relativeTo: .largeTitle))
-                .multilineTextAlignment(.center)
-            Text("Now \(session.questionCount) questions, in mixed order. Some are words due for review.")
-                .font(MatopeFont.serif(19, italic: true))
-                .foregroundStyle(palette.muted)
-                .multilineTextAlignment(.center)
-        }
-    }
-
-    private func wordPrompt(label text: String) -> some View {
+    private var clozePrompt: some View {
         VStack(spacing: 18) {
-            label(text)
-            wordTitle(maxSize: 76)
-            if soundOn { speakerButton }
-        }
-    }
-
-    private var meaningPrompt: some View {
-        VStack(spacing: 18) {
-            label("WHICH WORD MEANS")
-            Text(item.primaryTranslation)
-                .font(MatopeFont.serif(38, relativeTo: .largeTitle))
-                .multilineTextAlignment(.center)
-        }
-    }
-
-    private var listeningPrompt: some View {
-        VStack(spacing: 22) {
-            label("WHAT DO YOU HEAR?")
-            Button {
-                model.speak(item)
-            } label: {
-                Image(systemName: "speaker.wave.2.fill")
-                    .font(.system(size: 34, weight: .light))
-                    .frame(width: 104, height: 104)
-                    .background(palette.ink.opacity(0.08), in: Circle())
-                    .overlay(Circle().stroke(palette.ink.opacity(0.25), lineWidth: 1))
-            }
-            .buttonStyle(PressableTileStyle())
-            .accessibilityLabel("Play the word again")
-            Text("tap to hear again")
-                .font(MatopeFont.mono(10))
-                .foregroundStyle(palette.muted)
-        }
-    }
-
-    private var recallPrompt: some View {
-        VStack(spacing: 16) {
-            label(session.isRevealed ? "HOW WELL DID YOU KNOW IT?" : "DO YOU REMEMBER IT?")
-            wordTitle(maxSize: 72)
-            if soundOn { speakerButton }
-            if session.isRevealed {
-                VStack(spacing: 12) {
-                    Rectangle().fill(palette.muted.opacity(0.4)).frame(width: 40, height: 1)
-                        .padding(.vertical, 6)
-                    ForEach(Array(item.meanings.prefix(3).enumerated()), id: \.offset) { _, meaning in
-                        Text(meaning.translation)
-                            .font(MatopeFont.serif(28, relativeTo: .title))
-                            .multilineTextAlignment(.center)
-                    }
-                    if let first = item.meanings.first, !first.description.isEmpty {
-                        Text(first.description)
-                            .font(MatopeFont.serif(17, italic: true))
-                            .foregroundStyle(palette.muted)
-                            .multilineTextAlignment(.center)
-                    }
-                    exampleBlock
+            label(step.withSound ? "LISTEN AND FILL THE GAP" : "FILL THE GAP")
+            if step.withSound, let cloze = step.cloze {
+                Button {
+                    model.speakExample(of: item, meaningIndex: cloze.meaningIndex)
+                } label: {
+                    Image(systemName: "speaker.wave.2.fill")
+                        .font(.system(size: 24, weight: .light))
+                        .frame(width: 72, height: 72)
+                        .background(palette.ink.opacity(0.08), in: Circle())
+                        .overlay(Circle().stroke(palette.ink.opacity(0.25), lineWidth: 1))
                 }
-                .transition(.opacity.combined(with: .move(edge: .bottom)))
+                .buttonStyle(PressableTileStyle())
+                .accessibilityLabel("Play the sentence again")
+            }
+            if let cloze = step.cloze {
+                clozeSentence(cloze)
+                    .font(MatopeFont.japaneseText(26))
+                    .multilineTextAlignment(.center)
+                    .lineSpacing(6)
+                    .accessibilityLabel(session.feedback == nil
+                                        ? cloze.pieces.joined(separator: String(localized: " blank "))
+                                        : cloze.pieces.joined(separator: item.japanese))
+                if session.feedback != nil, !cloze.romaji.isEmpty {
+                    Text(cloze.romaji)
+                        .font(MatopeFont.mono(11))
+                        .foregroundStyle(palette.muted)
+                        .multilineTextAlignment(.center)
+                        .transition(.opacity)
+                }
+                Rectangle().fill(palette.muted.opacity(0.4)).frame(width: 40, height: 1)
+                Text(cloze.english)
+                    .font(MatopeFont.serif(21, italic: true, relativeTo: .title3))
+                    .foregroundStyle(palette.muted)
+                    .multilineTextAlignment(.center)
+            } else {
+                // No example sentence holds the word: ask from its meaning.
+                Text(item.primaryTranslation)
+                    .font(MatopeFont.serif(34, relativeTo: .largeTitle))
+                    .multilineTextAlignment(.center)
             }
         }
+        .animation(.easeInOut(duration: 0.25), value: session.feedback)
+    }
+
+    /// The sentence with a gap where the word goes, or with the word back in
+    /// place (underlined) once answered.
+    private func clozeSentence(_ cloze: StudyCloze) -> Text {
+        let answered = session.feedback != nil
+        let gap: Text = answered
+            ? Text(item.japanese).bold().underline()
+            : Text("＿＿＿").foregroundStyle(palette.muted)
+        var text = Text(cloze.pieces[0])
+        for piece in cloze.pieces.dropFirst() {
+            text = text + gap + Text(piece)
+        }
+        return text
     }
 
     // MARK: Answers
@@ -284,29 +271,16 @@ private struct StudyStepView: View {
                 Button("Next") { session.advance() }
                     .buttonStyle(StudyButtonStyle(fill: palette.ink, text: palette.background))
             }
-        case .checkpoint:
-            Button("Start") { session.advance() }
-                .buttonStyle(StudyButtonStyle(fill: palette.ink, text: palette.background))
-        case .meaningChoice, .reverseChoice, .listening:
+        case .cloze:
             VStack(spacing: 10) {
                 ForEach(step.options) { option in
-                    ChoiceButton(option: option, showsWord: step.kind != .meaningChoice,
-                                 state: choiceState(option), palette: palette) {
+                    ChoiceButton(option: option, state: choiceState(option), palette: palette) {
                         session.choose(option)
                     }
                 }
             }
             // Faded under the answer banner.
             .opacity(session.feedback == nil ? 1 : 0.35)
-        case .recall:
-            if session.isRevealed {
-                RatingBar(preview: session.ratingPreview(), palette: palette) { rating in
-                    session.rate(rating)
-                }
-            } else {
-                Button("Show Meaning") { session.reveal() }
-                    .buttonStyle(StudyButtonStyle(fill: palette.ink, text: palette.background))
-            }
         }
     }
 
@@ -319,7 +293,7 @@ private struct StudyStepView: View {
 
     // MARK: Pieces
 
-    private func label(_ text: String) -> some View {
+    private func label(_ text: LocalizedStringKey) -> some View {
         Text(text)
             .font(MatopeFont.mono(10, bold: true))
             .tracking(3)
@@ -382,8 +356,6 @@ private struct ChoiceButton: View {
     enum ChoiceState { case idle, right, wrong, dimmed }
 
     let option: Onomatopoeia
-    /// true: show the Japanese word (and romaji); false: show the English meaning.
-    let showsWord: Bool
     let state: ChoiceState
     let palette: StudyPalette
     let action: () -> Void
@@ -391,19 +363,13 @@ private struct ChoiceButton: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 12) {
-                if showsWord {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(option.japanese)
-                            .font(MatopeFont.display(option.typeface, size: 22))
-                        Text(option.romaji)
-                            .font(MatopeFont.mono(10))
-                            .tracking(2)
-                            .opacity(0.7)
-                    }
-                } else {
-                    Text(option.primaryTranslation)
-                        .font(MatopeFont.serif(21))
-                        .multilineTextAlignment(.leading)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(option.japanese)
+                        .font(MatopeFont.display(option.typeface, size: 22))
+                    Text(option.romaji)
+                        .font(MatopeFont.mono(10))
+                        .tracking(2)
+                        .opacity(0.7)
                 }
                 Spacer(minLength: 8)
                 switch state {
@@ -414,7 +380,7 @@ private struct ChoiceButton: View {
             }
             .foregroundStyle(state == .right ? palette.background : palette.ink)
             .padding(.horizontal, 18)
-            .padding(.vertical, showsWord ? 11 : 15)
+            .padding(.vertical, 11)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(state == .right ? palette.ink : palette.ink.opacity(0.05),
                         in: RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -429,7 +395,7 @@ private struct ChoiceButton: View {
         }
         .buttonStyle(PressableTileStyle())
         .disabled(state != .idle)
-        .accessibilityLabel(showsWord ? "\(option.japanese), \(option.romaji)" : option.primaryTranslation)
+        .accessibilityLabel("\(option.japanese), \(option.romaji)")
     }
 }
 
@@ -479,42 +445,5 @@ private struct FeedbackBanner: View {
         )
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isModal)
-    }
-}
-
-// MARK: - Again / Hard / Good / Easy
-
-private struct RatingBar: View {
-    let preview: [StudyRating: TimeInterval]
-    let palette: StudyPalette
-    let onRate: (StudyRating) -> Void
-
-    var body: some View {
-        HStack(spacing: 8) {
-            ForEach(StudyRating.allCases) { rating in
-                Button {
-                    onRate(rating)
-                } label: {
-                    VStack(spacing: 4) {
-                        Text(rating.title)
-                            .font(MatopeFont.mono(12, bold: true))
-                        Text(preview[rating].map(StudyScheduler.shortLabel) ?? "")
-                            .font(MatopeFont.monoFixed(10))
-                            .opacity(0.7)
-                    }
-                    .foregroundStyle(rating == .good ? palette.background : palette.ink)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .background(rating == .good ? palette.ink : palette.ink.opacity(0.06),
-                                in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .stroke(palette.ink.opacity(0.22), lineWidth: 1))
-                    .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                }
-                .buttonStyle(PressableTileStyle())
-                .accessibilityLabel(rating.title)
-                .accessibilityHint(preview[rating].map { "Comes back in \(StudyScheduler.shortLabel($0))" } ?? "")
-            }
-        }
     }
 }

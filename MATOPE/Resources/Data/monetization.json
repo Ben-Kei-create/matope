@@ -28,7 +28,29 @@
       ],
       "headline": "Vol. 2 · 100 Words",
       "detail": "Words 101 to 200, each with its own design. The ad bar goes away too.",
-      "badge": "No ads"
+      "badge": "No ads",
+      "localized": {
+        "es": {
+          "headline": "Vol. 2 · 100 palabras",
+          "detail": "Las palabras 101 a 200, cada una con su propio diseño. Además, desaparece la barra de anuncios.",
+          "badge": "Sin anuncios"
+        },
+        "pt-BR": {
+          "headline": "Vol. 2 · 100 palavras",
+          "detail": "As palavras 101 a 200, cada uma com seu próprio design. A barra de anúncios também some.",
+          "badge": "Sem anúncios"
+        },
+        "zh-Hant": {
+          "headline": "第 2 卷 · 100 個詞",
+          "detail": "第 101 到 200 個詞，各有專屬設計。廣告列也會一併移除。",
+          "badge": "無廣告"
+        },
+        "fr": {
+          "headline": "Vol. 2 · 100 mots",
+          "detail": "Les mots 101 à 200, chacun avec son propre design. La barre publicitaire disparaît aussi.",
+          "badge": "Sans publicité"
+        }
+      }
     },
     {
       "id": "com.benkeicreate.matope.words500.vol3to7",
@@ -42,7 +64,25 @@
         "vol7"
       ],
       "headline": "Vol. 3–7 · 500 Words",
-      "detail": "Words 201 to 700, each with its own design. The ad bar goes away too."
+      "detail": "Words 201 to 700, each with its own design. The ad bar goes away too.",
+      "localized": {
+        "es": {
+          "headline": "Vol. 3–7 · 500 palabras",
+          "detail": "Las palabras 201 a 700, cada una con su propio diseño. Además, desaparece la barra de anuncios."
+        },
+        "pt-BR": {
+          "headline": "Vol. 3–7 · 500 palavras",
+          "detail": "As palavras 201 a 700, cada uma com seu próprio design. A barra de anúncios também some."
+        },
+        "zh-Hant": {
+          "headline": "第 3–7 卷 · 500 個詞",
+          "detail": "第 201 到 700 個詞，各有專屬設計。廣告列也會一併移除。"
+        },
+        "fr": {
+          "headline": "Vol. 3–7 · 500 mots",
+          "detail": "Les mots 201 à 700, chacun avec son propre design. La barre publicitaire disparaît aussi."
+        }
+      }
     },
     {
       "id": "com.benkeicreate.matope.lifetime",
@@ -76,7 +116,29 @@
       ],
       "headline": "All Words · No Ads",
       "detail": "Every word in the main collection, including words added in updates. No ad bar. Pay once.",
-      "badge": "No ads"
+      "badge": "No ads",
+      "localized": {
+        "es": {
+          "headline": "Todas las palabras · Sin anuncios",
+          "detail": "Todas las palabras de la colección principal, también las que lleguen con las actualizaciones. Sin barra de anuncios. Pagas una sola vez.",
+          "badge": "Sin anuncios"
+        },
+        "pt-BR": {
+          "headline": "Todas as palavras · Sem anúncios",
+          "detail": "Todas as palavras da coleção principal, inclusive as que chegarem nas atualizações. Sem barra de anúncios. Você paga uma vez só.",
+          "badge": "Sem anúncios"
+        },
+        "zh-Hant": {
+          "headline": "所有詞 · 無廣告",
+          "detail": "主收藏中的每一個詞，也包含日後更新加入的詞。沒有廣告列。一次付費。",
+          "badge": "無廣告"
+        },
+        "fr": {
+          "headline": "Tous les mots · Sans publicité",
+          "detail": "Tous les mots de la collection principale, y compris ceux ajoutés lors des mises à jour. Pas de barre publicitaire. Paiement unique.",
+          "badge": "Sans publicité"
+        }
+      }
     },
     {
       "id": "com.benkeicreate.matope.plus.monthly",
@@ -85,7 +147,25 @@
         "*"
       ],
       "headline": "MATOPE Plus, Monthly",
-      "detail": "Every word, including new ones, and no ads while your subscription is active."
+      "detail": "Every word, including new ones, and no ads while your subscription is active.",
+      "localized": {
+        "es": {
+          "headline": "MATOPE Plus, mensual",
+          "detail": "Todas las palabras, también las nuevas, y sin anuncios mientras tu suscripción esté activa."
+        },
+        "pt-BR": {
+          "headline": "MATOPE Plus, mensal",
+          "detail": "Todas as palavras, inclusive as novas, e sem anúncios enquanto sua assinatura estiver ativa."
+        },
+        "zh-Hant": {
+          "headline": "MATOPE Plus（月繳）",
+          "detail": "訂閱有效期間，可使用所有詞（包含新詞），而且沒有廣告。"
+        },
+        "fr": {
+          "headline": "MATOPE Plus, mensuel",
+          "detail": "Tous les mots, y compris les nouveaux, et sans publicité tant que ton abonnement est actif."
+        }
+      }
     },
     {
       "id": "com.benkeicreate.matope.plus.yearly",
@@ -95,7 +175,29 @@
       ],
       "headline": "MATOPE Plus, Yearly",
       "detail": "Every word, including new ones, and no ads while your subscription is active.",
-      "badge": "Save 58%"
+      "badge": "Save 58%",
+      "localized": {
+        "es": {
+          "headline": "MATOPE Plus, anual",
+          "detail": "Todas las palabras, también las nuevas, y sin anuncios mientras tu suscripción esté activa.",
+          "badge": "Ahorra 58 %"
+        },
+        "pt-BR": {
+          "headline": "MATOPE Plus, anual",
+          "detail": "Todas as palavras, inclusive as novas, e sem anúncios enquanto sua assinatura estiver ativa.",
+          "badge": "Economize 58%"
+        },
+        "zh-Hant": {
+          "headline": "MATOPE Plus（年繳）",
+          "detail": "訂閱有效期間，可使用所有詞（包含新詞），而且沒有廣告。",
+          "badge": "省 58%"
+        },
+        "fr": {
+          "headline": "MATOPE Plus, annuel",
+          "detail": "Tous les mots, y compris les nouveaux, et sans publicité tant que ton abonnement est actif.",
+          "badge": "Économise 58 %"
+        }
+      }
     }
   ],
   "packs": [

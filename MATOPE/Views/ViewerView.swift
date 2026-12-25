@@ -50,21 +50,25 @@ struct ViewerView: View {
         }
     }
 
-    /// Upward swipe opens the meaning. Horizontal paging is left to the scroll view.
+    /// Upward swipe opens the meaning; pulling down shows the related words.
+    /// Horizontal paging (the next word) is left to the scroll view.
     private var swipeUp: some Gesture {
         DragGesture(minimumDistance: 24)
             .updating($lift) { value, state, _ in
                 let dy = value.translation.height
                 let dx = value.translation.width
-                guard !reduceMotion, dy < 0, abs(dy) > abs(dx) * 1.4 else { return }
-                // Follows the finger with resistance, up to 56 pt.
-                state = -min(56, abs(dy) * 0.35)
+                guard !reduceMotion, abs(dy) > abs(dx) * 1.4 else { return }
+                // Follows the finger with resistance, up to 56 pt either way.
+                state = dy < 0 ? -min(56, abs(dy) * 0.35) : min(56, dy * 0.35)
             }
             .onEnded { value in
                 let dy = value.translation.height
                 let dx = value.translation.width
-                if dy < -70, abs(dy) > abs(dx) * 1.4 {
+                guard abs(dy) > abs(dx) * 1.4 else { return }
+                if dy < -70 {
                     model.showDetail()
+                } else if dy > 70 {
+                    model.showRelated()
                 }
             }
     }

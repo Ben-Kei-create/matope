@@ -8,7 +8,7 @@ enum ShareFormat: String, CaseIterable, Identifiable {
     case story   // 9:16
 
     var id: String { rawValue }
-    var title: String { self == .square ? "Square 1:1" : "Story 9:16" }
+    var title: String { self == .square ? String(localized: "Square 1:1") : String(localized: "Story 9:16") }
     var pixelSize: CGSize {
         self == .square ? CGSize(width: 1080, height: 1080) : CGSize(width: 1080, height: 1920)
     }
@@ -84,7 +84,7 @@ enum PhotoSaverError: LocalizedError {
     case notAllowed
 
     var errorDescription: String? {
-        "MATOPE needs permission to add photos. You can allow it in Settings."
+        String(localized: "MATOPE needs permission to add photos. You can allow it in Settings.")
     }
 }
 

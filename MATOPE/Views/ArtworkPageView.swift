@@ -42,11 +42,23 @@ struct ArtworkPageView: View {
                     .transition(.opacity)
             }
         }
+        .overlay(alignment: .bottomTrailing) {
+            if !locked {
+                QuickShareButton(item: item)
+                    // Level with the swipe-up hint, in the corner, so the page stays art.
+                    .padding(.trailing, 14)
+                    .padding(.bottom, max(bottomInset - 34, 4))
+            }
+        }
         .overlay {
             HeartPop(token: heartToken, color: item.primaryText)
         }
         .background(item.background)
-        .matopeHaptic(.impact(flexibility: .soft, intensity: 0.6), trigger: playCount)
+        // The plain tap, for phones without Core Haptics or with "Feel each word" off;
+        // otherwise the word's own vibration plays from `tapped`.
+        .sensoryFeedback(.impact(flexibility: .soft, intensity: 0.6), trigger: playCount) { _, _ in
+            model.store.hapticsEnabled && !model.playsWordHaptics
+        }
     }
 
     // MARK: Layouts — chosen per word in JSON (style.layout)
@@ -174,7 +186,7 @@ struct ArtworkPageView: View {
             .onTapGesture { tapped(locked: locked) }
             .contextMenu { menu(locked: locked) }
             .accessibilityLabel("\(item.japanese), \(item.romaji)")
-            .accessibilityValue(locked ? "Locked" : item.primaryTranslation)
+            .accessibilityValue(locked ? String(localized: "Locked") : item.primaryTranslation)
             .accessibilityHint(locked ? "Opens the store" : "Plays the pronunciation")
             .accessibilityAddTraits(.isButton)
             .accessibilityActions { voiceOverActions(locked: locked) }
@@ -202,14 +214,14 @@ struct ArtworkPageView: View {
                         Button {
                             model.isPaywallPresented = true
                         } label: {
-                            capsule(offersVideo ? "UNLOCK" : unlockLabel, systemImage: nil)
+                            capsule(offersVideo ? String(localized: "UNLOCK") : unlockLabel, systemImage: nil)
                         }
                         .buttonStyle(.plain)
                         if offersVideo {
                             Button {
                                 model.watchRewardedVideo()
                             } label: {
-                                capsule("FREE · \(model.monetization.rewarded.wordsPerVideo) WORDS",
+                                capsule(String(localized: "FREE · \(model.monetization.rewarded.wordsPerVideo) WORDS"),
                                         systemImage: "play.fill")
                             }
                             .buttonStyle(.plain)
@@ -252,7 +264,7 @@ struct ArtworkPageView: View {
     }
 
     private var unlockLabel: String {
-        "UNLOCK ALL WORDS"
+        String(localized: "UNLOCK ALL WORDS")
     }
 
     @ViewBuilder
@@ -332,6 +344,7 @@ struct ArtworkPageView: View {
             lastTap = now
             playCount += 1
             if model.store.pronounceOnTap { model.speak(item) }
+            if model.playsWordHaptics { model.feel(item) }
             glimpseToken += 1
             let token = glimpseToken
             withAnimation(.easeOut(duration: 0.35)) { showGlimpse = true }
@@ -345,6 +358,45 @@ struct ArtworkPageView: View {
 }
 
 /// A heart that rises and fades after a double-tap. Draws nothing at rest.
+/// One tap shares the word as an image with its caption and link (square 1:1).
+/// Hold for the story size or to save the image.
+private struct QuickShareButton: View {
+    @Environment(AppModel.self) private var model
+    let item: Onomatopoeia
+
+    var body: some View {
+        Button {
+            model.share(item, format: .square)
+        } label: {
+            Image(systemName: "square.and.arrow.up")
+                .font(.system(size: 15, weight: .light))
+                .foregroundStyle(item.secondaryText)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .contextMenu {
+            ForEach(ShareFormat.allCases) { format in
+                Button {
+                    model.share(item, format: format)
+                } label: {
+                    Label("Share \(format.title)", systemImage: "square.and.arrow.up")
+                }
+            }
+            Divider()
+            ForEach(ShareFormat.allCases) { format in
+                Button {
+                    model.save(item, format: format)
+                } label: {
+                    Label("Save \(format.title)", systemImage: "square.and.arrow.down")
+                }
+            }
+        }
+        .accessibilityLabel("Share \(item.japanese)")
+        .accessibilityHint("Shares the artwork. Touch and hold for more sizes or to save it.")
+    }
+}
+
 struct HeartPop: View {
     let token: Int
     let color: Color
@@ -383,7 +435,7 @@ private struct LockBadge: View {
             Image(systemName: "lock")
                 .font(.system(size: 20, weight: .light))
             if let pack = item.packId.flatMap({ model.monetization.pack(id: $0) }) {
-                Text(pack.name.uppercased())
+                Text(pack.displayName.uppercased())
                     .font(MatopeFont.monoFixed(10, bold: true))
                     .tracking(2)
             }

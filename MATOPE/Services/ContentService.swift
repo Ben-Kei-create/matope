@@ -11,7 +11,7 @@ enum ContentError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .missingFile(let name): return "Missing data file: \(name).json"
+        case .missingFile(let name): return String(localized: "Missing data file: \(name).json")
         }
     }
 }

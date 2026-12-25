@@ -27,6 +27,8 @@ final class UserLibraryStore {
     private(set) var pronounceOnTap = true
     private(set) var playsInSilentMode = true
     private(set) var hapticsEnabled = true
+    /// Each word plays its own vibration (Core Haptics) instead of one plain tap.
+    private(set) var wordHapticsEnabled = true
     private(set) var reduceMotion = false
     private(set) var showsStartScreen = true
     private(set) var appearance: AppAppearance = .system
@@ -46,6 +48,14 @@ final class UserLibraryStore {
     private(set) var videosDay: String?
     /// The full launch animation has played once; later launches get a short one.
     private(set) var hasSeenFullIntro = false
+    /// Words that were lit the last time the Sense Map was open, so new ones can bloom.
+    private(set) var senseMapLitIDs: Set<String> = []
+    /// False until the Sense Map has been opened once (the first visit doesn't bloom everything).
+    private(set) var hasOpenedSenseMap = false
+    /// The meaning language the person picked; nil = follow the iPhone's languages.
+    private(set) var meaningLanguage: MeaningLanguage?
+    /// The one-time "Meanings in Español · Change" card has been shown.
+    private(set) var hasSeenMeaningLanguageNotice = false
 
     private let defaults: UserDefaults
 
@@ -62,6 +72,7 @@ final class UserLibraryStore {
         static let pronounceOnTap = "matope.pronounceOnTap.v1"
         static let silentMode = "matope.playsInSilentMode.v1"
         static let haptics = "matope.haptics.v1"
+        static let wordHaptics = "matope.wordHaptics.v1"
         static let reduceMotion = "matope.reduceMotion.v1"
         static let startScreen = "matope.showsStartScreen.v1"
         static let appearance = "matope.appearance.v1"
@@ -72,8 +83,12 @@ final class UserLibraryStore {
         static let announcedFreeDay = "matope.announcedFreeDay.v1"
         static let priorityUnlocks = "matope.priorityUnlocks.v1"
         static let fullIntro = "matope.hasSeenFullIntro.v1"
+        static let senseMapLit = "matope.senseMapLit.v1"
+        static let senseMapOpened = "matope.senseMapOpened.v1"
         static let videosOnDay = "matope.videosOnDay.v1"
         static let videosDay = "matope.videosDay.v1"
+        static let meaningLanguage = "matope.meaningLanguage.v1"
+        static let meaningLanguageNotice = "matope.meaningLanguageNotice.v1"
     }
 
     /// Read before the model exists, so the start screen can be skipped without a flash.
@@ -100,6 +115,7 @@ final class UserLibraryStore {
         pronounceOnTap = defaults.object(forKey: Key.pronounceOnTap) as? Bool ?? true
         playsInSilentMode = defaults.object(forKey: Key.silentMode) as? Bool ?? true
         hapticsEnabled = defaults.object(forKey: Key.haptics) as? Bool ?? true
+        wordHapticsEnabled = defaults.object(forKey: Key.wordHaptics) as? Bool ?? true
         reduceMotion = defaults.bool(forKey: Key.reduceMotion)
         showsStartScreen = defaults.object(forKey: Key.startScreen) as? Bool ?? true
         appearance = defaults.string(forKey: Key.appearance).flatMap(AppAppearance.init(rawValue:)) ?? .system
@@ -114,8 +130,12 @@ final class UserLibraryStore {
         announcedFreeDay = defaults.integer(forKey: Key.announcedFreeDay)
         priorityUnlockIDs = defaults.stringArray(forKey: Key.priorityUnlocks) ?? []
         hasSeenFullIntro = defaults.bool(forKey: Key.fullIntro)
+        senseMapLitIDs = Set(defaults.stringArray(forKey: Key.senseMapLit) ?? [])
+        hasOpenedSenseMap = defaults.bool(forKey: Key.senseMapOpened)
         videosOnDay = defaults.integer(forKey: Key.videosOnDay)
         videosDay = defaults.string(forKey: Key.videosDay)
+        meaningLanguage = defaults.string(forKey: Key.meaningLanguage).flatMap(MeaningLanguage.init(rawValue:))
+        hasSeenMeaningLanguageNotice = defaults.bool(forKey: Key.meaningLanguageNotice)
     }
 
     // MARK: Favourites
@@ -199,6 +219,19 @@ final class UserLibraryStore {
         defaults.set(value, forKey: Key.haptics)
     }
 
+    func setWordHapticsEnabled(_ value: Bool) {
+        wordHapticsEnabled = value
+        defaults.set(value, forKey: Key.wordHaptics)
+    }
+
+    /// Remembers which words were lit on the Sense Map just now.
+    func recordSenseMapLit(_ ids: Set<String>) {
+        senseMapLitIDs = ids
+        hasOpenedSenseMap = true
+        defaults.set(Array(ids).sorted(), forKey: Key.senseMapLit)
+        defaults.set(true, forKey: Key.senseMapOpened)
+    }
+
     func setReduceMotion(_ value: Bool) {
         reduceMotion = value
         defaults.set(value, forKey: Key.reduceMotion)
@@ -212,6 +245,16 @@ final class UserLibraryStore {
     func setAppearance(_ value: AppAppearance) {
         appearance = value
         defaults.set(value.rawValue, forKey: Key.appearance)
+    }
+
+    func setMeaningLanguage(_ value: MeaningLanguage) {
+        meaningLanguage = value
+        defaults.set(value.rawValue, forKey: Key.meaningLanguage)
+    }
+
+    func markMeaningLanguageNoticeSeen() {
+        hasSeenMeaningLanguageNotice = true
+        defaults.set(true, forKey: Key.meaningLanguageNotice)
     }
 
     func clearFavorites() {
@@ -293,9 +336,9 @@ enum AppAppearance: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .system: return "System"
-        case .light: return "Light"
-        case .dark: return "Dark"
+        case .system: return String(localized: "System")
+        case .light: return String(localized: "Light")
+        case .dark: return String(localized: "Dark")
         }
     }
 

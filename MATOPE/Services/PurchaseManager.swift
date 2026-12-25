@@ -57,7 +57,7 @@ final class PurchaseManager {
                 (order.firstIndex(of: $0.id) ?? .max) < (order.firstIndex(of: $1.id) ?? .max)
             }
         } catch {
-            errorMessage = "The store isn't available right now."
+            errorMessage = String(localized: "The store isn't available right now.")
         }
     }
 
@@ -88,11 +88,11 @@ final class PurchaseManager {
                     await refreshEntitlements()
                     return .purchased
                 }
-                errorMessage = "The purchase couldn't be verified."
+                errorMessage = String(localized: "The purchase couldn't be verified.")
                 return .failed
             case .pending:
                 // Ask to Buy or a payment check: it unlocks by itself once approved.
-                errorMessage = "Waiting for approval. The words unlock as soon as it goes through."
+                errorMessage = String(localized: "Waiting for approval. The words unlock as soon as it goes through.")
                 return .pending
             case .userCancelled:
                 return .cancelled
@@ -100,7 +100,7 @@ final class PurchaseManager {
                 return .cancelled
             }
         } catch {
-            errorMessage = "The purchase didn't go through."
+            errorMessage = String(localized: "The purchase didn't go through.")
             return .failed
         }
     }
@@ -111,7 +111,7 @@ final class PurchaseManager {
         do {
             try await AppStore.sync()
         } catch {
-            errorMessage = "Purchases couldn't be restored right now."
+            errorMessage = String(localized: "Purchases couldn't be restored right now.")
             await refreshEntitlements()
             return .failed
         }
