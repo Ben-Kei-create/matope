@@ -206,6 +206,11 @@ A にする場合の流れ（本人の作業）：
 
 - 例文を直した5文（`docs/RERECORD_EXAMPLES.txt`）。録れるまでは iPhone の音声が読みます。録ったら `MATOPE/Resources/Audio/examples/<番号>_trencherd.m4a` に置き、`MATOPETests/DataIntegrityTests.swift` の `examplesAwaitingRecording` から消す
 
+### 次の巻（201語目〜）を入れる前に
+
+- WordBank の語には例文のローマ字（exampleRomaji）がまだない。巻をアプリに入れる前に足す（アプリのテストが求めるため）
+- WordBank で例文を直した36文は録り直しが要る（`docs/RERECORD_EXAMPLES_WORDBANK.txt`）。見直しの記録は `docs/EXAMPLE_REVIEW_2026-12.md`
+
 ### 本人の操作
 
 1. Macで `git pull` → ビルドとテスト（⌘U）
