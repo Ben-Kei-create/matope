@@ -35,6 +35,7 @@ struct RootView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { model.didBecomeActive() }
+            if phase == .background { model.didEnterBackground() }
         }
     }
 
@@ -42,12 +43,20 @@ struct RootView: View {
         @Bindable var model = model
         let item = model.currentItem
 
+        let homeCovered = model.isGalleryPresented || model.isCollectionPresented
+            || model.isStudyPresented || model.isSenseMapPresented
+
         return ZStack {
             (item?.background ?? .black).ignoresSafeArea()
             if model.orderedItems.isEmpty {
+                AmbientOnomatopoeiaBackground(
+                    ink: item?.primaryText ?? .white,
+                    luminance: item?.backgroundLuminance ?? 0.1
+                )
+                .ignoresSafeArea()
                 EmptyLibraryView(message: model.loadError)
             } else {
-                ViewerView()
+                ViewerView(ambientPaused: homeCovered || showsStart)
             }
         }
         .overlay(alignment: .top) { TopChrome().opacity(showsStart ? 0 : 1) }

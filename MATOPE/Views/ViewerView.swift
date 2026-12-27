@@ -10,6 +10,8 @@ struct ViewerView: View {
     /// How far the page lifts while the person drags upward (a hint that the meaning is below).
     @GestureState(resetTransaction: Transaction(animation: .spring(duration: 0.35, bounce: 0.3)))
     private var lift: CGFloat = 0
+    /// Pause the ambient field while a full-screen cover hides the viewer.
+    var ambientPaused: Bool = false
 
     var body: some View {
         @Bindable var model = model
@@ -22,7 +24,8 @@ struct ViewerView: View {
                 ScrollView(.horizontal) {
                     LazyHStack(spacing: 0) {
                         ForEach(model.orderedItems) { item in
-                            ArtworkPageView(item: item, topInset: top, bottomInset: bottom)
+                            ArtworkPageView(item: item, topInset: top, bottomInset: bottom,
+                                            ambientPaused: ambientPaused)
                                 .containerRelativeFrame([.horizontal, .vertical])
                                 .id(item.id)
                         }
