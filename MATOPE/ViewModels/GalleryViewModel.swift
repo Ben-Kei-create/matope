@@ -27,8 +27,8 @@ final class GalleryViewModel {
         arrangement = .random
     }
 
-    func results(from library: ContentLibrary) -> [Onomatopoeia] {
-        var items = library.items
+    func results(from library: ContentLibrary, collection: WordCollection = .main) -> [Onomatopoeia] {
+        var items = library.items(in: collection)
         if let category = selectedCategoryID {
             items = items.filter { $0.categoryIds.contains(category) }
         }

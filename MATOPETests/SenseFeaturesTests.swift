@@ -16,7 +16,7 @@ final class SenseFeaturesTests: XCTestCase {
         let library = try BundleContentSource().loadLibrary()
         let map = SenseMap.load()
         XCTAssertFalse(map.points.isEmpty, "sensemap.json is missing; run WordBank/tools/build_sensemap.py")
-        for item in library.items {
+        for item in library.items(in: .main) {
             XCTAssertNotNil(map.points[item.id], "\(item.id) \(item.japanese) has no place on the Sense Map")
         }
     }

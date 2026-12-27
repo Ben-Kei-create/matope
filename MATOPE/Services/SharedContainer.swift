@@ -82,7 +82,7 @@ final class SharedContentExporter {
     /// The word for each of the next days, chosen from the open words in a fixed
     /// order, so the widget can change at midnight without the app running.
     static func widgetDays(model: AppModel, now: Date = Date(), calendar: Calendar = .current) -> [SharedWidgetDay] {
-        let open = model.library.items.filter { model.isUnlocked($0) }.sorted { $0.id < $1.id }
+        let open = model.library.items(in: .main).filter { model.isUnlocked($0) }.sorted { $0.id < $1.id }
         guard !open.isEmpty else { return [] }
         let start = calendar.startOfDay(for: now)
         return (0..<widgetDays).compactMap { offset in
@@ -117,7 +117,7 @@ final class SharedContentExporter {
         }
         model.store.favorites.forEach { add($0.id) }
         if let today { add(today) }
-        for item in model.library.items where ids.count < minStickers { add(item.id) }
+        for item in model.library.items(in: .main) where ids.count < minStickers { add(item.id) }
         return ids
     }
 

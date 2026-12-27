@@ -22,6 +22,7 @@ struct StudyView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 30) {
                     header
+                    CollectionChipBar()
 
                     HStack(alignment: .top, spacing: 0) {
                         StatBlock(value: due, label: "DUE")

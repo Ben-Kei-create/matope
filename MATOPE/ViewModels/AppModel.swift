@@ -62,6 +62,9 @@ final class AppModel {
     var isPaywallPresented = false
     var isStudyPresented = false
     var isSenseMapPresented = false
+    var isPackPickerPresented = false
+    /// When the store is opened from a specialty pack, that pack's product is shown first.
+    var paywallPackID: String?
     /// The word whose related words are showing (pulled down from the top of the viewer).
     var relatedItem: Onomatopoeia?
     /// A faint line at the top of the viewer, e.g. when a word has no related words.
@@ -106,7 +109,7 @@ final class AppModel {
         self.meaningLanguage = language
         self.library = shown
         self.senseMap = SenseMap.load()
-        self.soundPairs = SoundPairFinder.pairs(in: shown.items)
+        self.soundPairs = SoundPairFinder.pairs(in: shown.items(in: store.selectedCollection))
         self.loadError = error
         self.monetization = monetization
         self.appInfo = AppInfo.load()
@@ -119,9 +122,11 @@ final class AppModel {
 
         freeDay = store.freeDayIndex()
 
-        let last = store.lastViewedID.flatMap { id in orderedItems.contains { $0.id == id } ? id : nil }
+        let lastInRoom = store.lastViewedID(in: store.selectedCollection)
+            ?? store.lastViewedID
+        let last = lastInRoom.flatMap { id in orderedItems.contains { $0.id == id } ? id : nil }
         currentID = last ?? orderedItems.first?.id
-        ambient.reshuffle(words: library.items)
+        ambient.reshuffle(words: collectionItems)
     }
 
     func start() async {
@@ -153,6 +158,7 @@ final class AppModel {
             guard let item = library.item(id: id) else { return }
             detailItem = nil
             isPaywallPresented = false
+            isPackPickerPresented = false
             open(item)
         case "map":
             detailItem = nil
@@ -184,7 +190,7 @@ final class AppModel {
         guard language != meaningLanguage else { return }
         meaningLanguage = language
         library = MeaningTranslations.load(language).apply(to: englishLibrary)
-        soundPairs = SoundPairFinder.pairs(in: library.items)
+        soundPairs = SoundPairFinder.pairs(in: collectionItems)
         applyOrder()
         // Sheets and panels hold copies of words; give them the new text.
         if let id = detailItem?.id { detailItem = library.item(id: id) }
@@ -228,24 +234,48 @@ final class AppModel {
 
     /// New mode + resampled words for the Home ambient field.
     func reshuffleAmbientBackground() {
-        ambient.reshuffle(words: library.items)
+        ambient.reshuffle(words: collectionItems)
     }
 
     var currentItem: Onomatopoeia? {
         currentID.flatMap { library.item(id: $0) } ?? orderedItems.first
     }
 
+    /// Words in the room currently on screen.
+    var collectionItems: [Onomatopoeia] {
+        library.items(in: store.selectedCollection)
+    }
+
+    var selectedCollection: WordCollection { store.selectedCollection }
+
     // MARK: Order
 
     func applyOrder() {
+        let items = collectionItems
         switch store.displayOrder {
         case .curated:
-            orderedItems = library.items
+            orderedItems = items
         case .byID:
-            orderedItems = library.items.sorted { $0.id < $1.id }
+            orderedItems = items.sorted { $0.id < $1.id }
         case .shuffled:
-            orderedItems = library.items.shuffled(seed: store.shuffleSeed)
+            orderedItems = items.shuffled(seed: store.shuffleSeed)
         }
+    }
+
+    /// Switches Main / Dialects / Kango and returns to the last word seen there.
+    func setCollection(_ collection: WordCollection) {
+        guard collection != store.selectedCollection else { return }
+        store.setSelectedCollection(collection)
+        applyOrder()
+        soundPairs = SoundPairFinder.pairs(in: collectionItems)
+        ambient.reshuffle(words: collectionItems)
+        let last = store.lastViewedID(in: collection).flatMap { id in
+            orderedItems.contains { $0.id == id } ? id : nil
+        }
+        currentID = last ?? orderedItems.first?.id
+        if let currentID { jump(to: currentID) }
+        relatedItem = nil
+        detailItem = nil
     }
 
     func setDisplayOrder(_ order: DisplayOrder) {
@@ -274,7 +304,14 @@ final class AppModel {
         isCollectionPresented = false
         isStudyPresented = false
         isSenseMapPresented = false
+        isPackPickerPresented = false
         relatedItem = nil
+        if item.collection != store.selectedCollection {
+            store.setSelectedCollection(item.collection)
+            applyOrder()
+            soundPairs = SoundPairFinder.pairs(in: collectionItems)
+            ambient.reshuffle(words: collectionItems)
+        }
         jump(to: item.id)
     }
 
@@ -326,7 +363,7 @@ final class AppModel {
               viewsThisSession >= 8,
               detailItem == nil, shareImage == nil,
               !isPaywallPresented, !isGalleryPresented, !isCollectionPresented,
-              !isStudyPresented, !isSenseMapPresented, relatedItem == nil else { return }
+              !isStudyPresented, !isSenseMapPresented, !isPackPickerPresented, relatedItem == nil else { return }
         store.markReviewPrompted(version: version)
         reviewRequest += 1
     }
@@ -357,8 +394,7 @@ final class AppModel {
         if isUnlocked(item) {
             detailItem = item
         } else {
-            ensureAdsPrepared()
-            isPaywallPresented = true
+            presentPaywall(for: item)
         }
     }
 
@@ -427,12 +463,23 @@ final class AppModel {
     func openRelated(_ other: Onomatopoeia) {
         relatedItem = nil
         if isUnlocked(other) {
-            jump(to: other.id)
+            open(other)
         } else {
             unlockFocusID = other.id
-            ensureAdsPrepared()
-            isPaywallPresented = true
+            presentPaywall(for: other)
         }
+    }
+
+    /// Opens the store, focused on a specialty pack when the locked word belongs to one.
+    func presentPaywall(for item: Onomatopoeia? = nil) {
+        if let item, item.collection.isSpecialty {
+            paywallPackID = item.packId ?? item.collection.specialtyPackID
+        } else if let item {
+            paywallPackID = nil
+            unlockFocusID = item.id
+        }
+        ensureAdsPrepared()
+        isPaywallPresented = true
     }
 
     func showFaintNotice(_ message: String) {
@@ -565,13 +612,26 @@ final class AppModel {
 
     // MARK: Access
 
-    /// Open to read: free, bought, or opened for free (a day's words or a video).
+    /// Open to read: free, bought, a specialty-pack sample, or opened for free
+    /// (a day's words or a video).
     func isUnlocked(_ item: Onomatopoeia) -> Bool {
-        purchases.isUnlocked(item) || earnedIDs.contains(item.id)
+        isPreviewSample(item) || purchases.isUnlocked(item) || earnedIDs.contains(item.id)
+    }
+
+    /// First few words of a locked specialty pack, open so the room can be tasted.
+    func isPreviewSample(_ item: Onomatopoeia) -> Bool {
+        guard item.collection.isSpecialty, !purchases.isUnlocked(item) else { return false }
+        let samples = library.items(in: item.collection).prefix(WordCollection.previewCount)
+        return samples.contains { $0.id == item.id }
     }
 
     var lockedCount: Int {
         library.items.filter { !isUnlocked($0) }.count
+    }
+
+    /// Locked words in the main collection: the ones a video or the lifetime purchase can open.
+    var lockedMainCount: Int {
+        library.items(in: .main).filter { !isUnlocked($0) }.count
     }
 
     /// A product is offered when it is switched on and unlocks words that are in this version.
@@ -605,7 +665,7 @@ final class AppModel {
         let key = EarnedKey(packs: purchases.unlockedPackIDs, allowance: freeWordAllowance,
                             priority: store.priorityUnlockIDs)
         if let cache = earnedCache, cache.key == key { return cache.ids }
-        let ids = Self.earnedIDs(items: library.items, allowance: key.allowance, priority: key.priority,
+        let ids = Self.earnedIDs(items: library.items(in: .main), allowance: key.allowance, priority: key.priority,
                                  isPurchased: { [purchases] in purchases.isUnlocked($0) })
         earnedCache = (key, ids)
         return ids
@@ -637,7 +697,7 @@ final class AppModel {
 
     /// True when today's words opened something that was locked yesterday.
     private func hasLockedContentBeforeToday(daily: Int) -> Bool {
-        let lockedByPurchase = library.items.filter { !purchases.isUnlocked($0) }.count
+        let lockedByPurchase = library.items(in: .main).filter { !purchases.isUnlocked($0) }.count
         return lockedByPurchase > freeWordAllowance - daily
     }
 
@@ -665,10 +725,15 @@ final class AppModel {
         purchaseRemovesAds && !purchases.hasPurchasedAnything ? String(localized: "All Words & No Ads") : String(localized: "All Words")
     }
 
+    /// True when this locked word belongs to a specialty pack (videos do not open those).
+    func isSpecialtyLocked(_ item: Onomatopoeia) -> Bool {
+        item.collection.isSpecialty && !isUnlocked(item)
+    }
+
     // MARK: Reward video
 
     var canWatchRewardedVideo: Bool {
-        rewardedAds.isAvailable && lockedCount > 0 && !reachedDailyVideoLimit
+        rewardedAds.isAvailable && lockedMainCount > 0 && !reachedDailyVideoLimit
     }
 
     /// Today's reward videos are used up (they come back tomorrow).
@@ -681,14 +746,14 @@ final class AppModel {
 
     /// Shown where the video button would be once today's videos are used up.
     var dailyVideoLimitMessage: String? {
-        guard rewardedAds.isAvailable, lockedCount > 0, reachedDailyVideoLimit else { return nil }
+        guard rewardedAds.isAvailable, lockedMainCount > 0, reachedDailyVideoLimit else { return nil }
         return String(localized: "That's today's videos. More tomorrow.")
     }
 
     /// The locked word a reward video would open first, if any.
     var videoTarget: Onomatopoeia? {
         let focused = unlockFocusID.flatMap { library.item(id: $0) }
-        return [focused, currentItem].compactMap { $0 }.first { !isUnlocked($0) }
+        return [focused, currentItem].compactMap { $0 }.first { $0.collection == .main && !isUnlocked($0) }
     }
 
     /// Plays a reward video; when watched to the end, words open for good:

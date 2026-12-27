@@ -10,10 +10,20 @@ final class DataIntegrityTests: XCTestCase {
     }
 
     private func rawItems() throws -> [[String: Any]] {
-        let url = try XCTUnwrap(AssetLocator.shared.url(for: "onomatopoeia", kind: .data))
-        let object = try JSONSerialization.jsonObject(with: Data(contentsOf: url))
-        if let file = object as? [String: Any], let items = file["items"] as? [[String: Any]] { return items }
-        return try XCTUnwrap(object as? [[String: Any]])
+        var items: [[String: Any]] = []
+        for name in ["onomatopoeia", "dialect", "kango"] {
+            guard let url = AssetLocator.shared.url(for: name, kind: .data) else {
+                if name == "onomatopoeia" { XCTFail("onomatopoeia.json is missing") }
+                continue
+            }
+            let object = try JSONSerialization.jsonObject(with: Data(contentsOf: url))
+            if let file = object as? [String: Any], let fileItems = file["items"] as? [[String: Any]] {
+                items += fileItems
+            } else if let array = object as? [[String: Any]] {
+                items += array
+            }
+        }
+        return items
     }
 
     func testLibraryLoadsWithoutDroppingWords() throws {
@@ -81,19 +91,39 @@ final class DataIntegrityTests: XCTestCase {
         }
     }
 
-    /// Sales model: one purchase opens every main-collection word. It must cover
-    /// every pack the words use, and nothing else is on sale beside it.
+    /// Sales model: one purchase opens every main-collection word. Specialty packs
+    /// are sold on their own and must not be listed on the lifetime product.
     func testOnePurchaseOpensEveryWord() throws {
         let library = try loadLibrary()
         let config = BundleContentSource().loadMonetization()
         let oneTime = config.activeProducts.filter { $0.kind == .oneTime }
-        XCTAssertEqual(oneTime.map(\.id), ["com.benkeicreate.matope.lifetime"])
-        let main = try XCTUnwrap(oneTime.first)
+        XCTAssertEqual(Set(oneTime.map(\.id)),
+                       ["com.benkeicreate.matope.lifetime",
+                        "com.benkeicreate.matope.dialect",
+                        "com.benkeicreate.matope.kango"])
+        let main = try XCTUnwrap(oneTime.first { $0.id == "com.benkeicreate.matope.lifetime" })
         XCTAssertFalse(main.unlocksEverything, "Use the main volumes, not \"*\": specialty packs are sold separately")
-        let usedPacks = Set(library.items.compactMap(\.packId).filter { !$0.isEmpty })
-        XCTAssertTrue(usedPacks.isSubset(of: Set(main.packIds)),
-                      "Add these packs to the lifetime product: \(usedPacks.subtracting(main.packIds).sorted())")
+        XCTAssertFalse(main.packIds.contains("dialect"))
+        XCTAssertFalse(main.packIds.contains("kango"))
+        let mainPacks = Set(library.items(in: .main).compactMap(\.packId).filter { !$0.isEmpty })
+        XCTAssertTrue(mainPacks.isSubset(of: Set(main.packIds)),
+                      "Add these packs to the lifetime product: \(mainPacks.subtracting(main.packIds).sorted())")
         XCTAssertTrue(config.banner.hideForPurchasers, "A purchase must take the ad bar away")
+    }
+
+    func testSpecialtyPacksAreBundledAndSoldSeparately() throws {
+        let library = try loadLibrary()
+        XCTAssertEqual(library.items(in: .dialect).count, 163)
+        XCTAssertEqual(library.items(in: .kango).count, 83)
+        XCTAssertEqual(library.items(in: .dialect).first?.id, "10001")
+        XCTAssertEqual(library.items(in: .dialect).last?.id, "10163")
+        XCTAssertEqual(library.items(in: .kango).first?.id, "20001")
+        XCTAssertEqual(library.items(in: .kango).last?.id, "20083")
+        XCTAssertTrue(library.items(in: .dialect).allSatisfy { $0.region != nil && !($0.region?.isEmpty ?? true) })
+        XCTAssertTrue(library.items(in: .kango).allSatisfy { !($0.reading ?? "").isEmpty })
+        let config = BundleContentSource().loadMonetization()
+        XCTAssertEqual(config.packIDs(forProduct: "com.benkeicreate.matope.dialect"), ["dialect"])
+        XCTAssertEqual(config.packIDs(forProduct: "com.benkeicreate.matope.kango"), ["kango"])
     }
 
     func testFreeWordsAndVideoLimits() {
@@ -126,7 +156,9 @@ final class DataIntegrityTests: XCTestCase {
     func testEveryWordHasAudioInEveryVoice() throws {
         var missing: [String] = []
         for item in try loadLibrary().items {
-            for voice in PronunciationVoice.allCases {
+            // Specialty packs ship Trencherd only; Barney and Carla fall back to it.
+            let voices = item.collection.isSpecialty ? [PronunciationVoice.free] : PronunciationVoice.allCases
+            for voice in voices {
                 let name = voice.audioName(for: item.audio ?? item.id)
                 if AssetLocator.shared.url(for: name, kind: .audio) == nil { missing.append(name) }
             }
