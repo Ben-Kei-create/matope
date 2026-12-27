@@ -6,6 +6,7 @@ struct ArtworkPageView: View {
     let item: Onomatopoeia
     let topInset: CGFloat
     let bottomInset: CGFloat
+    var ambientPaused: Bool = false
 
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     /// iOS Reduce Motion, or the app's own Reduce Motion setting.
@@ -53,7 +54,17 @@ struct ArtworkPageView: View {
         .overlay {
             HeartPop(token: heartToken, color: item.primaryText)
         }
-        .background(item.background)
+        .background {
+            // Colour stays the base layer; drifting type sits on it, behind the artwork.
+            ZStack {
+                item.background
+                AmbientOnomatopoeiaBackground(
+                    ink: item.primaryText,
+                    luminance: item.backgroundLuminance,
+                    paused: ambientPaused
+                )
+            }
+        }
         // The plain tap, for phones without Core Haptics or with "Feel each word" off;
         // otherwise the word's own vibration plays from `tapped`.
         .sensoryFeedback(.impact(flexibility: .soft, intensity: 0.6), trigger: playCount) { _, _ in

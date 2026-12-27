@@ -43,6 +43,12 @@ final class AppModel {
     @ObservationIgnored private var sharedRefreshToken = 0
     let loadError: String?
 
+    /// Slow drifting onomatopoeia behind the Home viewer. Reshuffled on each open.
+    let ambient = AmbientOnomatopoeiaSession()
+    /// True after the app has left the foreground, so the next activation can
+    /// pick a fresh ambient flow without reshuffling on the first launch tick.
+    @ObservationIgnored private var ambientWasBackgrounded = false
+
     /// Words in viewer order.
     private(set) var orderedItems: [Onomatopoeia] = []
     /// Bound to the viewer's scroll position.
@@ -115,6 +121,7 @@ final class AppModel {
 
         let last = store.lastViewedID.flatMap { id in orderedItems.contains { $0.id == id } ? id : nil }
         currentID = last ?? orderedItems.first?.id
+        ambient.reshuffle(words: library.items)
     }
 
     func start() async {
@@ -160,6 +167,8 @@ final class AppModel {
 
     /// Called once the start screen has gone.
     func didEnterViewer() {
+        // Home opens with a fresh flow, even if the start screen already showed one.
+        reshuffleAmbientBackground()
         announceFreeWordsIfNew()
         if !store.hasSeenMeaningLanguageNotice {
             store.markMeaningLanguageNoticeSeen()
@@ -202,10 +211,24 @@ final class AppModel {
     func didBecomeActive() {
         rewardedVideoTick += 1  // a new day may have reset the video limit
         refreshSharedContent()
+        if ambientWasBackgrounded {
+            ambientWasBackgrounded = false
+            reshuffleAmbientBackground()
+        }
         let day = store.freeDayIndex()
         guard day != freeDay else { return }
         freeDay = day
         announceFreeWordsIfNew()
+    }
+
+    /// Marks that the next activation should pick a new ambient flow.
+    func didEnterBackground() {
+        ambientWasBackgrounded = true
+    }
+
+    /// New mode + resampled words for the Home ambient field.
+    func reshuffleAmbientBackground() {
+        ambient.reshuffle(words: library.items)
     }
 
     var currentItem: Onomatopoeia? {

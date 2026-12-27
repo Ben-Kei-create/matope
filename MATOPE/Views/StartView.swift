@@ -29,6 +29,11 @@ struct StartView: View {
 
         ZStack {
             background.ignoresSafeArea()
+            AmbientOnomatopoeiaBackground(
+                ink: ink,
+                luminance: item?.backgroundLuminance ?? 0.1
+            )
+            .ignoresSafeArea()
 
             VStack(spacing: 0) {
                 Spacer()
