@@ -6,7 +6,7 @@ import Foundation
 extension AppModel {
     /// Open words in the chosen scope, in curated order.
     var studyPool: [Onomatopoeia] {
-        let open = library.items.filter { isUnlocked($0) }
+        let open = collectionItems.filter { isUnlocked($0) }
         switch study.scope {
         case .all:
             return open

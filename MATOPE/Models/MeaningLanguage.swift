@@ -72,6 +72,8 @@ struct MeaningTranslations {
             var example: String
         }
         var meanings: [Text]
+        var region: String?
+        var phrase: String?
     }
 
     private struct File: Decodable {
@@ -115,6 +117,8 @@ struct MeaningTranslations {
             if !text.example.isEmpty { localized.exampleEnglish = text.example }
             return localized
         }
+        if let region = entry.region, !region.isEmpty { copy.localizedRegion = region }
+        if let phrase = entry.phrase, !phrase.isEmpty { copy.localizedPhrase = phrase }
         return copy
     }
 

@@ -10,13 +10,15 @@ struct GalleryView: View {
     @State private var showPairs = false
 
     var body: some View {
-        let results = gallery.results(from: model.library)
+        let results = gallery.results(from: model.library, collection: model.selectedCollection)
         let columns = Array(repeating: GridItem(.flexible(), spacing: 14), count: gallery.columns)
 
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     header(count: results.count)
+                    CollectionChipBar()
+                        .padding(.horizontal, 20)
                     categoryBar
                     if results.isEmpty {
                         VStack(spacing: 14) {
@@ -82,7 +84,9 @@ struct GalleryView: View {
                 .font(MatopeFont.serif(40, relativeTo: .largeTitle))
                 .accessibilityAddTraits(.isHeader)
                 .foregroundStyle(Paper.ink)
-            Text(String(localized: "\(count) WORKS") + (model.library.isSample ? String(localized: "  ·  SAMPLE SET") : ""))
+            Text(String(localized: "\(count) WORKS")
+                 + "  ·  " + model.selectedCollection.title.uppercased()
+                 + (model.library.isSample ? String(localized: "  ·  SAMPLE SET") : ""))
                 .font(MatopeFont.mono(10, bold: true))
                 .tracking(3)
                 .foregroundStyle(Paper.muted)
@@ -183,6 +187,7 @@ struct GalleryView: View {
             model.open(item)
         } else {
             model.unlockFocusID = item.id
+            model.paywallPackID = item.collection.specialtyPackID
             showPaywall = true
         }
     }
@@ -232,11 +237,23 @@ struct GalleryTile: View {
                             .accessibilityLabel("New")
                     }
                 }
+                if let reading = item.displayReading {
+                    Text(reading)
+                        .font(MatopeFont.japaneseText(compact ? 10 : 12))
+                        .foregroundStyle(Paper.muted)
+                        .lineLimit(1)
+                }
                 Text(item.romaji)
                     .font(MatopeFont.monoFixed(compact ? 8 : 9))
                     .tracking(2)
                     .foregroundStyle(Paper.muted)
                     .lineLimit(1)
+                if let region = item.displayRegion {
+                    Text(region)
+                        .font(MatopeFont.monoFixed(compact ? 8 : 9))
+                        .foregroundStyle(Paper.muted)
+                        .lineLimit(1)
+                }
                 if !item.primaryTranslation.isEmpty {
                     // Shows why an English search found this word.
                     Text(item.primaryTranslation)

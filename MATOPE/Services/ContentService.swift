@@ -27,7 +27,7 @@ struct BundleContentSource: ContentSource {
             throw ContentError.missingFile("onomatopoeia")
         }
         let wordsData = try Data(contentsOf: wordsURL)
-        let words: [Onomatopoeia]
+        var words: [Onomatopoeia]
         let label: String?
         // Either { "dataset": "...", "items": [...] } or a bare array.
         if let file = try? decoder.decode(WordsFile.self, from: wordsData) {
@@ -36,6 +36,11 @@ struct BundleContentSource: ContentSource {
         } else {
             words = try decoder.decode([Onomatopoeia].self, from: wordsData)
             label = nil
+        }
+        // Specialty packs sit beside the main collection; missing files are ignored
+        // so older builds without the packs still open.
+        for pack in ["dialect", "kango"] {
+            words += loadPackItems(named: pack, decoder: decoder)
         }
 
         var categories: [WordCategory] = []
@@ -57,6 +62,13 @@ struct BundleContentSource: ContentSource {
             return .fallback
         }
         return config
+    }
+
+    private func loadPackItems(named name: String, decoder: JSONDecoder) -> [Onomatopoeia] {
+        guard let url = locator.url(for: name, kind: .data),
+              let data = try? Data(contentsOf: url) else { return [] }
+        if let file = try? decoder.decode(WordsFile.self, from: data) { return file.items }
+        return (try? decoder.decode([Onomatopoeia].self, from: data)) ?? []
     }
 
     private struct WordsFile: Decodable {

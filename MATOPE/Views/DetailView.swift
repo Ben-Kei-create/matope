@@ -60,6 +60,7 @@ struct DetailView: View {
                     .foregroundStyle(primary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
+                PackMetaLine(item: item, color: secondary)
                 Text(item.romaji)
                     .font(MatopeFont.monoFixed(12))
                     .tracking(4)
@@ -122,10 +123,11 @@ struct DetailView: View {
         guard model.isUnlocked(other) else {
             // The store opens once this sheet has finished closing.
             model.unlockFocusID = other.id
+            model.paywallPackID = other.collection.specialtyPackID
             model.dismissDetail(then: .paywall)
             return
         }
-        model.jump(to: other.id)
+        model.open(other)
         model.detailItem = other
     }
 }

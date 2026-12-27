@@ -1,5 +1,5 @@
 {
-  "note": "Product IDs are placeholders: create products with the same IDs in App Store Connect (or change them here). A product only shows in the app when it is enabled and the words it unlocks are in this version. Sales model (2026-12-21): words 1-100 free, reward videos open 2 words each (max 5 a day), one purchase (lifetime) opens every main-edition word and removes ads. When a new main volume is added, add its pack id to the lifetime product's packIds. Specialty packs (dialect, kango, classical) are sold separately and must not be added there. See docs/MONETIZATION.md.",
+  "note": "Product IDs are placeholders: create products with the same IDs in App Store Connect (or change them here). A product only shows in the app when it is enabled and the words it unlocks are in this version. Sales model (2026-12-21): words 1-100 free, reward videos open 2 words each (max 5 a day), one purchase (lifetime) opens every main-edition word and removes ads. When a new main volume is added, add its pack id to the lifetime product's packIds. Specialty packs (dialect, kango, classical) are sold separately and must not be added there. Dialect Pack: com.benkeicreate.matope.dialect. Kango Pack: com.benkeicreate.matope.kango. See docs/MONETIZATION.md.",
   "freeWords": {
     "dailyUnlocks": 0
   },
@@ -137,6 +137,82 @@
           "headline": "Tous les mots · Sans publicité",
           "detail": "Tous les mots de la collection principale, y compris ceux ajoutés lors des mises à jour. Pas de barre publicitaire. Paiement unique.",
           "badge": "Sans publicité"
+        }
+      }
+    },
+    {
+      "id": "com.benkeicreate.matope.dialect",
+      "kind": "oneTime",
+      "enabled": true,
+      "packIds": [
+        "dialect"
+      ],
+      "headline": "Dialect Pack · 163 Words",
+      "detail": "163 dialect onomatopoeia, each with its region, artwork and pronunciation. Barney and Carla come with it. The ad bar goes away too.",
+      "badge": "Pack",
+      "localized": {
+        "es": {
+          "headline": "Pack de dialectos · 163 palabras",
+          "detail": "163 onomatopeyas dialectales, cada una con su región, ilustración y pronunciación. Barney y Carla vienen incluidos. También desaparece la barra de anuncios.",
+          "badge": "Pack"
+        },
+        "pt-BR": {
+          "headline": "Pacote de dialetos · 163 palavras",
+          "detail": "163 onomatopeias dialetais, cada uma com sua região, ilustração e pronúncia. Barney e Carla vêm juntos. A barra de anúncios também some.",
+          "badge": "Pacote"
+        },
+        "zh-Hant": {
+          "headline": "方言包 · 163 個詞",
+          "detail": "163 個方言擬聲／擬態詞，各有地區、插畫與發音。並附 Barney 與 Carla 語音。廣告列也會一併移除。",
+          "badge": "套組"
+        },
+        "fr": {
+          "headline": "Pack dialectes · 163 mots",
+          "detail": "163 onomatopées dialectales, chacune avec sa région, son illustration et sa prononciation. Barney et Carla sont inclus. La barre publicitaire disparaît aussi.",
+          "badge": "Pack"
+        },
+        "ja": {
+          "headline": "方言パック · 163語",
+          "detail": "方言のオノマトペ163語。地域・イラスト・発音つき。Barney と Carla の声も使えます。広告バーも消えます。",
+          "badge": "パック"
+        }
+      }
+    },
+    {
+      "id": "com.benkeicreate.matope.kango",
+      "kind": "oneTime",
+      "enabled": true,
+      "packIds": [
+        "kango"
+      ],
+      "headline": "Kango Pack · 83 Words",
+      "detail": "83 kango onomatopoeia, each with its reading, common phrase, artwork and pronunciation. Barney and Carla come with it. The ad bar goes away too.",
+      "badge": "Pack",
+      "localized": {
+        "es": {
+          "headline": "Pack de kango · 83 palabras",
+          "detail": "83 onomatopeyas en kango, cada una con su lectura, frase habitual, ilustración y pronunciación. Barney y Carla vienen incluidos. También desaparece la barra de anuncios.",
+          "badge": "Pack"
+        },
+        "pt-BR": {
+          "headline": "Pacote de kango · 83 palavras",
+          "detail": "83 onomatopeias em kango, cada uma com sua leitura, frase comum, ilustração e pronúncia. Barney e Carla vêm juntos. A barra de anúncios também some.",
+          "badge": "Pacote"
+        },
+        "zh-Hant": {
+          "headline": "漢語包 · 83 個詞",
+          "detail": "83 個漢語擬聲／擬態詞，各有讀音、常見搭配、插畫與發音。並附 Barney 與 Carla 語音。廣告列也會一併移除。",
+          "badge": "套組"
+        },
+        "fr": {
+          "headline": "Pack kango · 83 mots",
+          "detail": "83 onomatopées en kango, chacune avec sa lecture, sa locution courante, son illustration et sa prononciation. Barney et Carla sont inclus. La barre publicitaire disparaît aussi.",
+          "badge": "Pack"
+        },
+        "ja": {
+          "headline": "漢語パック · 83語",
+          "detail": "漢語のオノマトペ83語。読み・よく使う形・イラスト・発音つき。Barney と Carla の声も使えます。広告バーも消えます。",
+          "badge": "パック"
         }
       }
     },
@@ -296,6 +372,14 @@
     {
       "id": "vol25",
       "name": "Words 2401–2500"
+    },
+    {
+      "id": "dialect",
+      "name": "Dialect Pack"
+    },
+    {
+      "id": "kango",
+      "name": "Kango Pack"
     }
   ]
 }
