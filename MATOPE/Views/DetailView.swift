@@ -143,7 +143,7 @@ private struct MeaningBlock: View {
 
     /// This meaning's own artwork, when it has one that differs from the header's.
     private var ownArtwork: String? {
-        guard let name = meaning.artwork, name != item.primaryArtworkName else { return nil }
+        guard let name = meaning.artwork, name != item.baseArtworkName else { return nil }
         return name
     }
 

@@ -134,7 +134,12 @@ struct Onomatopoeia: Decodable, Hashable, Identifiable {
         return all.filter { seen.insert($0).inserted }
     }
 
-    var primaryArtworkName: String? { artworkNames.first }
+    /// The main artwork as listed in the data, before an alternate is picked.
+    var baseArtworkName: String? { artworkNames.first }
+
+    /// The main artwork shown this launch: the listed one or one of its
+    /// alternates ("_01b"…), see `ArtworkVariants`.
+    var primaryArtworkName: String? { baseArtworkName.map(ArtworkVariants.pick) }
 
     var primaryTranslation: String { meanings.first?.translation ?? "" }
 

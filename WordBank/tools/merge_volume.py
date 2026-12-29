@@ -4,7 +4,8 @@
 - Appends the volume's words to MATOPE/Resources/Data/onomatopoeia.json
 - Adds the pack and a placeholder 100-word pack product
   (com.benkeicreate.matope.volN, $0.99 planned) to monetization.json
-- Moves artwork already stored in WordBank/artwork into the app
+- Moves artwork already stored in WordBank/artwork into the app, with any
+  alternates (<id>_01b.webp …) shown at random instead of the main picture
 - Moves each voice's audio from WordBank/audio/<voice>/ into
   MATOPE/Resources/Audio/<voice>/ (files are <id>_<voice>.m4a), and example
   sentences from WordBank/audio/examples/ (<id>_<NN>_<voice>.m4a)
@@ -73,6 +74,9 @@ def main():
     for w in added:
         names.add(w.get("artwork"))
         names.update(m.get("artwork") for m in w.get("meanings") or [])
+    # Alternates of the same picture (<name>b, <name>c, <name>d) go too: the app
+    # shows one of them at random each launch (ArtworkVariants.swift).
+    names |= {n + s for n in names if n for s in "bcd"}
     moved = 0
     for f in BANK_ART.glob("*.*"):
         if f.stem in names and not any(APP_ART.glob(f.stem + ".*")):
