@@ -90,12 +90,20 @@ struct Onomatopoeia: Decodable, Hashable, Identifiable {
     /// nil = free. Otherwise the pack that unlocks this word (see monetization.json).
     let packId: String?
     let style: ArtDirection?
+    /// Dialect pack: where the word is used.
+    let region: LocalizedNote?
+    /// Kango pack: a common phrase or yojijukugo, when the data has one.
+    let phrase: LocalizedNote?
     /// The English meanings, kept searchable when another meaning language is shown.
     var extraSearchText = ""
+    /// Region or phrase in the meaning language, when a translation is loaded.
+    var localizedRegion: String?
+    var localizedPhrase: String?
 
     private enum CodingKeys: String, CodingKey {
         case id, japanese, romaji, reading, categoryIds, meanings, artwork, artworks, audio
         case backgroundColor, primaryTextColor, secondaryTextColor, relatedIds, packId, style
+        case region, phrase
     }
 
     init(from decoder: Decoder) throws {
@@ -115,6 +123,8 @@ struct Onomatopoeia: Decodable, Hashable, Identifiable {
         relatedIds = try c.decodeIfPresent([String].self, forKey: .relatedIds) ?? []
         packId = try c.decodeIfPresent(String.self, forKey: .packId)
         style = try c.decodeIfPresent(ArtDirection.self, forKey: .style)
+        region = try c.decodeIfPresent(LocalizedNote.self, forKey: .region)
+        phrase = try c.decodeIfPresent(LocalizedNote.self, forKey: .phrase)
     }
 
     /// Artwork names in priority order, without duplicates.
@@ -131,6 +141,33 @@ struct Onomatopoeia: Decodable, Hashable, Identifiable {
     var typeface: JapaneseTypeface { style?.typeface ?? .gothic }
     var layout: PageLayout { style?.layout ?? .center }
 
+    var collection: WordCollection { WordCollection.collection(for: self) }
+
+    /// Hiragana reading shown beside a kanji headword (kango pack).
+    var displayReading: String? {
+        guard let reading, !reading.isEmpty, reading != japanese else { return nil }
+        return reading
+    }
+
+    /// Region badge text: Japanese UI uses the Japanese place names, otherwise
+    /// the meaning-language translation, then English.
+    var displayRegion: String? {
+        displayNote(localized: localizedRegion, note: region)
+    }
+
+    /// Common phrase, same language choice as the region badge.
+    var displayPhrase: String? {
+        displayNote(localized: localizedPhrase, note: phrase)
+    }
+
+    private func displayNote(localized: String?, note: LocalizedNote?) -> String? {
+        if let localized, !localized.isEmpty { return localized }
+        guard let note, !note.isEmpty else { return nil }
+        if AppLanguage.current.hasPrefix("ja"), !note.ja.isEmpty { return note.ja }
+        if !note.en.isEmpty { return note.en }
+        return note.ja.isEmpty ? nil : note.ja
+    }
+
     /// Glosses and explanations, in whatever language they are in now.
     var meaningSearchText: String {
         meanings.map { "\($0.translation) \($0.description)" }.joined(separator: " ")
@@ -140,8 +177,10 @@ struct Onomatopoeia: Decodable, Hashable, Identifiable {
     /// meanings when another language is shown), lower-cased without accents.
     var searchIndex: String {
         let romajiTight = romaji.replacingOccurrences(of: " ", with: "")
-        let latin = [romaji, romajiTight, meaningSearchText, extraSearchText].joined(separator: " ")
-        return [japanese, reading ?? "", SearchFolding.fold(latin)].joined(separator: " ")
+        let latin = [romaji, romajiTight, meaningSearchText, extraSearchText,
+                     displayRegion ?? "", displayPhrase ?? ""].joined(separator: " ")
+        return [japanese, reading ?? "", region?.ja ?? "", phrase?.ja ?? "",
+                SearchFolding.fold(latin)].joined(separator: " ")
     }
 }
 

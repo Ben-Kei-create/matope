@@ -56,6 +56,10 @@ final class UserLibraryStore {
     private(set) var meaningLanguage: MeaningLanguage?
     /// The one-time "Meanings in Español · Change" card has been shown.
     private(set) var hasSeenMeaningLanguageNotice = false
+    /// Main / Dialects / Kango: the room the viewer is in.
+    private(set) var selectedCollection: WordCollection = .main
+    /// Last word seen in each room, so switching back returns to the same page.
+    private(set) var lastViewedByCollection: [String: String] = [:]
 
     private let defaults: UserDefaults
 
@@ -89,6 +93,8 @@ final class UserLibraryStore {
         static let videosDay = "matope.videosDay.v1"
         static let meaningLanguage = "matope.meaningLanguage.v1"
         static let meaningLanguageNotice = "matope.meaningLanguageNotice.v1"
+        static let selectedCollection = "matope.selectedCollection.v1"
+        static let lastViewedByCollection = "matope.lastViewedByCollection.v1"
     }
 
     /// Read before the model exists, so the start screen can be skipped without a flash.
@@ -136,6 +142,8 @@ final class UserLibraryStore {
         videosDay = defaults.string(forKey: Key.videosDay)
         meaningLanguage = defaults.string(forKey: Key.meaningLanguage).flatMap(MeaningLanguage.init(rawValue:))
         hasSeenMeaningLanguageNotice = defaults.bool(forKey: Key.meaningLanguageNotice)
+        selectedCollection = defaults.string(forKey: Key.selectedCollection).flatMap(WordCollection.init(rawValue:)) ?? .main
+        lastViewedByCollection = defaults.dictionary(forKey: Key.lastViewedByCollection) as? [String: String] ?? [:]
     }
 
     // MARK: Favourites
@@ -160,9 +168,20 @@ final class UserLibraryStore {
     func markViewed(_ id: String) {
         lastViewedID = id
         defaults.set(id, forKey: Key.lastViewed)
+        lastViewedByCollection[selectedCollection.rawValue] = id
+        defaults.set(lastViewedByCollection, forKey: Key.lastViewedByCollection)
         if viewedIDs.insert(id).inserted {
             defaults.set(Array(viewedIDs), forKey: Key.viewed)
         }
+    }
+
+    func setSelectedCollection(_ collection: WordCollection) {
+        selectedCollection = collection
+        defaults.set(collection.rawValue, forKey: Key.selectedCollection)
+    }
+
+    func lastViewedID(in collection: WordCollection) -> String? {
+        lastViewedByCollection[collection.rawValue]
     }
 
     func resetViewed() {

@@ -424,7 +424,7 @@ struct SenseMapView: View {
     /// Rebuilds the dots from the current unlock state; words lit since the last
     /// visit bloom (not on the very first visit, when everything would).
     private func refresh(bloom: Bool) {
-        let items = model.library.items
+        let items = model.library.items(in: .main)
         let present = Set(items.map(\.id))
         var built = items.map { item in
             Entry(id: item.id, item: item, point: model.senseMap.point(for: item.id),

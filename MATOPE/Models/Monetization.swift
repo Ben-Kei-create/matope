@@ -64,6 +64,11 @@ struct MonetizationConfig: Decodable {
 
         /// "Words 101–200" in the app's language.
         var displayName: String {
+            switch id {
+            case "dialect": return String(localized: "Dialect Pack")
+            case "kango": return String(localized: "Kango Pack")
+            default: break
+            }
             let numbers = name.split(whereSeparator: { !$0.isNumber }).compactMap { Int($0) }
             guard name.hasPrefix("Words"), numbers.count == 2 else { return name }
             let first = numbers[0], last = numbers[1]

@@ -6,6 +6,7 @@ struct ArtworkPageView: View {
     let item: Onomatopoeia
     let topInset: CGFloat
     let bottomInset: CGFloat
+    var ambientPaused: Bool = false
 
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     /// iOS Reduce Motion, or the app's own Reduce Motion setting.
@@ -53,7 +54,17 @@ struct ArtworkPageView: View {
         .overlay {
             HeartPop(token: heartToken, color: item.primaryText)
         }
-        .background(item.background)
+        .background {
+            // Colour stays the base layer; drifting type sits on it, behind the artwork.
+            ZStack {
+                item.background
+                AmbientOnomatopoeiaBackground(
+                    ink: item.primaryText,
+                    luminance: item.backgroundLuminance,
+                    paused: ambientPaused
+                )
+            }
+        }
         // The plain tap, for phones without Core Haptics or with "Feel each word" off;
         // otherwise the word's own vibration plays from `tapped`.
         .sensoryFeedback(.impact(flexibility: .soft, intensity: 0.6), trigger: playCount) { _, _ in
@@ -165,7 +176,8 @@ struct ArtworkPageView: View {
 
     private func word(size: CGFloat, locked: Bool) -> some View {
         let reduceMotion = reduceMotion
-        return Text(item.japanese)
+        return VStack(spacing: 8) {
+            Text(item.japanese)
             .font(MatopeFont.display(item.typeface, size: size))
             .tracking(CGFloat(item.style?.tracking ?? 2))
             .foregroundStyle(item.primaryText)
@@ -190,6 +202,11 @@ struct ArtworkPageView: View {
             .accessibilityHint(locked ? "Opens the store" : "Plays the pronunciation")
             .accessibilityAddTraits(.isButton)
             .accessibilityActions { voiceOverActions(locked: locked) }
+            if !locked {
+                PackMetaLine(item: item, color: item.secondaryText, compact: true)
+                    .frame(maxWidth: .infinity, alignment: item.layout == .left ? .leading : .center)
+            }
+        }
     }
 
     private var romaji: some View {
@@ -209,10 +226,11 @@ struct ArtworkPageView: View {
             romaji
             ZStack(alignment: leading ? .leading : .center) {
                 if locked {
-                    let offersVideo = model.canWatchRewardedVideo && model.rewardedAds.isReady
+                    let specialty = item.collection.isSpecialty
+                    let offersVideo = !specialty && model.canWatchRewardedVideo && model.rewardedAds.isReady
                     HStack(spacing: 10) {
                         Button {
-                            model.isPaywallPresented = true
+                            model.presentPaywall(for: item)
                         } label: {
                             capsule(offersVideo ? String(localized: "UNLOCK") : unlockLabel, systemImage: nil)
                         }
@@ -264,18 +282,20 @@ struct ArtworkPageView: View {
     }
 
     private var unlockLabel: String {
-        String(localized: "UNLOCK ALL WORDS")
+        if item.collection == .dialect { return String(localized: "UNLOCK DIALECTS") }
+        if item.collection == .kango { return String(localized: "UNLOCK KANGO") }
+        return String(localized: "UNLOCK ALL WORDS")
     }
 
     @ViewBuilder
     private func menu(locked: Bool) -> some View {
         if locked {
             Button {
-                model.isPaywallPresented = true
+                model.presentPaywall(for: item)
             } label: {
                 Label("Unlock More Words", systemImage: "lock.open")
             }
-            if model.canWatchRewardedVideo {
+            if !item.collection.isSpecialty && model.canWatchRewardedVideo {
                 Button {
                     model.watchRewardedVideo()
                 } label: {

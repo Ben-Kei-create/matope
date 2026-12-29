@@ -11,7 +11,8 @@ Files
 - WordBank/i18n/<lang>/vol001.json ... vol025.json   main collection (vol001 = words 1-100)
 - WordBank/packs/<pack>/i18n/<lang>.json              specialist packs (also `region` / `phrase`)
 - MATOPE/Resources/Data/meanings.<lang>.json          built for the app: every word in
-                                                      onomatopoeia.json that has a translation
+                                                      onomatopoeia.json and the bundled
+                                                      dialect/kango packs that has a translation
 
 Usage
   python3 WordBank/tools/i18n.py export DIR          write the English sources translators work from
@@ -136,8 +137,18 @@ def check(langs, only=None):
     return problems
 
 
+def app_word_ids():
+    """IDs currently bundled in the app: the main collection plus specialty packs."""
+    ids = {w["id"] for w in load(APP_WORDS)["items"]}
+    for pack in PACK_NAMES:
+        path = APP_DATA / f"{pack}.json"
+        if path.exists():
+            ids.update(w["id"] for w in load(path)["items"])
+    return ids
+
+
 def build():
-    app_ids = {w["id"] for w in load(APP_WORDS)["items"]}
+    app_ids = app_word_ids()
     for lang in LANGUAGES:
         table = {}
         for unit, _ in volumes():

@@ -11,7 +11,7 @@
 | 画面下の広告バー | AdMob のアダプティブバナー。語ごとの背景色になじむ帯の中に表示。**何か1つでも購入した人には出さない** | `monetization.json` の `banner`（`enabled` を `false` にすると消える。`hideForPurchasers` で購入者の扱い） |
 | **全部開く（買い切り、売り物はこれ1つ）** | `com.benkeicreate.matope.lifetime`。本編の鍵付きの語をすべて開き、広告バーも消える。値段は未定（専門パックがそろってから決める）。`packIds` は本編の巻（vol2〜vol25）を1つずつ並べている。`"*"` にすると専門パックまで開いてしまうので使わない。**本編に巻を足したら、その巻のIDをここにも足す**（買った人には次の起動で自動で開く） | `products` |
 | 100語パック・500語パック | 2026-12-21 に `enabled: false`（売らない）。設定は残してある | `products` |
-| 専門パック（方言・漢語・古語） | 別売りの買い切り。まだアプリに入っていない。売り方・値段はそろってから | `WordBank/packs/` |
+| 専門パック（方言・漢語） | 別売りの買い切り。方言 `com.benkeicreate.matope.dialect`（163語）、漢語 `com.benkeicreate.matope.kango`（83語）。本編の「全部開く」では開かない。各パックの先頭5語は試聴用に開いている。古語は未着手 | `monetization.json` / `dialect.json` / `kango.json` |
 | MATOPE Plus | **今は `subscriptionsEnabled: false`**（オフのまま） | `subscriptionsEnabled` |
 
 起動時の順番：スタート画面 →（4語めくったとき、または鍵付きの語・課金画面・動画ボタンに触れたとき）Google の同意メッセージ（EU・英国など法律で必要な地域だけ）→ iOS のトラッキング許可（1回だけ）→ 広告SDKの開始と動画の読み込み。
@@ -44,7 +44,9 @@ IDを変えるときは：
 ### App Store Connect（Apple）
 1. 「契約／税金／口座情報」で有料Appの契約、税務、口座を済ませる
 2. App内課金（非消耗型）を作る。IDは下のとおり（違うIDにしたら `monetization.json` も直す）
-   - `com.benkeicreate.matope.lifetime`：All Words · No Ads（値段は未定）。この版で申請するのはこれだけ
+   - `com.benkeicreate.matope.lifetime`：All Words · No Ads（値段は未定）。本編用
+   - `com.benkeicreate.matope.dialect`：Dialect Pack（ローカルテスト価格 $1.99。本番価格は未定）
+   - `com.benkeicreate.matope.kango`：Kango Pack（ローカルテスト価格 $0.99。本番価格は未定）
    - 100語パック・500語パックは作らなくてよい（アプリでは売らない）
 3. サブスクリプションはオンにするときに：グループ「MATOPE Plus」に `com.benkeicreate.matope.plus.monthly`（$2.99/月）と `com.benkeicreate.matope.plus.yearly`（$14.99/年）。オンにする前に、App Store の説明文に利用規約（EULA）とプライバシーポリシーのリンクを入れる（審査で必須）
 4. 「App のプライバシー」を AdMob に合わせて回答し直す（回答案は `docs/APP_STORE_SUBMISSION.md` の3章）。おおむね、デバイスID・製品の操作・広告データ・診断・おおよその位置情報を「サードパーティ広告」「分析」目的で収集、トラッキングに使用「あり」

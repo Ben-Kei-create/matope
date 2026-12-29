@@ -28,6 +28,10 @@ struct ContentLibrary {
         indexByID[id].map { items[$0] }
     }
 
+    func items(in collection: WordCollection) -> [Onomatopoeia] {
+        items.filter { $0.collection == collection }
+    }
+
     func category(id: String) -> WordCategory? { categoryByID[id] }
 
     var isSample: Bool { datasetLabel?.lowercased() == "sample" }

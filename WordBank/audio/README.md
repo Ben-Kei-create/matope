@@ -11,6 +11,15 @@ Recordings for words not yet in the app:
 Source: MATOPE-{Trencherd,Barney,Carla}-2500-Audio.zip and MATOPE-Trencherd-examples-2844.zip
 (2026-12-21), 44.1 kHz mono AAC.
 
+## Word audio update (2026-12-28)
+
+- Replaced all 519 flagged word-audio files (trencherd 73, barney 361, carla 85) with
+  `ja-JP-NanamiNeural` 44.1 kHz mono AAC recordings generated from pure kana readings
+  (silence trimmed; 0 kanji passed to TTS). Barney and carla replacements use Nanami's
+  voice. Unflagged neighbour files in the 1,142-file re-check ranges remain untouched.
+- Added all 246 dialect (`10001`–`10163`, 163) and kango (`20001`–`20083`, 83) pack
+  word-audio files under `WordBank/audio/trencherd/`, using pure kana / `reading` values.
+
 ## Word audio to re-record (speech-recognition check of all 7,500 files, 2026-12-21)
 
 Some files hold a neighbouring word instead of their own, in runs. The batch split

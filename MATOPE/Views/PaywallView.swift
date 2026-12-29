@@ -11,9 +11,16 @@ struct PaywallView: View {
     @State private var showsManageSubscriptions = false
 
     private var oneTimeProducts: [Product] {
-        model.purchases.products.filter { product in
+        let products = model.purchases.products.filter { product in
             guard let entry = model.purchases.config.entry(forProduct: product.id) else { return false }
             return entry.kind == .oneTime && model.offersSomething(entry)
+        }
+        guard let pack = model.paywallPackID else { return products }
+        return products.sorted { a, b in
+            let aHit = model.purchases.config.entry(forProduct: a.id)?.packIds.contains(pack) == true
+            let bHit = model.purchases.config.entry(forProduct: b.id)?.packIds.contains(pack) == true
+            if aHit != bHit { return aHit && !bHit }
+            return false
         }
     }
 
@@ -55,7 +62,7 @@ struct PaywallView: View {
                     }
 
                     // Free ways come after the purchase cards, so the cards are seen first.
-                    if model.lockedCount > 0,
+                    if model.paywallPackID == nil, model.lockedMainCount > 0,
                        model.monetization.freeWords.dailyUnlocks > 0 || model.rewardedAds.isAvailable {
                         freeWays
                     }
@@ -100,7 +107,7 @@ struct PaywallView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(promisesNoAds ? "More words.\nNo interruptions." : "More words.\nMore worlds.")
+            Text(headerTitle)
                 .font(MatopeFont.serif(44, relativeTo: .largeTitle))
                 .accessibilityAddTraits(.isHeader)
             Text(subtitle)
@@ -111,8 +118,19 @@ struct PaywallView: View {
         .foregroundStyle(Paper.ink)
     }
 
+    private var headerTitle: String {
+        if model.paywallPackID == "dialect" { return String(localized: "Dialect words.\nA pack of their own.") }
+        if model.paywallPackID == "kango" { return String(localized: "Kango words.\nA pack of their own.") }
+        return promisesNoAds ? String(localized: "More words.\nNo interruptions.") : String(localized: "More words.\nMore worlds.")
+    }
+
     private var subtitle: String {
-        let locked = model.lockedCount
+        if let pack = model.paywallPackID {
+            let locked = model.library.items.filter { ($0.packId ?? "") == pack && !model.isUnlocked($0) }.count
+            if locked == 0 { return String(localized: "Every word in this pack is open. Thank you.") }
+            return String(localized: "\(locked) more words in this pack. One purchase opens them, and Barney and Carla too.")
+        }
+        let locked = model.lockedMainCount
         guard locked > 0 else { return String(localized: "Every word in MATOPE is open. Thank you.") }
         if locked == 1 {
             return promisesNoAds ? String(localized: "1 more word is waiting. One purchase opens it and takes the ad bar away.")
@@ -125,7 +143,13 @@ struct PaywallView: View {
     /// A few locked words whose artwork is finished (never a placeholder).
     private var previewItems: [Onomatopoeia] {
         let provider = ArtworkProvider.shared
-        return Array(model.library.items.lazy
+        let pool: [Onomatopoeia]
+        if let pack = model.paywallPackID {
+            pool = model.library.items.filter { ($0.packId ?? "") == pack }
+        } else {
+            pool = model.library.items(in: .main)
+        }
+        return Array(pool.lazy
             .filter { !model.isUnlocked($0) && provider.hasArtwork(named: $0.primaryArtworkName) }
             .prefix(6))
     }
@@ -243,7 +267,13 @@ struct PaywallView: View {
     /// What a purchase gives, in a few short lines.
     private var benefits: some View {
         VStack(alignment: .leading, spacing: 12) {
-            BenefitRow(symbol: "square.stack.3d.up", text: String(localized: "Every word in the main collection, each with its own design, meaning, examples and pronunciation, including words added in updates"))
+            if model.paywallPackID == "dialect" {
+                BenefitRow(symbol: "square.stack.3d.up", text: String(localized: "Every word in the Dialect Pack, each with its own design, region, meaning, examples and pronunciation"))
+            } else if model.paywallPackID == "kango" {
+                BenefitRow(symbol: "square.stack.3d.up", text: String(localized: "Every word in the Kango Pack, each with its reading, common phrase, design, meaning, examples and pronunciation"))
+            } else {
+                BenefitRow(symbol: "square.stack.3d.up", text: String(localized: "Every word in the main collection, each with its own design, meaning, examples and pronunciation, including words added in updates"))
+            }
             BenefitRow(symbol: "waveform", text: String(localized: "Two more voices, Barney and Carla, to read every word"))
             if promisesNoAds {
                 BenefitRow(symbol: "eye.slash", text: String(localized: "No ad bar, anywhere in MATOPE"))

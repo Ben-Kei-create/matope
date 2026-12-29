@@ -35,6 +35,7 @@ struct RootView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { model.didBecomeActive() }
+            if phase == .background { model.didEnterBackground() }
         }
     }
 
@@ -42,12 +43,20 @@ struct RootView: View {
         @Bindable var model = model
         let item = model.currentItem
 
+        let homeCovered = model.isGalleryPresented || model.isCollectionPresented
+            || model.isStudyPresented || model.isSenseMapPresented || model.isPackPickerPresented
+
         return ZStack {
             (item?.background ?? .black).ignoresSafeArea()
             if model.orderedItems.isEmpty {
+                AmbientOnomatopoeiaBackground(
+                    ink: item?.primaryText ?? .white,
+                    luminance: item?.backgroundLuminance ?? 0.1
+                )
+                .ignoresSafeArea()
                 EmptyLibraryView(message: model.loadError)
             } else {
-                ViewerView()
+                ViewerView(ambientPaused: homeCovered || showsStart)
             }
         }
         .overlay(alignment: .top) { TopChrome().opacity(showsStart ? 0 : 1) }
@@ -83,8 +92,11 @@ struct RootView: View {
         .sheet(item: $model.detailItem, onDismiss: { model.detailDidDismiss() }) { detail in
             DetailView(item: detail).environment(model)
         }
-        .sheet(isPresented: $model.isPaywallPresented) {
+        .sheet(isPresented: $model.isPaywallPresented, onDismiss: { model.paywallPackID = nil }) {
             PaywallView().environment(model)
+        }
+        .sheet(isPresented: $model.isPackPickerPresented) {
+            PackPickerView().environment(model)
         }
         .sheet(item: $model.shareImage) { share in
             ActivityView(items: share.activityItems)
@@ -117,13 +129,23 @@ private struct TopChrome: View {
                 Text("MATOPE")
                     .font(MatopeFont.monoFixed(12, bold: true))
                     .tracking(4)
-                if let number = catalogueNumber {
-                    Text(number)
-                        .font(MatopeFont.monoFixed(9))
-                        .tracking(2)
-                        .opacity(0.7)
-                        .contentTransition(.numericText())
+                Button {
+                    model.isPackPickerPresented = true
+                } label: {
+                    HStack(spacing: 6) {
+                        Text(model.selectedCollection.japaneseTitle)
+                        if let number = catalogueNumber {
+                            Text(number)
+                                .contentTransition(.numericText())
+                        }
+                    }
+                    .font(MatopeFont.monoFixed(9))
+                    .tracking(2)
+                    .opacity(0.7)
                 }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Collections")
+                .accessibilityValue(model.selectedCollection.title)
             }
             Spacer()
             Button {

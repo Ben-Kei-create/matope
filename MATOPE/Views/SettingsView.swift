@@ -125,6 +125,10 @@ struct SettingsView: View {
 
     private func viewingSection(_ store: UserLibraryStore) -> some View {
         Section {
+            Picker("Collection", selection: Binding(get: { model.selectedCollection },
+                                                    set: { model.setCollection($0) })) {
+                ForEach(WordCollection.allCases) { Text($0.title).tag($0) }
+            }
             Picker("Order", selection: Binding(get: { store.displayOrder },
                                                set: { model.setDisplayOrder($0) })) {
                 ForEach(DisplayOrder.allCases) { Text($0.title).tag($0) }
