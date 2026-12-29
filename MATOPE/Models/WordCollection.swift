@@ -46,7 +46,7 @@ enum WordCollection: String, CaseIterable, Identifiable, Hashable {
 
     /// Words whose IDs fall in this room. Main is everything below 10000.
     func contains(_ item: Onomatopoeia) -> Bool {
-        collection(for: item) == self
+        Self.collection(for: item) == self
     }
 
     static func collection(for item: Onomatopoeia) -> WordCollection {
