@@ -2,8 +2,7 @@
 """Moves a word bank volume into the app (for a release).
 
 - Appends the volume's words to MATOPE/Resources/Data/onomatopoeia.json
-- Adds the pack and a placeholder 100-word pack product
-  (com.benkeicreate.matope.volN, $0.99 planned) to monetization.json
+- Preserves the main lifetime entitlement and existing disabled products
 - Moves artwork already stored in WordBank/artwork into the app, with any
   alternates (<id>_01b.webp …) shown at random instead of the main picture
 - Moves each voice's audio from WordBank/audio/<voice>/ into
@@ -12,9 +11,10 @@
 - Marks the volume file as released
 - Rebuilds the translated meanings (i18n.py build)
 
-Usage: python3 WordBank/tools/merge_volume.py 2
-Then create the product in App Store Connect (and MATOPE.storekit for local tests).
+Usage: python3 WordBank/tools/merge_volume.py 3 [--apply]
+Default is a read-only release check. Existing lifetime entitlements are preserved.
 """
+import argparse
 import json
 import shutil
 import subprocess
@@ -30,49 +30,94 @@ BANK_AUDIO = ROOT / "WordBank/audio"
 APP_AUDIO = ROOT / "MATOPE/Resources/Audio"
 
 
+def artwork_names(word):
+    return {name for name in [word.get("artwork"), *(word.get("artworks") or []),
+                              *(m.get("artwork") for m in word.get("meanings") or [])] if name}
+
+
+def present(path):
+    return path.is_file() and path.stat().st_size > 0
+
+
+def missing_assets(words):
+    """Require all declared art and all offered recorded voices, including examples."""
+    missing = []
+    for w in words:
+        names = artwork_names(w)
+        if not names:
+            missing.append(f"{w['id']}: no artwork declared")
+        for name in sorted(names):
+            if not any(present(root / f"{name}.{ext}")
+                       for root in (APP_ART, BANK_ART) for ext in ("webp", "png", "jpg", "jpeg", "heic")):
+                missing.append(f"{w['id']}: missing artwork {name}")
+        for voice in ("trencherd", "barney", "carla"):
+            files = [(voice, f"{w.get('audio') or w['id']}_{voice}.m4a")]
+            if voice == "trencherd":
+                files += [("examples", f"{w['id']}_{i:02d}_{voice}.m4a")
+                          for i, m in enumerate(w.get("meanings") or [], 1) if m.get("exampleJapanese")]
+            for folder, name in files:
+                if not any(present(root / folder / name) for root in (APP_AUDIO, BANK_AUDIO)):
+                    missing.append(f"{w['id']}: missing recording {name}")
+    return missing
+
+
 def main():
-    vol = int(sys.argv[1])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("volume", type=int, choices=range(2, 26))
+    parser.add_argument("--apply", action="store_true", help="Merge after all release checks pass (default: read-only check)")
+    args = parser.parse_args()
+    vol = args.volume
     path = ROOT / "WordBank" / f"vol{vol:03d}.json"
     bank = json.load(open(path, encoding="utf-8"))
     app = json.load(open(APP_WORDS, encoding="utf-8"))
     have = {w["id"] for w in app["items"]}
     added = [w for w in bank["items"] if w["id"] not in have]
-    app["items"] += added
-    json.dump(app, open(APP_WORDS, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-
     money = json.load(open(MONEY, encoding="utf-8"))
     pack = f"vol{vol}"
     first, last = (vol - 1) * 100 + 1, vol * 100
+    expected = {f"{i:05d}" for i in range(first, last + 1)}
+    if len(bank["items"]) != 100 or {w["id"] for w in bank["items"]} != expected:
+        raise SystemExit("Invalid volume IDs; expected 100 unique consecutive words")
+    if any(w.get("packId") != pack for w in bank["items"]):
+        raise SystemExit("Invalid pack ID in volume")
+    if not added:
+        print(f"vol{vol:03d} already included; no changes")
+        return
+    if len(added) != 100:
+        raise SystemExit("Partial volume already included; reconcile before merging")
+    if not {f"{i:05d}" for i in range(1, first)} <= have:
+        raise SystemExit("Release preceding volumes first")
+    if len(have) != len(app["items"]):
+        raise SystemExit("Duplicate IDs in current app data")
+    lifetime = next((p for p in money["products"] if p["id"] == "com.benkeicreate.matope.lifetime"), None)
+    if not lifetime or any(not p.startswith("vol") for p in lifetime["packIds"]):
+        raise SystemExit("Invalid lifetime product; do not change specialty entitlements")
+    missing = missing_assets(added)
+    translations = subprocess.run([sys.executable, str(ROOT / "WordBank/tools/i18n.py"),
+                                   "check", f"vol{vol:03d}"], check=False)
+    for problem in missing:
+        print(problem)
+    if missing or translations.returncode:
+        raise SystemExit(f"NOT READY: {len(missing)} missing asset(s); translation status {translations.returncode}. No changes made.")
+    print(f"READY: {len(added)} words, all declared artwork, recordings and translations present.")
+    if not args.apply:
+        print("Read-only check. Run with --apply to stage this volume.")
+        return
+
+    # Preserve the existing lifetime product; never enable old per-volume products.
     if not any(p["id"] == pack for p in money["packs"]):
         money["packs"].append({"id": pack, "name": f"Words {first}–{last}"})
-    # Every volume can be bought as a 100-word pack. Bundles (several packs,
-    # "*") and subscriptions stay after the single packs.
-    pid = f"com.benkeicreate.matope.vol{vol}"
-    in_bundle = any(pack in p["packIds"] for p in money["products"] if len(p["packIds"]) > 1)
-    if not any(p["id"] == pid for p in money["products"]):
-        at = next((i for i, p in enumerate(money["products"])
-                   if len(p["packIds"]) > 1 or "*" in p["packIds"] or p.get("kind") == "subscription"),
-                  len(money["products"]))
-        money["products"].insert(at, {
-            "id": pid, "kind": "oneTime", "packIds": [pack], "headline": "100 More Words",
-            "detail": f"Words {first} to {last}, each with its own artwork.",
-            "localized": {
-                "es": {"headline": "100 palabras más",
-                       "detail": f"Las palabras {first} a {last}, cada una con su propia ilustración."},
-                "pt-BR": {"headline": "Mais 100 palavras",
-                          "detail": f"As palavras {first} a {last}, cada uma com sua própria ilustração."},
-                "zh-Hant": {"headline": "再加 100 個詞",
-                            "detail": f"第 {first} 到 {last} 個詞，各有專屬插畫。"},
-                "fr": {"headline": "100 mots de plus",
-                       "detail": f"Les mots {first} à {last}, chacun avec sa propre illustration."}}})
+    if pack not in lifetime["packIds"]:
+        lifetime["packIds"].append(pack)
+    app["items"] += added
+    json.dump(app, open(APP_WORDS, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     json.dump(money, open(MONEY, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    if in_bundle:
-        print(f"note: {pack} is also part of a bundle product (e.g. the 500-word pack)")
 
     # Move any artwork already made for these words into the app.
     names = set()
     for w in added:
         names.add(w.get("artwork"))
+        names.update(w.get("artworks") or [])
         names.update(m.get("artwork") for m in w.get("meanings") or [])
     # Alternates of the same picture (<name>b, <name>c, <name>d) go too: the app
     # shows one of them at random each launch (ArtworkVariants.swift).
@@ -99,10 +144,10 @@ def main():
 
     bank["status"] = "released"
     json.dump(bank, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    print(f"merged {len(added)} words from vol{vol:03d}; product {pid} added (placeholder)")
+    print(f"merged {len(added)} words from vol{vol:03d}; lifetime preserved")
 
     # Spanish / Portuguese meanings for the new words (WordBank/i18n -> meanings.<lang>.json).
-    subprocess.run([sys.executable, str(ROOT / "WordBank/tools/i18n.py"), "build"], check=False)
+    subprocess.run([sys.executable, str(ROOT / "WordBank/tools/i18n.py"), "build"], check=True)
 
 
 if __name__ == "__main__":

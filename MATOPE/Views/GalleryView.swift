@@ -8,6 +8,7 @@ struct GalleryView: View {
     @State private var showPaywall = false
     @State private var showSettings = false
     @State private var showPairs = false
+    @State private var showPassport = false
 
     var body: some View {
         let results = gallery.results(from: model.library, collection: model.selectedCollection)
@@ -19,6 +20,7 @@ struct GalleryView: View {
                     header(count: results.count)
                     CollectionChipBar()
                         .padding(.horizontal, 20)
+                    passportEntry
                     categoryBar
                     if results.isEmpty {
                         VStack(spacing: 14) {
@@ -76,6 +78,7 @@ struct GalleryView: View {
         .sheet(isPresented: $showPaywall) { PaywallView().environment(model) }
         .sheet(isPresented: $showSettings) { SettingsView().environment(model) }
         .sheet(isPresented: $showPairs) { SoundPairsView().environment(model) }
+        .sheet(isPresented: $showPassport) { CollectionPassportView().environment(model) }
     }
 
     private func header(count: Int) -> some View {
@@ -93,6 +96,30 @@ struct GalleryView: View {
         }
         .padding(.horizontal, 20)
         .padding(.top, 8)
+    }
+
+    private var passportEntry: some View {
+        Button {
+            showPassport = true
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "seal")
+                    .font(.system(size: 24, weight: .light))
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Collection Passport").font(MatopeFont.serif(20))
+                    Text("Collect words. Learn their meanings.")
+                        .font(MatopeFont.mono(10))
+                        .foregroundStyle(Paper.muted)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(.system(size: 12))
+            }
+            .foregroundStyle(Paper.ink)
+            .padding(14)
+            .overlay(Rectangle().stroke(Paper.ink.opacity(0.2), lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 20)
     }
 
     private var categoryBar: some View {
