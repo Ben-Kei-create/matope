@@ -67,6 +67,27 @@ final class StudySession: Identifiable {
         if steps.isEmpty { isFinished = true }
     }
 
+    /// An optional, focused follow-up after a session. It deliberately does not
+    /// change the spaced-repetition schedule, even if a word is missed again.
+    init(model: AppModel, practiceIDs: [String]) {
+        self.model = model
+        self.isPractice = true
+        let items = Self.practiceItems(ids: practiceIDs, available: model.studyPool)
+        steps = items.map { makeQuestion($0, model: model, retry: false) }
+        questionCount = steps.count
+        if steps.isEmpty { isFinished = true }
+    }
+
+    /// Preserve the missed order, exclude unavailable IDs and never ask duplicates.
+    static func practiceItems(ids: [String], available: [Onomatopoeia]) -> [Onomatopoeia] {
+        let byID = Dictionary(available.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        var seen = Set<String>()
+        return ids.compactMap { id in
+            guard let item = byID[id], seen.insert(id).inserted else { return nil }
+            return item
+        }
+    }
+
     var current: Step? { steps.indices.contains(index) ? steps[index] : nil }
 
     /// 0...1 for the bar at the top. It moves back a little when a missed word is added.

@@ -4,9 +4,29 @@ import Foundation
 /// Only open words take part (free, earned by day or video, or bought);
 /// locked words join by themselves once they open.
 extension AppModel {
-    /// Open words in the chosen scope, in curated order.
+    /// Catalogue volumes are based on main word IDs, not purchase state or artwork files.
+    static func mainVolume(for item: Onomatopoeia) -> Int? {
+        guard item.collection == .main, let number = Int(item.id), number > 0 else { return nil }
+        return (number - 1) / 100 + 1
+    }
+
+    var studyVolumeOptions: [Int] {
+        guard selectedCollection == .main else { return [] }
+        return Set(collectionItems.compactMap(Self.mainVolume(for:))).sorted()
+    }
+
+    /// Never apply a main volume to Dialects/Kango or a missing volume.
+    var activeStudyVolume: Int? {
+        guard let volume = study.focusedVolume, studyVolumeOptions.contains(volume) else { return nil }
+        return volume
+    }
+
+    /// Open words in the chosen scope and volume, in curated order.
     var studyPool: [Onomatopoeia] {
-        let open = collectionItems.filter { isUnlocked($0) }
+        let volume = activeStudyVolume
+        let open = collectionItems.filter { item in
+            isUnlocked(item) && (volume == nil || Self.mainVolume(for: item) == volume)
+        }
         switch study.scope {
         case .all:
             return open

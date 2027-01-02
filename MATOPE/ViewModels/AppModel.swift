@@ -37,7 +37,7 @@ final class AppModel {
     let pronunciation = PronunciationService()
     let rewardedAds = RewardedAdService()
     /// Study mode progress (spaced repetition), on the device only.
-    let study = StudyStore()
+    let study: StudyStore
     /// Writes today's words for the widget and the sticker images for Messages.
     private let sharedExporter = SharedContentExporter()
     @ObservationIgnored private var sharedRefreshToken = 0
@@ -92,7 +92,7 @@ final class AppModel {
 
     /// `store` defaults to nil and is created inside the initialiser: a default argument
     /// would be evaluated outside the main actor, where UserLibraryStore can't be built.
-    init(source: ContentSource = BundleContentSource(), store: UserLibraryStore? = nil) {
+    init(source: ContentSource = BundleContentSource(), store: UserLibraryStore? = nil, study: StudyStore? = nil) {
         let store = store ?? UserLibraryStore()
         var error: String?
         let library: ContentLibrary
@@ -114,6 +114,7 @@ final class AppModel {
         self.monetization = monetization
         self.appInfo = AppInfo.load()
         self.store = store
+        self.study = study ?? StudyStore()
         self.purchases = PurchaseManager(config: monetization)
 
         applyOrder()

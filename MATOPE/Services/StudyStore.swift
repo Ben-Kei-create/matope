@@ -22,6 +22,8 @@ enum StudyScope: String, CaseIterable, Identifiable {
 final class StudyStore {
     private(set) var cards: [String: StudyCard] = [:]
     private(set) var scope: StudyScope = .all
+    /// Optional focus within the released main collection; session-local, not a saved preference.
+    var focusedVolume: Int?
     /// New words met at the start of a session (10 or more), then asked in the check.
     private(set) var newPerSession = 10
     /// Due reviews mixed into the check, at most.

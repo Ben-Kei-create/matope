@@ -7,9 +7,10 @@ struct StudySummaryView: View {
     let session: StudySession
     let onDone: () -> Void
     let onKeepGoing: () -> Void
+    let onPracticeMissed: ([String]) -> Void
 
     var body: some View {
-        let missed = session.missedIDs.compactMap { model.library.item(id: $0) }
+        let missed = StudySession.practiceItems(ids: session.missedIDs, available: model.studyPool)
         let moreToDo = !session.isPractice
             && (!model.studyDueItems().isEmpty || !model.studyNewItems.isEmpty)
 
@@ -70,6 +71,16 @@ struct StudySummaryView: View {
             VStack(spacing: 10) {
                 Button("Done", action: onDone)
                     .buttonStyle(StudyButtonStyle(fill: Paper.ink, text: Paper.background))
+                if !missed.isEmpty {
+                    Button("Practice missed words · \(missed.count)") {
+                        onPracticeMissed(missed.map(\.id))
+                    }
+                    .buttonStyle(StudyButtonStyle(fill: .clear, text: Paper.ink, outlined: true))
+                    Text("Extra practice leaves your review schedule unchanged.")
+                        .font(MatopeFont.mono(10))
+                        .foregroundStyle(Paper.muted)
+                        .multilineTextAlignment(.center)
+                }
                 if moreToDo {
                     Button("Keep Going", action: onKeepGoing)
                         .buttonStyle(StudyButtonStyle(fill: .clear, text: Paper.ink, outlined: true))

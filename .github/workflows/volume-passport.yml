@@ -1,0 +1,31 @@
+name: Volume and passport validation
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: WordBank/tools
+      - run: cd WordBank/tools && python3 -m unittest test_merge_volume -v
+  app-build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            MATOPE
+            MATOPE.xcodeproj
+            MATOPETests
+            Config
+      - run: xcodebuild -project MATOPE.xcodeproj -scheme MATOPE -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+      - name: Run study regression tests on an iPhone simulator
+        run: |
+          device_id=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for k, v in sorted(d.items(), reverse=True) if "iOS" in k for x in v if x["isAvailable"] and x["name"].startswith("iPhone")))')
+          xcodebuild -project MATOPE.xcodeproj -scheme MATOPE -configuration Debug -destination "platform=iOS Simulator,id=$device_id" CODE_SIGNING_ALLOWED=NO -parallel-testing-enabled NO -only-testing:MATOPETests/StudyTests test

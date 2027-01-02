@@ -43,12 +43,13 @@
 ```bash
 python3 WordBank/tools/make_volume.py 3      # source/vol003.txt → vol003.json と画風指定
 python3 ArtworkPrompts/build_prompts.py      # 指示文を作り直す
-python3 WordBank/tools/merge_volume.py 3     # リリースするとき：アプリに入れる
+python3 WordBank/tools/merge_volume.py 3     # 配信前の読み取り専用検査
+python3 WordBank/tools/merge_volume.py 3 --apply # リリースするとき：アプリに入れる
 ```
 
 - 配色・書体・構図・画風は規則で自動的に割り当てます（背景色は全語で重複なし、文字のコントラストを確保、隣り合う語は画風が違う）。気に入らない語は `volNNN.json` を直接直せます。
 - 同じ語が二度入るとエラーで止まります。
-- `merge_volume.py` は巻の語をアプリのデータに足し、課金パック（Vol. N）と仮の商品ID `com.benkeicreate.matope.volN` を `monetization.json` に追加します。App Store Connect でその商品を作ってください。
+- `merge_volume.py` は巻の語をアプリのデータに足し、巻を既存の本編買い切り商品に含めます。100語ごとの新商品は作りません。詳細は [配信準備](../docs/VOLUME_RELEASE.md)。
 
 ## 進み具合
 

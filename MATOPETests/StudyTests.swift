@@ -3,9 +3,10 @@ import XCTest
 
 @MainActor
 final class StudyTests: XCTestCase {
-    private func word(_ id: String) throws -> Onomatopoeia {
-        let json: [String: Any] = ["id": id, "japanese": "テスト\(id)", "romaji": "TESUTO",
+    private func word(_ id: String, pack: String? = nil) throws -> Onomatopoeia {
+        var json: [String: Any] = ["id": id, "japanese": "テスト\(id)", "romaji": "TESUTO",
                                    "meanings": [["translation": "Test \(id)"]]]
+        if let pack { json["packId"] = pack }
         let data = try JSONSerialization.data(withJSONObject: json)
         return try JSONDecoder().decode(Onomatopoeia.self, from: data)
     }
@@ -69,6 +70,85 @@ final class StudyTests: XCTestCase {
         }
     }
 
+    func testFocusedPracticeKeepsMissedOrderWithoutDuplicatesOrUnavailableWords() throws {
+        let a = try word("00001")
+        let b = try word("00002")
+        let c = try word("00003")
+        let selected = StudySession.practiceItems(ids: [b.id, "locked", a.id, b.id], available: [a, b, c])
+        XCTAssertEqual(selected.map(\.id), [b.id, a.id])
+        XCTAssertTrue(StudySession.practiceItems(ids: [], available: [a]).isEmpty)
+        XCTAssertTrue(StudySession.practiceItems(ids: ["locked"], available: [a]).isEmpty)
+    }
+
+    func testFocusedPracticeAnswersDoNotChangeReviewSchedule() throws {
+        let suite = "matope.tests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let a = try word("00001")
+        let b = try word("00002")
+        let progress = StudyStore(defaults: defaults)
+        progress.record(a.id, rating: .good)
+        progress.record(b.id, rating: .easy)
+        let before = progress.cards
+        let source = PracticeSource(library: ContentLibrary(items: [a, b], categories: [], datasetLabel: nil))
+        let model = AppModel(source: source, store: UserLibraryStore(defaults: defaults), study: progress)
+        let session = StudySession(model: model, practiceIDs: [a.id, a.id, "missing"])
+        XCTAssertTrue(session.isPractice)
+        XCTAssertEqual(session.questionCount, 1)
+        let first = try XCTUnwrap(session.current)
+        XCTAssertEqual(first.item.id, a.id)
+        let wrong = try XCTUnwrap(first.options.first { $0.id != a.id })
+        session.choose(wrong)
+        XCTAssertEqual(session.missedIDs, [a.id])
+        session.advance()
+        session.choose(try XCTUnwrap(session.current?.item))
+        session.advance()
+        XCTAssertTrue(session.isFinished)
+        XCTAssertEqual(progress.cards, before)
+    }
+
+    func testVolumeFocusFiltersTheActualSessionAndNeverUnlocksWords() throws {
+        let suite = "matope.tests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let a = try word("00001")
+        let boundary = try word("00100")
+        let b = try word("00101")
+        let locked = try word("00102", pack: "vol2")
+        let dialect = try word("10001", pack: "dialect")
+        let progress = StudyStore(defaults: defaults)
+        let config = MonetizationConfig(products: [], packs: [MonetizationConfig.Pack(id: "vol2", name: "Vol. 2")],
+                                        freeWords: MonetizationConfig.FreeWords(dailyUnlocks: 0),
+                                        rewarded: .fallback, banner: .off, subscriptionsEnabled: false)
+        let source = PracticeSource(library: ContentLibrary(items: [a, boundary, b, locked, dialect], categories: [], datasetLabel: nil), monetization: config)
+        let store = UserLibraryStore(defaults: defaults)
+        let model = AppModel(source: source, store: store, study: progress)
+        XCTAssertEqual(model.studyVolumeOptions, [1, 2])
+        XCTAssertEqual(model.studyPool.map(\.id), [a.id, boundary.id, b.id])
+        progress.focusedVolume = 2
+        XCTAssertEqual(model.studyNewItems.map(\.id), [b.id])
+        let session = StudySession(model: model)
+        XCTAssertEqual(session.questionCount, 1)
+        XCTAssertTrue(session.steps.allSatisfy { $0.item.id == b.id })
+        XCTAssertFalse(model.isUnlocked(locked))
+        store.toggleFavorite(a.id)
+        progress.setScope(.collection)
+        XCTAssertTrue(model.studyPool.isEmpty)
+        store.toggleFavorite(b.id)
+        XCTAssertEqual(model.studyPool.map(\.id), [b.id])
+        progress.focusedVolume = nil
+        XCTAssertEqual(model.studyPool.map(\.id), [a.id, b.id])
+        progress.setScope(.all)
+        progress.focusedVolume = 2
+        model.setCollection(.dialect)
+        XCTAssertTrue(model.studyVolumeOptions.isEmpty)
+        XCTAssertNil(model.activeStudyVolume)
+        XCTAssertEqual(model.studyPool.map(\.id), [dialect.id])
+        model.setCollection(.main)
+        XCTAssertEqual(model.studyPool.map(\.id), [b.id])
+        XCTAssertNil(StudyStore(defaults: defaults).focusedVolume)
+    }
+
     func testStudyStoreNeverOffersFewerThanTenNewWords() throws {
         let suite = "matope.tests.\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
@@ -99,4 +179,11 @@ final class StudyTests: XCTestCase {
     func testNoGapWhenTheWordIsMissing() {
         XCTAssertNil(StudyCloze.split("雨が降っている。", around: "ザーザー"))
     }
+}
+
+private struct PracticeSource: ContentSource {
+    let library: ContentLibrary
+    var monetization: MonetizationConfig = .fallback
+    func loadLibrary() throws -> ContentLibrary { library }
+    func loadMonetization() -> MonetizationConfig { monetization }
 }
