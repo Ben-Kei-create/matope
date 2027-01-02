@@ -13,9 +13,8 @@ struct CollectionPassportView: View {
     }
 
     private var volumes: [Volume] {
-        let grouped = Dictionary(grouping: model.library.items(in: .main)) { word in
-            ((Int(word.id) ?? 1) - 1) / 100 + 1
-        }
+        let words = model.library.items(in: .main).filter { AppModel.mainVolume(for: $0) != nil }
+        let grouped = Dictionary(grouping: words) { AppModel.mainVolume(for: $0) ?? 1 }
         return grouped.keys.sorted().map { Volume(number: $0, words: grouped[$0] ?? []) }
     }
 
@@ -26,7 +25,7 @@ struct CollectionPassportView: View {
                     Text("Collection Passport")
                         .font(MatopeFont.serif(36, relativeTo: .largeTitle))
                         .accessibilityAddTraits(.isHeader)
-                    Text("Visit words in each volume, then learn them in Study. Every completed volume earns a stamp.")
+                    Text("Visit words in each volume, then choose a volume in Study. Every completed volume earns a stamp.")
                         .font(MatopeFont.serif(16, italic: true))
                         .foregroundStyle(Paper.muted)
                     ForEach(volumes) { volume in

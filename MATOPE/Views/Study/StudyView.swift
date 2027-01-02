@@ -23,6 +23,9 @@ struct StudyView: View {
                 VStack(alignment: .leading, spacing: 30) {
                     header
                     CollectionChipBar()
+                    if model.studyVolumeOptions.count > 1 {
+                        volumeSelector
+                    }
 
                     HStack(alignment: .top, spacing: 0) {
                         StatBlock(value: due, label: "DUE")
@@ -45,7 +48,7 @@ struct StudyView: View {
                     howItWorks
 
                     if model.studyStartedCount > 0 {
-                        Button("Reset Study Progress", role: .destructive) { confirmReset = true }
+                        Button("Reset All Study Progress", role: .destructive) { confirmReset = true }
                             .font(MatopeFont.mono(12))
                             .padding(.top, 4)
                     }
@@ -78,7 +81,7 @@ struct StudyView: View {
             })
             .environment(model)
         }
-        .confirmationDialog("Reset study progress?", isPresented: $confirmReset, titleVisibility: .visible) {
+        .confirmationDialog("Reset all study progress?", isPresented: $confirmReset, titleVisibility: .visible) {
             Button("Reset", role: .destructive) { model.study.resetProgress() }
         } message: {
             Text("Every word goes back to new. Your collection and purchases stay as they are.")
@@ -170,9 +173,40 @@ struct StudyView: View {
     }
 
     private var emptyPoolMessage: String {
-        model.study.scope == .collection
+        if let volume = model.activeStudyVolume {
+            return model.study.scope == .collection
+                ? String(localized: "No open favorites in Vol. \(volume). Try all open words or another volume.")
+                : String(localized: "No open words in Vol. \(volume) yet. Choose another volume or unlock more words.")
+        }
+        return model.study.scope == .collection
             ? String(localized: "Your collection is empty. Add words you like, or study all open words.")
             : String(localized: "No open words yet.")
+    }
+
+    private var volumeSelector: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("VOLUME")
+                    .font(MatopeFont.mono(9, bold: true))
+                    .tracking(2)
+                    .foregroundStyle(Paper.muted)
+                Spacer()
+                Picker("Study volume", selection: Binding(
+                    get: { model.activeStudyVolume },
+                    set: { model.study.focusedVolume = $0 }
+                )) {
+                    Text("All volumes").tag(nil as Int?)
+                    ForEach(model.studyVolumeOptions, id: \.self) { volume in
+                        Text("Vol. \(volume)").tag(Optional(volume))
+                    }
+                }
+                .pickerStyle(.menu)
+                .tint(Paper.ink)
+            }
+            Text("Focus on a volume while keeping your existing review schedule.")
+                .font(MatopeFont.mono(10))
+                .foregroundStyle(Paper.muted)
+        }
     }
 
     private func optionsSection(_ study: StudyStore) -> some View {
