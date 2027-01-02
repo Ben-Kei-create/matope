@@ -71,9 +71,11 @@ struct StudyView: View {
         .paperScreen()
         .sheet(isPresented: $showPaywall) { PaywallView().environment(model) }
         .fullScreenCover(item: $session) { running in
-            StudySessionView(session: running) {
+            StudySessionView(session: running, onKeepGoing: {
                 session = StudySession(model: model)
-            }
+            }, onPracticeMissed: { ids in
+                session = StudySession(model: model, practiceIDs: ids)
+            })
             .environment(model)
         }
         .confirmationDialog("Reset study progress?", isPresented: $confirmReset, titleVisibility: .visible) {

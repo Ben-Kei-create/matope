@@ -27,6 +27,7 @@ struct StudySessionView: View {
     let session: StudySession
     /// Starts another session from the summary.
     var onKeepGoing: () -> Void
+    var onPracticeMissed: ([String]) -> Void
 
     var body: some View {
         let palette = makePalette(for: session.current)
@@ -34,7 +35,8 @@ struct StudySessionView: View {
         ZStack {
             palette.background.ignoresSafeArea()
             if session.isFinished {
-                StudySummaryView(session: session, onDone: { dismiss() }, onKeepGoing: onKeepGoing)
+                StudySummaryView(session: session, onDone: { dismiss() }, onKeepGoing: onKeepGoing,
+                                 onPracticeMissed: onPracticeMissed)
                     .transition(.opacity)
             } else if let step = session.current {
                 VStack(spacing: 0) {

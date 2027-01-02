@@ -25,3 +25,7 @@ jobs:
             MATOPETests
             Config
       - run: xcodebuild -project MATOPE.xcodeproj -scheme MATOPE -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+      - name: Run study regression tests on an iPhone simulator
+        run: |
+          device_id=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for k, v in sorted(d.items(), reverse=True) if "iOS" in k for x in v if x["isAvailable"] and x["name"].startswith("iPhone")))')
+          xcodebuild -project MATOPE.xcodeproj -scheme MATOPE -configuration Debug -destination "platform=iOS Simulator,id=$device_id" CODE_SIGNING_ALLOWED=NO -parallel-testing-enabled NO -only-testing:MATOPETests/StudyTests test

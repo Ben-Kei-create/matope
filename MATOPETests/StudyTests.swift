@@ -69,6 +69,43 @@ final class StudyTests: XCTestCase {
         }
     }
 
+    func testFocusedPracticeKeepsMissedOrderWithoutDuplicatesOrUnavailableWords() throws {
+        let a = try word("00001")
+        let b = try word("00002")
+        let c = try word("00003")
+        let selected = StudySession.practiceItems(ids: [b.id, "locked", a.id, b.id], available: [a, b, c])
+        XCTAssertEqual(selected.map(\.id), [b.id, a.id])
+        XCTAssertTrue(StudySession.practiceItems(ids: [], available: [a]).isEmpty)
+        XCTAssertTrue(StudySession.practiceItems(ids: ["locked"], available: [a]).isEmpty)
+    }
+
+    func testFocusedPracticeAnswersDoNotChangeReviewSchedule() throws {
+        let suite = "matope.tests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let a = try word("00001")
+        let b = try word("00002")
+        let progress = StudyStore(defaults: defaults)
+        progress.record(a.id, rating: .good)
+        progress.record(b.id, rating: .easy)
+        let before = progress.cards
+        let source = PracticeSource(library: ContentLibrary(items: [a, b], categories: [], datasetLabel: nil))
+        let model = AppModel(source: source, store: UserLibraryStore(defaults: defaults), study: progress)
+        let session = StudySession(model: model, practiceIDs: [a.id, a.id, "missing"])
+        XCTAssertTrue(session.isPractice)
+        XCTAssertEqual(session.questionCount, 1)
+        let first = try XCTUnwrap(session.current)
+        XCTAssertEqual(first.item.id, a.id)
+        let wrong = try XCTUnwrap(first.options.first { $0.id != a.id })
+        session.choose(wrong)
+        XCTAssertEqual(session.missedIDs, [a.id])
+        session.advance()
+        session.choose(try XCTUnwrap(session.current?.item))
+        session.advance()
+        XCTAssertTrue(session.isFinished)
+        XCTAssertEqual(progress.cards, before)
+    }
+
     func testStudyStoreNeverOffersFewerThanTenNewWords() throws {
         let suite = "matope.tests.\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
@@ -99,4 +136,10 @@ final class StudyTests: XCTestCase {
     func testNoGapWhenTheWordIsMissing() {
         XCTAssertNil(StudyCloze.split("雨が降っている。", around: "ザーザー"))
     }
+}
+
+private struct PracticeSource: ContentSource {
+    let library: ContentLibrary
+    func loadLibrary() throws -> ContentLibrary { library }
+    func loadMonetization() -> MonetizationConfig { .fallback }
 }
